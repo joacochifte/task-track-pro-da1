@@ -38,6 +38,6 @@ public class Usuario
 
     public bool ComprobarContrasena(string contrasena)
     {
-        return true;
+        return contrasena == _contrasena;
     }
 }
