@@ -23,6 +23,6 @@ public class Usuario
 
     private bool EsMailValido(string email)
     {
-        return email.Contains('@');
+        return Regex.IsMatch(email, @"^[\w-]+@[\w-]");
     }
 }
