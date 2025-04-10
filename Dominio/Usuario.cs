@@ -1,3 +1,4 @@
+using System.Security.Cryptography;
 using System.Text.RegularExpressions;
 
 namespace Dominio;
@@ -5,15 +6,18 @@ namespace Dominio;
 public class Usuario
 {
     private string _email = "default@mail.com";
-    private string _contrasena;
+    private byte[] _sal = [];
+    private byte[] _hashContrasena = [];
+    
 
     public Usuario()
     {
-        _contrasena = "";
     }
     public Usuario(string contrasena)
     {
-        _contrasena = contrasena;
+        var (hash, sal) = HashearContrasena(contrasena);
+        _sal = sal;
+        _hashContrasena = hash;
     }
     
     public string Nombre { get; set; } = "";
@@ -38,6 +42,19 @@ public class Usuario
 
     public bool ComprobarContrasena(string contrasena)
     {
-        return contrasena == _contrasena;
+        var hasher = new Rfc2898DeriveBytes(contrasena, _sal, 100000, HashAlgorithmName.SHA256);
+        var hash = hasher.GetBytes(32);
+        
+        return hash.SequenceEqual(_hashContrasena);
     }
+
+    private static (byte[] hash, byte[] sal) HashearContrasena(string contrasena)
+    {
+        var sal = RandomNumberGenerator.GetBytes(16);
+        var hasher = new Rfc2898DeriveBytes(contrasena, sal, 100000, HashAlgorithmName.SHA256);
+
+        var hash = hasher.GetBytes(32);
+        return (hash, sal);
+    }
+    
 }
