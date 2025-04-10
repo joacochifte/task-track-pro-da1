@@ -5,51 +5,53 @@ namespace Dominio.Test;
 [TestClass]
 public class PruebasUsuario
 {
+    private static Usuario _usuario;
+    
+    [TestInitialize]
+    public void Setup()
+    {
+        _usuario = new Usuario();
+    }
+    
     [TestMethod]
     public void CrearUsuario()
     {
-        Usuario u = new Usuario();
-        Assert.IsInstanceOfType(u, typeof(Usuario));
+        Assert.IsInstanceOfType(_usuario, typeof(Usuario));
     }
 
     [TestMethod]
     public void AsignarNombre()
     {
-        Usuario u = new Usuario();
-        u.Nombre = "Nombre";
-        Assert.AreEqual(u.Nombre, "Nombre");
+        _usuario.Nombre = "Nombre";
+        Assert.AreEqual(_usuario.Nombre, "Nombre");
     }
 
     [TestMethod]
     public void AsignarApellido()
     {
-        Usuario u = new Usuario();
-        u.Apellido = "Apellido";
-        Assert.AreEqual(u.Apellido, "Apellido");
+        _usuario.Apellido = "Apellido";
+        Assert.AreEqual(_usuario.Apellido, "Apellido");
     }
 
     [TestMethod]
     public void AsignarFechaNacimiento()
     {
-        Usuario u = new Usuario();
         var fechaActual = DateTime.Now;
-        u.FechaNacimiento = fechaActual;
-        Assert.AreEqual(u.FechaNacimiento, fechaActual);
+        _usuario.FechaNacimiento = fechaActual;
+        Assert.AreEqual(_usuario.FechaNacimiento, fechaActual);
     }
 
     [TestMethod]
     public void AsignarEmail()
     {
-        Usuario u = new Usuario();
-        u.Email = "ejemplo@mail.com";
-        Assert.AreEqual(u.Email, "ejemplo@mail.com");
+        _usuario.Email = "ejemplo@mail.com";
+        Assert.AreEqual(_usuario.Email, "ejemplo@mail.com");
     }
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
-    public void AsignarMailInvalido()
+    public void AsignarMailSinArroba()
     {
-        Usuario u = new Usuario();
-        u.Email = "mail inválido";
+        _usuario.Email = "mail inválido";
     }
 }
