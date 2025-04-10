@@ -36,4 +36,12 @@ public class PruebasUsuario
         u.FechaNacimiento = fechaActual;
         Assert.AreEqual(u.FechaNacimiento, fechaActual);
     }
+
+    [TestMethod]
+    public void AsignarEmail()
+    {
+        Usuario u = new Usuario();
+        u.Email = "ejemplo@mail.com";
+        Assert.AreEqual(u.Email, "ejemplo@mail.com");
+    }
 }
