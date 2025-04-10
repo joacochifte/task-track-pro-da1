@@ -68,4 +68,11 @@ public class PruebasUsuario
     {
         _usuario.Email = "ejemplo@dominio";
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void AsignarMailSinTLDValido()
+    {
+        _usuario.Email = "ejemplo@dominio.tldinvalido";
+    }
 }
