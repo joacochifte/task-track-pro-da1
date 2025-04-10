@@ -75,4 +75,10 @@ public class PruebasUsuario
     {
         _usuario.Email = "ejemplo@dominio.tldinvalido";
     }
+
+    [TestMethod]
+    public void AsignarMailValidoConPuntosEnNombre()
+    {
+        _usuario.Email = "nombre.appellido@mail.com";
+    }
 }
