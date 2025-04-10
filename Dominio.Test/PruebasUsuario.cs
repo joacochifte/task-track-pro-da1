@@ -94,4 +94,11 @@ public class PruebasUsuario
         var usuarioConContrasena = new Usuario("contraseña_inicial");
         Assert.IsTrue(usuarioConContrasena.ComprobarContrasena("contraseña_inicial"));
     }
+
+    [TestMethod]
+    public void ComprobarContrasenaIncorrecta()
+    {
+        var usuarioConContrasena = new Usuario("contraseña_inicial");
+        Assert.IsFalse(usuarioConContrasena.ComprobarContrasena("contraseña_incorrecta"));
+    }
 }
