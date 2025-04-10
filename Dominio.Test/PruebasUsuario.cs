@@ -9,6 +9,6 @@ public class PruebasUsuario
     public void CrearUsuario()
     {
         Usuario u = new Usuario();
-        Assert.IsInstanceOfType(Usuario);
+        Assert.IsInstanceOfType(u, typeof(Usuario));
     }
 }
