@@ -13,11 +13,16 @@ public class Usuario
         get => _email;
         set
         {
-            if (!value.Contains('@'))
+            if (!EsMailValido(value))
             {
                 throw new ArgumentException("Formato de mail inválido");
             }
             _email = value;
         } 
+    }
+
+    private bool EsMailValido(string email)
+    {
+        return email.Contains('@');
     }
 }
