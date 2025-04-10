@@ -4,7 +4,7 @@
 public class PruebasProyecto
 {
     [TestMethod]
-    public void TestMethod1()
+    public void CrearProyecto()
     {
         Proyecto p = new Proyecto();
         Assert.IsInstanceOfType<Proyecto>(p);
