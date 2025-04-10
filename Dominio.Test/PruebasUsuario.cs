@@ -19,4 +19,12 @@ public class PruebasUsuario
         u.Nombre = "Nombre";
         Assert.AreEqual(u.Nombre, "Nombre");
     }
+
+    [TestMethod]
+    public void AsignarApellido()
+    {
+        Usuario u = new Usuario();
+        u.Apellido = "Apellido";
+        Assert.AreEqual(u.Apellido, "Apellido");
+    }
 }
