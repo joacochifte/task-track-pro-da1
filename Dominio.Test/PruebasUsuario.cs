@@ -87,4 +87,11 @@ public class PruebasUsuario
     {
         _usuario.Email = "nombre@dominio.subdominio.tld";
     }
+
+    [TestMethod]
+    public void ComprobarContrasenaCorrecta()
+    {
+        var usuarioConContrasena = new Usuario("contraseña_inicial");
+        Assert.IsTrue(usuarioConContrasena.ComprobarContrasena("contraseña_inicial"));
+    }
 }
