@@ -17,4 +17,12 @@ public class PruebasProyecto
         p.Nombre = "Nombre";
         Assert.AreEqual(p.Nombre, "Nombre");
     }
+    
+    [TestMethod]
+    public void AsignarDescripcion()
+    {
+        Proyecto p = new Proyecto();
+        p.Descripcion = "Descripcion";
+        Assert.AreEqual(p.Descripcion, "Descripcion");
+    }
 }
