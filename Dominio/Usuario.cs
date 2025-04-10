@@ -23,6 +23,6 @@ public class Usuario
 
     private bool EsMailValido(string email)
     {
-        return Regex.IsMatch(email, @"^[\w-\.]+@([\w-]+\.)[\w-]{2,4}$");
+        return Regex.IsMatch(email, @"^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$");
     }
 }
