@@ -44,4 +44,12 @@ public class PruebasUsuario
         u.Email = "ejemplo@mail.com";
         Assert.AreEqual(u.Email, "ejemplo@mail.com");
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(InvalidEmailException))]
+    public void AsignarMailInvalido()
+    {
+        Usuario u = new Usuario();
+        u.Email = "mail inválido";
+    }
 }
