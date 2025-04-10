@@ -11,4 +11,12 @@ public class PruebasUsuario
         Usuario u = new Usuario();
         Assert.IsInstanceOfType(u, typeof(Usuario));
     }
+
+    [TestMethod]
+    public void AsignarNombre()
+    {
+        Usuario u = new Usuario();
+        u.Nombre = "Nombre";
+        Assert.AreEqual(u.Nombre, "Nombre");
+    }
 }
