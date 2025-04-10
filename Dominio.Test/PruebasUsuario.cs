@@ -27,4 +27,13 @@ public class PruebasUsuario
         u.Apellido = "Apellido";
         Assert.AreEqual(u.Apellido, "Apellido");
     }
+
+    [TestMethod]
+    public void AsignarFechaNacimiento()
+    {
+        Usuario u = new Usuario();
+        var fechaActual = DateTime.Now;
+        u.FechaNacimiento = fechaActual;
+        Assert.AreEqual(u.FechaNacimiento, fechaActual);
+    }
 }
