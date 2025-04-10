@@ -1,9 +1,23 @@
+using System.Text.RegularExpressions;
+
 namespace Dominio;
 
 public class Usuario
 {
+    private string _email = "default@mail.com";
+    
     public string Nombre { get; set; } = "";
     public string Apellido { get; set; } = "";
     public DateTime FechaNacimiento { get; set; }
-    public string Email { get; set; } = "default@mail.com";
+    public string Email {
+        get => _email;
+        set
+        {
+            if (!value.Contains('@'))
+            {
+                throw new ArgumentException("Formato de mail inválido");
+            }
+            _email = value;
+        } 
+    }
 }

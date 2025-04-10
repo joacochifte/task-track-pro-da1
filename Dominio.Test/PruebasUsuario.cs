@@ -46,7 +46,7 @@ public class PruebasUsuario
     }
 
     [TestMethod]
-    [ExpectedException(typeof(InvalidEmailException))]
+    [ExpectedException(typeof(ArgumentException))]
     public void AsignarMailInvalido()
     {
         Usuario u = new Usuario();
