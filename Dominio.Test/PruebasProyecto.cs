@@ -9,4 +9,12 @@ public class PruebasProyecto
         Proyecto p = new Proyecto();
         Assert.IsInstanceOfType<Proyecto>(p);
     }
+    
+    [TestMethod]
+    public void AsignarNombre()
+    {
+        Proyecto p = new Proyecto();
+        p.Nombre = "Nombre";
+        Assert.AreEqual(p.Nombre, "Nombre");
+    }
 }
