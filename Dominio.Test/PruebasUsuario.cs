@@ -61,4 +61,11 @@ public class PruebasUsuario
     {
         _usuario.Email = "@mail";
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void AsignarMailSinDominioValido()
+    {
+        _usuario.Email = "ejemplo@dominio";
+    }
 }
