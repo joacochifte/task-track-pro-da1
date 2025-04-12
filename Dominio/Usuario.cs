@@ -41,6 +41,10 @@ public class Usuario
 
     public void ModificarContrasena(string antiguaContrasena, string nuevaContrasena)
     {
+        if (!EsContrasenaValida(nuevaContrasena))
+        {
+            throw new ArgumentException("Contrasena invalida");
+        }
         if (!ComprobarContrasena(antiguaContrasena))
         {
             throw new ArgumentException("Contrasena incorrecta");
