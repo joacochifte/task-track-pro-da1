@@ -134,6 +134,6 @@ public class PruebasUsuario
     [ExpectedException(typeof(ArgumentException))]
     public void EstablecerContrasenaSinCaracterEspecial()
     {
-        var usuarioContrasena = new Usuario("Sin_caracter_especial1");
+        var usuarioContrasena = new Usuario("SinCaracterEspecial1");
     }
 }
