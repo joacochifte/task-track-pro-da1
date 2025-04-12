@@ -15,7 +15,7 @@ public class Usuario
     }
     public Usuario(string contrasena)
     {
-        if (contrasena.Length < 8 || contrasena == contrasena.ToLower())
+        if (!EsContrasenaValida(contrasena))
         {
             throw new ArgumentException("Contrasena invalida");
         }
@@ -39,9 +39,16 @@ public class Usuario
         } 
     }
 
-    private bool EsMailValido(string email)
+    private static bool EsMailValido(string email)
     {
         return Regex.IsMatch(email, @"^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$");
+    }
+
+    private static bool EsContrasenaValida(string contrasena)
+    {
+        var largoCorrecto = contrasena.Length >= 8;
+        var tieneMayusculas = contrasena != contrasena.ToLower();
+        return largoCorrecto && tieneMayusculas;
     }
 
     public bool ComprobarContrasena(string contrasena)
