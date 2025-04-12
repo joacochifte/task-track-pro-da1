@@ -48,7 +48,8 @@ public class Usuario
     {
         var largoCorrecto = contrasena.Length >= 8;
         var tieneMayusculas = contrasena != contrasena.ToLower();
-        return largoCorrecto && tieneMayusculas;
+        var tieneMinusculas = contrasena != contrasena.ToUpper();
+        return largoCorrecto && tieneMayusculas && tieneMinusculas;
     }
 
     public bool ComprobarContrasena(string contrasena)
