@@ -101,4 +101,11 @@ public class PruebasUsuario
         var usuarioConContrasena = new Usuario("contraseña_inicial");
         Assert.IsFalse(usuarioConContrasena.ComprobarContrasena("contraseña_incorrecta"));
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void EstablecerContrasenaConMenosde8Caracteres()
+    {
+        var usuarioContrasena = new Usuario("corto");
+    }
 }
