@@ -120,7 +120,7 @@ public class PruebasUsuario
     [ExpectedException(typeof(ArgumentException))]
     public void EstablecerContrasenaSinMinuscula()
     {
-        var usuarioContrasnea = new Usuario("CONTRASEÑA_SIN_MINUSCULA1!");
+        var usuarioContrasena = new Usuario("CONTRASEÑA_SIN_MINUSCULA1!");
     }
 
     [TestMethod]
