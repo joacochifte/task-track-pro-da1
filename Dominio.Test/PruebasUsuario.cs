@@ -106,27 +106,27 @@ public class PruebasUsuario
     [ExpectedException(typeof(ArgumentException))]
     public void EstablecerContrasenaConMenosde8Caracteres()
     {
-        var usuarioContrasena = new Usuario("corto");
+        var usuarioContrasena = new Usuario("Corto!1");
     }
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
     public void EstablecerContrasenaSinMayuscula()
     {
-        var usuarioContrasena = new Usuario("contraseña_sin_mayuscula");
+        var usuarioContrasena = new Usuario("contraseña_sin_mayuscula1!");
     }
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
     public void EstablecerContrasenaSinMinuscula()
     {
-        var usuarioContrasnea = new Usuario("CONTRASEÑA_SIN_MINUSCULA");
+        var usuarioContrasnea = new Usuario("CONTRASEÑA_SIN_MINUSCULA1!");
     }
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
     public void EstablecerContrasenaSinNumero()
     {
-        var usuarioContrasena = new Usuario("Contraseña_sin_numero");
+        var usuarioContrasena = new Usuario("Contraseña_sin_numero!");
     }
 }
