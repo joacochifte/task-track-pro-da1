@@ -144,4 +144,12 @@ public class PruebasUsuario
         usuarioContrasena.ModificarContrasena("Contraseña_Inicial1", "Nueva_Contraseña1");
         Assert.IsTrue(usuarioContrasena.ComprobarContrasena("Nueva_Contraseña1"));
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void ModificarContrasenaConContrasenaIncorrecta()
+    {
+        var usuarioContrasena = new Usuario("Contraseña_Inicial1");
+        usuarioContrasena.ModificarContrasena("Contraseña_Incorrecta", "Nueva_Contraseña1");
+    }
 }
