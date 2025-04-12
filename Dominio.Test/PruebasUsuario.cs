@@ -136,4 +136,12 @@ public class PruebasUsuario
     {
         var usuarioContrasena = new Usuario("SinCaracterEspecial1");
     }
+
+    [TestMethod]
+    public void ModificarContrasenaConContrasenaCorrectaCompruebaCorrecta()
+    {
+        var usuarioContrasena = new Usuario("Contraseña_Inicial1");
+        usuarioContrasena.modificarContrasena("Contraseña_Inicial1", "Nueva_Contraseña1");
+        Assert.IsTrue(usuarioContrasena.ComprobarContrasena("Nueva_Contraseña1"));
+    }
 }
