@@ -108,4 +108,11 @@ public class PruebasUsuario
     {
         var usuarioContrasena = new Usuario("corto");
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void EstablecerContrasenaSinMayuscula()
+    {
+        var usuarioContrasena = new Usuario("contraseña_sin_mayuscula");
+    }
 }

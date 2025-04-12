@@ -15,7 +15,7 @@ public class Usuario
     }
     public Usuario(string contrasena)
     {
-        if (contrasena.Length < 8)
+        if (contrasena.Length < 8 || contrasena == contrasena.ToLower())
         {
             throw new ArgumentException("Contrasena invalida");
         }
