@@ -141,7 +141,7 @@ public class PruebasUsuario
     public void ModificarContrasenaConContrasenaCorrectaCompruebaCorrecta()
     {
         var usuarioContrasena = new Usuario("Contraseña_Inicial1");
-        usuarioContrasena.modificarContrasena("Contraseña_Inicial1", "Nueva_Contraseña1");
+        usuarioContrasena.ModificarContrasena("Contraseña_Inicial1", "Nueva_Contraseña1");
         Assert.IsTrue(usuarioContrasena.ComprobarContrasena("Nueva_Contraseña1"));
     }
 }

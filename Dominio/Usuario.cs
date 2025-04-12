@@ -39,6 +39,13 @@ public class Usuario
         } 
     }
 
+    public void ModificarContrasena(string antiguaContrasena, string nuevaContrasena)
+    {
+        var (hash, sal) = HashearContrasena(nuevaContrasena);
+        _sal = sal;
+        _hashContrasena = hash;
+    }
+    
     private static bool EsMailValido(string email)
     {
         return Regex.IsMatch(email, @"^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$");
