@@ -152,4 +152,20 @@ public class PruebasUsuario
         var usuarioContrasena = new Usuario("Contraseña_Inicial1");
         usuarioContrasena.ModificarContrasena("Contraseña_Incorrecta", "Nueva_Contraseña1");
     }
+
+    [TestMethod]
+    public void ModificarContrasenaConContrasenaCorrectaComprobacionIncorrecta()
+    {
+        var usuarioContrasena = new Usuario("Contraseña_Inicial1");
+        usuarioContrasena.ModificarContrasena("Contraseña_Inicial1", "Nueva_Contraseña1");
+        Assert.IsFalse(usuarioContrasena.ComprobarContrasena("Contraseña_Incorrecta"));
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void ModificarContrasenaConContrasenaInvalida()
+    {
+        var usuarioContrasena = new Usuario("Contraseña_Inicial1");
+        usuarioContrasena.ModificarContrasena("Contraseña_Inicial1", "contraseñainvalida");
+    }
 }
