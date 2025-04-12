@@ -15,6 +15,10 @@ public class Usuario
     }
     public Usuario(string contrasena)
     {
+        if (contrasena.Length < 8)
+        {
+            throw new ArgumentException("Contrasena invalida");
+        }
         var (hash, sal) = HashearContrasena(contrasena);
         _sal = sal;
         _hashContrasena = hash;
