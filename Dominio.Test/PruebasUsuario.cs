@@ -129,4 +129,11 @@ public class PruebasUsuario
     {
         var usuarioContrasena = new Usuario("Contraseña_sin_numero!");
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void EstablecerContrasenaSinCaracterEspecial()
+    {
+        var usuarioContrasena = new Usuario("Sin_caracter_especial1");
+    }
 }
