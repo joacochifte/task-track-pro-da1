@@ -41,6 +41,10 @@ public class Usuario
 
     public void ModificarContrasena(string antiguaContrasena, string nuevaContrasena)
     {
+        if (!ComprobarContrasena(antiguaContrasena))
+        {
+            throw new ArgumentException("Contrasena incorrecta");
+        }
         var (hash, sal) = HashearContrasena(nuevaContrasena);
         _sal = sal;
         _hashContrasena = hash;
