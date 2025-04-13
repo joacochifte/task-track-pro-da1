@@ -16,4 +16,18 @@ public class PruebasGestorUsuarios
         GestorUsuarios gu = new GestorUsuarios();
         CollectionAssert.AreEqual(new List<Usuario>(), gu.ListaUsuarios);
     }
+
+    [TestMethod]
+    public void CrearUsuario()
+    {
+        var nombre = "Nombre";
+        var apellido = "Apellido";
+        var email = "prueba@mail.com";
+        var fechaNac = DateTime.Now;
+        var contrasena = "Contraseña_Inicial1";
+        
+        GestorUsuarios gu = new GestorUsuarios();
+        gu.AgregarUsuario(nombre, apellido, email, fechaNac, contrasena);
+        CollectionAssert.Contains(gu.ListaUsuarios, new Usuario(nombre, apellido, email, fechaNac, contrasena));
+    }
 }
