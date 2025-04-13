@@ -44,4 +44,12 @@ public class PruebasTarea
         t.Duracion = 99 ;
         Assert.AreEqual(t.Duracion,  99);
     }
+    
+    [TestMethod]
+    public void AsignarHolguraTarea()
+    {
+        Tarea t = new Tarea();
+        t.Holgura = 0 ;
+        Assert.AreEqual(t.Holgura,  0);
+    }
 }
