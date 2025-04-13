@@ -3,6 +3,7 @@
 public class Proyecto
 {
     private string _descripcion = "";
+    private DateTime _fechaInicio = DateTime.Now;
     public string Nombre { get; set; }
     public string Descripcion {
         get => _descripcion;
@@ -20,6 +21,19 @@ public class Proyecto
     {
         return descripcion.Length <= 400;
     }
+
+    public DateTime FechaInicio
+    {
+        get => _fechaInicio;
+        set
+        {
+            if (value < DateTime.Today)
+            {
+                throw new ArgumentException("La fecha de inicio del proyecto no puede ser anterior a la fecha de hoy");
+            }
+            _fechaInicio = value;
+        }
+    }
     
-    public DateTime FechaInicio { get; set; }
+    
 }
