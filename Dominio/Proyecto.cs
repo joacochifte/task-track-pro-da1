@@ -39,4 +39,17 @@ public class Proyecto
     {
         return fechaInicio >= DateTime.Today;
     }
+    
+    public Proyecto()
+    {
+        Nombre = "";
+        Descripcion = "";
+        FechaInicio = DateTime.Today;
+    }
+    public Proyecto(string nombre, string descripcion, DateTime fechaInicio)
+    {
+        Nombre = nombre;
+        Descripcion = descripcion;
+        FechaInicio = fechaInicio;  
+    }
 }
