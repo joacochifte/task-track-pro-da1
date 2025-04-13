@@ -43,4 +43,12 @@ public class PruebasProyecto
         p.FechaInicio = fechaActual;
         Assert.AreEqual(p.FechaInicio, fechaActual);
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void AsignarFechaInicioPasada()
+    {
+        Proyecto p = new Proyecto();
+        p.FechaInicio = DateTime.Today.AddDays(-1);
+    }
 }
