@@ -8,12 +8,16 @@ public class Proyecto
         get => _descripcion;
         set
         {
-            if (value.Length > 400)
+            if (!descripcionMenorIgual400(value))
             {
                 throw new ArgumentException("La descripción del proyecto no puede exceder 400 caracteres");
             }
             _descripcion = value;
         }
-        
+    }
+
+    private bool descripcionMenorIgual400(string descripcion)
+    {
+        return descripcion.Length <= 400;
     }
 }
