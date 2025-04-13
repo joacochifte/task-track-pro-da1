@@ -27,6 +27,6 @@ public class PruebasGestorProyectos
         GestorProyectos gp = new GestorProyectos();
         gp.AgregarProyecto(nombre, descripcion, fechaInicio);
         
-        CollectionAssert.Contains(gp.ListaProyectos, new Proyecto(nombre, descripcion, fechaInicio));
+        Assert.IsTrue(gp.ListaProyectos.Any(p => p.Nombre == nombre && p.Descripcion == descripcion && p.FechaInicio == fechaInicio));
     }
 }
