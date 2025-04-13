@@ -39,7 +39,7 @@ public class PruebasProyecto
     public void AsignarFechaInicio()
     {
         Proyecto p = new Proyecto();
-        var fechaActual = DateTime.Now;
+        var fechaActual = DateTime.Today;
         p.FechaInicio = fechaActual;
         Assert.AreEqual(p.FechaInicio, fechaActual);
     }

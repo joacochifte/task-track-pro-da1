@@ -3,7 +3,7 @@
 public class Proyecto
 {
     private string _descripcion = "";
-    private DateTime _fechaInicio = DateTime.Now;
+    private DateTime _fechaInicio = DateTime.Today;
     public string Nombre { get; set; }
     public string Descripcion {
         get => _descripcion;
