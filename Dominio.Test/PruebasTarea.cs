@@ -32,7 +32,8 @@ public class PruebasTarea
     public void AsignarFechaInicioTarea()
     {
         Tarea t = new Tarea();
-        t.FechaInicio = (2025, 04, 13) ;
-        Assert.AreEqual(t.FechaInicio, (2025, 04, 13));
+        DateTime fecha = new DateTime(2025, 4, 13);
+        t.FechaInicio = fecha ;
+        Assert.AreEqual(t.FechaInicio,  new DateTime(2025, 4, 13));
     }
 }
