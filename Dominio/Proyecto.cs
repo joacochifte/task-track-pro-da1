@@ -2,7 +2,7 @@
 
 public class Proyecto
 {
-    public string Nombre { get; set; }
+    public string Nombre { get; set; } = "";
     
     private string _descripcion = "";
     public string Descripcion {
@@ -33,9 +33,7 @@ public class Proyecto
     
     public Proyecto()
     {
-        Nombre = "nombre";
-        Descripcion = "descripción";
-        FechaInicio = DateTime.Today; 
+        
     }
     public Proyecto(string nombre, string descripcion, DateTime fechaInicio)
     {
