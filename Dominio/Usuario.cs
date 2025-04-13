@@ -23,7 +23,28 @@ public class Usuario
         _sal = sal;
         _hashContrasena = hash;
     }
-    
+
+    public Usuario(string nombre, string apellido, string email, DateTime fechaNac, string contrasena) :
+        this(contrasena)
+    {
+        Nombre = nombre;
+        Apellido = apellido;
+        Email = email;
+        FechaNacimiento = fechaNac;
+    }
+
+    public override bool Equals(object? obj)
+    {
+        if (obj is Usuario usuario)
+        {
+            return usuario.Email == this.Email;
+        }
+        else
+        {
+            return false;
+        }
+    }
+
     public string Nombre { get; set; } = "";
     public string Apellido { get; set; } = "";
     public DateTime FechaNacimiento { get; set; }
