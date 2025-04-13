@@ -51,4 +51,20 @@ public class PruebasProyecto
         Proyecto p = new Proyecto();
         p.FechaInicio = DateTime.Today.AddDays(-1);
     }
+    
+    [TestMethod]
+    public void ConstructorConParametros()
+    {
+        var nombre = "Nombre";
+        var descripcion = "descripción";
+        var fechaInicio = DateTime.Today;
+        
+        Proyecto p1 = new Proyecto();
+        p1.Nombre = nombre;
+        p1.Descripcion = descripcion;
+        p1.FechaInicio = fechaInicio;
+        
+        Proyecto p2 = new Proyecto(nombre, descripcion, fechaInicio);
+        Assert.IsTrue(p1.Nombre == p2.Nombre && p1.Descripcion == p2.Descripcion && p1.FechaInicio == p2.FechaInicio);
+    }
 }

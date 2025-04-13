@@ -9,7 +9,7 @@ public class PruebasGestorProyectos
         GestorProyectos gp = new GestorProyectos();
         Assert.IsInstanceOfType<GestorProyectos>(gp);
     }
-    
+
     [TestMethod]
     public void ObtenerListaProyectos()
     {
