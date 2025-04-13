@@ -34,4 +34,13 @@ public class PruebasProyecto
         p.Descripcion =
             new string('A', 401);
     }
+    
+    [TestMethod]
+    public void AsignarFechaInicio()
+    {
+        Proyecto p = new Proyecto();
+        var fechaActual = DateTime.Now;
+        p.FechaInicio = fechaActual;
+        Assert.AreEqual(p.FechaInicio, fechaActual);
+    }
 }
