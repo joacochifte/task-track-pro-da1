@@ -2,9 +2,9 @@
 
 public class Proyecto
 {
-    private string _descripcion = "";
-    private DateTime _fechaInicio = DateTime.Today;
     public string Nombre { get; set; }
+    
+    private string _descripcion = "";
     public string Descripcion {
         get => _descripcion;
         set
@@ -16,12 +16,8 @@ public class Proyecto
             _descripcion = value;
         }
     }
-
-    private bool descripcionMenorIgual400(string descripcion)
-    {
-        return descripcion.Length <= 400;
-    }
-
+    
+    private DateTime _fechaInicio = DateTime.Today;
     public DateTime FechaInicio
     {
         get => _fechaInicio;
@@ -35,21 +31,26 @@ public class Proyecto
         }
     }
     
-    private bool fechaInicioActualOFutura(DateTime fechaInicio)
-    {
-        return fechaInicio >= DateTime.Today;
-    }
-    
     public Proyecto()
     {
-        Nombre = "";
-        Descripcion = "";
-        FechaInicio = DateTime.Today;
+        Nombre = "nombre";
+        Descripcion = "descripción";
+        FechaInicio = DateTime.Today; 
     }
     public Proyecto(string nombre, string descripcion, DateTime fechaInicio)
     {
         Nombre = nombre;
         Descripcion = descripcion;
         FechaInicio = fechaInicio;  
+    }
+    
+    private bool descripcionMenorIgual400(string descripcion)
+    {
+        return descripcion.Length <= 400;
+    }
+    
+    private bool fechaInicioActualOFutura(DateTime fechaInicio)
+    {
+        return fechaInicio >= DateTime.Today;
     }
 }
