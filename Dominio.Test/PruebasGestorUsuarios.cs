@@ -30,4 +30,13 @@ public class PruebasGestorUsuarios
         gu.AgregarUsuario(nombre, apellido, email, fechaNac, contrasena);
         CollectionAssert.Contains(gu.ListaUsuarios, new Usuario(nombre, apellido, email, fechaNac, contrasena));
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(MailYaExisteException))]
+    public void CrearUsuarioConMailYaExistente()
+    {
+        GestorUsuarios gu = new GestorUsuarios();
+        gu.AgregarUsuario("Nombnre", "Apellido", "mail@prueba.com", DateTime.Now, "Contraseña_Inicial1");
+        gu.AgregarUsuario("Nombre2", "Apellido2", "mail@prueba.com", DateTime.Now, "Contraseña_Inicial2");
+    }
 }
