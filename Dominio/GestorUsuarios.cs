@@ -1,3 +1,5 @@
+using Dominio.Excepciones;
+
 namespace Dominio;
 
 public class GestorUsuarios
@@ -6,6 +8,10 @@ public class GestorUsuarios
 
     public void AgregarUsuario(string nombre, string apellido, string email, DateTime fechaNac, string contrasena)
     {
+        if (ListaUsuarios.Any(u => u.Email == email))
+        {
+            throw new MailYaExisteException(email);
+        }
         var usuario = new Usuario(nombre, apellido, email, fechaNac, contrasena);
         ListaUsuarios.Add(usuario);
     }
