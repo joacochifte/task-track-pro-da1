@@ -20,4 +20,11 @@ public class PruebasTarea
         Assert.AreEqual(t.Titulo, "Tarea 1");
     }
     
+    [TestMethod]
+    public void AsignarDescripcionTarea()
+    {
+        Tarea t = new Tarea();
+        t.Descripcion = "Se debe de utilizar unicamente el color rojo";
+        Assert.AreEqual(t.Descripcion, "Se debe de utilizar unicamente el color rojo");
+    }
 }
