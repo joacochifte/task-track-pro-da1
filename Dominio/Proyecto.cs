@@ -27,7 +27,7 @@ public class Proyecto
         get => _fechaInicio;
         set
         {
-            if (value < DateTime.Today)
+            if (!fechaInicioActualOFutura(value))
             {
                 throw new ArgumentException("La fecha de inicio del proyecto no puede ser anterior a la fecha de hoy");
             }
@@ -35,5 +35,8 @@ public class Proyecto
         }
     }
     
-    
+    private bool fechaInicioActualOFutura(DateTime fechaInicio)
+    {
+        return fechaInicio >= DateTime.Today;
+    }
 }
