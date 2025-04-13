@@ -27,4 +27,12 @@ public class PruebasTarea
         t.Descripcion = "Se debe de utilizar unicamente el color rojo";
         Assert.AreEqual(t.Descripcion, "Se debe de utilizar unicamente el color rojo");
     }
+    
+    [TestMethod]
+    public void AsignarFechaInicioTarea()
+    {
+        Tarea t = new Tarea();
+        t.FechaInicio = (2025, 04, 13) ;
+        Assert.AreEqual(t.FechaInicio, (2025, 04, 13));
+    }
 }
