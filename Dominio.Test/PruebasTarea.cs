@@ -36,4 +36,12 @@ public class PruebasTarea
         t.FechaInicio = fecha ;
         Assert.AreEqual(t.FechaInicio,  new DateTime(2025, 4, 13));
     }
+    
+    [TestMethod]
+    public void AsignarDuracionTarea()
+    {
+        Tarea t = new Tarea();
+        t.Duracion = 99 ;
+        Assert.AreEqual(t.Duracion,  99);
+    }
 }
