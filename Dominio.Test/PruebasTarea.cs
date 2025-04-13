@@ -9,6 +9,6 @@ public class PruebasTarea
     public void CrearTarea()
     {
         Tarea t = new Tarea();
-        Assert.IsInstanceOfType(Tarea);
+        Assert.IsInstanceOfType(t, typeof(Tarea));
     }
 }

@@ -1,5 +1,6 @@
 ﻿namespace Dominio;
 
-public class Class1
+public class Tarea
 {
+    
 }
