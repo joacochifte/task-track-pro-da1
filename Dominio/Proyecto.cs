@@ -20,4 +20,6 @@ public class Proyecto
     {
         return descripcion.Length <= 400;
     }
+    
+    public DateTime FechaInicio { get; set; }
 }
