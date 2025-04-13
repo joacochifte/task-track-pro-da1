@@ -16,4 +16,17 @@ public class PruebasGestorProyectos
         GestorProyectos gp = new GestorProyectos();
         CollectionAssert.AreEqual(new List<Proyecto>(), gp.ListaProyectos);
     }
+    
+    [TestMethod]
+    public void AgregarProyecto()
+    {
+        var nombre = "Nombre";
+        var descripcion = "descripción";
+        var fechaInicio = DateTime.Today;
+        
+        GestorProyectos gp = new GestorProyectos();
+        gp.AgregarProyecto(nombre, descripcion, fechaInicio);
+        
+        CollectionAssert.Contains(gp.ListaProyectos, new Proyecto(nombre, descripcion, fechaInicio));
+    }
 }
