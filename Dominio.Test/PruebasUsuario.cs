@@ -174,4 +174,11 @@ public class PruebasUsuario
     {
         Assert.IsFalse(_usuario.EsAdminSistema);
     }
+
+    [TestMethod]
+    public void EstablecerEsAdminDeSistema()
+    {
+        _usuario.EsAdminSistema = true;
+        Assert.IsTrue(_usuario.EsAdminSistema);
+    }
 }
