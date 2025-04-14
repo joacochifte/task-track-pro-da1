@@ -50,4 +50,11 @@ public class PruebasGestorUsuarios
         gu.IniciarSesion("mail@prueba.com", "Contraseña_Prueba1");
         Assert.AreEqual(new Usuario("Nombre", "Apellido", "mail@prueba.com", DateTime.Now, "Contraseña_Prueba1"),gu.ObtenerUsuarioLoggeado());
     }
+    
+    [TestMethod]
+    public void ObtenerUsuarioLoggeadoRetornaNullSiNoHaySesionActiva()
+    {
+        GestorUsuarios gu = new GestorUsuarios();
+        Assert.IsNull(gu.ObtenerUsuarioLoggeado());
+    }
 }
