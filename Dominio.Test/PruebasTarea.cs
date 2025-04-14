@@ -52,4 +52,17 @@ public class PruebasTarea
         t.Holgura = 0 ;
         Assert.AreEqual(t.Holgura,  0);
     }
+    
+    [TestMethod]
+    public void AsignarRecursoTarea()
+    {
+        Tarea t = new Tarea();
+        Recurso r = new Recurso();
+        r.nombre = "Empleado 1";
+
+        t.Recursos.Add(r);
+        
+        Assert.AreEqual(1, tarea.Recursos.Count);
+        Assert.AreEqual("Empleado 1", tarea.Recursos[0].Nombre);
+    }
 }
