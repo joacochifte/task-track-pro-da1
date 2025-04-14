@@ -9,12 +9,8 @@ public class GestorUsuarios
 
     public void AgregarUsuario(string nombre, string apellido, string email, DateTime fechaNac, string contrasena)
     {
-        if (ListaUsuarios.Any(u => u.Email == email))
-        {
-            throw new MailYaExisteException(email);
-        }
         var usuario = new Usuario(nombre, apellido, email, fechaNac, contrasena);
-        ListaUsuarios.Add(usuario);
+        AgregarUsuarioHelper(usuario, false);
     }
     
     public void IniciarSesion(string email, string contrasena)
@@ -40,7 +36,16 @@ public class GestorUsuarios
     public void AgregarAdministrador(string nombre, string apellido, string email, DateTime fechaNac, string contrasena)
     {
         var u = new Usuario(nombre, apellido, email, fechaNac, contrasena);
-        u.EsAdminSistema = true;
+        AgregarUsuarioHelper(u, true);
+    }
+
+    private void AgregarUsuarioHelper(Usuario u, bool esAdminSistema)
+    {
+        if (ListaUsuarios.Any(user => user.Email == u.Email))
+        {
+            throw new MailYaExisteException(u.Email);
+        }
+        u.EsAdminSistema = esAdminSistema;
         ListaUsuarios.Add(u);
     }
 }
