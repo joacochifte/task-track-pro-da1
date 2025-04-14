@@ -41,4 +41,13 @@ public class PruebasGestorUsuarios
         gu.AgregarUsuario("Nombnre", "Apellido", "mail@prueba.com", DateTime.Now, "Contraseña_Inicial1");
         gu.AgregarUsuario("Nombre2", "Apellido2", "mail@prueba.com", DateTime.Now, "Contraseña_Inicial2");
     }
+
+    [TestMethod]
+    public void IniciarSesion()
+    {
+        GestorUsuarios gu = new GestorUsuarios();
+        gu.AgregarUsuario("Nombre", "Apellido", "mail@prueba.com", DateTime.Now, "Contraseña_Prueba1");
+        gu.IniciarSesion("mail@prueba.com", "Contraseña_Prueba1");
+        Assert.AreEqual(new Usuario("Nombre", "Apellido", "mail@prueba.com", DateTime.Now, "Contraseña_Prueba1"),gu.ObtenerUsuarioLoggeado());
+    }
 }
