@@ -74,4 +74,14 @@ public class PruebasGestorUsuarios
         gu.AgregarUsuario("Nombre", "Apellido", "mail@prueba.com", DateTime.Now, "Contraseña_Prueba1");
         gu.IniciarSesion("mail@prueba.com", "Contraseña_Incorrecta1");
     }
+
+    [TestMethod]
+    public void AgregarAdministrador()
+    {
+        GestorUsuarios gu = new GestorUsuarios();
+        gu.AgregarAdministrador("Nombre", "Apellido", "mail@prueba.com", DateTime.Now, "Contraseña_Inicial1");
+        gu.IniciarSesion("mail@prueba.com", "Contraseña_Inicial1");
+        var u = gu.ObtenerUsuarioLoggeado();
+        Assert.IsTrue(u.EsAdminSistema);
+    }
 }
