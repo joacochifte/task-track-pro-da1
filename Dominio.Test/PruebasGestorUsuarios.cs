@@ -57,4 +57,12 @@ public class PruebasGestorUsuarios
         GestorUsuarios gu = new GestorUsuarios();
         Assert.IsNull(gu.ObtenerUsuarioLoggeado());
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(CredencialesInvalidasException))]
+    public void IniciarSesionConMailInvalido()
+    {
+        GestorUsuarios gu = new GestorUsuarios();
+        gu.IniciarSesion("no@existe.com", "Contraseña_Prueba1");
+    }
 }
