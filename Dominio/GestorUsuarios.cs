@@ -36,4 +36,11 @@ public class GestorUsuarios
     {
         return _usuarioLoggeado;
     }
+
+    public void AgregarAdministrador(string nombre, string apellido, string email, DateTime fechaNac, string contrasena)
+    {
+        var u = new Usuario(nombre, apellido, email, fechaNac, contrasena);
+        u.EsAdminSistema = true;
+        ListaUsuarios.Add(u);
+    }
 }
