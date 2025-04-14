@@ -8,7 +8,7 @@ public class Tarea
     public int Duracion { get; set; }
     public int Holgura { get; set; }
     public List<Recurso> Recursos { get; set; }
-
+    public List<Dependencia> Dependencias { get; set; }
     public Tarea()
     {
         Recursos = new List<Recurso>();

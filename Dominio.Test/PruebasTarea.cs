@@ -68,7 +68,6 @@ public class PruebasTarea
     public void AsignarDependenciaTarea(Dependencia d)
     {
         Tarea t = new Tarea();
-        Dependencia d = new Dependencia();
 
         t.Dependencias.Add(d);
         
