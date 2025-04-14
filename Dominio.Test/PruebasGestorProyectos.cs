@@ -29,4 +29,20 @@ public class PruebasGestorProyectos
         
         Assert.IsTrue(gp.ListaProyectos.Any(p => p.Nombre == nombre && p.Descripcion == descripcion && p.FechaInicio == fechaInicio));
     }
+    
+    [TestMethod]
+    public void EliminarProyecto()
+    {
+        var nombre = "Nombre";
+        var descripcion = "Descripción";
+        var fechaInicio = DateTime.Today;
+
+        GestorProyectos gp = new GestorProyectos();
+        Proyecto p = new Proyecto(nombre, descripcion, fechaInicio);
+        gp.ListaProyectos.Add(p);
+        
+        gp.EliminarProyecto(p);
+        
+        CollectionAssert.DoesNotContain(gp.ListaProyectos, p);
+    }
 }
