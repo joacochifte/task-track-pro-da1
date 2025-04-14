@@ -15,4 +15,13 @@ public class GestorUsuarios
         var usuario = new Usuario(nombre, apellido, email, fechaNac, contrasena);
         ListaUsuarios.Add(usuario);
     }
+    
+    public void IniciarSesion(string email, string contrasena)
+    {
+    }
+
+    public Usuario ObtenerUsuarioLoggeado()
+    {
+        return new Usuario("", "", "mail@prueba.com", DateTime.Now, "Contraseña_Prueba1");
+    }
 }
