@@ -4,6 +4,7 @@ namespace Dominio;
 
 public class GestorUsuarios
 {
+    private Usuario? _usuarioLoggeado = null;
     public List<Usuario> ListaUsuarios { get; } = [];
 
     public void AgregarUsuario(string nombre, string apellido, string email, DateTime fechaNac, string contrasena)
@@ -18,10 +19,11 @@ public class GestorUsuarios
     
     public void IniciarSesion(string email, string contrasena)
     {
+        _usuarioLoggeado = new Usuario("", "", email, DateTime.Now, contrasena);
     }
 
-    public Usuario ObtenerUsuarioLoggeado()
+    public Usuario? ObtenerUsuarioLoggeado()
     {
-        return new Usuario("", "", "mail@prueba.com", DateTime.Now, "Contraseña_Prueba1");
+        return _usuarioLoggeado;
     }
 }
