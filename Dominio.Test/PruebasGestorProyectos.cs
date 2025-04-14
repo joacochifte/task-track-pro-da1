@@ -62,4 +62,19 @@ public class PruebasGestorProyectos
         
         Assert.AreEqual(fechaMañana, p.FechaInicio);
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void ModificarFechaInicioDeProyectoNoEnLista()
+    {
+        var nombre = "Nombre";
+        var descripcion = "Descripción";
+        var fechaInicio = DateTime.Today;
+        var fechaMañana = DateTime.Today.AddDays(1);
+
+        GestorProyectos gp = new GestorProyectos();
+        Proyecto p = new Proyecto(nombre, descripcion, fechaInicio);
+        
+        gp.ModificarFechaInicio(p, fechaMañana);
+    }
 }
