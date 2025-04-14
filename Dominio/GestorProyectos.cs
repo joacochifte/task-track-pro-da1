@@ -25,6 +25,10 @@ public class GestorProyectos
     
     public void ModificarDescripcion(Proyecto p, String nuevaDescripcion)
     {
+        if (!ListaProyectos.Contains(p))
+        {
+            throw new InvalidOperationException("El proyecto no está en la lista.");
+        }
         p.Descripcion = nuevaDescripcion;
     }
 }
