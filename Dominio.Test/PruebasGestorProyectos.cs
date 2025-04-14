@@ -77,4 +77,21 @@ public class PruebasGestorProyectos
         
         gp.ModificarFechaInicio(p, fechaMañana);
     }
+    
+    [TestMethod]
+    public void ModificarDescripcion()
+    {
+        var nombre = "Nombre";
+        var descripcion = "Descripción";
+        var fechaInicio = DateTime.Today;
+        var nuevaDescripcion = "Descripción 2";
+
+        GestorProyectos gp = new GestorProyectos();
+        Proyecto p = new Proyecto(nombre, descripcion, fechaInicio);
+        gp.ListaProyectos.Add(p);
+        
+        gp.ModificarDescripcion(p, nuevaDescripcion);
+        
+        Assert.AreEqual(nuevaDescripcion, p.Descripcion);
+    }
 }
