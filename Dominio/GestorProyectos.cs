@@ -9,4 +9,9 @@ public class GestorProyectos
         Proyecto p = new Proyecto(nombre, descripcion, fechaInicio);
         ListaProyectos.Add(p);
     }
+    
+    public void EliminarProyecto(Proyecto p)
+    {
+        ListaProyectos.Remove(p);
+    }
 }
