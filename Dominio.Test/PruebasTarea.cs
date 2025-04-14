@@ -76,4 +76,13 @@ public class PruebasTarea
         Assert.AreEqual(1, t.Dependencias.Count);
         Assert.AreSame(d, t.Dependencias[0]);
     }
+
+    [TestMethod]
+    public void EstablecerEfectuadaTarea()
+    {
+        Tarea t = new Tarea();
+        t.Efectuada = true;
+        
+        Assert.AreEqual(t.Efectuada, true);
+    }
 }
