@@ -45,4 +45,21 @@ public class PruebasGestorProyectos
         
         CollectionAssert.DoesNotContain(gp.ListaProyectos, p);
     }
+
+    [TestMethod]
+    public void ModificarFechaInicio()
+    {
+        var nombre = "Nombre";
+        var descripcion = "Descripción";
+        var fechaInicio = DateTime.Today;
+        var fechaMañana = DateTime.Today.AddDays(1);
+
+        GestorProyectos gp = new GestorProyectos();
+        Proyecto p = new Proyecto(nombre, descripcion, fechaInicio);
+        gp.ListaProyectos.Add(p);
+        
+        gp.ModificarFechaInicio(p, fechaMañana);
+        
+        Assert.AreEqual(fechaMañana, p.FechaInicio);
+    }
 }
