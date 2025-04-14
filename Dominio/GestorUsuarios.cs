@@ -19,6 +19,10 @@ public class GestorUsuarios
     
     public void IniciarSesion(string email, string contrasena)
     {
+        if (ListaUsuarios.All(u => u.Email != email))
+        {
+            throw new CredencialesInvalidasException();
+        }
         _usuarioLoggeado = new Usuario("", "", email, DateTime.Now, contrasena);
     }
 
