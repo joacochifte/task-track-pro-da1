@@ -48,7 +48,7 @@ public class Usuario
     public string Nombre { get; set; } = "";
     public string Apellido { get; set; } = "";
     public DateTime FechaNacimiento { get; set; }
-    public bool EsAdminSistema { get; } = false;
+    public bool EsAdminSistema { get; set; } = false;
 
     public string Email {
         get => _email;
