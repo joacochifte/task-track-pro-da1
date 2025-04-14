@@ -22,4 +22,9 @@ public class GestorProyectos
         }
         p.FechaInicio = nuevaFecha;
     }
+    
+    public void ModificarDescripcion(Proyecto p, String nuevaDescripcion)
+    {
+        p.Descripcion = nuevaDescripcion;
+    }
 }
