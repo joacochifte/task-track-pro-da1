@@ -12,10 +12,16 @@ public class Tarea
     public Tarea()
     {
         Recursos = new List<Recurso>();
+        Dependencias = new List<Dependencia>();
     }
 
     public void AgregarRecurso(Recurso r)
     {
         Recursos.Add(r);
+    }
+
+    public void AgregarDependencia(Dependencia d)
+    {
+        Dependencias.Add(d);
     }
 }

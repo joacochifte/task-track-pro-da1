@@ -65,11 +65,13 @@ public class PruebasTarea
         Assert.AreEqual(1, t.Recursos.Count);
         Assert.AreEqual("Empleado 1", t.Recursos[0].Nombre);
     }
-    public void AsignarDependenciaTarea(Dependencia d)
+    
+    [TestMethod]
+    public void AsignarDependenciaTarea()
     {
         Tarea t = new Tarea();
-
-        t.Dependencias.Add(d);
+        Dependencia d = new Dependencia();
+        t.AgregarDependencia(d);
         
         Assert.AreEqual(1, t.Dependencias.Count);
         Assert.AreSame(d, t.Dependencias[0]);
