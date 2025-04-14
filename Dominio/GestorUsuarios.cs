@@ -28,7 +28,8 @@ public class GestorUsuarios
         {
             throw new CredencialesInvalidasException();
         }
-        _usuarioLoggeado = new Usuario("", "", email, DateTime.Now, contrasena);
+
+        _usuarioLoggeado = usuario;
     }
 
     public Usuario? ObtenerUsuarioLoggeado()
