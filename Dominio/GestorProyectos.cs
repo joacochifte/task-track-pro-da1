@@ -14,4 +14,8 @@ public class GestorProyectos
     {
         ListaProyectos.Remove(p);
     }
+    public void ModificarFechaInicio(Proyecto p, DateTime nuevaFecha)
+    {
+        p.FechaInicio = nuevaFecha;
+    }
 }
