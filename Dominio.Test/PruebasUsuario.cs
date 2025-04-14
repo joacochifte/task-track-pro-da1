@@ -168,4 +168,10 @@ public class PruebasUsuario
         var usuarioContrasena = new Usuario("Contraseña_Inicial1");
         usuarioContrasena.ModificarContrasena("Contraseña_Inicial1", "contraseñainvalida");
     }
+
+    [TestMethod]
+    public void ObtenerEsAdminPorDefectoEnFalso()
+    {
+        Assert.IsFalse(_usuario.EsAdminSistema);
+    }
 }
