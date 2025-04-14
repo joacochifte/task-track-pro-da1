@@ -65,4 +65,13 @@ public class PruebasGestorUsuarios
         GestorUsuarios gu = new GestorUsuarios();
         gu.IniciarSesion("no@existe.com", "Contraseña_Prueba1");
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(CredencialesInvalidasException))]
+    public void IniciarSesionConContrasenaInvalida()
+    {
+        GestorUsuarios gu = new GestorUsuarios();
+        gu.AgregarUsuario("Nombre", "Apellido", "mail@prueba.com", DateTime.Now, "Contraseña_Prueba1");
+        gu.IniciarSesion("mail@prueba.com", "Contraseña_Incorrecta1");
+    }
 }
