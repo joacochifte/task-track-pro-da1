@@ -13,4 +13,9 @@ public class Tarea
     {
         Recursos = new List<Recurso>();
     }
+
+    public void AgregarRecurso(Recurso r)
+    {
+        Recursos.Add(r);
+    }
 }

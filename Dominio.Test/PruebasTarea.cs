@@ -60,7 +60,7 @@ public class PruebasTarea
         Recurso r = new Recurso();
         r.Nombre = "Empleado 1";
 
-        t.Recursos.Add(r);
+        t.AgregarRecurso(r);
         
         Assert.AreEqual(1, t.Recursos.Count);
         Assert.AreEqual("Empleado 1", t.Recursos[0].Nombre);
