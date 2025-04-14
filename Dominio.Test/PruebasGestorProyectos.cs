@@ -94,4 +94,19 @@ public class PruebasGestorProyectos
         
         Assert.AreEqual(nuevaDescripcion, p.Descripcion);
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void ModificarDescripcionDeProyectoNoEnLista()
+    {
+        var nombre = "Nombre";
+        var descripcion = "Descripción";
+        var fechaInicio = DateTime.Today;
+        var nuevaDescripcion = "Descripción 2";
+
+        GestorProyectos gp = new GestorProyectos();
+        Proyecto p = new Proyecto(nombre, descripcion, fechaInicio);
+        
+        gp.ModificarDescripcion(p, nuevaDescripcion);
+    }
 }
