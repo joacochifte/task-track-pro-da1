@@ -16,6 +16,10 @@ public class GestorProyectos
     }
     public void ModificarFechaInicio(Proyecto p, DateTime nuevaFecha)
     {
+        if (!ListaProyectos.Contains(p))
+        {
+            throw new InvalidOperationException("El proyecto no está en la lista.");
+        }
         p.FechaInicio = nuevaFecha;
     }
 }
