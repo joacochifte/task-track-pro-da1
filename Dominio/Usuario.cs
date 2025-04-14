@@ -39,10 +39,8 @@ public class Usuario
         {
             return usuario.Email == this.Email;
         }
-        else
-        {
-            return false;
-        }
+
+        return false;
     }
 
     public string Nombre { get; set; } = "";
