@@ -23,6 +23,11 @@ public class GestorUsuarios
         {
             throw new CredencialesInvalidasException();
         }
+        var usuario = ListaUsuarios.Find(u => u.Email == email) ?? throw new NullReferenceException();
+        if (!usuario.ComprobarContrasena(contrasena))
+        {
+            throw new CredencialesInvalidasException();
+        }
         _usuarioLoggeado = new Usuario("", "", email, DateTime.Now, contrasena);
     }
 
