@@ -9,10 +9,12 @@ public class Tarea
     public int Holgura { get; set; }
     public List<Recurso> Recursos { get; set; }
     public List<Dependencia> Dependencias { get; set; }
+    public bool Efectuada { get; set; }
     public Tarea()
     {
         Recursos = new List<Recurso>();
         Dependencias = new List<Dependencia>();
+        Efectuada = false;
     }
 
     public void AgregarRecurso(Recurso r)
