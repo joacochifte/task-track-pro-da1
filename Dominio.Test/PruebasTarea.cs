@@ -58,11 +58,11 @@ public class PruebasTarea
     {
         Tarea t = new Tarea();
         Recurso r = new Recurso();
-        r.nombre = "Empleado 1";
+        r.Nombre = "Empleado 1";
 
         t.Recursos.Add(r);
         
-        Assert.AreEqual(1, tarea.Recursos.Count);
-        Assert.AreEqual("Empleado 1", tarea.Recursos[0].Nombre);
+        Assert.AreEqual(1, t.Recursos.Count);
+        Assert.AreEqual("Empleado 1", t.Recursos[0].Nombre);
     }
 }

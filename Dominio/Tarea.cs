@@ -7,4 +7,10 @@ public class Tarea
     public DateTime FechaInicio { get; set; }
     public int Duracion { get; set; }
     public int Holgura { get; set; }
+    public List<Recurso> Recursos { get; set; }
+
+    public Tarea()
+    {
+        Recursos = new List<Recurso>();
+    }
 }
