@@ -26,4 +26,9 @@ public class Tarea
     {
         Dependencias.Add(d);
     }
+
+    public void EfectuarTarea()
+    {
+        Efectuada = true;
+    }
 }

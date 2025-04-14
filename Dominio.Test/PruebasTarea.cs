@@ -81,7 +81,7 @@ public class PruebasTarea
     public void EstablecerEfectuadaTarea()
     {
         Tarea t = new Tarea();
-        t.Efectuada = true;
+        t.EfectuarTarea();
         
         Assert.AreEqual(t.Efectuada, true);
     }
