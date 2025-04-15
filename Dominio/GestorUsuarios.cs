@@ -66,7 +66,7 @@ public class GestorUsuarios
 
     public void EliminarUsuario(string email)
     {
-        var u = ListaUsuarios.Find(u => u.Email == email);
+        var u = ListaUsuarios.Find(u => u.Email == email) ?? throw new ArgumentException("No existe un usuario asociado con ese correo");
         ListaUsuarios.Remove(u);
     }
 }
