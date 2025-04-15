@@ -59,7 +59,7 @@ public class GestorUsuarios
 
     public string ResetearContrasena(string email)
     {
-        var u = ListaUsuarios.Find(u => u.Email == email);
+        var u = ListaUsuarios.Find(u => u.Email == email) ?? throw new ArgumentException("No existe un usuario asociado con ese correo");
         var nuevaContrasena = u.ResetearContrasena();
         return nuevaContrasena;
     }
