@@ -56,4 +56,11 @@ public class GestorUsuarios
         u.EsAdminSistema = esAdminSistema;
         ListaUsuarios.Add(u);
     }
+
+    public string ResetearContrasena(string email)
+    {
+        var u = ListaUsuarios.Find(u => u.Email == email);
+        var nuevaContrasena = u.ResetearContrasena();
+        return nuevaContrasena;
+    }
 }

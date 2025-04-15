@@ -74,6 +74,16 @@ public class Usuario
         _sal = sal;
         _hashContrasena = hash;
     }
+
+    internal string ResetearContrasena()
+    {
+        string nuevaContrasena = "Nueva_Contraseña1";
+        var (hash, sal) = HashearContrasena(nuevaContrasena);
+        _sal = sal;
+        _hashContrasena = hash;
+
+        return nuevaContrasena;
+    }
     
     private static bool EsMailValido(string email)
     {
