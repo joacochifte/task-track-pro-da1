@@ -10,12 +10,13 @@ public class Tarea
     public List<Recurso> Recursos { get; set; }
     public List<Dependencia> Dependencias { get; set; }
     public bool Efectuada { get; set; }
-    
+    public bool Bloqueada { get; set; }
     public Tarea()
     {
         Recursos = new List<Recurso>();
         Dependencias = new List<Dependencia>();
         Efectuada = false;
+        Bloqueada = false;
     }
 
     public void AgregarRecurso(Recurso r)
@@ -32,4 +33,6 @@ public class Tarea
     {
         Efectuada = true;
     }
+
+    
 }
