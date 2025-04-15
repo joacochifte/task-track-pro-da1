@@ -78,12 +78,12 @@ public class PruebasTarea
     }
 
     [TestMethod]
-    public void EstablecerEfectuadaTarea()
+    public void EstablecerECompletadoTarea()
     {
         Tarea t = new Tarea();
         t.EfectuarTarea();
         
-        Assert.AreEqual(t.Efectuada, true);
+        Assert.AreEqual(t.Estado, EstadoTarea.Completado);
     }
 
     [TestMethod]

@@ -9,14 +9,12 @@ public class Tarea
     public int Holgura { get; set; }
     public List<Recurso> Recursos { get; set; }
     public List<Dependencia> Dependencias { get; set; }
-    public bool Efectuada { get; set; }
-    public bool Bloqueada { get; set; }
+    public EstadoTarea Estado { get; set; }
     public Tarea()
     {
         Recursos = new List<Recurso>();
         Dependencias = new List<Dependencia>();
-        Efectuada = false;
-        Bloqueada = false;
+        Estado = EstadoTarea.Pendiente;
     }
 
     public Tarea(string unTitulo, string unaDescripcion, DateTime unaFechaInicio, int unaDuracion)
@@ -25,6 +23,7 @@ public class Tarea
         Descripcion = unaDescripcion;
         FechaInicio = unaFechaInicio;
         Duracion = unaDuracion;
+        Estado = EstadoTarea.Pendiente;
 
         Holgura = 0;
         Recursos = new List<Recurso>();
@@ -36,7 +35,8 @@ public class Tarea
         Titulo = unTitulo;
         Descripcion = unaDescripcion;
         Duracion = unaDuracion;
-
+        Estado = EstadoTarea.Pendiente;
+        
         Holgura = 0;
         Recursos = new List<Recurso>();
         Dependencias = new List<Dependencia>();
@@ -58,15 +58,15 @@ public class Tarea
 
     public void EfectuarTarea()
     {
-        Efectuada = true;
+        Estado = EstadoTarea.Completado;
     }
 
     public void BloquearTarea()
     {
-        if (Efectuada)
+        if (Estado == EstadoTarea.Completado)
         {
-            throw new ArgumentException("La tarea ya ha sido efectuada");
+            throw new ArgumentException("La tarea ya ha sido completada");
         }
-        Bloqueada = true;
+        Estado = EstadoTarea.Bloqueado;
     }
 }
