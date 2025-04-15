@@ -9,6 +9,10 @@ public class GestorUsuarios
 
     public void AgregarUsuario(string nombre, string apellido, string email, DateTime fechaNac, string contrasena)
     {
+        if (_usuarioLoggeado == null || !_usuarioLoggeado.EsAdminSistema)
+        {
+            throw new NoAutorizadoException("Solo los administradores de sistema pueden crear nuevos usuarios");
+        }
         var usuario = new Usuario(nombre, apellido, email, fechaNac, contrasena);
         AgregarUsuarioHelper(usuario, false);
     }
