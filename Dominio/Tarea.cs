@@ -5,7 +5,7 @@ public class Tarea
     public string Titulo { get; set; }
     public string Descripcion { get; set; }
     public DateTime FechaInicio { get; set; }
-    public int Duracion { get; set; }
+    public int Duracion { get; set; } // Duración en horas
     public int Holgura { get; set; }
     public List<Recurso> Recursos { get; set; }
     public List<Dependencia> Dependencias { get; set; }
@@ -18,7 +18,7 @@ public class Tarea
         Efectuada = false;
         Bloqueada = false;
     }
-
+    
     public void AgregarRecurso(Recurso r)
     {
         Recursos.Add(r);
