@@ -131,4 +131,15 @@ public class PruebasGestorUsuarios
         gu.IniciarSesion("admin@prueba.com", "Contraseña_Inicial1");
         gu.ResetearContrasena("mail@prueba.com");
     }
+
+    [TestMethod]
+    public void AdministradorPuedeBorrarUsuario()
+    {
+        gu.AgregarAdministrador("Nombre", "Apellido", "admin@prueba.com", DateTime.Now, "Contraseña_Inicial1");
+        gu.IniciarSesion("admin@prueba.com", "Contraseña_Inicial1");
+        
+        gu.AgregarUsuario("Nombre", "Apellido", "mail@prueba.com", DateTime.Now, "Contraseña_Prueba1");
+        gu.EliminarUsuario("mail@prueba.com");
+        CollectionAssert.DoesNotContain(gu.ListaUsuarios, new Usuario("", "", "mail@prueba.com", DateTime.Now, "Contraseña_Prueba1"));
+    }
 }
