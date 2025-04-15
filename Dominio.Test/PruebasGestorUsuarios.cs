@@ -84,4 +84,14 @@ public class PruebasGestorUsuarios
         var u = gu.ObtenerUsuarioLoggeado();
         Assert.IsTrue(u.EsAdminSistema);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(NoAutorizadoException))]
+    public void AgregarAdministradorSiNoEsElPrimero()
+    {
+        GestorUsuarios gu = new GestorUsuarios();
+        gu.AgregarAdministrador("Nombre", "Apellido", "mail@prueba.com", DateTime.Now, "Contraseña_Inicial1");
+        // Solo el primer administrador es permitido agregarse sin estar loggeado como administrador.
+        gu.AgregarAdministrador("Nombre2", "Apellido2", "mail2@prueba.com", DateTime.Now, "Contraseña_Inicial2");
+    }
 }
