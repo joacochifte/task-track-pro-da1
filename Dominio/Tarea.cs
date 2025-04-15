@@ -36,6 +36,10 @@ public class Tarea
 
     public void BloquearTarea()
     {
+        if (Efectuada)
+        {
+            throw new ArgumentException("La tarea ya ha sido efectuada");
+        }
         Bloqueada = true;
     }
 }
