@@ -63,4 +63,10 @@ public class GestorUsuarios
         var nuevaContrasena = u.ResetearContrasena();
         return nuevaContrasena;
     }
+
+    public void EliminarUsuario(string email)
+    {
+        var u = ListaUsuarios.Find(u => u.Email == email);
+        ListaUsuarios.Remove(u);
+    }
 }
