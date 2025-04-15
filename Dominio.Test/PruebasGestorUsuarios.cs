@@ -24,35 +24,6 @@ public class PruebasGestorUsuarios
     {
         CollectionAssert.AreEqual(new List<Usuario>(), gu.ListaUsuarios);
     }
-
-    [TestMethod]
-    public void CrearUsuario()
-    {
-        var nombre = "Nombre";
-        var apellido = "Apellido";
-        var email = "prueba@mail.com";
-        var fechaNac = DateTime.Now;
-        var contrasena = "Contraseña_Inicial1";
-        
-        gu.AgregarUsuario(nombre, apellido, email, fechaNac, contrasena);
-        CollectionAssert.Contains(gu.ListaUsuarios, new Usuario(nombre, apellido, email, fechaNac, contrasena));
-    }
-
-    [TestMethod]
-    [ExpectedException(typeof(MailYaExisteException))]
-    public void CrearUsuarioConMailYaExistente()
-    {
-        gu.AgregarUsuario("Nombnre", "Apellido", "mail@prueba.com", DateTime.Now, "Contraseña_Inicial1");
-        gu.AgregarUsuario("Nombre2", "Apellido2", "mail@prueba.com", DateTime.Now, "Contraseña_Inicial2");
-    }
-
-    [TestMethod]
-    public void IniciarSesion()
-    {
-        gu.AgregarUsuario("Nombre", "Apellido", "mail@prueba.com", DateTime.Now, "Contraseña_Prueba1");
-        gu.IniciarSesion("mail@prueba.com", "Contraseña_Prueba1");
-        Assert.AreEqual(new Usuario("Nombre", "Apellido", "mail@prueba.com", DateTime.Now, "Contraseña_Prueba1"),gu.ObtenerUsuarioLoggeado());
-    }
     
     [TestMethod]
     public void ObtenerUsuarioLoggeadoRetornaNullSiNoHaySesionActiva()
@@ -66,15 +37,7 @@ public class PruebasGestorUsuarios
     {
         gu.IniciarSesion("no@existe.com", "Contraseña_Prueba1");
     }
-
-    [TestMethod]
-    [ExpectedException(typeof(CredencialesInvalidasException))]
-    public void IniciarSesionConContrasenaInvalida()
-    {
-        gu.AgregarUsuario("Nombre", "Apellido", "mail@prueba.com", DateTime.Now, "Contraseña_Prueba1");
-        gu.IniciarSesion("mail@prueba.com", "Contraseña_Incorrecta1");
-    }
-
+    
     [TestMethod]
     public void AgregarAdministrador()
     {
@@ -82,6 +45,14 @@ public class PruebasGestorUsuarios
         gu.IniciarSesion("mail@prueba.com", "Contraseña_Inicial1");
         var u = gu.ObtenerUsuarioLoggeado();
         Assert.IsTrue(u.EsAdminSistema);
+    }
+    
+    [TestMethod]
+    public void IniciarSesion()
+    {
+        gu.AgregarAdministrador("Nombre", "Apellido", "mail@prueba.com", DateTime.Now, "Contraseña_Prueba1");
+        gu.IniciarSesion("mail@prueba.com", "Contraseña_Prueba1");
+        Assert.AreEqual(new Usuario("Nombre", "Apellido", "mail@prueba.com", DateTime.Now, "Contraseña_Prueba1"),gu.ObtenerUsuarioLoggeado());
     }
 
     [TestMethod]
@@ -91,5 +62,42 @@ public class PruebasGestorUsuarios
         gu.AgregarAdministrador("Nombre", "Apellido", "mail@prueba.com", DateTime.Now, "Contraseña_Inicial1");
         // Solo el primer administrador es permitido agregarse sin estar loggeado como administrador.
         gu.AgregarAdministrador("Nombre2", "Apellido2", "mail2@prueba.com", DateTime.Now, "Contraseña_Inicial2");
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(NoAutorizadoException))]
+    public void CrearUsuario()
+    {
+        var nombre = "Nombre";
+        var apellido = "Apellido";
+        var email = "prueba@mail.com";
+        var fechaNac = DateTime.Now;
+        var contrasena = "Contraseña_Inicial1";
+        
+        gu.AgregarUsuario(nombre, apellido, email, fechaNac, contrasena);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(MailYaExisteException))]
+    public void CrearUsuarioConMailYaExistente()
+    {
+        // Agrego admin para que pueda crear los usuarios
+        gu.AgregarAdministrador("Nombre", "Apellido", "mail@prueba.com", DateTime.Now, "Contraseña_Inicial1");
+        gu.IniciarSesion("mail@prueba.com", "Contraseña_Inicial1");
+        
+        gu.AgregarUsuario("Nombnre", "Apellido", "mail@prueba.com", DateTime.Now, "Contraseña_Inicial1");
+        gu.AgregarUsuario("Nombre2", "Apellido2", "mail@prueba.com", DateTime.Now, "Contraseña_Inicial2");
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(CredencialesInvalidasException))]
+    public void IniciarSesionConContrasenaInvalida()
+    {
+        // Agrego admin para que pueda agregar el usuario
+        gu.AgregarAdministrador("Nombre", "Apellido", "admin@prueba.com", DateTime.Now, "Contraseña_Inicial1");
+        gu.IniciarSesion("admin@prueba.com", "Contraseña_Inicial1");
+        
+        gu.AgregarUsuario("Nombre", "Apellido", "mail@prueba.com", DateTime.Now, "Contraseña_Prueba1");
+        gu.IniciarSesion("mail@prueba.com", "Contraseña_Incorrecta1");
     }
 }
