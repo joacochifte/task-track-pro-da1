@@ -18,6 +18,20 @@ public class Tarea
         Efectuada = false;
         Bloqueada = false;
     }
+
+    public Tarea(string unTitulo, string unaDescripcion, DateTime unaFechaInicio, int unaDuracion)
+    {
+        Titulo = unTitulo;
+        Descripcion = unaDescripcion;
+        FechaInicio = unaFechaInicio;
+        Duracion = unaDuracion;
+
+        Holgura = 0;
+        Recursos = new List<Recurso>();
+        Dependencias = new List<Dependencia>();
+
+
+    }
     
     public void AgregarRecurso(Recurso r)
     {

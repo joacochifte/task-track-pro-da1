@@ -96,7 +96,7 @@ public class PruebasTarea
     [TestMethod]
     public void CrearTareaConTodosLosParam()
     {
-        Tarea t = new Tarea("Limpiar", "Hay que limpiar la cocina", (2025/9/9), 5);
+        Tarea t = new Tarea("Limpiar", "Hay que limpiar la cocina", new DateTime(2025,9,9), 5);
         Assert.AreEqual(t.Titulo, "Limpiar");
         Assert.AreEqual(t.Descripcion, "Hay que limpiar la cocina");
         Assert.AreEqual(t.FechaInicio, new DateTime(2025, 9, 9));
