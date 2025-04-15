@@ -34,5 +34,8 @@ public class Tarea
         Efectuada = true;
     }
 
-    
+    public void BloquearTarea()
+    {
+        Bloqueada = true;
+    }
 }

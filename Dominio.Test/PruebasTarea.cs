@@ -90,6 +90,6 @@ public class PruebasTarea
     public void BloquearTarea()
     {
         Tarea t = new Tarea();
-        t.Bloqueada = true;
+        t.BloquearTarea();
     }
 }
