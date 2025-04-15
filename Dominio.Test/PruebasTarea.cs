@@ -103,4 +103,14 @@ public class PruebasTarea
         Assert.AreEqual(t.Duracion, 5);
         
     }
+    
+    [TestMethod]
+    public void CrearTareaConTodosLosParamMenosDuracion()
+    {
+        Tarea t = new Tarea("Limpiar", "Hay que limpiar la cocina", 5);
+        Assert.AreEqual(t.Titulo, "Limpiar");
+        Assert.AreEqual(t.Descripcion, "Hay que limpiar la cocina");
+        Assert.AreEqual(t.Duracion, 5);
+        
+    }
 }

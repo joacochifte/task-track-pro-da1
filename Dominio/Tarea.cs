@@ -29,8 +29,6 @@ public class Tarea
         Holgura = 0;
         Recursos = new List<Recurso>();
         Dependencias = new List<Dependencia>();
-
-
     }
     
     public void AgregarRecurso(Recurso r)
