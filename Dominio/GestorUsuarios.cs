@@ -66,6 +66,10 @@ public class GestorUsuarios
 
     public void EliminarUsuario(string email)
     {
+        if (_usuarioLoggeado == null || !_usuarioLoggeado.EsAdminSistema)
+        {
+            throw new NoAutorizadoException("Solo los administradores pueden borrar usuarios");
+        }
         var u = ListaUsuarios.Find(u => u.Email == email) ?? throw new ArgumentException("No existe un usuario asociado con ese correo");
         ListaUsuarios.Remove(u);
     }
