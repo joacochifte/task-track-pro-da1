@@ -44,6 +44,10 @@ public class Tarea
     
     public void AgregarRecurso(Recurso r)
     {
+        if (r == null)
+        {
+            throw new ArgumentNullException();
+        }
         Recursos.Add(r);
     }
 
