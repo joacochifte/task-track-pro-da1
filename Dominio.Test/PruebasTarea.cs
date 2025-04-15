@@ -85,4 +85,11 @@ public class PruebasTarea
         
         Assert.AreEqual(t.Efectuada, true);
     }
+
+    [TestMethod]
+    public void BloquearTarea()
+    {
+        Tarea t = new Tarea();
+        t.Bloqueada = true;
+    }
 }

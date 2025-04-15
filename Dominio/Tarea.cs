@@ -10,6 +10,7 @@ public class Tarea
     public List<Recurso> Recursos { get; set; }
     public List<Dependencia> Dependencias { get; set; }
     public bool Efectuada { get; set; }
+    
     public Tarea()
     {
         Recursos = new List<Recurso>();
