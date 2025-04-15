@@ -101,7 +101,6 @@ public class PruebasTarea
         Assert.AreEqual(t.Descripcion, "Hay que limpiar la cocina");
         Assert.AreEqual(t.FechaInicio, new DateTime(2025, 9, 9));
         Assert.AreEqual(t.Duracion, 5);
-        
     }
     
     [TestMethod]
@@ -111,6 +110,13 @@ public class PruebasTarea
         Assert.AreEqual(t.Titulo, "Limpiar");
         Assert.AreEqual(t.Descripcion, "Hay que limpiar la cocina");
         Assert.AreEqual(t.Duracion, 5);
-        
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void NoAgregarRecursoVacio()
+    {
+        Tarea t = new Tarea();
+        t.AgregarRecurso(null);
     }
 }
