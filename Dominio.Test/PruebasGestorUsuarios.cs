@@ -142,4 +142,14 @@ public class PruebasGestorUsuarios
         gu.EliminarUsuario("mail@prueba.com");
         CollectionAssert.DoesNotContain(gu.ListaUsuarios, new Usuario("", "", "mail@prueba.com", DateTime.Now, "Contraseña_Prueba1"));
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void BorrarUsuarioConMailNoExistente()
+    {
+        gu.AgregarAdministrador("Nombre", "Apellido", "admin@prueba.com", DateTime.Now, "Contraseña_Inicial1");
+        gu.IniciarSesion("admin@prueba.com", "Contraseña_Inicial1");
+        
+        gu.EliminarUsuario("mail@prueba.com");
+    }
 }
