@@ -112,4 +112,13 @@ public class PruebasGestorUsuarios
         gu.IniciarSesion("mail@prueba.com", nuevaContrasena);
         Assert.IsTrue(gu.ObtenerUsuarioLoggeado().ComprobarContrasena(nuevaContrasena));
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void AdministradorReseteaContrasenaDeMailNoExistente()
+    {
+        gu.AgregarAdministrador("Nombre", "Apellido", "admin@prueba.com", DateTime.Now, "Contraseña_Inicial1");
+        gu.IniciarSesion("admin@prueba.com", "Contraseña_Inicial1");
+        gu.ResetearContrasena("mail@prueba.com");
+    }
 }
