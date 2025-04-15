@@ -100,4 +100,16 @@ public class PruebasGestorUsuarios
         gu.AgregarUsuario("Nombre", "Apellido", "mail@prueba.com", DateTime.Now, "Contraseña_Prueba1");
         gu.IniciarSesion("mail@prueba.com", "Contraseña_Incorrecta1");
     }
+
+    [TestMethod]
+    public void AdministradorPuedeResetearContrasena()
+    {
+        gu.AgregarAdministrador("Nombre", "Apellido", "admin@prueba.com", DateTime.Now, "Contraseña_Inicial1");
+        gu.IniciarSesion("admin@prueba.com", "Contraseña_Inicial1");
+        
+        gu.AgregarUsuario("Nombre", "Apellido", "mail@prueba.com", DateTime.Now, "Contraseña_Prueba1");
+        string nuevaContrasena = gu.ResetearContrasena("mail@prueba.com");
+        gu.IniciarSesion("mail@prueba.com", nuevaContrasena);
+        Assert.IsTrue(gu.ObtenerUsuarioLoggeado().ComprobarContrasena(nuevaContrasena));
+    }
 }
