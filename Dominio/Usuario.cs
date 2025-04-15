@@ -1,4 +1,5 @@
 using System.Security.Cryptography;
+using System.Text;
 using System.Text.RegularExpressions;
 
 namespace Dominio;
@@ -77,7 +78,7 @@ public class Usuario
 
     internal string ResetearContrasena()
     {
-        string nuevaContrasena = "Nueva_Contraseña1";
+        string nuevaContrasena = GenerarContrasena();
         var (hash, sal) = HashearContrasena(nuevaContrasena);
         _sal = sal;
         _hashContrasena = hash;
@@ -117,4 +118,30 @@ public class Usuario
         return (hash, sal);
     }
     
+    // Método realizado con ayuda de IA
+    private static string GenerarContrasena()
+    {
+        const string mayusculas = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ";
+        const string minusculas = "abcdefghijklmnñopqrstuvwxyz";
+        const string digitos = "0123456789";
+        const string especiales = "!@#$%^&*()-_=+[]{}|;:,.<>?";
+
+        const int largo = 10;
+        
+        var random = new Random();
+        var contrasena = new StringBuilder();
+        
+        contrasena.Append(mayusculas[random.Next(mayusculas.Length)]);
+        contrasena.Append(minusculas[random.Next(minusculas.Length)]);
+        contrasena.Append(digitos[random.Next(digitos.Length)]);
+        contrasena.Append(especiales[random.Next(especiales.Length)]);
+
+        const string todos = mayusculas + minusculas + digitos + especiales;
+        for (int i = contrasena.Length; i < largo; i++)
+        {
+            contrasena.Append(todos[random.Next(todos.Length)]);
+        }
+        
+        return new string(contrasena.ToString().OrderBy(_ => random.Next()).ToArray());
+    }
 }
