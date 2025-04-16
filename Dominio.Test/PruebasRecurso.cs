@@ -39,4 +39,12 @@ public class PruebasRecurso
         var r = new Recurso();
         r.Nombre = null;
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void NombreNoPuedeSerEspacios()
+    {
+        var r = new Recurso();
+        r.Nombre = "  ";
+    }
 }
