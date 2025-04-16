@@ -14,5 +14,5 @@ public class Recurso
         }
     }
 
-    public string Tipo { get; } = "Sin tipo";
+    public string Tipo { get; set; } = "Sin tipo";
 }
