@@ -62,4 +62,12 @@ public class PruebasRecurso
         r.Tipo = "Humano";
         Assert.AreEqual("Humano", r.Tipo);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void TipoNoPuedeSerVacio()
+    {
+        var r = new Recurso();
+        r.Tipo = "";
+    }
 }
