@@ -78,4 +78,12 @@ public class PruebasRecurso
         var r = new Recurso();
         r.Tipo = null;
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void TipoNoPuedeSerEspacios()
+    {
+        var r = new Recurso();
+        r.Tipo = "  ";
+    }
 }
