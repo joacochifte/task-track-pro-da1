@@ -13,4 +13,6 @@ public class Recurso
             _nombre = value;
         }
     }
+
+    public string Tipo { get; } = "Sin tipo";
 }
