@@ -47,4 +47,11 @@ public class PruebasRecurso
         var r = new Recurso();
         r.Nombre = "  ";
     }
+
+    [TestMethod]
+    public void ObtenerTipoPorDefecto()
+    {
+        var r = new Recurso();
+        Assert.AreEqual("Sin tipo", r.Tipo);
+    }
 }
