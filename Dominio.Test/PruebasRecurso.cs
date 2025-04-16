@@ -93,4 +93,12 @@ public class PruebasRecurso
         var r = new Recurso();
         Assert.AreEqual("", r.Descripcion);
     }
+
+    [TestMethod]
+    public void ModificarDescripcion()
+    {
+        var r = new Recurso();
+        r.Descripcion = "Otra descripción";
+        Assert.AreEqual("Otra descripción", r.Descripcion);
+    }
 }
