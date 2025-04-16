@@ -8,4 +8,11 @@ public class PruebasRecurso
     {
         var r = new Recurso();
     }
+
+    [TestMethod]
+    public void ObtenerNombrePorDefecto()
+    {
+        var r = new Recurso();
+        Assert.AreEqual("Sin nombre", r.Nombre);
+    }
 }
