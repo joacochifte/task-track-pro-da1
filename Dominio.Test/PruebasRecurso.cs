@@ -70,4 +70,12 @@ public class PruebasRecurso
         var r = new Recurso();
         r.Tipo = "";
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void TipoNoPuedeSerNull()
+    {
+        var r = new Recurso();
+        r.Tipo = null;
+    }
 }
