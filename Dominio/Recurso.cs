@@ -2,5 +2,14 @@ namespace Dominio;
 
 public class Recurso
 {
-    public string Nombre { get; set; } = "Sin nombre";
+    private string _nombre = "Sin nombre";
+    public string Nombre
+    {
+        get => _nombre;
+        set
+        {
+            if (value == "") throw new ArgumentException("El nombre no puede ser vacío");
+            _nombre = value;
+        }
+    }
 }
