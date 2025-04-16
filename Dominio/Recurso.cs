@@ -26,6 +26,8 @@ public class Recurso
         }
     }
 
+    public string Descripcion { get; } = "";
+
     private static bool EsStringValido(string input)
     {
         return !string.IsNullOrEmpty(input) && !string.IsNullOrWhiteSpace(input);
