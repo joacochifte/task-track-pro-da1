@@ -2,5 +2,34 @@ namespace Dominio;
 
 public class Recurso
 {
-    public string Nombre { get; set; }
+    private string _nombre = "Sin nombre";
+    private string _tipo = "Sin tipo";
+    public string Nombre
+    {
+        get => _nombre;
+        set
+        {
+            if (!EsStringValido(value)) 
+                throw new ArgumentException("El nombre no puede ser vacío");
+            _nombre = value;
+        }
+    }
+
+    public string Tipo
+    {
+        get => _tipo;
+        set
+        {
+            if (!EsStringValido(value))
+                throw new ArgumentException("El tipo no puede ser vacío");
+            _tipo = value;
+        }
+    }
+
+    public string Descripcion { get; set; } = "";
+
+    private static bool EsStringValido(string input)
+    {
+        return !string.IsNullOrEmpty(input) && !string.IsNullOrWhiteSpace(input);
+    }
 }
