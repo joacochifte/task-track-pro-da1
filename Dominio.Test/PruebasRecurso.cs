@@ -86,4 +86,11 @@ public class PruebasRecurso
         var r = new Recurso();
         r.Tipo = "  ";
     }
+
+    [TestMethod]
+    public void ObtenerDescripcionPorDefecto()
+    {
+        var r = new Recurso();
+        Assert.AreEqual("", r.Descripcion);
+    }
 }
