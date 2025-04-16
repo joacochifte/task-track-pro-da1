@@ -20,7 +20,7 @@ public class Recurso
         get => _tipo;
         set
         {
-            if (value == "") throw new ArgumentException("El tipo no puede ser vacío");
+            if (value == null || value == "") throw new ArgumentException("El tipo no puede ser vacío");
             _tipo = value;
         }
     }
