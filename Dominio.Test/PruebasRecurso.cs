@@ -15,4 +15,12 @@ public class PruebasRecurso
         var r = new Recurso();
         Assert.AreEqual("Sin nombre", r.Nombre);
     }
+    
+    [TestMethod]
+    public void ModificarNombre()
+    {
+        var r = new Recurso();
+        r.Nombre = "Otro nombre";
+        Assert.AreEqual("Otro nombre", r.Nombre);
+    }
 }
