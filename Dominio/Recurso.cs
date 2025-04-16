@@ -26,7 +26,7 @@ public class Recurso
         }
     }
 
-    public string Descripcion { get; } = "";
+    public string Descripcion { get; set; } = "";
 
     private static bool EsStringValido(string input)
     {
