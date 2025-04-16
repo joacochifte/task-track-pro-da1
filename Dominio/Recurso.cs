@@ -9,7 +9,7 @@ public class Recurso
         get => _nombre;
         set
         {
-            if (string.IsNullOrEmpty(value) || string.IsNullOrWhiteSpace(value)) 
+            if (!EsStringValido(value)) 
                 throw new ArgumentException("El nombre no puede ser vacío");
             _nombre = value;
         }
@@ -20,8 +20,14 @@ public class Recurso
         get => _tipo;
         set
         {
-            if (value == null || value.Trim() == "") throw new ArgumentException("El tipo no puede ser vacío");
+            if (!EsStringValido(value))
+                throw new ArgumentException("El tipo no puede ser vacío");
             _tipo = value;
         }
+    }
+
+    private static bool EsStringValido(string input)
+    {
+        return !string.IsNullOrEmpty(input) && !string.IsNullOrWhiteSpace(input);
     }
 }
