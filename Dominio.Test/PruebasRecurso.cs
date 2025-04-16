@@ -23,4 +23,12 @@ public class PruebasRecurso
         r.Nombre = "Otro nombre";
         Assert.AreEqual("Otro nombre", r.Nombre);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void NombreNoPuedeSerVacio()
+    {
+        var r = new Recurso();
+        r.Nombre = "";
+    }
 }
