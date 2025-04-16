@@ -54,4 +54,12 @@ public class PruebasRecurso
         var r = new Recurso();
         Assert.AreEqual("Sin tipo", r.Tipo);
     }
+
+    [TestMethod]
+    public void ModificarTipo()
+    {
+        var r = new Recurso();
+        r.Tipo = "Humano";
+        Assert.AreEqual("Humano", r.Tipo);
+    }
 }
