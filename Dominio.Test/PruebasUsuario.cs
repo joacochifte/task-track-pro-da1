@@ -1,0 +1,184 @@
+using Dominio;
+
+namespace Dominio.Test;
+
+[TestClass]
+public class PruebasUsuario
+{
+    private static Usuario _usuario;
+    
+    [TestInitialize]
+    public void Setup()
+    {
+        _usuario = new Usuario();
+    }
+    
+    [TestMethod]
+    public void CrearUsuario()
+    {
+        Assert.IsInstanceOfType(_usuario, typeof(Usuario));
+    }
+
+    [TestMethod]
+    public void AsignarNombre()
+    {
+        _usuario.Nombre = "Nombre";
+        Assert.AreEqual(_usuario.Nombre, "Nombre");
+    }
+
+    [TestMethod]
+    public void AsignarApellido()
+    {
+        _usuario.Apellido = "Apellido";
+        Assert.AreEqual(_usuario.Apellido, "Apellido");
+    }
+
+    [TestMethod]
+    public void AsignarFechaNacimiento()
+    {
+        var fechaActual = DateTime.Now;
+        _usuario.FechaNacimiento = fechaActual;
+        Assert.AreEqual(_usuario.FechaNacimiento, fechaActual);
+    }
+
+    [TestMethod]
+    public void AsignarEmail()
+    {
+        _usuario.Email = "ejemplo@mail.com";
+        Assert.AreEqual(_usuario.Email, "ejemplo@mail.com");
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void AsignarMailSinArroba()
+    {
+        _usuario.Email = "mail inválido";
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void AsignarEmailSinNombre()
+    {
+        _usuario.Email = "@mail";
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void AsignarMailSinDominioValido()
+    {
+        _usuario.Email = "ejemplo@dominio";
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void AsignarMailSinTLDValido()
+    {
+        _usuario.Email = "ejemplo@dominio.tldinvalido";
+    }
+
+    [TestMethod]
+    public void AsignarMailValidoConPuntosEnNombre()
+    {
+        _usuario.Email = "nombre.appellido@mail.com";
+    }
+
+    [TestMethod]
+    public void AsignarMailvalidoConPuntosEnDominio()
+    {
+        _usuario.Email = "nombre@dominio.subdominio.tld";
+    }
+
+    [TestMethod]
+    public void ComprobarContrasenaCorrecta()
+    {
+        var usuarioConContrasena = new Usuario("Contraseña_inicial1!");
+        Assert.IsTrue(usuarioConContrasena.ComprobarContrasena("Contraseña_inicial1!"));
+    }
+
+    [TestMethod]
+    public void ComprobarContrasenaIncorrecta()
+    {
+        var usuarioConContrasena = new Usuario("Contraseña_inicial1!");
+        Assert.IsFalse(usuarioConContrasena.ComprobarContrasena("contraseña_incorrecta"));
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void EstablecerContrasenaConMenosde8Caracteres()
+    {
+        var usuarioContrasena = new Usuario("Corto!1");
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void EstablecerContrasenaSinMayuscula()
+    {
+        var usuarioContrasena = new Usuario("contraseña_sin_mayuscula1!");
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void EstablecerContrasenaSinMinuscula()
+    {
+        var usuarioContrasena = new Usuario("CONTRASEÑA_SIN_MINUSCULA1!");
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void EstablecerContrasenaSinNumero()
+    {
+        var usuarioContrasena = new Usuario("Contraseña_sin_numero!");
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void EstablecerContrasenaSinCaracterEspecial()
+    {
+        var usuarioContrasena = new Usuario("SinCaracterEspecial1");
+    }
+
+    [TestMethod]
+    public void ModificarContrasenaConContrasenaCorrectaCompruebaCorrecta()
+    {
+        var usuarioContrasena = new Usuario("Contraseña_Inicial1");
+        usuarioContrasena.ModificarContrasena("Contraseña_Inicial1", "Nueva_Contraseña1");
+        Assert.IsTrue(usuarioContrasena.ComprobarContrasena("Nueva_Contraseña1"));
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void ModificarContrasenaConContrasenaIncorrecta()
+    {
+        var usuarioContrasena = new Usuario("Contraseña_Inicial1");
+        usuarioContrasena.ModificarContrasena("Contraseña_Incorrecta", "Nueva_Contraseña1");
+    }
+
+    [TestMethod]
+    public void ModificarContrasenaConContrasenaCorrectaComprobacionIncorrecta()
+    {
+        var usuarioContrasena = new Usuario("Contraseña_Inicial1");
+        usuarioContrasena.ModificarContrasena("Contraseña_Inicial1", "Nueva_Contraseña1");
+        Assert.IsFalse(usuarioContrasena.ComprobarContrasena("Contraseña_Incorrecta"));
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void ModificarContrasenaConContrasenaInvalida()
+    {
+        var usuarioContrasena = new Usuario("Contraseña_Inicial1");
+        usuarioContrasena.ModificarContrasena("Contraseña_Inicial1", "contraseñainvalida");
+    }
+
+    [TestMethod]
+    public void ObtenerEsAdminPorDefectoEnFalso()
+    {
+        Assert.IsFalse(_usuario.EsAdminSistema);
+    }
+
+    [TestMethod]
+    public void EstablecerEsAdminDeSistema()
+    {
+        _usuario.EsAdminSistema = true;
+        Assert.IsTrue(_usuario.EsAdminSistema);
+    }
+}
