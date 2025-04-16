@@ -31,4 +31,12 @@ public class PruebasRecurso
         var r = new Recurso();
         r.Nombre = "";
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void NombreNoPuedeSerNull()
+    {
+        var r = new Recurso();
+        r.Nombre = null;
+    }
 }
