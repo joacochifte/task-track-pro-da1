@@ -8,7 +8,7 @@ public class Recurso
         get => _nombre;
         set
         {
-            if (value == null || value == "") throw new ArgumentException("El nombre no puede ser vacío");
+            if (value == null || value.Trim() == "") throw new ArgumentException("El nombre no puede ser vacío");
             _nombre = value;
         }
     }
