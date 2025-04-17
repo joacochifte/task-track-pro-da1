@@ -168,4 +168,13 @@ public class PruebasTarea
         Tarea t = new Tarea();
         t.Titulo = null;
     }
+
+    [TestMethod]
+    public void MarcarTareaPendienteSiEstaBloqueada()
+    {
+        Tarea t = new Tarea();
+        t.BloquearTarea();
+        t.EstablecerTareaPendiente();
+        Assert.AreEqual(t.Estado, EstadoTarea.Pendiente);
+    }
 }
