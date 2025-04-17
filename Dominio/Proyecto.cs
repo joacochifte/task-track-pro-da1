@@ -31,6 +31,8 @@ public class Proyecto
         }
     }
     
+    public List<AsignacionUsuarioProyecto> ListaAsignaciones { get; set; } = [];
+    
     public Proyecto()
     {
         
