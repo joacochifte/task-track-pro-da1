@@ -119,4 +119,12 @@ public class PruebasTarea
         Tarea t = new Tarea();
         t.AgregarRecurso(null);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void NoCrearTareaConDuracionNegativa()
+    {
+        Tarea t = new Tarea();
+        t.Duracion = -1;
+    }
 }
