@@ -127,4 +127,12 @@ public class PruebasTarea
         Tarea t = new Tarea();
         t.Duracion = -1;
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void NoAsignarHolguraNegativa()
+    {
+        Tarea t = new Tarea();
+        t.Holgura = -1;
+    }
 }
