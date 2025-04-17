@@ -107,4 +107,9 @@ public class Tarea
     {
         Estado = EstadoTarea.Completado;
     }
+
+    public void EstablecerTareaPendiente()
+    {
+        Estado = EstadoTarea.Pendiente;
+    }
 }
