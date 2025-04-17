@@ -145,7 +145,7 @@ public class PruebasTarea
     }
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentException))]
+    [ExpectedException(typeof(InvalidOperationException))]
     public void TareaNoPuedeSerBloqueadaSiEstaCompletada()
     {
         Tarea t = new Tarea();

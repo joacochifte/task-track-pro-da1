@@ -88,7 +88,7 @@ public class Tarea
     {
         if (Estado == EstadoTarea.Completado)
         {
-            throw new ArgumentException("La tarea ya ha sido completada");
+            throw new InvalidOperationException("No se puede bloquar una tarea completada");
         }
         Estado = EstadoTarea.Bloqueado;
     }
