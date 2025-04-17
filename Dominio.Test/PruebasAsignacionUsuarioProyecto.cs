@@ -51,4 +51,19 @@ public class PruebasAsignacionUsuarioProyecto
         
         Assert.AreEqual(aup.Rol, Rol.AdministradorProyecto);
     }
+    
+    [TestMethod]
+    public void ConstructorConParametros()
+    {
+        var usuario = new Usuario();
+        var proyecto = new  Proyecto();
+        
+        AsignacionUsuarioProyecto aup1 = new AsignacionUsuarioProyecto();
+        aup1.Usuario = usuario;
+        aup1.Proyecto = proyecto;
+        aup1.Rol = Rol.AdministradorProyecto;
+        
+        AsignacionUsuarioProyecto aup2 = new AsignacionUsuarioProyecto(usuario, proyecto, Rol.AdministradorProyecto);
+        Assert.IsTrue(aup1.Usuario == aup2.Usuario && aup1.Proyecto == aup2.Proyecto && aup1.Rol == aup2.Rol);
+    }
 }
