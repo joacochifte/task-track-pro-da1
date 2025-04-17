@@ -93,9 +93,9 @@ public class Tarea
         Estado = EstadoTarea.Bloqueado;
     }
 
-    private bool EsMayorACero(int tiempo)
+    private bool EsMayorACero(int n)
     {
-        return tiempo >= 0;
+        return n >= 0;
     }
 
     private static bool EsTituloValido(string input)
