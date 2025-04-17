@@ -181,4 +181,10 @@ public class PruebasUsuario
         _usuario.EsAdminSistema = true;
         Assert.IsTrue(_usuario.EsAdminSistema);
     }
+    
+    [TestMethod]
+    public void ObtenerListaAsignaciones()
+    {
+        CollectionAssert.AreEqual(new List<AsignacionUsuarioProyecto>(), _usuario.ListaAsignaciones);
+    }
 }
