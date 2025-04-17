@@ -2,5 +2,6 @@
 
 public enum Rol
 {
-    MiembroProyecto
+    MiembroProyecto,
+    AdministradorProyecto
 }
