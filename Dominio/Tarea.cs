@@ -77,6 +77,10 @@ public class Tarea
 
     public void AgregarDependencia(Dependencia d)
     {
+        if (d == null)
+        {
+            throw new ArgumentNullException();
+        }
         Dependencias.Add(d);
     }
 
