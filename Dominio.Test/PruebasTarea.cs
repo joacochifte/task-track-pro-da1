@@ -160,4 +160,12 @@ public class PruebasTarea
         Tarea t = new Tarea();
         t.AgregarDependencia(null);
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void TituloNoPuedeSerNull()
+    {
+        Tarea t = new Tarea();
+        t.Titulo = null;
+    }
 }
