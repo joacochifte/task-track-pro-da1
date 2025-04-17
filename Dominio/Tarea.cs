@@ -2,6 +2,7 @@
 
 public class Tarea
 {
+    
     private int _duracion = 0;
     private int _holgura = 0;
     public string Titulo { get; set; }
@@ -95,4 +96,6 @@ public class Tarea
     {
         return tiempo >= 0;
     }
+
+    
 }

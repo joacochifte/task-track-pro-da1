@@ -135,4 +135,12 @@ public class PruebasTarea
         Tarea t = new Tarea();
         t.Holgura = -1;
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void TituloNoPuedeSerVacio()
+    {
+        Tarea t = new Tarea();
+        t.Titulo = "";
+    }
 }
