@@ -3,6 +3,7 @@
 public class Tarea
 {
     private int _duracion = 0;
+    private int _holgura = 0;
     public string Titulo { get; set; }
     public string Descripcion { get; set; }
     public DateTime FechaInicio { get; set; }
@@ -15,8 +16,18 @@ public class Tarea
                 throw new ArgumentException("La duración no puede ser negativa");
             _duracion = value;
         }
-    } 
-    public int Holgura { get; set; }
+    }
+
+    public int Holgura
+    {
+        get => _holgura;
+        set
+        {
+            if (!EsTiempoValido(value)) 
+                throw new ArgumentException("La holgura no puede ser negativa");
+            _holgura = value;
+        }
+    }
     public List<Recurso> Recursos { get; set; }
     public List<Dependencia> Dependencias { get; set; }
     public EstadoTarea Estado { get; set; }
