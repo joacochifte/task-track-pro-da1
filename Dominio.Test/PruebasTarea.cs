@@ -186,9 +186,11 @@ public class PruebasTarea
         
         Dependencia d1 = new Dependencia();
         Dependencia d2 = new Dependencia();
+        d1.Tarea = aux;
+        d2.Tarea = aux;
         
-        aux.AgregarDependencia(d1);
-        aux.AgregarDependencia(d2);
+        t.AgregarDependencia(d1);
+        t.AgregarDependencia(d2);
 
         Assert.AreEqual(1, t.Dependencias.Count);
     }
