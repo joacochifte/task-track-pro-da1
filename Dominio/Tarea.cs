@@ -12,7 +12,7 @@ public class Tarea
         get => _duracion;
         set
         {
-            if (!EsTiempoValido(value)) 
+            if (!EsMayorACero(value)) 
                 throw new ArgumentException("La duración no puede ser negativa");
             _duracion = value;
         }
@@ -23,7 +23,7 @@ public class Tarea
         get => _holgura;
         set
         {
-            if (!EsTiempoValido(value)) 
+            if (!EsMayorACero(value)) 
                 throw new ArgumentException("La holgura no puede ser negativa");
             _holgura = value;
         }
@@ -91,7 +91,7 @@ public class Tarea
         Estado = EstadoTarea.Bloqueado;
     }
 
-    private bool EsTiempoValido(int tiempo)
+    private bool EsMayorACero(int tiempo)
     {
         return tiempo >= 0;
     }
