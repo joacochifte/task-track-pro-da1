@@ -48,6 +48,7 @@ public class Usuario
     public string Apellido { get; set; } = "";
     public DateTime FechaNacimiento { get; set; }
     public bool EsAdminSistema { get; set; } = false;
+    public List<AsignacionUsuarioProyecto> ListaAsignaciones { get; set; } = [];
 
     public string Email {
         get => _email;
