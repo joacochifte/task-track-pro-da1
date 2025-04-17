@@ -152,4 +152,12 @@ public class PruebasTarea
         t.CompletarTarea();
         t.BloquearTarea();
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void NoAgregarDependenciaVacia()
+    {
+        Tarea t = new Tarea();
+        t.AgregarDependencia(null);
+    }
 }
