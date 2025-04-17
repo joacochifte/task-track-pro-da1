@@ -162,7 +162,7 @@ public class PruebasTarea
     }
     
     [TestMethod]
-    [ExpectedException(typeof(ArgumentNullException))]
+    [ExpectedException(typeof(ArgumentException))]
     public void TituloNoPuedeSerNull()
     {
         Tarea t = new Tarea();

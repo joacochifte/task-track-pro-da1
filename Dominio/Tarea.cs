@@ -103,9 +103,9 @@ public class Tarea
         return tiempo >= 0;
     }
 
-    private bool EsTituloValido(string titulo)
+    private static bool EsTituloValido(string input)
     {
-        return !titulo.Equals("");
+        return !string.IsNullOrEmpty(input) && !string.IsNullOrWhiteSpace(input);
     }
 
     public void CompletarTarea()
