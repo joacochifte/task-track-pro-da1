@@ -143,4 +143,13 @@ public class PruebasTarea
         Tarea t = new Tarea();
         t.Titulo = "";
     }
+
+    [TestMethod]
+    public void TareaNoPuedeSerBloqueadaSiEstaCompletada()
+    {
+        Tarea t = new Tarea();
+        t.CompletarTarea();
+        t.BloquearTarea();
+        Assert.AreEqual(t.Estado, EstadoTarea.Completado);
+    }
 }
