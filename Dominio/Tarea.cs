@@ -3,8 +3,8 @@
 public class Tarea
 {
     private string _titulo = "Sin título";
-    private int _duracion = 0;
-    private int _holgura = 0;
+    private int _duracion;
+    private int _holgura;
 
     public string Titulo
     {
@@ -18,14 +18,16 @@ public class Tarea
             _titulo = value;
         }
     }
-    public string Descripcion { get; set; }
+
+    public string Descripcion { get; set; } = "";
     public DateTime FechaInicio { get; set; }
+
     public int Duracion // Duración en horas
     {
         get => _duracion;
         set
         {
-            if (!EsMayorACero(value)) 
+            if (!EsMayorACero(value))
                 throw new ArgumentException("La duración no puede ser negativa");
             _duracion = value;
         }
@@ -36,19 +38,17 @@ public class Tarea
         get => _holgura;
         set
         {
-            if (!EsMayorACero(value)) 
+            if (!EsMayorACero(value))
                 throw new ArgumentException("La holgura no puede ser negativa");
             _holgura = value;
         }
     }
-    public List<Recurso> Recursos { get; set; }
-    public List<Dependencia> Dependencias { get; set; }
-    public EstadoTarea Estado { get; set; }
+    public List<Recurso> Recursos { get; set; } = new List<Recurso>();
+    public List<Dependencia> Dependencias { get; set; } = new List<Dependencia>();
+    public EstadoTarea Estado { get; private set; } = EstadoTarea.Pendiente;
     public Tarea()
     {
-        Recursos = new List<Recurso>();
-        Dependencias = new List<Dependencia>();
-        Estado = EstadoTarea.Pendiente;
+        
     }
 
     public Tarea(string unTitulo, string unaDescripcion, DateTime unaFechaInicio, int unaDuracion)
@@ -57,11 +57,6 @@ public class Tarea
         Descripcion = unaDescripcion;
         FechaInicio = unaFechaInicio;
         Duracion = unaDuracion;
-        Estado = EstadoTarea.Pendiente;
-
-        Holgura = 0;
-        Recursos = new List<Recurso>();
-        Dependencias = new List<Dependencia>();
     }
     
     public Tarea(string unTitulo, string unaDescripcion, int unaDuracion)
@@ -69,11 +64,6 @@ public class Tarea
         Titulo = unTitulo;
         Descripcion = unaDescripcion;
         Duracion = unaDuracion;
-        Estado = EstadoTarea.Pendiente;
-        
-        Holgura = 0;
-        Recursos = new List<Recurso>();
-        Dependencias = new List<Dependencia>();
     }
     
     public void AgregarRecurso(Recurso r)
