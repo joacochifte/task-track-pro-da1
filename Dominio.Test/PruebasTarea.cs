@@ -145,11 +145,11 @@ public class PruebasTarea
     }
 
     [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
     public void TareaNoPuedeSerBloqueadaSiEstaCompletada()
     {
         Tarea t = new Tarea();
         t.CompletarTarea();
         t.BloquearTarea();
-        Assert.AreEqual(t.Estado, EstadoTarea.Completado);
     }
 }

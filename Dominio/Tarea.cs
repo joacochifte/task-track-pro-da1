@@ -103,4 +103,9 @@ public class Tarea
     {
         return !titulo.Equals("");
     }
+
+    public void CompletarTarea()
+    {
+        Estado = EstadoTarea.Completado;
+    }
 }
