@@ -31,4 +31,14 @@ public class PruebasAsignacionUsuarioProyecto
         
         Assert.AreSame(aup.Proyecto, p);
     }
+    
+    [TestMethod]
+    public void AsignarRolMiembroProyecto()
+    {
+        AsignacionUsuarioProyecto aup = new AsignacionUsuarioProyecto();
+        
+        aup.Rol = Rol.MiembroProyecto;
+        
+        Assert.AreEqual(aup.Rol, Rol.MiembroProyecto);
+    }
 }
