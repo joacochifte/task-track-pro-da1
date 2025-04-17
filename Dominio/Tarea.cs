@@ -84,11 +84,6 @@ public class Tarea
         Dependencias.Add(d);
     }
 
-    public void EfectuarTarea()
-    {
-        Estado = EstadoTarea.Completado;
-    }
-
     public void BloquearTarea()
     {
         if (Estado == EstadoTarea.Completado)

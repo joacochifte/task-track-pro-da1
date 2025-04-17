@@ -81,7 +81,7 @@ public class PruebasTarea
     public void EstablecerECompletadoTarea()
     {
         Tarea t = new Tarea();
-        t.EfectuarTarea();
+        t.CompletarTarea();
         
         Assert.AreEqual(t.Estado, EstadoTarea.Completado);
     }
