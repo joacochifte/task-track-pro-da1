@@ -2,10 +2,20 @@
 
 public class Tarea
 {
+    private int _duracion = 0;
     public string Titulo { get; set; }
     public string Descripcion { get; set; }
     public DateTime FechaInicio { get; set; }
-    public int Duracion { get; set; } // Duración en horas
+    public int Duracion // Duración en horas
+    {
+        get => _duracion;
+        set
+        {
+            if (!EsTiempoValido(value)) 
+                throw new ArgumentException("La duración no puede ser negativa");
+            _duracion = value;
+        }
+    } 
     public int Holgura { get; set; }
     public List<Recurso> Recursos { get; set; }
     public List<Dependencia> Dependencias { get; set; }
@@ -68,5 +78,10 @@ public class Tarea
             throw new ArgumentException("La tarea ya ha sido completada");
         }
         Estado = EstadoTarea.Bloqueado;
+    }
+
+    private bool EsTiempoValido(int tiempo)
+    {
+        return tiempo >= 0;
     }
 }
