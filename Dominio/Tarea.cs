@@ -81,7 +81,11 @@ public class Tarea
         {
             throw new ArgumentNullException();
         }
-        Dependencias.Add(d);
+
+        if (!ExisteDependenciaConMismaTarea(d.Tarea))
+        {
+            Dependencias.Add(d);
+        }
     }
 
     public void BloquearTarea()
@@ -113,5 +117,15 @@ public class Tarea
         Estado = EstadoTarea.Pendiente;
     }
 
-    
+    private bool ExisteDependenciaConMismaTarea(Tarea t)
+    {
+        foreach (var d in Dependencias)
+        {
+            if (d.Tarea == t)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
 }
