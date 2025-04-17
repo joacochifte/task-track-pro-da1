@@ -5,4 +5,15 @@ public class AsignacionUsuarioProyecto
     public Usuario Usuario { get; set; }
     public Proyecto Proyecto { get; set; }
     public Rol Rol { get; set; }
+    
+    public AsignacionUsuarioProyecto()
+    {
+        
+    }
+    public AsignacionUsuarioProyecto(Usuario usuario, Proyecto proyecto,  Rol rol)
+    {
+        Usuario = usuario;
+        Proyecto = proyecto;
+        Rol = rol;  
+    }
 }
