@@ -2,10 +2,22 @@
 
 public class Tarea
 {
-    
+    private string _titulo = "Sin título";
     private int _duracion = 0;
     private int _holgura = 0;
-    public string Titulo { get; set; }
+
+    public string Titulo
+    {
+        get => _titulo;
+        set
+        {
+            if (!EsTituloValido(value))
+            {
+                throw new ArgumentException("Titulo no puede ser vacio");
+            }
+            _titulo = value;
+        }
+    }
     public string Descripcion { get; set; }
     public DateTime FechaInicio { get; set; }
     public int Duracion // Duración en horas
@@ -97,5 +109,8 @@ public class Tarea
         return tiempo >= 0;
     }
 
-    
+    private bool EsTituloValido(string titulo)
+    {
+        return !titulo.Equals("");
+    }
 }
