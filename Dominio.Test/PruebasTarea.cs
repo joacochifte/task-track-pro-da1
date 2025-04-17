@@ -177,4 +177,19 @@ public class PruebasTarea
         t.EstablecerTareaPendiente();
         Assert.AreEqual(t.Estado, EstadoTarea.Pendiente);
     }
+
+    [TestMethod]
+    public void NoAgregarDependenciasConMismaTarea()
+    {
+        Tarea t = new Tarea();
+        Tarea aux = new Tarea();
+        
+        Dependencia d1 = new Dependencia();
+        Dependencia d2 = new Dependencia();
+        
+        aux.AgregarDependencia(d1);
+        aux.AgregarDependencia(d2);
+
+        Assert.AreEqual(1, t.Dependencias.Count);
+    }
 }
