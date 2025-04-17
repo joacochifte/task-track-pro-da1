@@ -20,4 +20,15 @@ public class PruebasAsignacionUsuarioProyecto
         
         Assert.AreSame(aup.Usuario, u);
     }
+    
+    [TestMethod]
+    public void AsignarProyecto()
+    {
+        AsignacionUsuarioProyecto aup = new AsignacionUsuarioProyecto();
+        Proyecto p = new Proyecto();
+        
+        aup.Proyecto = p;
+        
+        Assert.AreSame(aup.Proyecto, p);
+    }
 }
