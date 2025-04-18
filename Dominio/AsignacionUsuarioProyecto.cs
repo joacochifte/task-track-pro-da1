@@ -22,10 +22,10 @@ public class AsignacionUsuarioProyecto
     
     public override bool Equals(object? obj)
     {
-        if (obj == null)
+        if (obj is AsignacionUsuarioProyecto aup)
         {
-            return false;
+            return true;
         }
-        return true;
+        return false;
     }
 }
