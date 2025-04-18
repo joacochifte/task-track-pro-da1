@@ -74,4 +74,14 @@ public class PruebasProyecto
         Proyecto p = new Proyecto();
         CollectionAssert.AreEqual(new List<AsignacionUsuarioProyecto>(), p.ListaAsignaciones);
     }
+    
+    [TestMethod]
+    public void Equals()
+    {
+        var nombre = "Proyecto";
+        Proyecto p1 = new Proyecto(nombre, "descripción 1", DateTime.Today);
+        Proyecto p2 = new Proyecto(nombre, "descripción 2", DateTime.Today.AddDays(1));
+
+        Assert.AreEqual(p1, p2);
+    }
 }
