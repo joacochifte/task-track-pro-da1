@@ -107,4 +107,17 @@ public class PruebasProyecto
         Proyecto p2 = new Proyecto("Nombre 2", "descripción", DateTime.Today);
         Assert.IsFalse(p1.Equals(p2));
     }
+    
+    [TestMethod]
+    public void NoAgregarAsignacionRepetida()
+    {
+        var u  = new Usuario();
+        var p = new Proyecto();
+        var aup = new AsignacionUsuarioProyecto(u, p, Rol.MiembroProyecto);
+
+        p.AgregarAsignacion(aup);
+        p.AgregarAsignacion(aup);
+
+        Assert.AreEqual(1, p.ListaAsignaciones.Count);
+    }
 }
