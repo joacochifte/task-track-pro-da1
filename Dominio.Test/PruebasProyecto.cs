@@ -86,14 +86,14 @@ public class PruebasProyecto
     }
     
     [TestMethod]
-    public void ProyectoIgualANull()
+    public void ProyectoDiferenteANull()
     {
         Proyecto p = new Proyecto("Nombre", "descripción", DateTime.Today);
         Assert.IsFalse(p.Equals(null));
     }
     
     [TestMethod]
-    public void ProyectoIgualAInstanciaDeOtraClase()
+    public void ProyectoDiferenteAInstanciaDeOtraClase()
     {
         Proyecto p = new Proyecto("Nombre", "descripción", DateTime.Today);
         Usuario u = new Usuario();
