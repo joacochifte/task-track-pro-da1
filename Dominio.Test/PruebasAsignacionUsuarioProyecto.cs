@@ -110,4 +110,18 @@ public class PruebasAsignacionUsuarioProyecto
         AsignacionUsuarioProyecto aup = new AsignacionUsuarioProyecto(usuario, proyecto, rol);
         Assert.IsFalse(aup.Equals(null));
     }
+    
+    [TestMethod]
+    public void ProyectoDiferenteAInstanciaDeOtraClase()
+    {
+        var usuario = new Usuario();
+        var proyecto = new Proyecto();
+        Rol rol = Rol.AdministradorProyecto;
+        var recurso = new Recurso();
+        
+        AsignacionUsuarioProyecto aup = new AsignacionUsuarioProyecto(usuario, proyecto, rol);
+        
+        Assert.IsFalse(aup.Equals(recurso));
+    }
+
 }
