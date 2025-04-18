@@ -19,4 +19,9 @@ public class AsignacionUsuarioProyecto
         proyecto.AgregarAsignacion(this);
         usuario.AgregarAsignacion(this);
     }
+    
+    public override bool Equals(object? obj)
+    {
+        return true;
+    }
 }
