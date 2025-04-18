@@ -91,4 +91,12 @@ public class PruebasProyecto
         Proyecto p = new Proyecto("Nombre", "descripción", DateTime.Today);
         Assert.IsFalse(p.Equals(null));
     }
+    
+    [TestMethod]
+    public void ProyectoIgualAInstanciaDeOtraClase()
+    {
+        Proyecto p = new Proyecto("Nombre", "descripción", DateTime.Today);
+        Usuario u = new Usuario();
+        Assert.IsFalse(p.Equals(u));
+    }
 }
