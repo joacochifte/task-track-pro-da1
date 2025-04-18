@@ -55,7 +55,10 @@ public class Proyecto
 
     public void AgregarAsignacion(AsignacionUsuarioProyecto aup)
     {
-        ListaAsignaciones.Add(aup);
+        if (!ListaAsignaciones.Contains(aup))
+        {
+            ListaAsignaciones.Add(aup); 
+        }
     }
     
     public override bool Equals(object? obj)
