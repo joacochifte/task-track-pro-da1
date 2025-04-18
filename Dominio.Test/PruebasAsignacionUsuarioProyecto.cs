@@ -151,4 +151,18 @@ public class PruebasAsignacionUsuarioProyecto
         
         Assert.IsFalse(aup1.Equals(aup2));
     }
+    
+    [TestMethod]
+    public void AsignacionesConRolesDiferenteSonDiferentes()
+    {
+        var usuario = new Usuario("juan", "perez",  "juan@gmail.com", DateTime.Today, "Abcd1234*");
+        var proyecto = new Proyecto("Proyecto 1", "descripción", DateTime.Today);
+        Rol rol1 = Rol.AdministradorProyecto;
+        Rol rol2 = Rol.MiembroProyecto;
+        
+        AsignacionUsuarioProyecto aup1 = new AsignacionUsuarioProyecto(usuario, proyecto, rol1);
+        AsignacionUsuarioProyecto aup2 = new AsignacionUsuarioProyecto(usuario, proyecto, rol2);
+        
+        Assert.IsFalse(aup1.Equals(aup2));
+    }
 }
