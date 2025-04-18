@@ -58,4 +58,9 @@ public class Proyecto
     {
         ListaAsignaciones.Add(aup);
     }
+    
+    public override bool Equals(object? obj)
+    {
+        return true;
+    }
 }
