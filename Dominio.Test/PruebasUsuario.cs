@@ -187,4 +187,16 @@ public class PruebasUsuario
     {
         CollectionAssert.AreEqual(new List<AsignacionUsuarioProyecto>(), _usuario.ListaAsignaciones);
     }
+    
+    [TestMethod]
+    public void NoAgregarAsignacionRepetida()
+    {
+        var p = new Proyecto();
+        var aup = new AsignacionUsuarioProyecto(_usuario, p, Rol.MiembroProyecto);
+
+        _usuario.AgregarAsignacion(aup);
+        _usuario.AgregarAsignacion(aup);
+
+        Assert.AreEqual(1, _usuario.ListaAsignaciones.Count);
+    }
 }
