@@ -62,7 +62,7 @@ public class Proyecto
     {
         if (obj is Proyecto proyecto)
         {
-            return true;
+            return proyecto.Nombre == this.Nombre;
         }
         return false;
     }
