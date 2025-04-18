@@ -43,7 +43,6 @@ public class Proyecto
         Descripcion = descripcion;
         FechaInicio = fechaInicio;  
     }
-    
     private bool descripcionMenorIgual400(string descripcion)
     {
         return descripcion.Length <= 400;

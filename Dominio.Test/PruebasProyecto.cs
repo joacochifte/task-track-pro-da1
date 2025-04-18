@@ -84,4 +84,12 @@ public class PruebasProyecto
 
         Assert.AreEqual(p1, p2);
     }
+    
+    [TestMethod]
+    public void ProyectoIgualANull()
+    {
+        Proyecto p = new Proyecto("Nombre", "descripción", DateTime.Today);
+
+        Assert.IsFalse(p.Equals(null));
+    }
 }
