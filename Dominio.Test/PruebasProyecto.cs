@@ -89,7 +89,6 @@ public class PruebasProyecto
     public void ProyectoIgualANull()
     {
         Proyecto p = new Proyecto("Nombre", "descripción", DateTime.Today);
-
         Assert.IsFalse(p.Equals(null));
     }
 }
