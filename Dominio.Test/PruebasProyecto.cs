@@ -99,4 +99,12 @@ public class PruebasProyecto
         Usuario u = new Usuario();
         Assert.IsFalse(p.Equals(u));
     }
+    
+    [TestMethod]
+    public void ProyectoConNombresDiferentesSonDiferentes()
+    {
+        Proyecto p1 = new Proyecto("Nombre 1", "descripción", DateTime.Today);
+        Proyecto p2 = new Proyecto("Nombre 2", "descripción", DateTime.Today);
+        Assert.IsFalse(p1.Equals(p2));
+    }
 }
