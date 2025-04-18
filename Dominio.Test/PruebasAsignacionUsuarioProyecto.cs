@@ -112,7 +112,7 @@ public class PruebasAsignacionUsuarioProyecto
     }
     
     [TestMethod]
-    public void ProyectoDiferenteAInstanciaDeOtraClase()
+    public void AsignacionDiferenteAInstanciaDeOtraClase()
     {
         var usuario = new Usuario();
         var proyecto = new Proyecto();
@@ -123,5 +123,4 @@ public class PruebasAsignacionUsuarioProyecto
         
         Assert.IsFalse(aup.Equals(recurso));
     }
-
 }
