@@ -88,4 +88,16 @@ public class PruebasAsignacionUsuarioProyecto
         
         Assert.IsTrue(aup.Usuario.ListaAsignaciones.Any(a => a.Usuario == usuario && a.Proyecto == proyecto && a.Rol == Rol.AdministradorProyecto));
     }
+    
+    [TestMethod]
+    public void AsignacionesIguales()
+    {
+        var usuario = new Usuario();
+        var proyecto = new Proyecto();
+        Rol rol = Rol.AdministradorProyecto;
+        AsignacionUsuarioProyecto aup1 = new AsignacionUsuarioProyecto(usuario, proyecto, rol);
+        AsignacionUsuarioProyecto aup2 = new AsignacionUsuarioProyecto(usuario, proyecto, rol);
+
+        Assert.IsTrue(aup1.Equals(aup2));
+    }
 }
