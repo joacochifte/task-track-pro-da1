@@ -76,7 +76,7 @@ public class PruebasProyecto
     }
     
     [TestMethod]
-    public void Equals()
+    public void ProyectosIguales()
     {
         var nombre = "Proyecto";
         Proyecto p1 = new Proyecto(nombre, "descripción 1", DateTime.Today);
