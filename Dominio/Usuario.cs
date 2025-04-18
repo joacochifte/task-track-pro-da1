@@ -145,4 +145,9 @@ public class Usuario
         
         return new string(contrasena.ToString().OrderBy(_ => random.Next()).ToArray());
     }
+    
+    public void AgregarAsignacion(AsignacionUsuarioProyecto aup)
+    {
+        ListaAsignaciones.Add(aup);
+    }
 }

@@ -16,7 +16,7 @@ public class AsignacionUsuarioProyecto
         Proyecto = proyecto;
         Rol = rol;
         
-        proyecto.ListaAsignaciones.Add(this);
-        usuario.ListaAsignaciones.Add(this);
+        proyecto.AgregarAsignacion(this);
+        usuario.AgregarAsignacion(this);
     }
 }

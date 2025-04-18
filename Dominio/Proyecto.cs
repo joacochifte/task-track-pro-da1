@@ -53,4 +53,9 @@ public class Proyecto
     {
         return fechaInicio >= DateTime.Today;
     }
+
+    public void AgregarAsignacion(AsignacionUsuarioProyecto aup)
+    {
+        ListaAsignaciones.Add(aup);
+    }
 }
