@@ -24,7 +24,7 @@ public class AsignacionUsuarioProyecto
     {
         if (obj is AsignacionUsuarioProyecto aup)
         {
-            return true;
+            return aup.Usuario == this.Usuario;
         }
         return false;
     }
