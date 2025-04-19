@@ -74,6 +74,18 @@ public class Proyecto
 
     public List<Tarea> CaminoCritico()
     {
-        return ListaTareas;
+        // Inicialización diccionari de grados de entrada
+        var gradosEntrada = new Dictionary<Tarea, int>();
+        ListaTareas.ForEach(t => gradosEntrada[t] = 0);
+
+        foreach (var t in ListaTareas)
+        {
+            foreach (var adj in t.Dependencias)
+            {
+                gradosEntrada[adj.Tarea]++;
+            }
+        }
+
+        return ListaTareas.OrderBy(t => gradosEntrada[t]).ToList();
     }
 }
