@@ -47,6 +47,7 @@ public class Tarea
     public EstadoTarea Estado { get; private set; } = EstadoTarea.Pendiente;
     public DateTime FechaCompletada { get; set; }
     public int ComienzoMasTemprano { get; set; } = -1;
+    public int FinMasTemprano { get; } = -1;
     public Tarea()
     {
         
