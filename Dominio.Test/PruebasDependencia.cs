@@ -1,3 +1,5 @@
+using Dominio.Enums;
+
 namespace Dominio.Test;
 
 [TestClass]
@@ -30,14 +32,14 @@ public class PruebasDependencia
     public void ObtenerTipoDependencia()
     {
         var dep = new Dependencia();
-        Assert.AreEqual(0, dep.Tipo);
+        Assert.AreEqual(TipoDependencia.FinalAInicio, dep.Tipo);
     }
 
     [TestMethod]
     public void EstablecerTipoDependencia()
     {
         var dep = new Dependencia();
-        dep.Tipo = 1;
-        Assert.AreEqual(1, dep.Tipo);
+        dep.Tipo = TipoDependencia.InicioAInicio;
+        Assert.AreEqual(TipoDependencia.InicioAInicio, dep.Tipo);
     }
 }

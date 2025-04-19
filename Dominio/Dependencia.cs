@@ -1,7 +1,9 @@
+using Dominio.Enums;
+
 namespace Dominio;
 
 public class Dependencia
 {
     public Tarea Tarea  { get; set; }
-    public int Tipo { get; set; } = 0;
+    public TipoDependencia Tipo { get; set; } = TipoDependencia.FinalAInicio;
 }
