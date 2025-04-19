@@ -232,4 +232,13 @@ public class PruebasTarea
         Tarea t = new Tarea();
         Assert.AreEqual(-1, t.FinMasTemprano);
     }
+
+    [TestMethod]
+    public void CalcularFinMasTempranoAutomaticamente()
+    {
+        Tarea t = new Tarea();
+        t.Duracion = 100;
+        t.ComienzoMasTemprano = 0;
+        Assert.AreEqual(100, t.FinMasTemprano);
+    }
 }
