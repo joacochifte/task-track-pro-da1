@@ -5,7 +5,6 @@ public class Tarea
     private string _titulo = "Sin título";
     private int _duracion;
     private int _holgura;
-
     public string Titulo
     {
         get => _titulo;
@@ -46,6 +45,7 @@ public class Tarea
     public List<Recurso> Recursos { get; set; } = new List<Recurso>();
     public List<Dependencia> Dependencias { get; set; } = new List<Dependencia>();
     public EstadoTarea Estado { get; private set; } = EstadoTarea.Pendiente;
+    public DateTime FechaCompletada { get; set; }
     public Tarea()
     {
         

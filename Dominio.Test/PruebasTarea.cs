@@ -199,8 +199,8 @@ public class PruebasTarea
     public void AsignarFechaCompletada()
     {
         Tarea t = new Tarea();
-        t.FechaCompletada = DateTime.Now;
+        t.FechaCompletada = DateTime.Today;
         
-        Assert.AreEqual(t.FechaCompletada, DateTime.Now);
+        Assert.AreEqual(t.FechaCompletada, DateTime.Today);
     }
 }
