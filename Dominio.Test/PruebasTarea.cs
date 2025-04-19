@@ -210,4 +210,11 @@ public class PruebasTarea
         t.CompletarTarea();
         Assert.AreEqual(t.FechaCompletada, DateTime.Today);
     }
+
+    [TestMethod]
+    public void ObtenerComienzoMasTemprano()
+    {
+        Tarea t = new Tarea();
+        Assert.AreEqual(-1, t.ComienzoMasTemprano);
+    }
 }
