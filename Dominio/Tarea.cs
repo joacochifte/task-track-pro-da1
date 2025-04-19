@@ -5,6 +5,7 @@ public class Tarea
     private string _titulo = "Sin título";
     private int _duracion;
     private int _holgura;
+    private int _comienzoMasTemprano = -1;
     public string Titulo
     {
         get => _titulo;
@@ -46,8 +47,18 @@ public class Tarea
     public List<Sucesor> Dependencias { get; set; } = new List<Sucesor>();
     public EstadoTarea Estado { get; private set; } = EstadoTarea.Pendiente;
     public DateTime FechaCompletada { get; set; }
-    public int ComienzoMasTemprano { get; set; } = -1;
-    public int FinMasTemprano { get; } = -1;
+
+    public int ComienzoMasTemprano
+    {
+        get => _comienzoMasTemprano;
+        set
+        {
+            _comienzoMasTemprano = value;
+            FinMasTemprano = ComienzoMasTemprano + Duracion;
+        }
+    }
+
+    public int FinMasTemprano { get; private set; } = -1;
     public Tarea()
     {
         
