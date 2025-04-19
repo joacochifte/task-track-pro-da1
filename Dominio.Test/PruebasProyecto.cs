@@ -120,4 +120,11 @@ public class PruebasProyecto
 
         Assert.AreEqual(1, p.ListaAsignaciones.Count);
     }
+
+    [TestMethod]
+    public void ObtenerListaTareas()
+    {
+        Proyecto p = new Proyecto();
+        CollectionAssert.AreEqual(new List<Tarea>(), p.ListaTareas);
+    }
 }
