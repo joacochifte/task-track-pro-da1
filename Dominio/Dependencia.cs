@@ -3,5 +3,5 @@ namespace Dominio;
 public class Dependencia
 {
     public Tarea Tarea  { get; set; }
-    public int Tipo { get; } = 0;
+    public int Tipo { get; set; } = 0;
 }
