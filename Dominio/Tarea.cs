@@ -110,6 +110,7 @@ public class Tarea
     public void CompletarTarea()
     {
         Estado = EstadoTarea.Completado;
+        FechaCompletada = DateTime.Today;
     }
 
     public void EstablecerTareaPendiente()
