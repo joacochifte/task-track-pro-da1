@@ -56,6 +56,10 @@ public class Tarea
         {
             _comienzoMasTemprano = value;
             FinMasTemprano = ComienzoMasTemprano + Duracion;
+            if (ComienzoMasTardio != -1)
+            {
+                Holgura = ComienzoMasTardio - ComienzoMasTemprano;
+            }
         }
     }
 
@@ -68,6 +72,10 @@ public class Tarea
         {
             _finMasTardio = value;
             ComienzoMasTardio = FinMasTardio - Duracion;
+            if (ComienzoMasTemprano != -1)
+            {
+                Holgura = ComienzoMasTardio - ComienzoMasTemprano;
+            }
         }
     }
 
