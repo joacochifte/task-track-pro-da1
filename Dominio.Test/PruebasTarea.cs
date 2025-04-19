@@ -263,4 +263,13 @@ public class PruebasTarea
         Tarea t = new Tarea();
         Assert.AreEqual(-1, t.InicioMasTardio);
     }
+
+    [TestMethod]
+    public void CalcularInicioMasTardioAutomaticamente()
+    {
+        Tarea t = new Tarea();
+        t.Duracion = 100;
+        t.FinMasTardio = 120;
+        Assert.AreEqual(20, t.InicioMasTardio);
+    }
 }
