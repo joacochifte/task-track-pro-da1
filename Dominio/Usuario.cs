@@ -48,6 +48,7 @@ public class Usuario
     public string Apellido { get; set; } = "";
     public DateTime FechaNacimiento { get; set; }
     public bool EsAdminSistema { get; set; } = false;
+    public List<AsignacionUsuarioProyecto> ListaAsignaciones { get; set; } = [];
 
     public string Email {
         get => _email;
@@ -143,5 +144,13 @@ public class Usuario
         }
         
         return new string(contrasena.ToString().OrderBy(_ => random.Next()).ToArray());
+    }
+    
+    public void AgregarAsignacion(AsignacionUsuarioProyecto aup)
+    {
+        if (!ListaAsignaciones.Contains(aup))
+        {
+            ListaAsignaciones.Add(aup); 
+        }
     }
 }
