@@ -6,7 +6,7 @@ public class Tarea
     private int _duracion;
     private int _holgura;
     private int _comienzoMasTemprano = -1;
-    private int _finMasTardio = -1;
+    private int _finMasTardio = int.MaxValue;
     public string Titulo
     {
         get => _titulo;

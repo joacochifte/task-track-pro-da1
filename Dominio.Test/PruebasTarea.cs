@@ -246,7 +246,7 @@ public class PruebasTarea
     public void ObtenerFinMasTardio()
     {
         Tarea t = new Tarea();
-        Assert.AreEqual(-1, t.FinMasTardio);
+        Assert.AreEqual(int.MaxValue, t.FinMasTardio);
     }
 
     [TestMethod]

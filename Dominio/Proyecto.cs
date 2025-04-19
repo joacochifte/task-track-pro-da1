@@ -131,14 +131,7 @@ public class Proyecto
                 // El fin mas tardío de esta tarea debe ser el mínimo comienzo
                 // más tardío de los sucesores
                 var minComienzoTardioSucesores = sucesores[tareaActual].Select(s => s.ComienzoMasTardio).Min();
-                if (tareaActual.FinMasTardio == -1)
-                {
-                    tareaActual.FinMasTardio = minComienzoTardioSucesores;
-                }
-                else
-                {
-                    tareaActual.FinMasTardio = int.Min(tareaActual.FinMasTardio, minComienzoTardioSucesores);
-                }
+                tareaActual.FinMasTardio = int.Min(tareaActual.FinMasTardio, minComienzoTardioSucesores);
             }
         }
         
