@@ -134,4 +134,13 @@ public class PruebasProyecto
         Proyecto p = new Proyecto();
         CollectionAssert.AreEqual(new List<Tarea>(), p.CaminoCritico());
     }
+
+    [TestMethod]
+    public void CaminoCriticoUnaSolaTarea()
+    {
+        Proyecto p = new Proyecto();
+        Tarea t = new Tarea("Título", "", 100);
+        p.ListaTareas.Add(t);
+        CollectionAssert.AreEqual(new List<Tarea>() {t}, p.CaminoCritico());
+    }
 }
