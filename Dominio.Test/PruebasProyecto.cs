@@ -167,4 +167,29 @@ public class PruebasProyecto
         
         CollectionAssert.AreEqual(new List<Tarea>() {a, b, c}, p.CaminoCritico());
     }
+
+    [TestMethod]
+    public void CaminoCriticoTareasConRamas()
+    {
+        // CASO: A -> B y A -> C.
+        var a = new Tarea("A", "", 20);
+        var b = new Tarea("B", "", 50);
+        var c = new Tarea("C", "", 20);
+
+        var a_b = new Sucesor();
+        a_b.Tarea = b;
+        a.Dependencias.Add(a_b);
+        
+        var a_c = new Sucesor();
+        a_c.Tarea = c;
+        a.Dependencias.Add(a_c);
+        
+        var p = new Proyecto();
+        p.ListaTareas.Add(a);
+        p.ListaTareas.Add(c);
+        p.ListaTareas.Add(b);
+        
+        CollectionAssert.AreEqual(new List<Tarea>() {a,b}, p.CaminoCritico());
+        Assert.AreEqual(30, c.Holgura);
+    }
 }
