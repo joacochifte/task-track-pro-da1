@@ -224,6 +224,5 @@ public class PruebasProyecto
     
     // TODO:
     // Camino crítico con tipo de dependencia SS.
-    // Detección de ciclos
     // Camino crítico con tareas independientes
 }

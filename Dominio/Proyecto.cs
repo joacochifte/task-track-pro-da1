@@ -94,10 +94,12 @@ public class Proyecto
         }
         
         var pila = new Stack<Tarea>(); // En principio esto es para la recorrida reversa
+        var tareasProcesadas = 0;
         while (cola.Count > 0)
         {
             // Si llegué a esta tarea es porque ya pasé por todos sus predecesores
             var tareaActual = cola.Dequeue();
+            tareasProcesadas++;
             pila.Push(tareaActual); // Para la recorrida reversa
             
             // El comienzo más temprano de un sucesor es el máximo del fin más temprano de sus predecesores.
@@ -107,6 +109,11 @@ public class Proyecto
                 gradosEntrada[suc]--;
                 if (gradosEntrada[suc] == 0) cola.Enqueue(suc);
             }
+        }
+
+        if (tareasProcesadas != ListaTareas.Count)
+        {
+            throw new InvalidOperationException("No se puede calcular camino crítico con presencia de ciclos");
         }
         
         // Calculamos final más temprano máximo de la recorrida anterior (esta es la duración del proyecto)
