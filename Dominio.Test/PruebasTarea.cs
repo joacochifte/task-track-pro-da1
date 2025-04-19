@@ -200,7 +200,14 @@ public class PruebasTarea
     {
         Tarea t = new Tarea();
         t.FechaCompletada = DateTime.Today;
-        
+        Assert.AreEqual(t.FechaCompletada, DateTime.Today);
+    }
+
+    [TestMethod]
+    public void SeAsignaLaFechaDeHoyCuandoCompletoTarea()
+    {
+        Tarea t = new Tarea();
+        t.CompletarTarea();
         Assert.AreEqual(t.FechaCompletada, DateTime.Today);
     }
 }
