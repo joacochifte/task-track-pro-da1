@@ -1,0 +1,123 @@
+﻿namespace Dominio.Test;
+
+[TestClass]
+public class PruebasProyecto
+{
+    [TestMethod]
+    public void CrearProyecto()
+    {
+        Proyecto p = new Proyecto();
+        Assert.IsInstanceOfType<Proyecto>(p);
+    }
+    
+    [TestMethod]
+    public void AsignarNombre()
+    {
+        Proyecto p = new Proyecto();
+        p.Nombre = "Nombre";
+        Assert.AreEqual(p.Nombre, "Nombre");
+    }
+
+    [TestMethod]
+    public void AsignarDescripcion()
+    {
+        Proyecto p = new Proyecto();
+        p.Descripcion = "Descripcion";
+        Assert.AreEqual(p.Descripcion, "Descripcion");
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void AsignarDescripcionMayora400()
+    {
+        Proyecto p = new Proyecto();
+        p.Descripcion =
+            new string('A', 401);
+    }
+    
+    [TestMethod]
+    public void AsignarFechaInicio()
+    {
+        Proyecto p = new Proyecto();
+        var fechaActual = DateTime.Today;
+        p.FechaInicio = fechaActual;
+        Assert.AreEqual(p.FechaInicio, fechaActual);
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void AsignarFechaInicioPasada()
+    {
+        Proyecto p = new Proyecto();
+        p.FechaInicio = DateTime.Today.AddDays(-1);
+    }
+    
+    [TestMethod]
+    public void ConstructorConParametros()
+    {
+        var nombre = "Nombre";
+        var descripcion = "descripción";
+        var fechaInicio = DateTime.Today;
+        
+        Proyecto p1 = new Proyecto();
+        p1.Nombre = nombre;
+        p1.Descripcion = descripcion;
+        p1.FechaInicio = fechaInicio;
+        
+        Proyecto p2 = new Proyecto(nombre, descripcion, fechaInicio);
+        Assert.IsTrue(p1.Nombre == p2.Nombre && p1.Descripcion == p2.Descripcion && p1.FechaInicio == p2.FechaInicio);
+    }
+    
+    [TestMethod]
+    public void ObtenerListaAsignaciones()
+    {
+        Proyecto p = new Proyecto();
+        CollectionAssert.AreEqual(new List<AsignacionUsuarioProyecto>(), p.ListaAsignaciones);
+    }
+    
+    [TestMethod]
+    public void ProyectosIguales()
+    {
+        var nombre = "Proyecto";
+        Proyecto p1 = new Proyecto(nombre, "descripción 1", DateTime.Today);
+        Proyecto p2 = new Proyecto(nombre, "descripción 2", DateTime.Today.AddDays(1));
+
+        Assert.IsTrue(p1.Equals(p2));
+    }
+    
+    [TestMethod]
+    public void ProyectoDiferenteANull()
+    {
+        Proyecto p = new Proyecto("Nombre", "descripción", DateTime.Today);
+        Assert.IsFalse(p.Equals(null));
+    }
+    
+    [TestMethod]
+    public void ProyectoDiferenteAInstanciaDeOtraClase()
+    {
+        Proyecto p = new Proyecto("Nombre", "descripción", DateTime.Today);
+        Usuario u = new Usuario();
+        Assert.IsFalse(p.Equals(u));
+    }
+    
+    [TestMethod]
+    public void ProyectoConNombresDiferentesSonDiferentes()
+    {
+        Proyecto p1 = new Proyecto("Nombre 1", "descripción", DateTime.Today);
+        Proyecto p2 = new Proyecto("Nombre 2", "descripción", DateTime.Today);
+        Assert.IsFalse(p1.Equals(p2));
+    }
+    
+    [TestMethod]
+    public void NoAgregarAsignacionRepetida()
+    {
+        var u  = new Usuario();
+        var p = new Proyecto();
+        var aup = new AsignacionUsuarioProyecto(u, p, Rol.MiembroProyecto);
+
+        p.AgregarAsignacion(aup);
+        p.AgregarAsignacion(aup);
+
+        Assert.AreEqual(1, p.ListaAsignaciones.Count);
+    }
+}
