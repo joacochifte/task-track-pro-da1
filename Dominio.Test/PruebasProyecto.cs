@@ -192,4 +192,9 @@ public class PruebasProyecto
         CollectionAssert.AreEqual(new List<Tarea>() {a,b}, p.CaminoCritico());
         Assert.AreEqual(30, c.Holgura);
     }
+    
+    // TODO:
+    // Camino crítico con tipo de dependencia SS.
+    // Detección de ciclos
+    // Camino crítico con tareas independientes
 }

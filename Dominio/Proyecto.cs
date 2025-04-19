@@ -78,19 +78,10 @@ public class Proyecto
         {
             return [];
         }
+
+        var gradosEntrada = GradosDeEntrada();
+        var sucesores = MapaSucesores();
         
-        // Inicialización diccionari de grados de entrada
-        var gradosEntrada = new Dictionary<Tarea, int>();
-        ListaTareas.ForEach(t => gradosEntrada[t] = 0);
-
-        foreach (var t in ListaTareas)
-        {
-            foreach (var adj in t.Dependencias)
-            {
-                gradosEntrada[adj.Tarea]++;
-            }
-        }
-
         // Recorrida topológica - Se calcula comienzo y fin más tempranos
         var cola = new Queue<Tarea>();
         foreach (var t in ListaTareas)
@@ -108,11 +99,13 @@ public class Proyecto
             // Si llegué a esta tarea es porque ya pasé por todos sus predecesores
             var tareaActual = cola.Dequeue();
             pila.Push(tareaActual); // Para la recorrida reversa
-            foreach (var adj in tareaActual.Dependencias)
+            
+            // El comienzo más temprano de un sucesor es el máximo del fin más temprano de sus predecesores.
+            foreach (var suc in sucesores[tareaActual])
             {
-                adj.Tarea.ComienzoMasTemprano = int.Max(adj.Tarea.ComienzoMasTemprano, tareaActual.FinMasTemprano);
-                gradosEntrada[adj.Tarea]--;
-                if (gradosEntrada[adj.Tarea] == 0) cola.Enqueue(adj.Tarea);
+                suc.ComienzoMasTemprano = int.Max(suc.ComienzoMasTemprano, tareaActual.FinMasTemprano);
+                gradosEntrada[suc]--;
+                if (gradosEntrada[suc] == 0) cola.Enqueue(suc);
             }
         }
         
@@ -123,7 +116,7 @@ public class Proyecto
         // de la recorrida anterior (o la duracion total del proyecto, que es lo mismo).
         foreach (var t in ListaTareas)
         {
-            if (t.Dependencias.Count == 0)
+            if (sucesores[t].Count == 0)
             {
                 t.FinMasTardio = finalTempranoMaximo;
             }
@@ -133,11 +126,11 @@ public class Proyecto
         while (pila.Count > 0)
         {
             var tareaActual = pila.Pop();
-            if (tareaActual.Dependencias.Count > 0)
+            if (sucesores[tareaActual].Count > 0)
             {
                 // El fin mas tardío de esta tarea debe ser el mínimo comienzo
                 // más tardío de los sucesores
-                var minComienzoTardioSucesores = tareaActual.Dependencias.Select(s => s.Tarea.ComienzoMasTardio).Min();
+                var minComienzoTardioSucesores = sucesores[tareaActual].Select(s => s.ComienzoMasTardio).Min();
                 if (tareaActual.FinMasTardio == -1)
                 {
                     tareaActual.FinMasTardio = minComienzoTardioSucesores;
@@ -154,5 +147,43 @@ public class Proyecto
             .OrderBy(t => t.ComienzoMasTemprano)
             .ToList();
         return res;
+    }
+
+    private Dictionary<Tarea, int> GradosDeEntrada()
+    {
+        // Inicialización diccionari de grados de entrada
+        var gradosEntrada = new Dictionary<Tarea, int>();
+        ListaTareas.ForEach(t => gradosEntrada[t] = 0);
+
+        foreach (var t in ListaTareas)
+        {
+            foreach (var adj in t.Dependencias)
+            {
+                gradosEntrada[adj.Tarea]++;
+            }
+        }
+        
+        return gradosEntrada;
+    }
+
+    private Dictionary<Tarea, List<Tarea>> MapaSucesores()
+    {
+        var mapaSucesores = new Dictionary<Tarea, List<Tarea>>();
+        
+        foreach (var tareaOrigen in ListaTareas)
+        {
+            if (!mapaSucesores.ContainsKey(tareaOrigen))
+            {
+                mapaSucesores[tareaOrigen] = new List<Tarea>();
+            }
+            
+            foreach (var suc in tareaOrigen.Dependencias)
+            {
+                var tareaDestino = suc.Tarea;
+                mapaSucesores[tareaOrigen].Add(tareaDestino);
+            }
+        }
+
+        return mapaSucesores;
     }
 }
