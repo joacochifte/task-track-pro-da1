@@ -6,6 +6,7 @@ public class Tarea
     private int _duracion;
     private int _holgura;
     private int _comienzoMasTemprano = -1;
+    private int _finMasTardio = -1;
     public string Titulo
     {
         get => _titulo;
@@ -59,8 +60,18 @@ public class Tarea
     }
 
     public int FinMasTemprano { get; private set; } = -1;
-    public int FinMasTardio { get; set; } = -1;
-    public int InicioMasTardio { get; } = -1;
+
+    public int FinMasTardio
+    {
+        get => _finMasTardio;
+        set
+        {
+            _finMasTardio = value;
+            InicioMasTardio = FinMasTardio - Duracion;
+        }
+    }
+
+    public int InicioMasTardio { get; private set; } = -1;
     public Tarea()
     {
         
