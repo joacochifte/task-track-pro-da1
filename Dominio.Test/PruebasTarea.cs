@@ -70,7 +70,7 @@ public class PruebasTarea
     public void AsignarDependenciaTarea()
     {
         Tarea t = new Tarea();
-        Dependencia d = new Dependencia();
+        Sucesor d = new Sucesor();
         t.AgregarDependencia(d);
         
         Assert.AreEqual(1, t.Dependencias.Count);
@@ -184,8 +184,8 @@ public class PruebasTarea
         Tarea t = new Tarea();
         Tarea aux = new Tarea();
         
-        Dependencia d1 = new Dependencia();
-        Dependencia d2 = new Dependencia();
+        Sucesor d1 = new Sucesor();
+        Sucesor d2 = new Sucesor();
         d1.Tarea = aux;
         d2.Tarea = aux;
         
