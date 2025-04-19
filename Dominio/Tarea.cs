@@ -60,6 +60,7 @@ public class Tarea
 
     public int FinMasTemprano { get; private set; } = -1;
     public int FinMasTardio { get; set; } = -1;
+    public int InicioMasTardio { get; } = -1;
     public Tarea()
     {
         
