@@ -194,4 +194,13 @@ public class PruebasTarea
 
         Assert.AreEqual(1, t.Dependencias.Count);
     }
+
+    [TestMethod]
+    public void AsignarFechaCompletada()
+    {
+        Tarea t = new Tarea();
+        t.FechaCompletada = DateTime.Now;
+        
+        Assert.AreEqual(t.FechaCompletada, DateTime.Now);
+    }
 }
