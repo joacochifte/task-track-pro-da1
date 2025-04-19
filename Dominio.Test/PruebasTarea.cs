@@ -256,4 +256,11 @@ public class PruebasTarea
         t.FinMasTardio = 100;
         Assert.AreEqual(100, t.FinMasTardio);
     }
+
+    [TestMethod]
+    public void ObtenerInicioMasTardio()
+    {
+        Tarea t = new Tarea();
+        Assert.AreEqual(-1, t.InicioMasTardio);
+    }
 }
