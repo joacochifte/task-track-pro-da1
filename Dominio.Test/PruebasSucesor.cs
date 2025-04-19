@@ -3,26 +3,26 @@ using Dominio.Enums;
 namespace Dominio.Test;
 
 [TestClass]
-public class PruebasDependencia
+public class PruebasSucesor
 {
     [TestMethod]
     public void CrearDependencia()
     {
-        var dep = new Dependencia();
-        Assert.IsInstanceOfType<Dependencia>(dep);
+        var dep = new Sucesor();
+        Assert.IsInstanceOfType<Sucesor>(dep);
     }
 
     [TestMethod]
     public void ObtenerTarea()
     {
-        var dep = new Dependencia();
+        var dep = new Sucesor();
         Assert.IsNull(dep.Tarea);
     }
 
     [TestMethod]
     public void EstablecerTarea()
     {
-        var dep = new Dependencia();
+        var dep = new Sucesor();
         var t = new Tarea();
         dep.Tarea = t;
         Assert.AreEqual(dep.Tarea, t);
@@ -31,14 +31,14 @@ public class PruebasDependencia
     [TestMethod]
     public void ObtenerTipoDependencia()
     {
-        var dep = new Dependencia();
+        var dep = new Sucesor();
         Assert.AreEqual(TipoDependencia.FinalAInicio, dep.Tipo);
     }
 
     [TestMethod]
     public void EstablecerTipoDependencia()
     {
-        var dep = new Dependencia();
+        var dep = new Sucesor();
         dep.Tipo = TipoDependencia.InicioAInicio;
         Assert.AreEqual(TipoDependencia.InicioAInicio, dep.Tipo);
     }

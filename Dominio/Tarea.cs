@@ -43,7 +43,7 @@ public class Tarea
         }
     }
     public List<Recurso> Recursos { get; set; } = new List<Recurso>();
-    public List<Dependencia> Dependencias { get; set; } = new List<Dependencia>();
+    public List<Sucesor> Dependencias { get; set; } = new List<Sucesor>();
     public EstadoTarea Estado { get; private set; } = EstadoTarea.Pendiente;
     public DateTime FechaCompletada { get; set; }
     public Tarea()
@@ -75,7 +75,7 @@ public class Tarea
         Recursos.Add(r);
     }
 
-    public void AgregarDependencia(Dependencia d)
+    public void AgregarDependencia(Sucesor d)
     {
         if (d == null)
         {
