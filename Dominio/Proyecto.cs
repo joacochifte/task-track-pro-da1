@@ -74,6 +74,6 @@ public class Proyecto
 
     public List<Tarea> CaminoCritico()
     {
-        return [];
+        return ListaTareas;
     }
 }
