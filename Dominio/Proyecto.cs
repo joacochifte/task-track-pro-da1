@@ -74,6 +74,11 @@ public class Proyecto
 
     public List<Tarea> CaminoCritico()
     {
+        if (ListaTareas.Count == 0)
+        {
+            return [];
+        }
+        
         // Inicialización diccionari de grados de entrada
         var gradosEntrada = new Dictionary<Tarea, int>();
         ListaTareas.ForEach(t => gradosEntrada[t] = 0);
@@ -86,6 +91,68 @@ public class Proyecto
             }
         }
 
-        return ListaTareas.OrderBy(t => gradosEntrada[t]).ToList();
+        // Recorrida topológica - Se calcula comienzo y fin más tempranos
+        var cola = new Queue<Tarea>();
+        foreach (var t in ListaTareas)
+        {
+            if (gradosEntrada[t] == 0)
+            {
+                cola.Enqueue(t);
+                t.ComienzoMasTemprano = 0;
+            };
+        }
+        
+        var pila = new Stack<Tarea>(); // En principio esto es para la recorrida reversa
+        while (cola.Count > 0)
+        {
+            // Si llegué a esta tarea es porque ya pasé por todos sus predecesores
+            var tareaActual = cola.Dequeue();
+            pila.Push(tareaActual); // Para la recorrida reversa
+            foreach (var adj in tareaActual.Dependencias)
+            {
+                adj.Tarea.ComienzoMasTemprano = int.Max(adj.Tarea.ComienzoMasTemprano, tareaActual.FinMasTemprano);
+                gradosEntrada[adj.Tarea]--;
+                if (gradosEntrada[adj.Tarea] == 0) cola.Enqueue(adj.Tarea);
+            }
+        }
+        
+        // Calculamos final más temprano máximo de la recorrida anterior (esta es la duración del proyecto)
+        var finalTempranoMaximo = ListaTareas.Select(t => t.FinMasTemprano).Max();
+
+        // Todas las tareas sin sucesores tienen el fin más tardío como el final temprano máximo
+        // de la recorrida anterior (o la duracion total del proyecto, que es lo mismo).
+        foreach (var t in ListaTareas)
+        {
+            if (t.Dependencias.Count == 0)
+            {
+                t.FinMasTardio = finalTempranoMaximo;
+            }
+        }
+        
+        // Recorrida reversa - Se calcula comienzo y fin más tardíos
+        while (pila.Count > 0)
+        {
+            var tareaActual = pila.Pop();
+            if (tareaActual.Dependencias.Count > 0)
+            {
+                // El fin mas tardío de esta tarea debe ser el mínimo comienzo
+                // más tardío de los sucesores
+                var minComienzoTardioSucesores = tareaActual.Dependencias.Select(s => s.Tarea.ComienzoMasTardio).Min();
+                if (tareaActual.FinMasTardio == -1)
+                {
+                    tareaActual.FinMasTardio = minComienzoTardioSucesores;
+                }
+                else
+                {
+                    tareaActual.FinMasTardio = int.Min(tareaActual.FinMasTardio, minComienzoTardioSucesores);
+                }
+            }
+        }
+        
+        var res = ListaTareas
+            .Where(t => t.Holgura == 0)
+            .OrderBy(t => t.ComienzoMasTemprano)
+            .ToList();
+        return res;
     }
 }
