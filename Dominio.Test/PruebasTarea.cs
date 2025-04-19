@@ -261,7 +261,7 @@ public class PruebasTarea
     public void ObtenerInicioMasTardio()
     {
         Tarea t = new Tarea();
-        Assert.AreEqual(-1, t.InicioMasTardio);
+        Assert.AreEqual(-1, t.ComienzoMasTardio);
     }
 
     [TestMethod]
@@ -270,6 +270,6 @@ public class PruebasTarea
         Tarea t = new Tarea();
         t.Duracion = 100;
         t.FinMasTardio = 120;
-        Assert.AreEqual(20, t.InicioMasTardio);
+        Assert.AreEqual(20, t.ComienzoMasTardio);
     }
 }

@@ -67,11 +67,11 @@ public class Tarea
         set
         {
             _finMasTardio = value;
-            InicioMasTardio = FinMasTardio - Duracion;
+            ComienzoMasTardio = FinMasTardio - Duracion;
         }
     }
 
-    public int InicioMasTardio { get; private set; } = -1;
+    public int ComienzoMasTardio { get; private set; } = -1;
     public Tarea()
     {
         
