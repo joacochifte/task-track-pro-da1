@@ -71,4 +71,9 @@ public class Proyecto
         }
         return false;
     }
+
+    public List<Tarea> CaminoCritico()
+    {
+        return [];
+    }
 }
