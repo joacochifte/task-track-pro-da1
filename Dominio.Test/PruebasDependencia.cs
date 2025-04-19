@@ -32,4 +32,12 @@ public class PruebasDependencia
         var dep = new Dependencia();
         Assert.AreEqual(0, dep.Tipo);
     }
+
+    [TestMethod]
+    public void EstablecerTipoDependencia()
+    {
+        var dep = new Dependencia();
+        dep.Tipo = 1;
+        Assert.AreEqual(1, dep.Tipo);
+    }
 }
