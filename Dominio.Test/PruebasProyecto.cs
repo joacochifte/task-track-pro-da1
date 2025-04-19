@@ -192,6 +192,35 @@ public class PruebasProyecto
         CollectionAssert.AreEqual(new List<Tarea>() {a,b}, p.CaminoCritico());
         Assert.AreEqual(30, c.Holgura);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void CaminoCriticoDeUnCiclo()
+    {
+        // Caso A -> B, B -> C, C -> A
+        var a = new Tarea();
+        var b = new Tarea();
+        var c = new Tarea();
+
+        var a_b = new Sucesor();
+        a_b.Tarea = b;
+        a.Dependencias.Add(a_b);
+
+        var b_c = new Sucesor();
+        b_c.Tarea = c;
+        b.Dependencias.Add(b_c);
+
+        var c_a = new Sucesor();
+        c_a.Tarea = a;
+        c.Dependencias.Add(c_a);
+
+        var p = new Proyecto();
+        p.ListaTareas.Add(a);
+        p.ListaTareas.Add(c);
+        p.ListaTareas.Add(b);
+        
+        p.CaminoCritico();
+    }
     
     // TODO:
     // Camino crítico con tipo de dependencia SS.
