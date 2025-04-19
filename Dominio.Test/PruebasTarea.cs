@@ -272,4 +272,14 @@ public class PruebasTarea
         t.FinMasTardio = 120;
         Assert.AreEqual(20, t.ComienzoMasTardio);
     }
+
+    [TestMethod]
+    public void CalcularHolguraAutomaticamente()
+    {
+        Tarea t = new Tarea();
+        t.Duracion = 100;
+        t.ComienzoMasTemprano = 0;
+        t.FinMasTardio = 150;
+        Assert.AreEqual(50, t.Holgura);
+    }
 }
