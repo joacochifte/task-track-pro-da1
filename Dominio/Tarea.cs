@@ -46,7 +46,7 @@ public class Tarea
     public List<Sucesor> Dependencias { get; set; } = new List<Sucesor>();
     public EstadoTarea Estado { get; private set; } = EstadoTarea.Pendiente;
     public DateTime FechaCompletada { get; set; }
-    public int ComienzoMasTemprano { get; } = -1;
+    public int ComienzoMasTemprano { get; set; } = -1;
     public Tarea()
     {
         
