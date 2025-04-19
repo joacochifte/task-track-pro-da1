@@ -1,0 +1,132 @@
+﻿namespace Dominio;
+
+public class Tarea
+{
+    private string _titulo = "Sin título";
+    private int _duracion;
+    private int _holgura;
+    public string Titulo
+    {
+        get => _titulo;
+        set
+        {
+            if (!EsTituloValido(value))
+            {
+                throw new ArgumentException("Titulo no puede ser vacio");
+            }
+            _titulo = value;
+        }
+    }
+
+    public string Descripcion { get; set; } = "";
+    public DateTime FechaInicio { get; set; }
+
+    public int Duracion // Duración en horas
+    {
+        get => _duracion;
+        set
+        {
+            if (!EsMayorACero(value))
+                throw new ArgumentException("La duración no puede ser negativa");
+            _duracion = value;
+        }
+    }
+
+    public int Holgura
+    {
+        get => _holgura;
+        set
+        {
+            if (!EsMayorACero(value))
+                throw new ArgumentException("La holgura no puede ser negativa");
+            _holgura = value;
+        }
+    }
+    public List<Recurso> Recursos { get; set; } = new List<Recurso>();
+    public List<Dependencia> Dependencias { get; set; } = new List<Dependencia>();
+    public EstadoTarea Estado { get; private set; } = EstadoTarea.Pendiente;
+    public DateTime FechaCompletada { get; set; }
+    public Tarea()
+    {
+        
+    }
+
+    public Tarea(string unTitulo, string unaDescripcion, DateTime unaFechaInicio, int unaDuracion)
+    {
+        Titulo = unTitulo;
+        Descripcion = unaDescripcion;
+        FechaInicio = unaFechaInicio;
+        Duracion = unaDuracion;
+    }
+    
+    public Tarea(string unTitulo, string unaDescripcion, int unaDuracion)
+    {
+        Titulo = unTitulo;
+        Descripcion = unaDescripcion;
+        Duracion = unaDuracion;
+    }
+    
+    public void AgregarRecurso(Recurso r)
+    {
+        if (r == null)
+        {
+            throw new ArgumentNullException();
+        }
+        Recursos.Add(r);
+    }
+
+    public void AgregarDependencia(Dependencia d)
+    {
+        if (d == null)
+        {
+            throw new ArgumentNullException();
+        }
+
+        if (!ExisteDependenciaConMismaTarea(d.Tarea))
+        {
+            Dependencias.Add(d);
+        }
+    }
+
+    public void BloquearTarea()
+    {
+        if (Estado == EstadoTarea.Completado)
+        {
+            throw new InvalidOperationException("No se puede bloquar una tarea completada");
+        }
+        Estado = EstadoTarea.Bloqueado;
+    }
+
+    private bool EsMayorACero(int n)
+    {
+        return n >= 0;
+    }
+
+    private static bool EsTituloValido(string input)
+    {
+        return !string.IsNullOrEmpty(input) && !string.IsNullOrWhiteSpace(input);
+    }
+
+    public void CompletarTarea()
+    {
+        Estado = EstadoTarea.Completado;
+        FechaCompletada = DateTime.Today;
+    }
+
+    public void EstablecerTareaPendiente()
+    {
+        Estado = EstadoTarea.Pendiente;
+    }
+
+    private bool ExisteDependenciaConMismaTarea(Tarea t)
+    {
+        foreach (var d in Dependencias)
+        {
+            if (d.Tarea == t)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+}

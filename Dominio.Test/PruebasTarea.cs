@@ -1,0 +1,213 @@
+using Dominio;
+
+namespace Dominio.Test;
+
+[TestClass]
+public class PruebasTarea
+{
+    [TestMethod]
+    public void CrearTarea()
+    {
+        Tarea t = new Tarea();
+        Assert.IsInstanceOfType(t, typeof(Tarea));
+    }
+
+    [TestMethod]
+    public void AsignarTituloTarea()
+    {
+        Tarea t = new Tarea();
+        t.Titulo = "Tarea 1";
+        Assert.AreEqual(t.Titulo, "Tarea 1");
+    }
+    
+    [TestMethod]
+    public void AsignarDescripcionTarea()
+    {
+        Tarea t = new Tarea();
+        t.Descripcion = "Se debe de utilizar unicamente el color rojo";
+        Assert.AreEqual(t.Descripcion, "Se debe de utilizar unicamente el color rojo");
+    }
+    
+    [TestMethod]
+    public void AsignarFechaInicioTarea()
+    {
+        Tarea t = new Tarea();
+        DateTime fecha = new DateTime(2025, 4, 13);
+        t.FechaInicio = fecha ;
+        Assert.AreEqual(t.FechaInicio,  new DateTime(2025, 4, 13));
+    }
+    
+    [TestMethod]
+    public void AsignarDuracionTarea()
+    {
+        Tarea t = new Tarea();
+        t.Duracion = 99 ;
+        Assert.AreEqual(t.Duracion,  99);
+    }
+    
+    [TestMethod]
+    public void AsignarHolguraTarea()
+    {
+        Tarea t = new Tarea();
+        t.Holgura = 0 ;
+        Assert.AreEqual(t.Holgura,  0);
+    }
+    
+    [TestMethod]
+    public void AsignarRecursoTarea()
+    {
+        Tarea t = new Tarea();
+        Recurso r = new Recurso();
+        r.Nombre = "Empleado 1";
+
+        t.AgregarRecurso(r);
+        
+        Assert.AreEqual(1, t.Recursos.Count);
+        Assert.AreEqual("Empleado 1", t.Recursos[0].Nombre);
+    }
+    
+    [TestMethod]
+    public void AsignarDependenciaTarea()
+    {
+        Tarea t = new Tarea();
+        Dependencia d = new Dependencia();
+        t.AgregarDependencia(d);
+        
+        Assert.AreEqual(1, t.Dependencias.Count);
+        Assert.AreSame(d, t.Dependencias[0]);
+    }
+
+    [TestMethod]
+    public void EstablecerECompletadoTarea()
+    {
+        Tarea t = new Tarea();
+        t.CompletarTarea();
+        
+        Assert.AreEqual(t.Estado, EstadoTarea.Completado);
+    }
+
+    [TestMethod]
+    public void BloquearTarea()
+    {
+        Tarea t = new Tarea();
+        t.BloquearTarea();
+    }
+
+    [TestMethod]
+    public void CrearTareaConTodosLosParam()
+    {
+        Tarea t = new Tarea("Limpiar", "Hay que limpiar la cocina", new DateTime(2025,9,9), 5);
+        Assert.AreEqual(t.Titulo, "Limpiar");
+        Assert.AreEqual(t.Descripcion, "Hay que limpiar la cocina");
+        Assert.AreEqual(t.FechaInicio, new DateTime(2025, 9, 9));
+        Assert.AreEqual(t.Duracion, 5);
+    }
+    
+    [TestMethod]
+    public void CrearTareaConTodosLosParamMenosDuracion()
+    {
+        Tarea t = new Tarea("Limpiar", "Hay que limpiar la cocina", 5);
+        Assert.AreEqual(t.Titulo, "Limpiar");
+        Assert.AreEqual(t.Descripcion, "Hay que limpiar la cocina");
+        Assert.AreEqual(t.Duracion, 5);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void NoAgregarRecursoVacio()
+    {
+        Tarea t = new Tarea();
+        t.AgregarRecurso(null);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void NoCrearTareaConDuracionNegativa()
+    {
+        Tarea t = new Tarea();
+        t.Duracion = -1;
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void NoAsignarHolguraNegativa()
+    {
+        Tarea t = new Tarea();
+        t.Holgura = -1;
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void TituloNoPuedeSerVacio()
+    {
+        Tarea t = new Tarea();
+        t.Titulo = "";
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void TareaNoPuedeSerBloqueadaSiEstaCompletada()
+    {
+        Tarea t = new Tarea();
+        t.CompletarTarea();
+        t.BloquearTarea();
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentNullException))]
+    public void NoAgregarDependenciaVacia()
+    {
+        Tarea t = new Tarea();
+        t.AgregarDependencia(null);
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void TituloNoPuedeSerNull()
+    {
+        Tarea t = new Tarea();
+        t.Titulo = null;
+    }
+
+    [TestMethod]
+    public void MarcarTareaPendienteSiEstaBloqueada()
+    {
+        Tarea t = new Tarea();
+        t.BloquearTarea();
+        t.EstablecerTareaPendiente();
+        Assert.AreEqual(t.Estado, EstadoTarea.Pendiente);
+    }
+
+    [TestMethod]
+    public void NoAgregarDependenciasConMismaTarea()
+    {
+        Tarea t = new Tarea();
+        Tarea aux = new Tarea();
+        
+        Dependencia d1 = new Dependencia();
+        Dependencia d2 = new Dependencia();
+        d1.Tarea = aux;
+        d2.Tarea = aux;
+        
+        t.AgregarDependencia(d1);
+        t.AgregarDependencia(d2);
+
+        Assert.AreEqual(1, t.Dependencias.Count);
+    }
+
+    [TestMethod]
+    public void AsignarFechaCompletada()
+    {
+        Tarea t = new Tarea();
+        t.FechaCompletada = DateTime.Today;
+        Assert.AreEqual(t.FechaCompletada, DateTime.Today);
+    }
+
+    [TestMethod]
+    public void SeAsignaLaFechaDeHoyCuandoCompletoTarea()
+    {
+        Tarea t = new Tarea();
+        t.CompletarTarea();
+        Assert.AreEqual(t.FechaCompletada, DateTime.Today);
+    }
+}
