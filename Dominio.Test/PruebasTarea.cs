@@ -225,4 +225,11 @@ public class PruebasTarea
         t.ComienzoMasTemprano = 100;
         Assert.AreEqual(100, t.ComienzoMasTemprano);
     }
+
+    [TestMethod]
+    public void ObtenerFinMasTemprano()
+    {
+        Tarea t = new Tarea();
+        Assert.AreEqual(-1, t.FinMasTemprano);
+    }
 }
