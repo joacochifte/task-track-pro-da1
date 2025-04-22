@@ -122,4 +122,17 @@ public class PruebasGestorProyectos
 
         Assert.AreEqual(1, proyecto.ListaAsignaciones.Count);
     }
+    
+    [TestMethod]
+    public void AsignarUsuarioAProyectoAgregaAsignacionEnUsuario()
+    {
+        var gestorProyectos = new GestorProyectos();
+        var usuario = new Usuario("Juan", "Pérez", "juan@mail.com", DateTime.Today, "Abcd1234*");
+        var proyecto = new Proyecto("Proyecto", "Descripción", DateTime.Today);
+        var rol = Rol.MiembroProyecto;
+
+        gestorProyectos.AsignarUsuarioAProyecto(usuario, proyecto, rol);
+
+        Assert.AreEqual(1, usuario.ListaAsignaciones.Count);
+    }
 }
