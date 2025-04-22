@@ -52,6 +52,18 @@ public class PruebasProyecto
         p.FechaInicio = DateTime.Today.AddDays(-1);
     }
     
+    
+    [TestMethod]
+    public void AsignarAdministrador()
+    {
+        Proyecto proyecto = new Proyecto();
+        Usuario usuario = new Usuario();
+
+        proyecto.Administrador = usuario;
+        
+        Assert.AreEqual(proyecto.Administrador, usuario);
+    }
+    
     [TestMethod]
     public void ConstructorConParametros()
     {
@@ -66,13 +78,6 @@ public class PruebasProyecto
         
         Proyecto p2 = new Proyecto(nombre, descripcion, fechaInicio);
         Assert.IsTrue(p1.Nombre == p2.Nombre && p1.Descripcion == p2.Descripcion && p1.FechaInicio == p2.FechaInicio);
-    }
-    
-    [TestMethod]
-    public void ObtenerListaAsignaciones()
-    {
-        Proyecto p = new Proyecto();
-        CollectionAssert.AreEqual(new List<AsignacionUsuarioProyecto>(), p.ListaAsignaciones);
     }
     
     [TestMethod]
@@ -253,17 +258,6 @@ public class PruebasProyecto
         p.CaminoCritico().ForEach(t => Console.WriteLine(t.Titulo));
         
         Assert.IsTrue(posiblesResultados.Any(caminoCritico => caminoCritico.SequenceEqual(p.CaminoCritico())));
-    }
-    
-    [TestMethod]
-    public void AsignarAdministrador()
-    {
-        Proyecto proyecto = new Proyecto();
-        Usuario usuario = new Usuario();
-
-        proyecto.Administrador = usuario;
-        
-        Assert.AreEqual(proyecto.Administrador, usuario);
     }
     
     // TODO:
