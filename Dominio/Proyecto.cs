@@ -46,6 +46,12 @@ public class Proyecto
         Descripcion = descripcion;
         FechaInicio = fechaInicio;  
     }
+    
+    public Proyecto(string nombre, string descripcion, DateTime fechaInicio, Usuario administrador):this(nombre, descripcion, fechaInicio)
+    {
+        Administrador = administrador;
+    }
+    
     private bool descripcionMenorIgual400(string descripcion)
     {
         return descripcion.Length <= 400;
