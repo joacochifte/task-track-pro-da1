@@ -362,8 +362,4 @@ public class PruebasProyecto
         CollectionAssert.AreEqual(new List<Tarea>() { b, c }, p.CaminoCritico());
         Assert.AreEqual(0, b.ComienzoMasTemprano);
     }
-    
-    // TODO:
-    // Camino crítico con tareas independientes
-    // Camino crítico con tareas completadas
 }
