@@ -135,4 +135,19 @@ public class PruebasGestorProyectos
 
         Assert.AreEqual(1, usuario.ListaAsignaciones.Count);
     }
+    
+    [TestMethod]
+    public void AsignacionTieneUsuarioProyectoYRolCorrecto()
+    {
+        var gestorProyectos = new GestorProyectos();
+        var usuario = new Usuario("Juan", "Pérez", "juan@mail.com", DateTime.Today, "Abcd1234*");
+        var proyecto = new Proyecto("Proyecto", "Descripción", DateTime.Today);
+        var rol = Rol.MiembroProyecto;
+
+        gestorProyectos.AsignarUsuarioAProyecto(usuario, proyecto, rol);
+
+        var asignacionDeUsuario = usuario.ListaAsignaciones.First();
+        var asignacionDeProyecto = proyecto.ListaAsignaciones.First();
+        Assert.IsTrue(asignacionDeUsuario.Usuario == usuario && asignacionDeProyecto.Usuario == usuario && asignacionDeUsuario.Proyecto == proyecto && asignacionDeProyecto.Proyecto == proyecto && asignacionDeUsuario.Rol == rol && asignacionDeProyecto.Rol == rol);
+    }
 }
