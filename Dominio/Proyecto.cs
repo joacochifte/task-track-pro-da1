@@ -31,9 +31,10 @@ public class Proyecto
         }
     }
     
-    public List<AsignacionUsuarioProyecto> ListaAsignaciones { get; set; } = [];
+    public List<Usuario> MiembrosDelProyecto { get; set; } = [];
     
     public List<Tarea> ListaTareas { get; } = [];
+    public Usuario Administrador { get; set; }
     
     public Proyecto()
     {
@@ -45,6 +46,12 @@ public class Proyecto
         Descripcion = descripcion;
         FechaInicio = fechaInicio;  
     }
+    
+    public Proyecto(string nombre, string descripcion, DateTime fechaInicio, Usuario administrador):this(nombre, descripcion, fechaInicio)
+    {
+        Administrador = administrador;
+    }
+    
     private bool descripcionMenorIgual400(string descripcion)
     {
         return descripcion.Length <= 400;
@@ -55,11 +62,11 @@ public class Proyecto
         return fechaInicio >= DateTime.Today;
     }
 
-    public void AgregarAsignacion(AsignacionUsuarioProyecto aup)
+    public void AgregarMiembro(Usuario usuario)
     {
-        if (!ListaAsignaciones.Contains(aup))
+        if (!MiembrosDelProyecto.Contains(usuario))
         {
-            ListaAsignaciones.Add(aup); 
+            MiembrosDelProyecto.Add(usuario); 
         }
     }
     

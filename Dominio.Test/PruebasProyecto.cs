@@ -52,6 +52,18 @@ public class PruebasProyecto
         p.FechaInicio = DateTime.Today.AddDays(-1);
     }
     
+    
+    [TestMethod]
+    public void AsignarAdministrador()
+    {
+        Proyecto proyecto = new Proyecto();
+        Usuario usuario = new Usuario();
+
+        proyecto.Administrador = usuario;
+        
+        Assert.AreEqual(proyecto.Administrador, usuario);
+    }
+    
     [TestMethod]
     public void ConstructorConParametros()
     {
@@ -69,10 +81,22 @@ public class PruebasProyecto
     }
     
     [TestMethod]
-    public void ObtenerListaAsignaciones()
+    public void ConstructorCon4Parametros()
     {
-        Proyecto p = new Proyecto();
-        CollectionAssert.AreEqual(new List<AsignacionUsuarioProyecto>(), p.ListaAsignaciones);
+        var nombre = "Nombre";
+        var descripcion = "descripción";
+        var fechaInicio = DateTime.Today;
+        var usuarioAdmin =  new Usuario();
+        
+        Proyecto p1 = new Proyecto();
+        p1.Nombre = nombre;
+        p1.Descripcion = descripcion;
+        p1.FechaInicio = fechaInicio;
+        p1.Administrador = usuarioAdmin;
+        
+        
+        Proyecto p2 = new Proyecto(nombre, descripcion, fechaInicio,  usuarioAdmin);
+        Assert.IsTrue(p1.Nombre == p2.Nombre && p1.Descripcion == p2.Descripcion && p1.FechaInicio == p2.FechaInicio && p1.Administrador == usuarioAdmin);
     }
     
     [TestMethod]
@@ -111,14 +135,13 @@ public class PruebasProyecto
     [TestMethod]
     public void NoAgregarAsignacionRepetida()
     {
-        var u  = new Usuario();
-        var p = new Proyecto();
-        var aup = new AsignacionUsuarioProyecto(u, p, Rol.MiembroProyecto);
+        var proyecto = new Proyecto();
+        var usuario  = new Usuario();
 
-        p.AgregarAsignacion(aup);
-        p.AgregarAsignacion(aup);
+        proyecto.AgregarMiembro(usuario);
+        proyecto.AgregarMiembro(usuario);
 
-        Assert.AreEqual(1, p.ListaAsignaciones.Count);
+        Assert.AreEqual(1, proyecto.MiembrosDelProyecto.Count);
     }
 
     [TestMethod]

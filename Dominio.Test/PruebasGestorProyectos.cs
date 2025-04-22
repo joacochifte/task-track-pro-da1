@@ -6,15 +6,15 @@ public class PruebasGestorProyectos
     [TestMethod]
     public void CrearGestorProyectos()
     {
-        GestorProyectos gp = new GestorProyectos();
-        Assert.IsInstanceOfType<GestorProyectos>(gp);
+        GestorProyectos gestorProyecto = new GestorProyectos();
+        Assert.IsInstanceOfType<GestorProyectos>(gestorProyecto);
     }
 
     [TestMethod]
     public void ObtenerListaProyectos()
     {
-        GestorProyectos gp = new GestorProyectos();
-        CollectionAssert.AreEqual(new List<Proyecto>(), gp.ListaProyectos);
+        GestorProyectos gestorProyecto = new GestorProyectos();
+        CollectionAssert.AreEqual(new List<Proyecto>(), gestorProyecto.Proyectos);
     }
     
     [TestMethod]
@@ -24,10 +24,10 @@ public class PruebasGestorProyectos
         var descripcion = "descripción";
         var fechaInicio = DateTime.Today;
         
-        GestorProyectos gp = new GestorProyectos();
-        gp.AgregarProyecto(nombre, descripcion, fechaInicio);
+        GestorProyectos gestorProyecto = new GestorProyectos();
+        gestorProyecto.AgregarProyecto(nombre, descripcion, fechaInicio);
         
-        Assert.IsTrue(gp.ListaProyectos.Any(p => p.Nombre == nombre && p.Descripcion == descripcion && p.FechaInicio == fechaInicio));
+        Assert.IsTrue(gestorProyecto.Proyectos.Any(proyecto => proyecto.Nombre == nombre && proyecto.Descripcion == descripcion && proyecto.FechaInicio == fechaInicio));
     }
     
     [TestMethod]
@@ -37,13 +37,13 @@ public class PruebasGestorProyectos
         var descripcion = "Descripción";
         var fechaInicio = DateTime.Today;
 
-        GestorProyectos gp = new GestorProyectos();
-        Proyecto p = new Proyecto(nombre, descripcion, fechaInicio);
-        gp.ListaProyectos.Add(p);
+        GestorProyectos gestorProyecto = new GestorProyectos();
+        Proyecto proyecto = new Proyecto(nombre, descripcion, fechaInicio);
+        gestorProyecto.Proyectos.Add(proyecto);
         
-        gp.EliminarProyecto(p);
+        gestorProyecto.EliminarProyecto(proyecto);
         
-        CollectionAssert.DoesNotContain(gp.ListaProyectos, p);
+        CollectionAssert.DoesNotContain(gestorProyecto.Proyectos, proyecto);
     }
 
     [TestMethod]
@@ -54,13 +54,13 @@ public class PruebasGestorProyectos
         var fechaInicio = DateTime.Today;
         var fechaMañana = DateTime.Today.AddDays(1);
 
-        GestorProyectos gp = new GestorProyectos();
-        Proyecto p = new Proyecto(nombre, descripcion, fechaInicio);
-        gp.ListaProyectos.Add(p);
+        GestorProyectos gestorProyecto = new GestorProyectos();
+        Proyecto proyecto = new Proyecto(nombre, descripcion, fechaInicio);
+        gestorProyecto.Proyectos.Add(proyecto);
         
-        gp.ModificarFechaInicio(p, fechaMañana);
+        gestorProyecto.ModificarFechaInicio(proyecto, fechaMañana);
         
-        Assert.AreEqual(fechaMañana, p.FechaInicio);
+        Assert.AreEqual(fechaMañana, proyecto.FechaInicio);
     }
     
     [TestMethod]
@@ -72,10 +72,10 @@ public class PruebasGestorProyectos
         var fechaInicio = DateTime.Today;
         var fechaMañana = DateTime.Today.AddDays(1);
 
-        GestorProyectos gp = new GestorProyectos();
-        Proyecto p = new Proyecto(nombre, descripcion, fechaInicio);
+        GestorProyectos gestorProyecto = new GestorProyectos();
+        Proyecto proyecto = new Proyecto(nombre, descripcion, fechaInicio);
         
-        gp.ModificarFechaInicio(p, fechaMañana);
+        gestorProyecto.ModificarFechaInicio(proyecto, fechaMañana);
     }
     
     [TestMethod]
@@ -86,13 +86,13 @@ public class PruebasGestorProyectos
         var fechaInicio = DateTime.Today;
         var nuevaDescripcion = "Descripción 2";
 
-        GestorProyectos gp = new GestorProyectos();
-        Proyecto p = new Proyecto(nombre, descripcion, fechaInicio);
-        gp.ListaProyectos.Add(p);
+        GestorProyectos gestorProyecto = new GestorProyectos();
+        Proyecto proyecto = new Proyecto(nombre, descripcion, fechaInicio);
+        gestorProyecto.Proyectos.Add(proyecto);
         
-        gp.ModificarDescripcion(p, nuevaDescripcion);
+        gestorProyecto.ModificarDescripcion(proyecto, nuevaDescripcion);
         
-        Assert.AreEqual(nuevaDescripcion, p.Descripcion);
+        Assert.AreEqual(nuevaDescripcion, proyecto.Descripcion);
     }
     
     [TestMethod]
@@ -104,9 +104,47 @@ public class PruebasGestorProyectos
         var fechaInicio = DateTime.Today;
         var nuevaDescripcion = "Descripción 2";
 
-        GestorProyectos gp = new GestorProyectos();
-        Proyecto p = new Proyecto(nombre, descripcion, fechaInicio);
+        GestorProyectos gestorProyecto = new GestorProyectos();
+        Proyecto proyecto = new Proyecto(nombre, descripcion, fechaInicio);
         
-        gp.ModificarDescripcion(p, nuevaDescripcion);
+        gestorProyecto.ModificarDescripcion(proyecto, nuevaDescripcion);
+    }
+    
+    [TestMethod]
+    public void AsignarUsuarioAProyecto()
+    {
+        var gestorProyectos = new GestorProyectos();
+        var usuario = new Usuario("Juan", "Pérez", "juan@mail.com", DateTime.Today, "Abcd1234*");
+        var proyecto = new Proyecto("Proyecto", "Descripción", DateTime.Today);
+
+        gestorProyectos.AsignarUsuarioAProyecto(usuario, proyecto);
+
+        Assert.AreEqual(1, proyecto.MiembrosDelProyecto.Count);
+    }
+    
+    [TestMethod]
+    public void AsignarUsuarioAProyectoAgregaAsignacionEnUsuario()
+    {
+        var gestorProyectos = new GestorProyectos();
+        var usuario = new Usuario("Juan", "Pérez", "juan@mail.com", DateTime.Today, "Abcd1234*");
+        var proyecto = new Proyecto("Proyecto", "Descripción", DateTime.Today);
+
+        gestorProyectos.AsignarUsuarioAProyecto(usuario, proyecto);
+
+        Assert.AreEqual(1, usuario.ProyectosEnLosQueEsMiembro.Count);
+    }
+    
+    [TestMethod]
+    public void AsignacionTieneDatosCorrectos()
+    {
+        var gestorProyectos = new GestorProyectos();
+        var usuario = new Usuario("Juan", "Pérez", "juan@mail.com", DateTime.Today, "Abcd1234*");
+        var proyecto = new Proyecto("Proyecto", "Descripción", DateTime.Today);
+
+        gestorProyectos.AsignarUsuarioAProyecto(usuario, proyecto);
+
+        var asignacionDeUsuario = usuario.ProyectosEnLosQueEsMiembro.First();
+        var asignacionDeProyecto = proyecto.MiembrosDelProyecto.First();
+        Assert.IsTrue(asignacionDeUsuario == proyecto && asignacionDeProyecto == usuario);
     }
 }
