@@ -34,8 +34,6 @@ public class GestorProyectos
 
     public void AsignarUsuarioAProyecto(Usuario usuario, Proyecto proyecto, Rol rol)
     {
-        AsignacionUsuarioProyecto asignacion = new AsignacionUsuarioProyecto();
-        proyecto.ListaAsignaciones.Add(asignacion);
-        usuario.ListaAsignaciones.Add(asignacion);
+        AsignacionUsuarioProyecto asignacion = new AsignacionUsuarioProyecto(usuario, proyecto, rol);
     }
 }
