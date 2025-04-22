@@ -225,10 +225,10 @@ public class PruebasProyecto
     [TestMethod]
     public void CaminoCriticoConMasDeUnCaminoCriticoPosible()
     {
-        var a = new Tarea();
-        var b = new Tarea();
-        var c = new Tarea();
-        var d = new Tarea();
+        var a = new Tarea("A", "", 20);
+        var b = new Tarea("B", "", 30);
+        var c = new Tarea("C", "", 30);
+        var d = new Tarea("D", "", 20);
         
         var a_b = new Sucesor();
         a_b.Tarea = b;
@@ -250,6 +250,8 @@ public class PruebasProyecto
             new List<Tarea>() { c, d },
         };
         
+        p.CaminoCritico().ForEach(t => Console.WriteLine(t.Titulo));
+        
         Assert.IsTrue(posiblesResultados.Any(caminoCritico => caminoCritico.SequenceEqual(p.CaminoCritico())));
     }
     
@@ -257,4 +259,5 @@ public class PruebasProyecto
     // Camino crítico con tipo de dependencia SS.
     // Camino crítico con tareas independientes
     // Camino crítico con tareas completadas
+    // Varios caminos críticos pero en vez de ser completamente independientes tienen tareas en común (ejemplo A->B, A-> C)
 }

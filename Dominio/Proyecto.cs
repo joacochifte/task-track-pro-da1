@@ -142,11 +142,39 @@ public class Proyecto
             }
         }
         
-        var res = ListaTareas
+        // Todas las tareas con holgura 0.
+        var tareasCriticas = ListaTareas
             .Where(t => t.Holgura == 0)
             .OrderBy(t => t.ComienzoMasTemprano)
             .ToList();
-        return res;
+
+        
+        // Ahora elijo un solo camino (por si hay varios)
+        var tareaCriticaActual = tareasCriticas.First();
+        
+        var caminoCritico = new List<Tarea>();
+        while (tareaCriticaActual != null)
+        {
+            caminoCritico.Add(tareaCriticaActual);
+            
+            Tarea siguienteTarea = null;
+            
+            var sucesoresPotenciales = tareaCriticaActual.Dependencias
+                .Select(dep => dep.Tarea);
+            
+            foreach (var sucesor in sucesoresPotenciales)
+            {
+                if (tareasCriticas.Contains(sucesor))
+                {
+                    siguienteTarea = sucesor;
+                    break; // Dejo de buscar
+                }
+            }
+
+            tareaCriticaActual = siguienteTarea;
+        }
+        
+        return caminoCritico;
     }
 
     private Dictionary<Tarea, int> GradosDeEntrada()
