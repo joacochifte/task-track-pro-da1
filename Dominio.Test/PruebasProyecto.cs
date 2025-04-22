@@ -250,8 +250,6 @@ public class PruebasProyecto
             new List<Tarea>() { c, d },
         };
         
-        p.CaminoCritico().ForEach(t => Console.WriteLine(t.Titulo));
-        
         Assert.IsTrue(posiblesResultados.Any(caminoCritico => caminoCritico.SequenceEqual(p.CaminoCritico())));
     }
     
