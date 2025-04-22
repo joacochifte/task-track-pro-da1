@@ -317,8 +317,6 @@ public class PruebasProyecto
     }
     
     // TODO:
-    // Camino crítico con tipo de dependencia SS.
     // Camino crítico con tareas independientes
     // Camino crítico con tareas completadas
-    // Varios caminos críticos pero en vez de ser completamente independientes tienen tareas en común (ejemplo A->B, A-> C)
 }
