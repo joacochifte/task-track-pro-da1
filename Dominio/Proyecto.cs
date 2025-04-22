@@ -34,6 +34,7 @@ public class Proyecto
     public List<AsignacionUsuarioProyecto> ListaAsignaciones { get; set; } = [];
     
     public List<Tarea> ListaTareas { get; } = [];
+    public Usuario Administrador { get; set; }
     
     public Proyecto()
     {
