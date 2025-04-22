@@ -109,4 +109,17 @@ public class PruebasGestorProyectos
         
         gp.ModificarDescripcion(p, nuevaDescripcion);
     }
+    
+    [TestMethod]
+    public void AsignarUsuarioAProyecto()
+    {
+        var gestorProyectos = new GestorProyectos();
+        var usuario = new Usuario("Juan", "Pérez", "juan@mail.com", DateTime.Today, "Abcd1234*");
+        var proyecto = new Proyecto("Proyecto", "Descripción", DateTime.Today);
+        var rol = Rol.MiembroProyecto;
+
+        gestorProyectos.AsignarUsuarioAProyecto(usuario, proyecto, rol);
+
+        Assert.AreEqual(1, proyecto.ListaAsignaciones.Count);
+    }
 }
