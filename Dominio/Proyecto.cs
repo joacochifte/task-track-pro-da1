@@ -82,7 +82,6 @@ public class Proyecto
         }
 
         var gradosEntrada = GradosDeEntrada();
-        var sucesores = MapaSucesores();
         
         // Recorrida topológica - Se calcula comienzo y fin más tempranos
         var cola = new Queue<Tarea>();
@@ -133,7 +132,7 @@ public class Proyecto
         // de la recorrida anterior (o la duracion total del proyecto, que es lo mismo).
         foreach (var t in ListaTareas)
         {
-            if (sucesores[t].Count == 0)
+            if (t.Dependencias.Count == 0)
             {
                 t.FinMasTardio = finalTempranoMaximo;
             }
@@ -143,7 +142,7 @@ public class Proyecto
         while (pila.Count > 0)
         {
             var tareaActual = pila.Pop();
-            if (sucesores[tareaActual].Count > 0)
+            if (tareaActual.Dependencias.Count > 0)
             {
                 // El fin mas tardío de esta tarea debe ser el mínimo comienzo
                 // más tardío de los sucesores
@@ -206,26 +205,5 @@ public class Proyecto
         }
         
         return gradosEntrada;
-    }
-
-    private Dictionary<Tarea, List<Tarea>> MapaSucesores()
-    {
-        var mapaSucesores = new Dictionary<Tarea, List<Tarea>>();
-        
-        foreach (var tareaOrigen in ListaTareas)
-        {
-            if (!mapaSucesores.ContainsKey(tareaOrigen))
-            {
-                mapaSucesores[tareaOrigen] = new List<Tarea>();
-            }
-            
-            foreach (var suc in tareaOrigen.Dependencias)
-            {
-                var tareaDestino = suc.Tarea;
-                mapaSucesores[tareaOrigen].Add(tareaDestino);
-            }
-        }
-
-        return mapaSucesores;
     }
 }
