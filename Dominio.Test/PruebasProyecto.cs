@@ -255,6 +255,17 @@ public class PruebasProyecto
         Assert.IsTrue(posiblesResultados.Any(caminoCritico => caminoCritico.SequenceEqual(p.CaminoCritico())));
     }
     
+    [TestMethod]
+    public void AsignarAdministrador()
+    {
+        Proyecto proyecto = new Proyecto();
+        Usuario usuario = new Usuario();
+
+        proyecto.Administrador = usuario;
+        
+        Assert.AreEqual(proyecto.Administrador, usuario);
+    }
+    
     // TODO:
     // Camino crítico con tipo de dependencia SS.
     // Camino crítico con tareas independientes
