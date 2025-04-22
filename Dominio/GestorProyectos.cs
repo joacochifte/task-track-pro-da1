@@ -2,21 +2,21 @@
 
 public class GestorProyectos
 {
-    public List<Proyecto> ListaProyectos { get; set; } = [];
+    public List<Proyecto> Proyectos { get; set; } = [];
     
     public void AgregarProyecto(string nombre, string descripcion, DateTime fechaInicio)
     {
         Proyecto p = new Proyecto(nombre, descripcion, fechaInicio);
-        ListaProyectos.Add(p);
+        Proyectos.Add(p);
     }
     
     public void EliminarProyecto(Proyecto p)
     {
-        ListaProyectos.Remove(p);
+        Proyectos.Remove(p);
     }
     public void ModificarFechaInicio(Proyecto p, DateTime nuevaFecha)
     {
-        if (!ListaProyectos.Contains(p))
+        if (!Proyectos.Contains(p))
         {
             throw new InvalidOperationException("El proyecto no está en la lista.");
         }
@@ -25,7 +25,7 @@ public class GestorProyectos
     
     public void ModificarDescripcion(Proyecto p, String nuevaDescripcion)
     {
-        if (!ListaProyectos.Contains(p))
+        if (!Proyectos.Contains(p))
         {
             throw new InvalidOperationException("El proyecto no está en la lista.");
         }

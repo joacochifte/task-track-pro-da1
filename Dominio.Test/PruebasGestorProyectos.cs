@@ -14,7 +14,7 @@ public class PruebasGestorProyectos
     public void ObtenerListaProyectos()
     {
         GestorProyectos gestorProyecto = new GestorProyectos();
-        CollectionAssert.AreEqual(new List<Proyecto>(), gestorProyecto.ListaProyectos);
+        CollectionAssert.AreEqual(new List<Proyecto>(), gestorProyecto.Proyectos);
     }
     
     [TestMethod]
@@ -27,7 +27,7 @@ public class PruebasGestorProyectos
         GestorProyectos gestorProyecto = new GestorProyectos();
         gestorProyecto.AgregarProyecto(nombre, descripcion, fechaInicio);
         
-        Assert.IsTrue(gestorProyecto.ListaProyectos.Any(proyecto => proyecto.Nombre == nombre && proyecto.Descripcion == descripcion && proyecto.FechaInicio == fechaInicio));
+        Assert.IsTrue(gestorProyecto.Proyectos.Any(proyecto => proyecto.Nombre == nombre && proyecto.Descripcion == descripcion && proyecto.FechaInicio == fechaInicio));
     }
     
     [TestMethod]
@@ -39,11 +39,11 @@ public class PruebasGestorProyectos
 
         GestorProyectos gestorProyecto = new GestorProyectos();
         Proyecto proyecto = new Proyecto(nombre, descripcion, fechaInicio);
-        gestorProyecto.ListaProyectos.Add(proyecto);
+        gestorProyecto.Proyectos.Add(proyecto);
         
         gestorProyecto.EliminarProyecto(proyecto);
         
-        CollectionAssert.DoesNotContain(gestorProyecto.ListaProyectos, proyecto);
+        CollectionAssert.DoesNotContain(gestorProyecto.Proyectos, proyecto);
     }
 
     [TestMethod]
@@ -56,7 +56,7 @@ public class PruebasGestorProyectos
 
         GestorProyectos gestorProyecto = new GestorProyectos();
         Proyecto proyecto = new Proyecto(nombre, descripcion, fechaInicio);
-        gestorProyecto.ListaProyectos.Add(proyecto);
+        gestorProyecto.Proyectos.Add(proyecto);
         
         gestorProyecto.ModificarFechaInicio(proyecto, fechaMañana);
         
@@ -88,7 +88,7 @@ public class PruebasGestorProyectos
 
         GestorProyectos gestorProyecto = new GestorProyectos();
         Proyecto proyecto = new Proyecto(nombre, descripcion, fechaInicio);
-        gestorProyecto.ListaProyectos.Add(proyecto);
+        gestorProyecto.Proyectos.Add(proyecto);
         
         gestorProyecto.ModificarDescripcion(proyecto, nuevaDescripcion);
         
