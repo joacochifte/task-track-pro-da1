@@ -210,4 +210,76 @@ public class PruebasTarea
         t.CompletarTarea();
         Assert.AreEqual(t.FechaCompletada, DateTime.Today);
     }
+
+    [TestMethod]
+    public void ObtenerComienzoMasTemprano()
+    {
+        Tarea t = new Tarea();
+        Assert.AreEqual(-1, t.ComienzoMasTemprano);
+    }
+
+    [TestMethod]
+    public void EstablecerComienzoMasTemprano()
+    {
+        Tarea t = new Tarea();
+        t.ComienzoMasTemprano = 100;
+        Assert.AreEqual(100, t.ComienzoMasTemprano);
+    }
+
+    [TestMethod]
+    public void ObtenerFinMasTemprano()
+    {
+        Tarea t = new Tarea();
+        Assert.AreEqual(-1, t.FinMasTemprano);
+    }
+
+    [TestMethod]
+    public void CalcularFinMasTempranoAutomaticamente()
+    {
+        Tarea t = new Tarea();
+        t.Duracion = 100;
+        t.ComienzoMasTemprano = 0;
+        Assert.AreEqual(100, t.FinMasTemprano);
+    }
+
+    [TestMethod]
+    public void ObtenerFinMasTardio()
+    {
+        Tarea t = new Tarea();
+        Assert.AreEqual(int.MaxValue, t.FinMasTardio);
+    }
+
+    [TestMethod]
+    public void EstablecerFinMasTardio()
+    {
+        Tarea t = new Tarea();
+        t.FinMasTardio = 100;
+        Assert.AreEqual(100, t.FinMasTardio);
+    }
+
+    [TestMethod]
+    public void ObtenerInicioMasTardio()
+    {
+        Tarea t = new Tarea();
+        Assert.AreEqual(-1, t.ComienzoMasTardio);
+    }
+
+    [TestMethod]
+    public void CalcularInicioMasTardioAutomaticamente()
+    {
+        Tarea t = new Tarea();
+        t.Duracion = 100;
+        t.FinMasTardio = 120;
+        Assert.AreEqual(20, t.ComienzoMasTardio);
+    }
+
+    [TestMethod]
+    public void CalcularHolguraAutomaticamente()
+    {
+        Tarea t = new Tarea();
+        t.Duracion = 100;
+        t.ComienzoMasTemprano = 0;
+        t.FinMasTardio = 150;
+        Assert.AreEqual(50, t.Holgura);
+    }
 }

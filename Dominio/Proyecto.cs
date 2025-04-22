@@ -71,4 +71,147 @@ public class Proyecto
         }
         return false;
     }
+
+    public List<Tarea> CaminoCritico()
+    {
+        if (ListaTareas.Count == 0)
+        {
+            return [];
+        }
+
+        var gradosEntrada = GradosDeEntrada();
+        var sucesores = MapaSucesores();
+        
+        // Recorrida topológica - Se calcula comienzo y fin más tempranos
+        var cola = new Queue<Tarea>();
+        foreach (var t in ListaTareas)
+        {
+            if (gradosEntrada[t] == 0)
+            {
+                cola.Enqueue(t);
+                t.ComienzoMasTemprano = 0;
+            };
+        }
+        
+        var pila = new Stack<Tarea>(); // En principio esto es para la recorrida reversa
+        var tareasProcesadas = 0;
+        while (cola.Count > 0)
+        {
+            // Si llegué a esta tarea es porque ya pasé por todos sus predecesores
+            var tareaActual = cola.Dequeue();
+            tareasProcesadas++;
+            pila.Push(tareaActual); // Para la recorrida reversa
+            
+            // El comienzo más temprano de un sucesor es el máximo del fin más temprano de sus predecesores.
+            foreach (var suc in sucesores[tareaActual])
+            {
+                suc.ComienzoMasTemprano = int.Max(suc.ComienzoMasTemprano, tareaActual.FinMasTemprano);
+                gradosEntrada[suc]--;
+                if (gradosEntrada[suc] == 0) cola.Enqueue(suc);
+            }
+        }
+
+        if (tareasProcesadas != ListaTareas.Count)
+        {
+            throw new InvalidOperationException("No se puede calcular camino crítico con presencia de ciclos");
+        }
+        
+        // Calculamos final más temprano máximo de la recorrida anterior (esta es la duración del proyecto)
+        var finalTempranoMaximo = ListaTareas.Select(t => t.FinMasTemprano).Max();
+
+        // Todas las tareas sin sucesores tienen el fin más tardío como el final temprano máximo
+        // de la recorrida anterior (o la duracion total del proyecto, que es lo mismo).
+        foreach (var t in ListaTareas)
+        {
+            if (sucesores[t].Count == 0)
+            {
+                t.FinMasTardio = finalTempranoMaximo;
+            }
+        }
+        
+        // Recorrida reversa - Se calcula comienzo y fin más tardíos
+        while (pila.Count > 0)
+        {
+            var tareaActual = pila.Pop();
+            if (sucesores[tareaActual].Count > 0)
+            {
+                // El fin mas tardío de esta tarea debe ser el mínimo comienzo
+                // más tardío de los sucesores
+                var minComienzoTardioSucesores = sucesores[tareaActual].Select(s => s.ComienzoMasTardio).Min();
+                tareaActual.FinMasTardio = int.Min(tareaActual.FinMasTardio, minComienzoTardioSucesores);
+            }
+        }
+        
+        // Todas las tareas con holgura 0.
+        var tareasCriticas = ListaTareas
+            .Where(t => t.Holgura == 0)
+            .OrderBy(t => t.ComienzoMasTemprano)
+            .ToList();
+
+        
+        // Ahora elijo un solo camino (por si hay varios)
+        var tareaCriticaActual = tareasCriticas.First();
+        
+        var caminoCritico = new List<Tarea>();
+        while (tareaCriticaActual != null)
+        {
+            caminoCritico.Add(tareaCriticaActual);
+            
+            Tarea siguienteTarea = null;
+            
+            var sucesoresPotenciales = tareaCriticaActual.Dependencias
+                .Select(dep => dep.Tarea);
+            
+            foreach (var sucesor in sucesoresPotenciales)
+            {
+                if (tareasCriticas.Contains(sucesor))
+                {
+                    siguienteTarea = sucesor;
+                    break; // Dejo de buscar
+                }
+            }
+
+            tareaCriticaActual = siguienteTarea;
+        }
+        
+        return caminoCritico;
+    }
+
+    private Dictionary<Tarea, int> GradosDeEntrada()
+    {
+        // Inicialización diccionari de grados de entrada
+        var gradosEntrada = new Dictionary<Tarea, int>();
+        ListaTareas.ForEach(t => gradosEntrada[t] = 0);
+
+        foreach (var t in ListaTareas)
+        {
+            foreach (var adj in t.Dependencias)
+            {
+                gradosEntrada[adj.Tarea]++;
+            }
+        }
+        
+        return gradosEntrada;
+    }
+
+    private Dictionary<Tarea, List<Tarea>> MapaSucesores()
+    {
+        var mapaSucesores = new Dictionary<Tarea, List<Tarea>>();
+        
+        foreach (var tareaOrigen in ListaTareas)
+        {
+            if (!mapaSucesores.ContainsKey(tareaOrigen))
+            {
+                mapaSucesores[tareaOrigen] = new List<Tarea>();
+            }
+            
+            foreach (var suc in tareaOrigen.Dependencias)
+            {
+                var tareaDestino = suc.Tarea;
+                mapaSucesores[tareaOrigen].Add(tareaDestino);
+            }
+        }
+
+        return mapaSucesores;
+    }
 }

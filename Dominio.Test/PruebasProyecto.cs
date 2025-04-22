@@ -127,4 +127,137 @@ public class PruebasProyecto
         Proyecto p = new Proyecto();
         CollectionAssert.AreEqual(new List<Tarea>(), p.ListaTareas);
     }
+
+    [TestMethod]
+    public void CaminoCriticoSinTareas()
+    {
+        Proyecto p = new Proyecto();
+        CollectionAssert.AreEqual(new List<Tarea>(), p.CaminoCritico());
+    }
+
+    [TestMethod]
+    public void CaminoCriticoUnaSolaTarea()
+    {
+        Proyecto p = new Proyecto();
+        Tarea t = new Tarea("Título", "", 100);
+        p.ListaTareas.Add(t);
+        CollectionAssert.AreEqual(new List<Tarea>() {t}, p.CaminoCritico());
+    }
+
+    [TestMethod]
+    public void CaminoCriticoTareasLineales()
+    {
+        // CASO: A -> B -> C
+        var a = new Tarea("A", "", 20);
+        var b = new Tarea("B", "", 50);
+        var c = new Tarea("C", "", 20);
+
+        var a_b = new Sucesor();
+        a_b.Tarea = b;
+        a.Dependencias.Add(a_b);
+        
+        var b_c = new Sucesor();
+        b_c.Tarea = c;
+        b.Dependencias.Add(b_c);
+
+        var p = new Proyecto();
+        p.ListaTareas.Add(b);
+        p.ListaTareas.Add(a);
+        p.ListaTareas.Add(c);
+        
+        CollectionAssert.AreEqual(new List<Tarea>() {a, b, c}, p.CaminoCritico());
+    }
+
+    [TestMethod]
+    public void CaminoCriticoTareasConRamas()
+    {
+        // CASO: A -> B y A -> C.
+        var a = new Tarea("A", "", 20);
+        var b = new Tarea("B", "", 50);
+        var c = new Tarea("C", "", 20);
+
+        var a_b = new Sucesor();
+        a_b.Tarea = b;
+        a.Dependencias.Add(a_b);
+        
+        var a_c = new Sucesor();
+        a_c.Tarea = c;
+        a.Dependencias.Add(a_c);
+        
+        var p = new Proyecto();
+        p.ListaTareas.Add(a);
+        p.ListaTareas.Add(c);
+        p.ListaTareas.Add(b);
+        
+        CollectionAssert.AreEqual(new List<Tarea>() {a,b}, p.CaminoCritico());
+        Assert.AreEqual(30, c.Holgura);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void CaminoCriticoDeUnCiclo()
+    {
+        // Caso A -> B, B -> C, C -> A
+        var a = new Tarea();
+        var b = new Tarea();
+        var c = new Tarea();
+
+        var a_b = new Sucesor();
+        a_b.Tarea = b;
+        a.Dependencias.Add(a_b);
+
+        var b_c = new Sucesor();
+        b_c.Tarea = c;
+        b.Dependencias.Add(b_c);
+
+        var c_a = new Sucesor();
+        c_a.Tarea = a;
+        c.Dependencias.Add(c_a);
+
+        var p = new Proyecto();
+        p.ListaTareas.Add(a);
+        p.ListaTareas.Add(c);
+        p.ListaTareas.Add(b);
+        
+        p.CaminoCritico();
+    }
+
+    [TestMethod]
+    public void CaminoCriticoConMasDeUnCaminoCriticoPosible()
+    {
+        var a = new Tarea("A", "", 20);
+        var b = new Tarea("B", "", 30);
+        var c = new Tarea("C", "", 30);
+        var d = new Tarea("D", "", 20);
+        
+        var a_b = new Sucesor();
+        a_b.Tarea = b;
+        a.Dependencias.Add(a_b);
+        
+        var c_d = new Sucesor();
+        c_d.Tarea = d;
+        c.Dependencias.Add(c_d);
+        
+        var p = new Proyecto();
+        p.ListaTareas.Add(a);
+        p.ListaTareas.Add(c);
+        p.ListaTareas.Add(b);
+        p.ListaTareas.Add(d);
+
+        var posiblesResultados = new List<List<Tarea>>
+        {
+            new List<Tarea>() { a, b },
+            new List<Tarea>() { c, d },
+        };
+        
+        p.CaminoCritico().ForEach(t => Console.WriteLine(t.Titulo));
+        
+        Assert.IsTrue(posiblesResultados.Any(caminoCritico => caminoCritico.SequenceEqual(p.CaminoCritico())));
+    }
+    
+    // TODO:
+    // Camino crítico con tipo de dependencia SS.
+    // Camino crítico con tareas independientes
+    // Camino crítico con tareas completadas
+    // Varios caminos críticos pero en vez de ser completamente independientes tienen tareas en común (ejemplo A->B, A-> C)
 }
