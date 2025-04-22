@@ -62,8 +62,9 @@ public class PruebasTarea
 
         t.AgregarRecurso(r, 2);
         
-        Assert.AreEqual(2, t.Recursos.Count);
-        Assert.AreEqual("Empleados", t.Recursos[0].Nombre);
+        Assert.AreEqual(1, t.Recursos.Count);
+        Assert.IsTrue(t.Recursos.ContainsKey(r));
+        Assert.AreEqual(2, t.Recursos[r]);
     }
     
     [TestMethod]
@@ -117,7 +118,7 @@ public class PruebasTarea
     public void NoAgregarRecursoVacio()
     {
         Tarea t = new Tarea();
-        t.AgregarRecurso(null);
+        t.AgregarRecurso(null, 1);
     }
 
     [TestMethod]
@@ -281,5 +282,15 @@ public class PruebasTarea
         t.ComienzoMasTemprano = 0;
         t.FinMasTardio = 150;
         Assert.AreEqual(50, t.Holgura);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void NoAgregarRecursoConCantidadMenorIgualACero()
+    {
+        Tarea tarea = new Tarea();
+        Recurso recurso = new Recurso();
+        
+        tarea.AgregarRecurso(recurso, 0);
     }
 }

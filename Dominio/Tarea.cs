@@ -44,7 +44,7 @@ public class Tarea
             _holgura = value;
         }
     }
-    public List<Recurso> Recursos { get; set; } = new List<Recurso>();
+    public Dictionary<Recurso, int> Recursos { get; set; } = new();
     public List<Sucesor> Dependencias { get; set; } = new List<Sucesor>();
     public EstadoTarea Estado { get; private set; } = EstadoTarea.Pendiente;
     public DateTime FechaCompletada { get; set; }
@@ -100,13 +100,24 @@ public class Tarea
         Duracion = unaDuracion;
     }
     
-    public void AgregarRecurso(Recurso r)
+    public void AgregarRecurso(Recurso recurso, int cantidad)
     {
-        if (r == null)
+        if (recurso == null)
         {
             throw new ArgumentNullException();
         }
-        Recursos.Add(r);
+        if (cantidad <= 0)
+            throw new ArgumentException("La cantidad debe ser mayor a cero.");
+
+        if (!Recursos.ContainsKey(recurso))
+        {
+            Recursos.Add(recurso, cantidad);
+        }
+        else
+        {
+            Recursos[recurso] += cantidad;
+        }
+
     }
 
     public void AgregarDependencia(Sucesor d)
