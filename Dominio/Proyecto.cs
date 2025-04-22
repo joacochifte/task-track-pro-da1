@@ -1,4 +1,6 @@
-﻿namespace Dominio;
+﻿using Dominio.Enums;
+
+namespace Dominio;
 
 public class Proyecto
 {
@@ -103,9 +105,17 @@ public class Proyecto
             pila.Push(tareaActual); // Para la recorrida reversa
             
             // El comienzo más temprano de un sucesor es el máximo del fin más temprano de sus predecesores.
-            foreach (var suc in sucesores[tareaActual])
+            foreach (var dep in tareaActual.Dependencias)
             {
-                suc.ComienzoMasTemprano = int.Max(suc.ComienzoMasTemprano, tareaActual.FinMasTemprano);
+                var suc = dep.Tarea;
+                if (dep.Tipo == TipoDependencia.FinalAInicio)
+                {
+                    suc.ComienzoMasTemprano = int.Max(suc.ComienzoMasTemprano, tareaActual.FinMasTemprano);
+                }
+                else
+                {
+                    suc.ComienzoMasTemprano = int.Max(suc.ComienzoMasTemprano, tareaActual.ComienzoMasTemprano);
+                }
                 gradosEntrada[suc]--;
                 if (gradosEntrada[suc] == 0) cola.Enqueue(suc);
             }
@@ -137,7 +147,11 @@ public class Proyecto
             {
                 // El fin mas tardío de esta tarea debe ser el mínimo comienzo
                 // más tardío de los sucesores
-                var minComienzoTardioSucesores = sucesores[tareaActual].Select(s => s.ComienzoMasTardio).Min();
+                var minComienzoTardioSucesores = tareaActual.Dependencias
+                    .Where(d => d.Tipo == TipoDependencia.FinalAInicio)
+                    .Select(d => d.Tarea)
+                    .Select(s => s.ComienzoMasTardio)
+                    .Min();
                 tareaActual.FinMasTardio = int.Min(tareaActual.FinMasTardio, minComienzoTardioSucesores);
             }
         }
