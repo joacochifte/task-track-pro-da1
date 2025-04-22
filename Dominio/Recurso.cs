@@ -32,4 +32,19 @@ public class Recurso
     {
         return !string.IsNullOrEmpty(input) && !string.IsNullOrWhiteSpace(input);
     }
+    
+    public override bool Equals(object? obj)
+    {
+        if (obj is not Recurso recurso)
+        {
+            return false;
+        }
+        return Nombre == recurso.Nombre && Tipo == recurso.Tipo;
+    }
+
+    public override int GetHashCode()
+    {
+        return HashCode.Combine(Nombre, Tipo);
+    }
+
 }

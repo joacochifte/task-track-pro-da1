@@ -101,4 +101,18 @@ public class PruebasRecurso
         r.Descripcion = "Otra descripción";
         Assert.AreEqual("Otra descripción", r.Descripcion);
     }
+    
+    [TestMethod]
+    public void Test_Recurso_Equals_Y_GetHashCode()
+    {
+        var recurso1 = new Recurso { Nombre = "Empleado 1", Tipo = "Humano" };
+        var recurso2 = new Recurso { Nombre = "Empleado 1", Tipo = "Humano" };
+        var recurso3 = new Recurso { Nombre = "Empleado 2", Tipo = "Humano" };
+        
+        Assert.IsTrue(recurso1.Equals(recurso2));
+        Assert.IsFalse(recurso1.Equals(recurso3));
+        Assert.AreEqual(recurso1.GetHashCode(), recurso2.GetHashCode());
+        Assert.AreNotEqual(recurso1.GetHashCode(), recurso3.GetHashCode());
+    }
+
 }

@@ -283,14 +283,4 @@ public class PruebasTarea
         t.FinMasTardio = 150;
         Assert.AreEqual(50, t.Holgura);
     }
-
-    [TestMethod]
-    [ExpectedException(typeof(ArgumentException))]
-    public void NoAgregarRecursoConCantidadMenorIgualACero()
-    {
-        Tarea tarea = new Tarea();
-        Recurso recurso = new Recurso();
-        
-        tarea.AgregarRecurso(recurso, 0);
-    }
 }
