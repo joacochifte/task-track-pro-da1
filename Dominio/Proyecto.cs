@@ -31,7 +31,7 @@ public class Proyecto
         }
     }
     
-    public List<AsignacionUsuarioProyecto> ListaAsignaciones { get; set; } = [];
+    public List<Usuario> MiembrosDelProyecto { get; set; } = [];
     
     public List<Tarea> ListaTareas { get; } = [];
     public Usuario Administrador { get; set; }
@@ -62,11 +62,11 @@ public class Proyecto
         return fechaInicio >= DateTime.Today;
     }
 
-    public void AgregarAsignacion(AsignacionUsuarioProyecto aup)
+    public void AgregarMiembro(Usuario usuario)
     {
-        if (!ListaAsignaciones.Contains(aup))
+        if (!MiembrosDelProyecto.Contains(usuario))
         {
-            ListaAsignaciones.Add(aup); 
+            MiembrosDelProyecto.Add(usuario); 
         }
     }
     

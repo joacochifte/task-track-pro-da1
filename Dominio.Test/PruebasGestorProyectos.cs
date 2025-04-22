@@ -116,11 +116,10 @@ public class PruebasGestorProyectos
         var gestorProyectos = new GestorProyectos();
         var usuario = new Usuario("Juan", "Pérez", "juan@mail.com", DateTime.Today, "Abcd1234*");
         var proyecto = new Proyecto("Proyecto", "Descripción", DateTime.Today);
-        var rol = Rol.MiembroProyecto;
 
-        gestorProyectos.AsignarUsuarioAProyecto(usuario, proyecto, rol);
+        gestorProyectos.AsignarUsuarioAProyecto(usuario, proyecto);
 
-        Assert.AreEqual(1, proyecto.ListaAsignaciones.Count);
+        Assert.AreEqual(1, proyecto.MiembrosDelProyecto.Count);
     }
     
     [TestMethod]
@@ -129,25 +128,23 @@ public class PruebasGestorProyectos
         var gestorProyectos = new GestorProyectos();
         var usuario = new Usuario("Juan", "Pérez", "juan@mail.com", DateTime.Today, "Abcd1234*");
         var proyecto = new Proyecto("Proyecto", "Descripción", DateTime.Today);
-        var rol = Rol.MiembroProyecto;
 
-        gestorProyectos.AsignarUsuarioAProyecto(usuario, proyecto, rol);
+        gestorProyectos.AsignarUsuarioAProyecto(usuario, proyecto);
 
-        Assert.AreEqual(1, usuario.ListaAsignaciones.Count);
+        Assert.AreEqual(1, usuario.ProyectosEnLosQueEsMiembro.Count);
     }
     
     [TestMethod]
-    public void AsignacionTieneUsuarioProyectoYRolCorrecto()
+    public void AsignacionTieneDatosCorrectos()
     {
         var gestorProyectos = new GestorProyectos();
         var usuario = new Usuario("Juan", "Pérez", "juan@mail.com", DateTime.Today, "Abcd1234*");
         var proyecto = new Proyecto("Proyecto", "Descripción", DateTime.Today);
-        var rol = Rol.MiembroProyecto;
 
-        gestorProyectos.AsignarUsuarioAProyecto(usuario, proyecto, rol);
+        gestorProyectos.AsignarUsuarioAProyecto(usuario, proyecto);
 
-        var asignacionDeUsuario = usuario.ListaAsignaciones.First();
-        var asignacionDeProyecto = proyecto.ListaAsignaciones.First();
-        Assert.IsTrue(asignacionDeUsuario.Usuario == usuario && asignacionDeProyecto.Usuario == usuario && asignacionDeUsuario.Proyecto == proyecto && asignacionDeProyecto.Proyecto == proyecto && asignacionDeUsuario.Rol == rol && asignacionDeProyecto.Rol == rol);
+        var asignacionDeUsuario = usuario.ProyectosEnLosQueEsMiembro.First();
+        var asignacionDeProyecto = proyecto.MiembrosDelProyecto.First();
+        Assert.IsTrue(asignacionDeUsuario == proyecto && asignacionDeProyecto == usuario);
     }
 }

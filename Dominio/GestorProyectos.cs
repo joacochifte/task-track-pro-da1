@@ -32,8 +32,9 @@ public class GestorProyectos
         p.Descripcion = nuevaDescripcion;
     }
 
-    public void AsignarUsuarioAProyecto(Usuario usuario, Proyecto proyecto, Rol rol)
+    public void AsignarUsuarioAProyecto(Usuario usuario, Proyecto proyecto)
     {
-        AsignacionUsuarioProyecto asignacion = new AsignacionUsuarioProyecto(usuario, proyecto, rol);
+        usuario.AsignarAProyecto(proyecto);
+        proyecto.AgregarMiembro(usuario);
     }
 }

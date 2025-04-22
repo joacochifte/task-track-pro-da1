@@ -135,14 +135,13 @@ public class PruebasProyecto
     [TestMethod]
     public void NoAgregarAsignacionRepetida()
     {
-        var u  = new Usuario();
-        var p = new Proyecto();
-        var aup = new AsignacionUsuarioProyecto(u, p, Rol.MiembroProyecto);
+        var proyecto = new Proyecto();
+        var usuario  = new Usuario();
 
-        p.AgregarAsignacion(aup);
-        p.AgregarAsignacion(aup);
+        proyecto.AgregarMiembro(usuario);
+        proyecto.AgregarMiembro(usuario);
 
-        Assert.AreEqual(1, p.ListaAsignaciones.Count);
+        Assert.AreEqual(1, proyecto.MiembrosDelProyecto.Count);
     }
 
     [TestMethod]
