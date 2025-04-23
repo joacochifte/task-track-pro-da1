@@ -256,4 +256,20 @@ public class PruebasGestorProyectos
 
         Assert.IsFalse(usuarioAsignado.ProyectosEnLosQueEsMiembro.Contains(proyecto));
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(UnauthorizedAccessException))]
+    public void UsuarioNoAdministradorDeProyectoNoPuedeEliminarAUsuarioDeProyecto()
+    {
+        var gestorProyectos = new GestorProyectos();
+        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", DateTime.Today, "Abcd1234*");
+        var falsoAdministrador = new Usuario("Ana", "López", "ana@mail.com", DateTime.Today, "Abcd1234*");
+        var usuarioAsignado = new Usuario("Marcos", "González", "marcos@mail.com", DateTime.Today, "Abcd1234*");
+        var proyecto = new Proyecto("Proyecto", "Descripción", DateTime.Today, administrador);
+
+        proyecto.MiembrosDelProyecto.Add(usuarioAsignado);
+        usuarioAsignado.ProyectosEnLosQueEsMiembro.Add(proyecto);
+        
+        gestorProyectos.EliminarUsuarioDeProyecto(usuarioAsignado, proyecto, falsoAdministrador);
+    }
 }
