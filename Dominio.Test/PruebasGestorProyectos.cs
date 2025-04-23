@@ -171,6 +171,20 @@ public class PruebasGestorProyectos
     }
     
     [TestMethod]
+    public void AdministradorDeSistemaPuedeAsignarUsuarioAProyecto()
+    {
+        var gestorProyectos = new GestorProyectos();
+        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", DateTime.Today, "Abcd1234*");
+        administrador.EsAdminSistema = true;
+        var usuarioAAsignar = new Usuario("Marcos", "González", "marcos@mail.com", DateTime.Today, "Abcd1234*");
+        var proyecto = new Proyecto("Proyecto", "Descripción", DateTime.Today);
+
+        gestorProyectos.AsignarUsuarioAProyecto(usuarioAAsignar, proyecto, administrador);
+
+        Assert.AreEqual(1, proyecto.MiembrosDelProyecto.Count);
+    }
+    
+    [TestMethod]
     public void AsignarUsuarioAProyectoAgregaAsignacionEnUsuario()
     {
         var gestorProyectos = new GestorProyectos();
