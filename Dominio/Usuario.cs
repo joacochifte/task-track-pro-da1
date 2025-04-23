@@ -86,6 +86,13 @@ public class Usuario
 
         return nuevaContrasena;
     }
+
+    public void RestablecerContrasenaPorDefecto()
+    {
+        var (hash, sal) = HashearContrasena("Usuario123!");
+        _sal = sal;
+        _hashContrasena = hash;
+    }
     
     private static bool EsMailValido(string email)
     {
