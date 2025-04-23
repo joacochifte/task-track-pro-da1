@@ -11,7 +11,7 @@ public class Usuario
     private byte[] _hashContrasena = [];
     
 
-    public Usuario()
+    public Usuario(): this("Usuario123!")
     {
     }
     public Usuario(string contrasena)
@@ -20,9 +20,7 @@ public class Usuario
         {
             throw new ArgumentException("Contrasena invalida");
         }
-        var (hash, sal) = HashearContrasena(contrasena);
-        _sal = sal;
-        _hashContrasena = hash;
+        SetearContrasena(contrasena);
     }
 
     public Usuario(string nombre, string apellido, string email, DateTime fechaNac, string contrasena) :
@@ -72,19 +70,20 @@ public class Usuario
         {
             throw new ArgumentException("Contrasena incorrecta");
         }
-        var (hash, sal) = HashearContrasena(nuevaContrasena);
-        _sal = sal;
-        _hashContrasena = hash;
+        SetearContrasena(nuevaContrasena);
     }
 
     internal string ResetearContrasena()
     {
         string nuevaContrasena = GenerarContrasena();
-        var (hash, sal) = HashearContrasena(nuevaContrasena);
-        _sal = sal;
-        _hashContrasena = hash;
+        SetearContrasena(nuevaContrasena);
 
         return nuevaContrasena;
+    }
+
+    public void RestablecerContrasenaPorDefecto()
+    {
+        SetearContrasena("Usuario123!");
     }
     
     private static bool EsMailValido(string email)
@@ -152,5 +151,12 @@ public class Usuario
         {
             ProyectosEnLosQueEsMiembro.Add(proyecto); 
         }
+    }
+
+    private void SetearContrasena(string nuevaContrasena)
+    {
+        var (hash, sal) = HashearContrasena(nuevaContrasena);
+        _hashContrasena = hash;
+        _sal = sal;
     }
 }
