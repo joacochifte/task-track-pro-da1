@@ -17,20 +17,14 @@ public class GestorProyectos
     public void ModificarFechaInicio(Proyecto p, DateTime nuevaFecha, Usuario usuarioQueIntentaModificar)
     {
         ValidarPermisosDeModificacionDeProyecto(usuarioQueIntentaModificar, p);
-        if (!Proyectos.Contains(p))
-        {
-            throw new InvalidOperationException("El proyecto no está en la lista.");
-        }
+        ValidarProyectoPerteneceAListaDeProyectos(p);
         p.FechaInicio = nuevaFecha;
     }
     
     public void ModificarDescripcion(Proyecto p, String nuevaDescripcion, Usuario usuarioQueIntentaModificar)
     {
         ValidarPermisosDeModificacionDeProyecto(usuarioQueIntentaModificar, p);
-        if (!Proyectos.Contains(p))
-        {
-            throw new InvalidOperationException("El proyecto no está en la lista.");
-        }
+        ValidarProyectoPerteneceAListaDeProyectos(p);
         p.Descripcion = nuevaDescripcion;
     }
 
@@ -51,9 +45,12 @@ public class GestorProyectos
         usuarioAEliminar.ProyectosEnLosQueEsMiembro.Remove(proyecto);
     }
     
-    private bool EsAdministradorDeProyecto(Proyecto proyecto, Usuario usuario)
+    private void ValidarProyectoPerteneceAListaDeProyectos(Proyecto proyecto)
     {
-        return usuario.Equals(proyecto.Administrador);
+        if (!Proyectos.Contains(proyecto))
+        {
+            throw new InvalidOperationException("El proyecto no está en la lista.");
+        }
     }
     
     private void ValidarPermisosDeModificacionDeProyecto(Usuario usuario, Proyecto proyecto)
@@ -78,5 +75,10 @@ public class GestorProyectos
         {
             throw new UnauthorizedAccessException("Solo los administradores pueden eliminar o asignar a un usuario a un proyecto.");
         }
+    }
+    
+    private bool EsAdministradorDeProyecto(Proyecto proyecto, Usuario usuario)
+    {
+        return usuario.Equals(proyecto.Administrador);
     }
 }
