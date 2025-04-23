@@ -11,7 +11,7 @@ public class Usuario
     private byte[] _hashContrasena = [];
     
 
-    public Usuario()
+    public Usuario(): this("Usuario123!")
     {
     }
     public Usuario(string contrasena)
