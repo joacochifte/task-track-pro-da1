@@ -70,11 +70,11 @@ public class PruebasGestorProyectos
         var fechaMañana = DateTime.Today.AddDays(1);
 
         GestorProyectos gestorProyecto = new GestorProyectos();
-        Usuario usuario = new Usuario();
-        Proyecto proyecto = new Proyecto(nombre, descripcion, fechaInicio, usuario);
+        Usuario administrador = new Usuario();
+        Proyecto proyecto = new Proyecto(nombre, descripcion, fechaInicio, administrador);
         gestorProyecto.Proyectos.Add(proyecto);
         
-        gestorProyecto.ModificarFechaInicio(proyecto, fechaMañana, usuario);
+        gestorProyecto.ModificarFechaInicio(proyecto, fechaMañana, administrador);
         
         Assert.AreEqual(fechaMañana, proyecto.FechaInicio);
     }
@@ -89,10 +89,10 @@ public class PruebasGestorProyectos
         var fechaMañana = DateTime.Today.AddDays(1);
 
         GestorProyectos gestorProyecto = new GestorProyectos();
-        Usuario usuario = new Usuario();
-        Proyecto proyecto = new Proyecto(nombre, descripcion, fechaInicio, usuario);
+        Usuario administrador = new Usuario();
+        Proyecto proyecto = new Proyecto(nombre, descripcion, fechaInicio, administrador);
         
-        gestorProyecto.ModificarFechaInicio(proyecto, fechaMañana, usuario);
+        gestorProyecto.ModificarFechaInicio(proyecto, fechaMañana, administrador);
     }
     
     [TestMethod]
