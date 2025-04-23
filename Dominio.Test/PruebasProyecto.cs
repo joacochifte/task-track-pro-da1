@@ -311,6 +311,22 @@ public class PruebasProyecto
         
         Assert.IsFalse(tarea.Recursos.ContainsKey(recurso));
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void AsignarRecursoATareaQueNoPerteneceAlProyecto()
+    {
+        Proyecto proyecto = new Proyecto();
+        Usuario usuario = new Usuario();
+        Tarea tarea = new Tarea("T", "", 20);
+        Recurso recurso = new Recurso();
+        
+        proyecto.MiembrosDelProyecto.Add(usuario);
+        proyecto.Administrador = usuario;
+        proyecto.AsignarRecursoATarea(usuario, tarea, recurso, 3);
+        
+        Assert.IsFalse(tarea.Recursos.ContainsKey(recurso));
+    }
     
     // TODO:
     // Camino crítico con tipo de dependencia SS.
