@@ -188,4 +188,17 @@ public class PruebasGestorUsuarios
         
         _gu.RestablecerContrasenaPorDefecto("mail@prueba.com");
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(NoAutorizadoException))]
+    public void UsuariosNoPuedenResetearAContrasenaPorDefecto()
+    {
+        _gu.AgregarAdministrador("Nombre", "Apellido", "admin@prueba.com", DateTime.Now, "Contraseña_Inicial1");
+        _gu.IniciarSesion("admin@prueba.com", "Contraseña_Inicial1");
+        
+        _gu.AgregarUsuario("Nombre", "Apellido", "mail@prueba.com", DateTime.Now, "Contraseña_Prueba1");
+        _gu.IniciarSesion("mail@prueba.com", "Contraseña_Prueba1");
+        
+        _gu.RestablecerContrasenaPorDefecto("mail@prueba.com");
+    }
 }
