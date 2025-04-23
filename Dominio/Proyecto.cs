@@ -228,14 +228,14 @@ public class Proyecto
         {
             throw new InvalidOperationException("El usuario no es el administrador del proyecto ni del sistema.");
         } 
-        else if (!Tareas.Contains(tarea))
+        if (!Tareas.Contains(tarea))
         {
             throw new InvalidOperationException("La tarea no pertenece al proyecto.");
         }
-        else
+        if (tarea.Estado.Equals(EstadoTarea.Completado))
         {
-            tarea.AgregarRecurso(recurso, cantidad);
+            throw new InvalidOperationException("No se puede asignar recursos a una tarea completada.");
         }
-        
+        tarea.AgregarRecurso(recurso, cantidad);
     }
 }
