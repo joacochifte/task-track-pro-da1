@@ -204,4 +204,12 @@ public class PruebasUsuario
     {
         Assert.IsTrue(_usuario.ComprobarContrasena("Usuario123!"));
     }
+
+    [TestMethod]
+    public void ResetearContrasenaPorDefecto()
+    {
+        _usuario.ModificarContrasena("Usuario123!", "Nueva_Contraseña1");
+        _usuario.RestablecerContrasenaPorDefecto();
+        Assert.IsTrue(_usuario.ComprobarContrasena("Usuario123!"));
+    }
 }
