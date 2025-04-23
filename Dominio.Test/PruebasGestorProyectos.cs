@@ -240,4 +240,20 @@ public class PruebasGestorProyectos
 
         gestorProyectos.EliminarUsuarioDeProyecto(usuarioAsignado, proyecto, administrador);
     }
+    
+    [TestMethod]
+    public void EliminarAsignacionEliminaProyectoDeProyectosEnLosQueEsMiembro()
+    {
+        var gestorProyectos = new GestorProyectos();
+        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", DateTime.Today, "Abcd1234*");
+        var usuarioAsignado = new Usuario("Marcos", "González", "marcos@mail.com", DateTime.Today, "Abcd1234*");
+        var proyecto = new Proyecto("Proyecto", "Descripción", DateTime.Today, administrador);
+        
+        proyecto.MiembrosDelProyecto.Add(usuarioAsignado);
+        usuarioAsignado.ProyectosEnLosQueEsMiembro.Add(proyecto);
+
+        gestorProyectos.EliminarUsuarioDeProyecto(usuarioAsignado, proyecto, administrador);
+
+        Assert.IsFalse(usuarioAsignado.ProyectosEnLosQueEsMiembro.Contains(proyecto));
+    }
 }
