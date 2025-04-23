@@ -42,7 +42,7 @@ public class GestorProyectos
 
     public void AsignarUsuarioAProyecto(Usuario usuario, Proyecto proyecto, Usuario usuarioQueIntentaModificar)
     {
-        if (!EsAdministrador(proyecto, usuarioQueIntentaModificar))
+        if (!EsAdministrador(proyecto, usuarioQueIntentaModificar) && !usuarioQueIntentaModificar.EsAdminSistema)
         {
             throw new UnauthorizedAccessException("Solo el administrador puede modificar un proyecto.");
         }
