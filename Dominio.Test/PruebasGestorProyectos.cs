@@ -47,6 +47,21 @@ public class PruebasGestorProyectos
     }
 
     [TestMethod]
+    [ExpectedException(typeof(UnauthorizedAccessException))]
+    public void UsuarioNoAdministradorNoPuedeModificarFechaInicio()
+    {
+        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", DateTime.Today, "Abcd1234*");
+        var otroUsuario = new Usuario("Ana", "López", "ana@mail.com", DateTime.Today, "Abcd1234*");
+        var fechaInicio = DateTime.Today;
+        var fechaNueva = DateTime.Today.AddDays(1);
+        var proyecto = new Proyecto("Nombre", "Descripción", fechaInicio, administrador);
+
+        var gestor = new GestorProyectos();
+        gestor.Proyectos.Add(proyecto);
+        gestor.ModificarFechaInicio(proyecto, fechaNueva, otroUsuario);
+    }
+    
+    [TestMethod]
     public void ModificarFechaInicio()
     {
         var nombre = "Nombre";
