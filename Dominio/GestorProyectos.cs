@@ -53,6 +53,10 @@ public class GestorProyectos
     public void EliminarUsuarioDeProyecto(Usuario usuarioAEliminar, Proyecto proyecto,
         Usuario usuarioQueIntentaEliminar)
     {
+        if (!proyecto.MiembrosDelProyecto.Contains(usuarioAEliminar))
+        {
+            throw new ArgumentException("El usuario no es miembro del proyecto.");
+        }
         proyecto.MiembrosDelProyecto.Remove(usuarioAEliminar);
     }
     
