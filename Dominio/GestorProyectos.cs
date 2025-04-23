@@ -27,8 +27,12 @@ public class GestorProyectos
         p.FechaInicio = nuevaFecha;
     }
     
-    public void ModificarDescripcion(Proyecto p, String nuevaDescripcion)
+    public void ModificarDescripcion(Proyecto p, String nuevaDescripcion, Usuario usuarioQueIntentaModificar)
     {
+        if (!(usuarioQueIntentaModificar.Equals(p.Administrador)))
+        {
+            throw new UnauthorizedAccessException("Solo el administrador puede modificar un proyecto.");
+        }
         if (!Proyectos.Contains(p))
         {
             throw new InvalidOperationException("El proyecto no está en la lista.");

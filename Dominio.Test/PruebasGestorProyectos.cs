@@ -119,10 +119,11 @@ public class PruebasGestorProyectos
         var nuevaDescripcion = "Descripción 2";
 
         GestorProyectos gestorProyecto = new GestorProyectos();
-        Proyecto proyecto = new Proyecto(nombre, descripcion, fechaInicio);
+        Usuario administrador = new Usuario();
+        Proyecto proyecto = new Proyecto(nombre, descripcion, fechaInicio, administrador);
         gestorProyecto.Proyectos.Add(proyecto);
         
-        gestorProyecto.ModificarDescripcion(proyecto, nuevaDescripcion);
+        gestorProyecto.ModificarDescripcion(proyecto, nuevaDescripcion, administrador);
         
         Assert.AreEqual(nuevaDescripcion, proyecto.Descripcion);
     }
@@ -137,9 +138,10 @@ public class PruebasGestorProyectos
         var nuevaDescripcion = "Descripción 2";
 
         GestorProyectos gestorProyecto = new GestorProyectos();
-        Proyecto proyecto = new Proyecto(nombre, descripcion, fechaInicio);
+        Usuario administrador = new Usuario();
+        Proyecto proyecto = new Proyecto(nombre, descripcion, fechaInicio, administrador);
         
-        gestorProyecto.ModificarDescripcion(proyecto, nuevaDescripcion);
+        gestorProyecto.ModificarDescripcion(proyecto, nuevaDescripcion, administrador);
     }
     
     [TestMethod]
