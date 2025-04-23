@@ -40,8 +40,12 @@ public class GestorProyectos
         p.Descripcion = nuevaDescripcion;
     }
 
-    public void AsignarUsuarioAProyecto(Usuario usuario, Proyecto proyecto)
+    public void AsignarUsuarioAProyecto(Usuario usuario, Proyecto proyecto, Usuario usuarioQueIntentaModificar)
     {
+        if (!EsAdministrador(proyecto, usuarioQueIntentaModificar))
+        {
+            throw new UnauthorizedAccessException("Solo el administrador puede modificar un proyecto.");
+        }
         usuario.AsignarAProyecto(proyecto);
         proyecto.AgregarMiembro(usuario);
     }

@@ -161,10 +161,11 @@ public class PruebasGestorProyectos
     public void AsignarUsuarioAProyecto()
     {
         var gestorProyectos = new GestorProyectos();
-        var usuario = new Usuario("Juan", "Pérez", "juan@mail.com", DateTime.Today, "Abcd1234*");
-        var proyecto = new Proyecto("Proyecto", "Descripción", DateTime.Today);
+        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", DateTime.Today, "Abcd1234*");
+        var usuarioAAsignar = new Usuario("Marcos", "González", "marcos@mail.com", DateTime.Today, "Abcd1234*");
+        var proyecto = new Proyecto("Proyecto", "Descripción", DateTime.Today, administrador);
 
-        gestorProyectos.AsignarUsuarioAProyecto(usuario, proyecto);
+        gestorProyectos.AsignarUsuarioAProyecto(usuarioAAsignar, proyecto, administrador);
 
         Assert.AreEqual(1, proyecto.MiembrosDelProyecto.Count);
     }
@@ -173,25 +174,27 @@ public class PruebasGestorProyectos
     public void AsignarUsuarioAProyectoAgregaAsignacionEnUsuario()
     {
         var gestorProyectos = new GestorProyectos();
-        var usuario = new Usuario("Juan", "Pérez", "juan@mail.com", DateTime.Today, "Abcd1234*");
-        var proyecto = new Proyecto("Proyecto", "Descripción", DateTime.Today);
+        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", DateTime.Today, "Abcd1234*");
+        var usuarioAAsignar = new Usuario("Marcos", "González", "marcos@mail.com", DateTime.Today, "Abcd1234*");
+        var proyecto = new Proyecto("Proyecto", "Descripción", DateTime.Today,  administrador);
 
-        gestorProyectos.AsignarUsuarioAProyecto(usuario, proyecto);
+        gestorProyectos.AsignarUsuarioAProyecto(usuarioAAsignar, proyecto, administrador);
 
-        Assert.AreEqual(1, usuario.ProyectosEnLosQueEsMiembro.Count);
+        Assert.AreEqual(1, usuarioAAsignar.ProyectosEnLosQueEsMiembro.Count);
     }
     
     [TestMethod]
     public void AsignacionTieneDatosCorrectos()
     {
         var gestorProyectos = new GestorProyectos();
-        var usuario = new Usuario("Juan", "Pérez", "juan@mail.com", DateTime.Today, "Abcd1234*");
-        var proyecto = new Proyecto("Proyecto", "Descripción", DateTime.Today);
+        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", DateTime.Today, "Abcd1234*");
+        var usuarioAAsignar = new Usuario("Marcos", "González", "marcos@mail.com", DateTime.Today, "Abcd1234*");
+        var proyecto = new Proyecto("Proyecto", "Descripción", DateTime.Today, administrador);
 
-        gestorProyectos.AsignarUsuarioAProyecto(usuario, proyecto);
+        gestorProyectos.AsignarUsuarioAProyecto(usuarioAAsignar, proyecto, administrador);
 
-        var asignacionDeUsuario = usuario.ProyectosEnLosQueEsMiembro.First();
+        var asignacionDeUsuario = usuarioAAsignar.ProyectosEnLosQueEsMiembro.First();
         var asignacionDeProyecto = proyecto.MiembrosDelProyecto.First();
-        Assert.IsTrue(asignacionDeUsuario == proyecto && asignacionDeProyecto == usuario);
+        Assert.IsTrue(asignacionDeUsuario == proyecto && asignacionDeProyecto == usuarioAAsignar);
     }
 }
