@@ -58,6 +58,7 @@ public class GestorProyectos
             throw new ArgumentException("El usuario no es miembro del proyecto.");
         }
         proyecto.MiembrosDelProyecto.Remove(usuarioAEliminar);
+        usuarioAEliminar.ProyectosEnLosQueEsMiembro.Remove(proyecto);
     }
     
     private bool EsAdministradorDeProyecto(Proyecto proyecto, Usuario usuario)
