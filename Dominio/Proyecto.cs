@@ -166,6 +166,13 @@ public class Proyecto
 
         
         // Ahora elijo un solo camino (por si hay varios)
+        var caminoCritico = ElegirCamino(tareasCriticas, sucesoresPendientes);
+        
+        return caminoCritico;
+    }
+
+    private static List<Tarea> ElegirCamino(List<Tarea> tareasCriticas, Dictionary<Tarea, List<Sucesor>> sucesoresPendientes)
+    {
         var tareaCriticaActual = tareasCriticas.First();
         
         var caminoCritico = new List<Tarea>();
