@@ -76,6 +76,11 @@ public class GestorUsuarios
 
     public void RestablecerContrasenaPorDefecto(string email)
     {
+        if (_usuarioLoggeado == null || !_usuarioLoggeado.EsAdminSistema)
+        {
+            throw new NoAutorizadoException("Solo los administradores pueden resetear la contraseña de usuarios");
+        }
+        
         var u = ListaUsuarios.Find(u => u.Email == email) ?? throw new ArgumentException("No existe un usuario asociado con ese correo");
         u.RestablecerContrasenaPorDefecto();
     }
