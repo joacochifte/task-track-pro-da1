@@ -73,4 +73,10 @@ public class GestorUsuarios
         var u = ListaUsuarios.Find(u => u.Email == email) ?? throw new ArgumentException("No existe un usuario asociado con ese correo");
         ListaUsuarios.Remove(u);
     }
+
+    public void RestablecerContrasenaPorDefecto(string email)
+    {
+        var u = ListaUsuarios.Find(u => u.Email == email);
+        u.RestablecerContrasenaPorDefecto();
+    }
 }
