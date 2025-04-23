@@ -33,7 +33,7 @@ public class Proyecto
     
     public List<Usuario> MiembrosDelProyecto { get; set; } = [];
     
-    public List<Tarea> ListaTareas { get; } = [];
+    public List<Tarea> Tareas { get; } = [];
     public Usuario Administrador { get; set; }
     
     public Proyecto()
@@ -81,7 +81,7 @@ public class Proyecto
 
     public List<Tarea> CaminoCritico()
     {
-        if (ListaTareas.Count == 0)
+        if (Tareas.Count == 0)
         {
             return [];
         }
@@ -91,7 +91,7 @@ public class Proyecto
         
         // Recorrida topológica - Se calcula comienzo y fin más tempranos
         var cola = new Queue<Tarea>();
-        foreach (var t in ListaTareas)
+        foreach (var t in Tareas)
         {
             if (gradosEntrada[t] == 0)
             {
@@ -118,17 +118,17 @@ public class Proyecto
             }
         }
 
-        if (tareasProcesadas != ListaTareas.Count)
+        if (tareasProcesadas != Tareas.Count)
         {
             throw new InvalidOperationException("No se puede calcular camino crítico con presencia de ciclos");
         }
         
         // Calculamos final más temprano máximo de la recorrida anterior (esta es la duración del proyecto)
-        var finalTempranoMaximo = ListaTareas.Select(t => t.FinMasTemprano).Max();
+        var finalTempranoMaximo = Tareas.Select(t => t.FinMasTemprano).Max();
 
         // Todas las tareas sin sucesores tienen el fin más tardío como el final temprano máximo
         // de la recorrida anterior (o la duracion total del proyecto, que es lo mismo).
-        foreach (var t in ListaTareas)
+        foreach (var t in Tareas)
         {
             if (sucesores[t].Count == 0)
             {
@@ -150,7 +150,7 @@ public class Proyecto
         }
         
         // Todas las tareas con holgura 0.
-        var tareasCriticas = ListaTareas
+        var tareasCriticas = Tareas
             .Where(t => t.Holgura == 0)
             .OrderBy(t => t.ComienzoMasTemprano)
             .ToList();
@@ -188,9 +188,9 @@ public class Proyecto
     {
         // Inicialización diccionari de grados de entrada
         var gradosEntrada = new Dictionary<Tarea, int>();
-        ListaTareas.ForEach(t => gradosEntrada[t] = 0);
+        Tareas.ForEach(t => gradosEntrada[t] = 0);
 
-        foreach (var t in ListaTareas)
+        foreach (var t in Tareas)
         {
             foreach (var adj in t.Dependencias)
             {
@@ -205,7 +205,7 @@ public class Proyecto
     {
         var mapaSucesores = new Dictionary<Tarea, List<Tarea>>();
         
-        foreach (var tareaOrigen in ListaTareas)
+        foreach (var tareaOrigen in Tareas)
         {
             if (!mapaSucesores.ContainsKey(tareaOrigen))
             {
@@ -228,7 +228,7 @@ public class Proyecto
         {
             throw new InvalidOperationException("El usuario no es el administrador del proyecto ni del sistema.");
         } 
-        else if (!ListaTareas.Contains(tarea))
+        else if (!Tareas.Contains(tarea))
         {
             throw new InvalidOperationException("La tarea no pertenece al proyecto.");
         }
