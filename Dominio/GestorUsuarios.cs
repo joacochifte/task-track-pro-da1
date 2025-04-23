@@ -4,7 +4,7 @@ namespace Dominio;
 
 public class GestorUsuarios
 {
-    private Usuario? _usuarioLoggeado = null;
+    private Usuario? _usuarioLoggeado;
     public List<Usuario> ListaUsuarios { get; } = [];
 
     public void AgregarUsuario(string nombre, string apellido, string email, DateTime fechaNac, string contrasena)
