@@ -49,6 +49,12 @@ public class GestorProyectos
         usuario.AsignarAProyecto(proyecto);
         proyecto.AgregarMiembro(usuario);
     }
+
+    public void EliminarUsuarioDeProyecto(Usuario usuarioAEliminar, Proyecto proyecto,
+        Usuario usuarioQueIntentaEliminar)
+    {
+        proyecto.MiembrosDelProyecto.Remove(usuarioAEliminar);
+    }
     
     private bool EsAdministradorDeProyecto(Proyecto proyecto, Usuario usuario)
     {
