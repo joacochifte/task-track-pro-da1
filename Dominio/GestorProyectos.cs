@@ -14,8 +14,12 @@ public class GestorProyectos
     {
         Proyectos.Remove(p);
     }
-    public void ModificarFechaInicio(Proyecto p, DateTime nuevaFecha)
+    public void ModificarFechaInicio(Proyecto p, DateTime nuevaFecha, Usuario usuarioQueIntentaModificar)
     {
+        if (!(usuarioQueIntentaModificar.Equals(p.Administrador)))
+        {
+            throw new UnauthorizedAccessException("Solo el administrador puede modificar un proyecto.");
+        }
         if (!Proyectos.Contains(p))
         {
             throw new InvalidOperationException("El proyecto no está en la lista.");
