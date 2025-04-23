@@ -96,6 +96,21 @@ public class PruebasGestorProyectos
     }
     
     [TestMethod]
+    [ExpectedException(typeof(UnauthorizedAccessException))]
+    public void UsuarioNoAdministradorNoPuedeModificarDescripcion()
+    {
+        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", DateTime.Today, "Abcd1234*");
+        var otroUsuario = new Usuario("Ana", "López", "ana@mail.com", DateTime.Today, "Abcd1234*");
+        var descripcion = "Descripción";
+        var nuevaDescripcion = "Descripción 2";
+        var proyecto = new Proyecto("Nombre", descripcion, DateTime.Today, administrador);
+
+        var gestor = new GestorProyectos();
+        gestor.Proyectos.Add(proyecto);
+        gestor.ModificarDescripcion(proyecto, nuevaDescripcion, otroUsuario);
+    }
+    
+    [TestMethod]
     public void ModificarDescripcion()
     {
         var nombre = "Nombre";
