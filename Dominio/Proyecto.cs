@@ -226,7 +226,7 @@ public class Proyecto
     {
         if (!usuario.EsAdminSistema && !Equals(Administrador, usuario))
         {
-            // Futura excepcion
+            throw new InvalidOperationException("El usuario no es el administrador del proyecto.");
         }
         else
         {
