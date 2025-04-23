@@ -221,4 +221,17 @@ public class Proyecto
 
         return mapaSucesores;
     }
+
+    public void AsignarRecursoATarea(Usuario usuario, Tarea tarea, Recurso recurso, int cantidad)
+    {
+        if (!usuario.EsAdminSistema && !Equals(Administrador, usuario))
+        {
+            // Futura excepcion
+        }
+        else
+        {
+            tarea.AgregarRecurso(recurso, cantidad);
+        }
+        
+    }
 }
