@@ -272,4 +272,19 @@ public class PruebasGestorProyectos
         
         gestorProyectos.EliminarUsuarioDeProyecto(usuarioAsignado, proyecto, falsoAdministrador);
     }
+    
+    [TestMethod]
+    public void AdministradorDeSistemaPuedeEliminarAUsuarioDeProyecto()
+    {
+        var gestorProyectos = new GestorProyectos();
+        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", DateTime.Today, "Abcd1234*");
+        administrador.EsAdminSistema = true;
+        var usuarioAsignado = new Usuario("Marcos", "González", "marcos@mail.com", DateTime.Today, "Abcd1234*");
+        var proyecto = new Proyecto("Proyecto", "Descripción", DateTime.Today);
+
+        proyecto.MiembrosDelProyecto.Add(usuarioAsignado);
+        usuarioAsignado.ProyectosEnLosQueEsMiembro.Add(proyecto);
+        
+        gestorProyectos.EliminarUsuarioDeProyecto(usuarioAsignado, proyecto, administrador);
+    }
 }
