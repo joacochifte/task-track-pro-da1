@@ -16,10 +16,7 @@ public class GestorProyectos
     }
     public void ModificarFechaInicio(Proyecto p, DateTime nuevaFecha, Usuario usuarioQueIntentaModificar)
     {
-        if (!EsAdministradorDeProyecto(p, usuarioQueIntentaModificar))
-        {
-            throw new UnauthorizedAccessException("Solo el administrador puede modificar un proyecto.");
-        }
+        ValidarPermisosDeModificacionDeProyecto(usuarioQueIntentaModificar, p);
         if (!Proyectos.Contains(p))
         {
             throw new InvalidOperationException("El proyecto no está en la lista.");
@@ -29,10 +26,7 @@ public class GestorProyectos
     
     public void ModificarDescripcion(Proyecto p, String nuevaDescripcion, Usuario usuarioQueIntentaModificar)
     {
-        if (!EsAdministradorDeProyecto(p, usuarioQueIntentaModificar))
-        {
-            throw new UnauthorizedAccessException("Solo el administrador puede modificar un proyecto.");
-        }
+        ValidarPermisosDeModificacionDeProyecto(usuarioQueIntentaModificar, p);
         if (!Proyectos.Contains(p))
         {
             throw new InvalidOperationException("El proyecto no está en la lista.");
@@ -60,6 +54,14 @@ public class GestorProyectos
     private bool EsAdministradorDeProyecto(Proyecto proyecto, Usuario usuario)
     {
         return usuario.Equals(proyecto.Administrador);
+    }
+    
+    private void ValidarPermisosDeModificacionDeProyecto(Usuario usuario, Proyecto proyecto)
+    {
+        if (!EsAdministradorDeProyecto(proyecto, usuario))
+        {
+            throw new UnauthorizedAccessException("Solo el administrador del proyecto puede modificar un proyecto.");
+        }
     }
     
     private void ValidarMiembroDelProyecto(Usuario usuario, Proyecto proyecto)
