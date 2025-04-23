@@ -60,10 +60,11 @@ public class PruebasTarea
         Recurso r = new Recurso();
         r.Nombre = "Empleado 1";
 
-        t.AgregarRecurso(r);
+        t.AgregarRecurso(r, 2);
         
         Assert.AreEqual(1, t.Recursos.Count);
-        Assert.AreEqual("Empleado 1", t.Recursos[0].Nombre);
+        Assert.IsTrue(t.Recursos.ContainsKey(r));
+        Assert.AreEqual(2, t.Recursos[r]);
     }
     
     [TestMethod]
@@ -117,7 +118,7 @@ public class PruebasTarea
     public void NoAgregarRecursoVacio()
     {
         Tarea t = new Tarea();
-        t.AgregarRecurso(null);
+        t.AgregarRecurso(null, 1);
     }
 
     [TestMethod]
