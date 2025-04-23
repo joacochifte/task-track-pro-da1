@@ -53,10 +53,7 @@ public class GestorProyectos
     public void EliminarUsuarioDeProyecto(Usuario usuarioAEliminar, Proyecto proyecto,
         Usuario usuarioQueIntentaEliminar)
     {
-        if (!proyecto.MiembrosDelProyecto.Contains(usuarioAEliminar))
-        {
-            throw new ArgumentException("El usuario no es miembro del proyecto.");
-        }
+        ValidarMiembroDelProyecto(usuarioAEliminar, proyecto);
         if (!EsAdministradorDeProyecto(proyecto, usuarioQueIntentaEliminar) && !usuarioQueIntentaEliminar.EsAdminSistema)
         {
             throw new UnauthorizedAccessException("Solo el administrador puede eliminar a un miembro del proyecto.");
@@ -68,5 +65,13 @@ public class GestorProyectos
     private bool EsAdministradorDeProyecto(Proyecto proyecto, Usuario usuario)
     {
         return usuario.Equals(proyecto.Administrador);
+    }
+    
+    private void ValidarMiembroDelProyecto(Usuario usuario, Proyecto proyecto)
+    {
+        if (!proyecto.MiembrosDelProyecto.Contains(usuario))
+        {
+            throw new ArgumentException("El usuario no es miembro del proyecto.");
+        }
     }
 }
