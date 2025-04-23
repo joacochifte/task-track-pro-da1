@@ -16,7 +16,7 @@ public class GestorProyectos
     }
     public void ModificarFechaInicio(Proyecto p, DateTime nuevaFecha, Usuario usuarioQueIntentaModificar)
     {
-        if (!EsAdministrador(p, usuarioQueIntentaModificar))
+        if (!EsAdministradorDeProyecto(p, usuarioQueIntentaModificar))
         {
             throw new UnauthorizedAccessException("Solo el administrador puede modificar un proyecto.");
         }
@@ -29,7 +29,7 @@ public class GestorProyectos
     
     public void ModificarDescripcion(Proyecto p, String nuevaDescripcion, Usuario usuarioQueIntentaModificar)
     {
-        if (!EsAdministrador(p, usuarioQueIntentaModificar))
+        if (!EsAdministradorDeProyecto(p, usuarioQueIntentaModificar))
         {
             throw new UnauthorizedAccessException("Solo el administrador puede modificar un proyecto.");
         }
@@ -42,7 +42,7 @@ public class GestorProyectos
 
     public void AsignarUsuarioAProyecto(Usuario usuario, Proyecto proyecto, Usuario usuarioQueIntentaModificar)
     {
-        if (!EsAdministrador(proyecto, usuarioQueIntentaModificar) && !usuarioQueIntentaModificar.EsAdminSistema)
+        if (!EsAdministradorDeProyecto(proyecto, usuarioQueIntentaModificar) && !usuarioQueIntentaModificar.EsAdminSistema)
         {
             throw new UnauthorizedAccessException("Solo el administrador puede modificar un proyecto.");
         }
@@ -50,7 +50,7 @@ public class GestorProyectos
         proyecto.AgregarMiembro(usuario);
     }
     
-    private bool EsAdministrador(Proyecto proyecto, Usuario usuario)
+    private bool EsAdministradorDeProyecto(Proyecto proyecto, Usuario usuario)
     {
         return usuario.Equals(proyecto.Administrador);
     }
