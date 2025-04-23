@@ -42,10 +42,7 @@ public class GestorProyectos
 
     public void AsignarUsuarioAProyecto(Usuario usuario, Proyecto proyecto, Usuario usuarioQueIntentaModificar)
     {
-        if (!EsAdministradorDeProyecto(proyecto, usuarioQueIntentaModificar) && !usuarioQueIntentaModificar.EsAdminSistema)
-        {
-            throw new UnauthorizedAccessException("Solo el administrador puede modificar un proyecto.");
-        }
+        ValidarPermisosDeEliminacionYAsignacion(usuarioQueIntentaModificar, proyecto);
         usuario.AsignarAProyecto(proyecto);
         proyecto.AgregarMiembro(usuario);
     }
@@ -54,10 +51,8 @@ public class GestorProyectos
         Usuario usuarioQueIntentaEliminar)
     {
         ValidarMiembroDelProyecto(usuarioAEliminar, proyecto);
-        if (!EsAdministradorDeProyecto(proyecto, usuarioQueIntentaEliminar) && !usuarioQueIntentaEliminar.EsAdminSistema)
-        {
-            throw new UnauthorizedAccessException("Solo el administrador puede eliminar a un miembro del proyecto.");
-        }
+        ValidarPermisosDeEliminacionYAsignacion(usuarioQueIntentaEliminar, proyecto);
+        
         proyecto.MiembrosDelProyecto.Remove(usuarioAEliminar);
         usuarioAEliminar.ProyectosEnLosQueEsMiembro.Remove(proyecto);
     }
@@ -72,6 +67,14 @@ public class GestorProyectos
         if (!proyecto.MiembrosDelProyecto.Contains(usuario))
         {
             throw new ArgumentException("El usuario no es miembro del proyecto.");
+        }
+    }
+    
+    private void ValidarPermisosDeEliminacionYAsignacion(Usuario usuario, Proyecto proyecto)
+    {
+        if (!EsAdministradorDeProyecto(proyecto, usuario) && !usuario.EsAdminSistema)
+        {
+            throw new UnauthorizedAccessException("Solo los administradores pueden eliminar o asignar a un usuario a un proyecto.");
         }
     }
 }
