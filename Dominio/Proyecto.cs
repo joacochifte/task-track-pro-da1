@@ -226,7 +226,11 @@ public class Proyecto
     {
         if (!usuario.EsAdminSistema && !Equals(Administrador, usuario))
         {
-            throw new InvalidOperationException("El usuario no es el administrador del proyecto.");
+            throw new InvalidOperationException("El usuario no es el administrador del proyecto ni del sistema.");
+        } 
+        else if (!ListaTareas.Contains(tarea))
+        {
+            throw new InvalidOperationException("La tarea no pertenece al proyecto.");
         }
         else
         {
