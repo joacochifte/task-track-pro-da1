@@ -12,29 +12,74 @@ public class GestorProyectos
     
     public void EliminarProyecto(Proyecto p)
     {
+        ValidarProyectoPerteneceAListaDeProyectos(p);
         Proyectos.Remove(p);
     }
-    public void ModificarFechaInicio(Proyecto p, DateTime nuevaFecha)
+    public void ModificarFechaInicio(Proyecto p, DateTime nuevaFecha, Usuario usuarioQueIntentaModificar)
     {
-        if (!Proyectos.Contains(p))
-        {
-            throw new InvalidOperationException("El proyecto no está en la lista.");
-        }
+        ValidarPermisosDeModificacionDeProyecto(usuarioQueIntentaModificar, p);
+        ValidarProyectoPerteneceAListaDeProyectos(p);
         p.FechaInicio = nuevaFecha;
     }
     
-    public void ModificarDescripcion(Proyecto p, String nuevaDescripcion)
+    public void ModificarDescripcion(Proyecto p, String nuevaDescripcion, Usuario usuarioQueIntentaModificar)
     {
-        if (!Proyectos.Contains(p))
-        {
-            throw new InvalidOperationException("El proyecto no está en la lista.");
-        }
+        ValidarPermisosDeModificacionDeProyecto(usuarioQueIntentaModificar, p);
+        ValidarProyectoPerteneceAListaDeProyectos(p);
         p.Descripcion = nuevaDescripcion;
     }
 
-    public void AsignarUsuarioAProyecto(Usuario usuario, Proyecto proyecto)
+    public void AsignarUsuarioAProyecto(Usuario usuario, Proyecto proyecto, Usuario usuarioQueIntentaModificar)
     {
+        ValidarPermisosDeEliminacionYAsignacion(usuarioQueIntentaModificar, proyecto);
         usuario.AsignarAProyecto(proyecto);
         proyecto.AgregarMiembro(usuario);
+    }
+
+    public void EliminarUsuarioDeProyecto(Usuario usuarioAEliminar, Proyecto proyecto,
+        Usuario usuarioQueIntentaEliminar)
+    {
+        ValidarMiembroDelProyecto(usuarioAEliminar, proyecto);
+        ValidarPermisosDeEliminacionYAsignacion(usuarioQueIntentaEliminar, proyecto);
+        
+        proyecto.MiembrosDelProyecto.Remove(usuarioAEliminar);
+        usuarioAEliminar.ProyectosEnLosQueEsMiembro.Remove(proyecto);
+    }
+    
+    private void ValidarProyectoPerteneceAListaDeProyectos(Proyecto proyecto)
+    {
+        if (!Proyectos.Contains(proyecto))
+        {
+            throw new InvalidOperationException("El proyecto no está en la lista.");
+        }
+    }
+    
+    private void ValidarPermisosDeModificacionDeProyecto(Usuario usuario, Proyecto proyecto)
+    {
+        if (!EsAdministradorDeProyecto(proyecto, usuario))
+        {
+            throw new UnauthorizedAccessException("Solo el administrador del proyecto puede modificar un proyecto.");
+        }
+    }
+    
+    private void ValidarMiembroDelProyecto(Usuario usuario, Proyecto proyecto)
+    {
+        if (!proyecto.MiembrosDelProyecto.Contains(usuario))
+        {
+            throw new ArgumentException("El usuario no es miembro del proyecto.");
+        }
+    }
+    
+    private void ValidarPermisosDeEliminacionYAsignacion(Usuario usuario, Proyecto proyecto)
+    {
+        if (!EsAdministradorDeProyecto(proyecto, usuario) && !usuario.EsAdminSistema)
+        {
+            throw new UnauthorizedAccessException("Solo los administradores pueden eliminar o asignar a un usuario a un proyecto.");
+        }
+    }
+    
+    private bool EsAdministradorDeProyecto(Proyecto proyecto, Usuario usuario)
+    {
+        return usuario.Equals(proyecto.Administrador);
     }
 }
