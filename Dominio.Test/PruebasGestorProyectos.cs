@@ -45,6 +45,20 @@ public class PruebasGestorProyectos
         
         CollectionAssert.DoesNotContain(gestorProyecto.Proyectos, proyecto);
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void EliminarProyectoQueNoEstaEnLista()
+    {
+        var nombre = "Nombre";
+        var descripcion = "Descripción";
+        var fechaInicio = DateTime.Today;
+
+        GestorProyectos gestorProyecto = new GestorProyectos();
+        Proyecto proyecto = new Proyecto(nombre, descripcion, fechaInicio);
+        
+        gestorProyecto.EliminarProyecto(proyecto);
+    }
 
     [TestMethod]
     [ExpectedException(typeof(UnauthorizedAccessException))]
