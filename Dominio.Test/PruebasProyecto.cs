@@ -1,4 +1,6 @@
-﻿namespace Dominio.Test;
+﻿using Dominio.Enums;
+
+namespace Dominio.Test;
 
 [TestClass]
 public class PruebasProyecto
@@ -273,8 +275,6 @@ public class PruebasProyecto
             new List<Tarea>() { c, d },
         };
         
-        p.CaminoCritico().ForEach(t => Console.WriteLine(t.Titulo));
-        
         Assert.IsTrue(posiblesResultados.Any(caminoCritico => caminoCritico.SequenceEqual(p.CaminoCritico())));
     }
 
@@ -344,9 +344,111 @@ public class PruebasProyecto
         
     }
     
-    // TODO:
-    // Camino crítico con tipo de dependencia SS.
-    // Camino crítico con tareas independientes
-    // Camino crítico con tareas completadas
-    // Varios caminos críticos pero en vez de ser completamente independientes tienen tareas en común (ejemplo A->B, A-> C)
+    [TestMethod]
+    public void CaminoCriticoConMasDeUnCaminoCriticoPosibleConTareasEnComun()
+    {
+        var a = new Tarea("A", "", 20);
+        var b = new Tarea("B", "", 30);
+        var c = new Tarea("C", "", 30);
+        
+        var a_b = new Sucesor();
+        a_b.Tarea = b;
+        a.Dependencias.Add(a_b);
+        
+        var a_c = new Sucesor();
+        a_c.Tarea = c;
+        a.Dependencias.Add(a_c);
+        
+        var p = new Proyecto();
+        p.ListaTareas.Add(a);
+        p.ListaTareas.Add(c);
+        p.ListaTareas.Add(b);
+
+        var posiblesResultados = new List<List<Tarea>>
+        {
+            new List<Tarea>() { a, b },
+            new List<Tarea>() { a, c },
+        };
+        
+        Assert.IsTrue(posiblesResultados.Any(caminoCritico => caminoCritico.SequenceEqual(p.CaminoCritico())));
+    }
+
+    [TestMethod]
+    public void CaminoCriticoConDependenciaSS()
+    {
+        var a = new Tarea("A", "", 20);
+        var b = new Tarea("B", "", 30);
+        var c = new Tarea("C", "", 30);
+        var d = new Tarea("D", "", 20);
+        
+        var a_b = new Sucesor();
+        a_b.Tarea = b;
+        a.Dependencias.Add(a_b);
+        
+        var b_c = new Sucesor();
+        b_c.Tarea = c;
+        b.Dependencias.Add(b_c);
+
+        var b_d = new Sucesor();
+        b_d.Tarea = d;
+        b_d.Tipo = TipoDependencia.InicioAInicio;
+        b.Dependencias.Add(b_d);
+        
+        var p = new Proyecto();
+        p.ListaTareas.Add(a);
+        p.ListaTareas.Add(c);
+        p.ListaTareas.Add(b);
+        p.ListaTareas.Add(d);
+        
+        // B tiene que empezar junto con D
+        Assert.AreEqual(b.ComienzoMasTemprano, d.ComienzoMasTemprano);
+        CollectionAssert.AreEqual(new List<Tarea>() { a, b, c }, p.CaminoCritico());
+    }
+
+    [TestMethod]
+    public void CaminoCriticoConTareasIndependientes()
+    {
+        var a = new Tarea("A", "", 20);
+        var b = new Tarea("B", "", 30);
+        var c = new Tarea("C", "", 30);
+        
+        var p = new Proyecto();
+        p.ListaTareas.Add(a);
+        p.ListaTareas.Add(c);
+        p.ListaTareas.Add(b);
+
+        var posiblesValores = new List<List<Tarea>>
+        {
+            new() { b },
+            new() { c }
+        };
+        
+        Assert.IsTrue(posiblesValores.Any(caminoCritico => caminoCritico.SequenceEqual(p.CaminoCritico())));
+    }
+
+    [TestMethod]
+    public void CaminoCriticoConTareasCompletadas()
+    {
+        var a = new Tarea("A", "", 20);
+        var b = new Tarea("B", "", 30);
+        var c = new Tarea("C", "", 30);
+        
+        var a_b = new Sucesor();
+        a_b.Tarea = b;
+        a.Dependencias.Add(a_b);
+        
+        var b_c = new Sucesor();
+        b_c.Tarea = c;
+        b.Dependencias.Add(b_c);
+        
+        var p = new Proyecto();
+        p.ListaTareas.Add(a);
+        p.ListaTareas.Add(c);
+        p.ListaTareas.Add(b);
+        
+        a.CompletarTarea();
+        
+        CollectionAssert.AreEqual(new List<Tarea>() { b, c }, p.CaminoCritico());
+        Assert.AreEqual(0, b.ComienzoMasTemprano);
+    }
 }

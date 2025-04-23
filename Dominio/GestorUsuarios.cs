@@ -4,7 +4,7 @@ namespace Dominio;
 
 public class GestorUsuarios
 {
-    private Usuario? _usuarioLoggeado = null;
+    private Usuario? _usuarioLoggeado;
     public List<Usuario> ListaUsuarios { get; } = [];
 
     public void AgregarUsuario(string nombre, string apellido, string email, DateTime fechaNac, string contrasena)
@@ -72,5 +72,16 @@ public class GestorUsuarios
         }
         var u = ListaUsuarios.Find(u => u.Email == email) ?? throw new ArgumentException("No existe un usuario asociado con ese correo");
         ListaUsuarios.Remove(u);
+    }
+
+    public void RestablecerContrasenaPorDefecto(string email)
+    {
+        if (_usuarioLoggeado == null || !_usuarioLoggeado.EsAdminSistema)
+        {
+            throw new NoAutorizadoException("Solo los administradores pueden resetear la contraseña de usuarios");
+        }
+        
+        var u = ListaUsuarios.Find(u => u.Email == email) ?? throw new ArgumentException("No existe un usuario asociado con ese correo");
+        u.RestablecerContrasenaPorDefecto();
     }
 }

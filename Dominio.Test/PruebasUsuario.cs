@@ -198,4 +198,18 @@ public class PruebasUsuario
 
         Assert.AreEqual(1, _usuario.ProyectosEnLosQueEsMiembro.Count);
     }
+
+    [TestMethod]
+    public void UsuarioTieneContrasenaPorDefecto()
+    {
+        Assert.IsTrue(_usuario.ComprobarContrasena("Usuario123!"));
+    }
+
+    [TestMethod]
+    public void ResetearContrasenaPorDefecto()
+    {
+        _usuario.ModificarContrasena("Usuario123!", "Nueva_Contraseña1");
+        _usuario.RestablecerContrasenaPorDefecto();
+        Assert.IsTrue(_usuario.ComprobarContrasena("Usuario123!"));
+    }
 }
