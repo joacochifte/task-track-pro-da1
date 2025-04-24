@@ -42,4 +42,11 @@ public class PruebasGestorRecursos
         _gr.AgregarRecurso(recurso);
         _gr.AgregarRecurso(recurso);
     }
+
+    [TestMethod]
+    public void AgregarRecursoPorAtributos()
+    {
+        _gr.AgregarRecurso("Nombre", "Tipo", "");
+        Assert.IsTrue(_gr.Recursos.Any(r => r.Nombre == "Nombre" && r.Tipo == "Tipo"));
+    }
 }
