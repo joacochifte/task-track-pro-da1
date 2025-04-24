@@ -20,7 +20,10 @@ public class GestorRecursos
         var recurso = new Recurso();
         recurso.Nombre = nombre;
         recurso.Tipo = tipo;
-        recurso.Descripcion = descripcion;
+        if (!string.IsNullOrEmpty(descripcion))
+        {
+            recurso.Descripcion = descripcion;
+        }
         Recursos.Add(recurso);
     }
 }
