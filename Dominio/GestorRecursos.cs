@@ -14,4 +14,13 @@ public class GestorRecursos
         }
         Recursos.Add(recurso);
     }
+
+    public void AgregarRecurso(string nombre, string tipo, string? descripcion = null)
+    {
+        var recurso = new Recurso();
+        recurso.Nombre = nombre;
+        recurso.Tipo = tipo;
+        recurso.Descripcion = descripcion;
+        Recursos.Add(recurso);
+    }
 }
