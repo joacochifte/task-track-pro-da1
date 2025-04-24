@@ -360,9 +360,9 @@ public class PruebasProyecto
         a.Dependencias.Add(a_c);
         
         var p = new Proyecto();
-        p.ListaTareas.Add(a);
-        p.ListaTareas.Add(c);
-        p.ListaTareas.Add(b);
+        p.Tareas.Add(a);
+        p.Tareas.Add(c);
+        p.Tareas.Add(b);
 
         var posiblesResultados = new List<List<Tarea>>
         {
@@ -395,10 +395,10 @@ public class PruebasProyecto
         b.Dependencias.Add(b_d);
         
         var p = new Proyecto();
-        p.ListaTareas.Add(a);
-        p.ListaTareas.Add(c);
-        p.ListaTareas.Add(b);
-        p.ListaTareas.Add(d);
+        p.Tareas.Add(a);
+        p.Tareas.Add(c);
+        p.Tareas.Add(b);
+        p.Tareas.Add(d);
         
         // B tiene que empezar junto con D
         Assert.AreEqual(b.ComienzoMasTemprano, d.ComienzoMasTemprano);
@@ -413,9 +413,9 @@ public class PruebasProyecto
         var c = new Tarea("C", "", 30);
         
         var p = new Proyecto();
-        p.ListaTareas.Add(a);
-        p.ListaTareas.Add(c);
-        p.ListaTareas.Add(b);
+        p.Tareas.Add(a);
+        p.Tareas.Add(c);
+        p.Tareas.Add(b);
 
         var posiblesValores = new List<List<Tarea>>
         {
@@ -442,9 +442,9 @@ public class PruebasProyecto
         b.Dependencias.Add(b_c);
         
         var p = new Proyecto();
-        p.ListaTareas.Add(a);
-        p.ListaTareas.Add(c);
-        p.ListaTareas.Add(b);
+        p.Tareas.Add(a);
+        p.Tareas.Add(c);
+        p.Tareas.Add(b);
         
         a.CompletarTarea();
         
