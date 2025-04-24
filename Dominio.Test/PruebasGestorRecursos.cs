@@ -30,4 +30,14 @@ public class PruebasGestorRecursos
         _gr.AgregarRecurso(recurso);
         CollectionAssert.Contains(_gr.Recursos, recurso);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(RecursoYaExisteException))]
+    public void AgregarRecursoYaExistenteComoObjeto()
+    {
+        var recurso = new Recurso();
+        recurso.Nombre = "Nombre";
+        _gr.AgregarRecurso(recurso);
+        _gr.AgregarRecurso(recurso);
+    }
 }
