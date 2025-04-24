@@ -47,6 +47,7 @@ public class Usuario
     public DateTime FechaNacimiento { get; set; }
     public bool EsAdminSistema { get; set; } = false;
     public List<Proyecto> ProyectosEnLosQueEsMiembro { get; set; } = [];
+    public List<Tarea> TareasAsignadas { get; set; } = [];
 
     public string Email {
         get => _email;
