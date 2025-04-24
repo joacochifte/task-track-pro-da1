@@ -283,4 +283,12 @@ public class PruebasTarea
         t.FinMasTardio = 150;
         Assert.AreEqual(50, t.Holgura);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void NoAsignarFechaInicioMenorAHoy()
+    {
+        Tarea t = new Tarea();
+        t.FechaInicio = DateTime.Today.AddDays(-1);
+    }
 }
