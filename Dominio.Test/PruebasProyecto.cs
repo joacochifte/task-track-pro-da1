@@ -150,7 +150,7 @@ public class PruebasProyecto
     public void ObtenerListaTareas()
     {
         Proyecto p = new Proyecto();
-        CollectionAssert.AreEqual(new List<Tarea>(), p.ListaTareas);
+        CollectionAssert.AreEqual(new List<Tarea>(), p.Tareas);
     }
 
     [TestMethod]
@@ -165,7 +165,7 @@ public class PruebasProyecto
     {
         Proyecto p = new Proyecto();
         Tarea t = new Tarea("Título", "", 100);
-        p.ListaTareas.Add(t);
+        p.Tareas.Add(t);
         CollectionAssert.AreEqual(new List<Tarea>() {t}, p.CaminoCritico());
     }
 
@@ -186,9 +186,9 @@ public class PruebasProyecto
         b.Dependencias.Add(b_c);
 
         var p = new Proyecto();
-        p.ListaTareas.Add(b);
-        p.ListaTareas.Add(a);
-        p.ListaTareas.Add(c);
+        p.Tareas.Add(b);
+        p.Tareas.Add(a);
+        p.Tareas.Add(c);
         
         CollectionAssert.AreEqual(new List<Tarea>() {a, b, c}, p.CaminoCritico());
     }
@@ -210,9 +210,9 @@ public class PruebasProyecto
         a.Dependencias.Add(a_c);
         
         var p = new Proyecto();
-        p.ListaTareas.Add(a);
-        p.ListaTareas.Add(c);
-        p.ListaTareas.Add(b);
+        p.Tareas.Add(a);
+        p.Tareas.Add(c);
+        p.Tareas.Add(b);
         
         CollectionAssert.AreEqual(new List<Tarea>() {a,b}, p.CaminoCritico());
         Assert.AreEqual(30, c.Holgura);
@@ -240,9 +240,9 @@ public class PruebasProyecto
         c.Dependencias.Add(c_a);
 
         var p = new Proyecto();
-        p.ListaTareas.Add(a);
-        p.ListaTareas.Add(c);
-        p.ListaTareas.Add(b);
+        p.Tareas.Add(a);
+        p.Tareas.Add(c);
+        p.Tareas.Add(b);
         
         p.CaminoCritico();
     }
@@ -264,10 +264,10 @@ public class PruebasProyecto
         c.Dependencias.Add(c_d);
         
         var p = new Proyecto();
-        p.ListaTareas.Add(a);
-        p.ListaTareas.Add(c);
-        p.ListaTareas.Add(b);
-        p.ListaTareas.Add(d);
+        p.Tareas.Add(a);
+        p.Tareas.Add(c);
+        p.Tareas.Add(b);
+        p.Tareas.Add(d);
 
         var posiblesResultados = new List<List<Tarea>>
         {
@@ -276,6 +276,72 @@ public class PruebasProyecto
         };
         
         Assert.IsTrue(posiblesResultados.Any(caminoCritico => caminoCritico.SequenceEqual(p.CaminoCritico())));
+    }
+
+    [TestMethod]
+    public void AsignarRecursoATareaConUsuarioAdministrador()
+    {
+        Proyecto proyecto = new Proyecto();
+        Usuario usuario = new Usuario();
+        Tarea tarea = new Tarea("T", "", 20);
+        Recurso recurso = new Recurso();
+        
+        proyecto.Tareas.Add(tarea);
+        proyecto.MiembrosDelProyecto.Add(usuario);
+        proyecto.Administrador = usuario;
+
+        proyecto.AsignarRecursoATarea(usuario, tarea, recurso, 3);
+        
+        Assert.IsTrue(tarea.Recursos.ContainsKey(recurso));
+        Assert.AreEqual(3, tarea.Recursos[recurso]);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void AsignarRecursoATareaConUsuarioNoAdministrador()
+    {
+        Proyecto proyecto = new Proyecto();
+        Usuario usuario = new Usuario();
+        Tarea tarea = new Tarea("T", "", 20);
+        Recurso recurso = new Recurso();
+        
+        proyecto.Tareas.Add(tarea);
+        proyecto.MiembrosDelProyecto.Add(usuario);
+        proyecto.AsignarRecursoATarea(usuario, tarea, recurso, 3);
+        
+        Assert.IsFalse(tarea.Recursos.ContainsKey(recurso));
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void AsignarRecursoATareaQueNoPerteneceAlProyecto()
+    {
+        Proyecto proyecto = new Proyecto();
+        Usuario usuario = new Usuario();
+        Tarea tarea = new Tarea("T", "", 20);
+        Recurso recurso = new Recurso();
+        
+        proyecto.MiembrosDelProyecto.Add(usuario);
+        proyecto.Administrador = usuario;
+        proyecto.AsignarRecursoATarea(usuario, tarea, recurso, 3);
+        
+        Assert.IsFalse(tarea.Recursos.ContainsKey(recurso));
+    }
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void NoAsignarRecursoATareaCompletada()
+    {
+        Proyecto proyecto = new Proyecto();
+        Usuario usuario = new Usuario();
+        Tarea tarea = new Tarea("T", "", 20);
+        Recurso recurso = new Recurso();
+        tarea.CompletarTarea();
+        
+        proyecto.Tareas.Add(tarea);
+        proyecto.MiembrosDelProyecto.Add(usuario);
+        proyecto.Administrador = usuario;
+        proyecto.AsignarRecursoATarea(usuario, tarea, recurso, 3);
+        
     }
     
     [TestMethod]

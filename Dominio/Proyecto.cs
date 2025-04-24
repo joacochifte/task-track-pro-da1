@@ -35,7 +35,7 @@ public class Proyecto
     
     public List<Usuario> MiembrosDelProyecto { get; set; } = [];
     
-    public List<Tarea> ListaTareas { get; } = [];
+    public List<Tarea> Tareas { get; } = [];
     public Usuario Administrador { get; set; }
     
     public Proyecto()
@@ -212,7 +212,7 @@ public class Proyecto
         var sp = SucesoresPendientes(tareasPendientes);
         // Inicialización diccionari de grados de entrada
         var gradosEntrada = new Dictionary<Tarea, int>();
-        ListaTareas.ForEach(t => gradosEntrada[t] = 0);
+        Tareas.ForEach(t => gradosEntrada[t] = 0);
 
         foreach (var t in tareasPendientes)
         {
@@ -236,5 +236,22 @@ public class Proyecto
         }
         
         return sucesoresPendientes;
+    }
+
+    public void AsignarRecursoATarea(Usuario usuario, Tarea tarea, Recurso recurso, int cantidad)
+    {
+        if (!usuario.EsAdminSistema && !Equals(Administrador, usuario))
+        {
+            throw new InvalidOperationException("El usuario no es el administrador del proyecto ni del sistema.");
+        } 
+        if (!Tareas.Contains(tarea))
+        {
+            throw new InvalidOperationException("La tarea no pertenece al proyecto.");
+        }
+        if (tarea.Estado.Equals(EstadoTarea.Completado))
+        {
+            throw new InvalidOperationException("No se puede asignar recursos a una tarea completada.");
+        }
+        tarea.AgregarRecurso(recurso, cantidad);
     }
 }
