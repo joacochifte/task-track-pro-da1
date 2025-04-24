@@ -83,7 +83,7 @@ public class Proyecto
 
     public List<Tarea> CaminoCritico()
     {
-        var tareasPendientes = ListaTareas.Where(t=> t.Estado != EstadoTarea.Completado).ToList();
+        var tareasPendientes = Tareas.Where(t=> t.Estado != EstadoTarea.Completado).ToList();
         var sucesoresPendientes = SucesoresPendientes(tareasPendientes);
         
         if (tareasPendientes.Count == 0)
