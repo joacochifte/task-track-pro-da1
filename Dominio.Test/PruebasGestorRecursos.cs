@@ -1,3 +1,5 @@
+using Dominio.Excepciones;
+
 namespace Dominio.Test;
 
 [TestClass]
