@@ -93,6 +93,13 @@ public class PruebasTarea
         Tarea t = new Tarea();
         t.BloquearTarea();
     }
+    
+    [TestMethod]
+    public void ObtenerUsuariosAsignados()
+    {
+        Tarea tarea = new Tarea();
+        CollectionAssert.AreEqual(new List<Usuario>(), tarea.UsuariosAsignados);
+    }
 
     [TestMethod]
     public void CrearTareaConTodosLosParam()
