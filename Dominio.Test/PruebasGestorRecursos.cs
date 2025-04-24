@@ -28,8 +28,10 @@ public class PruebasGestorRecursos
     [TestMethod]
     public void AgregarRecursoComoObjeto()
     {
+        var usuario = new Usuario();
+        usuario.EsAdminSistema = true;
         var recurso = new Recurso();
-        _gr.AgregarRecurso(recurso);
+        _gr.AgregarRecurso(usuario, recurso);
         CollectionAssert.Contains(_gr.Recursos, recurso);
     }
 
@@ -37,23 +39,29 @@ public class PruebasGestorRecursos
     [ExpectedException(typeof(RecursoYaExisteException))]
     public void AgregarRecursoYaExistenteComoObjeto()
     {
+        var usuario = new Usuario();
+        usuario.EsAdminSistema = true;
         var recurso = new Recurso();
         recurso.Nombre = "Nombre";
-        _gr.AgregarRecurso(recurso);
-        _gr.AgregarRecurso(recurso);
+        _gr.AgregarRecurso(usuario, recurso);
+        _gr.AgregarRecurso(usuario, recurso);
     }
 
     [TestMethod]
     public void AgregarRecursoPorAtributos()
     {
-        _gr.AgregarRecurso("Nombre", "Tipo", "");
+        var usuario = new Usuario();
+        usuario.EsAdminSistema = true;
+        _gr.AgregarRecurso(usuario, "Nombre", "Tipo", "");
         Assert.IsTrue(_gr.Recursos.Any(r => r.Nombre == "Nombre" && r.Tipo == "Tipo"));
     }
 
     [TestMethod]
     public void AgregarRecursoPorAtributosSinDescripcion()
     {
-        _gr.AgregarRecurso("Nombre", "Tipo");
+        var usuario = new Usuario();
+        usuario.EsAdminSistema = true;
+        _gr.AgregarRecurso(usuario, "Nombre", "Tipo");
         Assert.AreEqual("", _gr.Recursos.First().Descripcion);
     }
 
@@ -61,7 +69,9 @@ public class PruebasGestorRecursos
     [ExpectedException(typeof(RecursoYaExisteException))]
     public void AgregarRecursoPorAtributosQueYaExiste()
     {
-        _gr.AgregarRecurso("Nombre", "Tipo");
-        _gr.AgregarRecurso("Nombre", "Tipo");
+        var usuario = new Usuario();
+        usuario.EsAdminSistema = true;
+        _gr.AgregarRecurso(usuario, "Nombre", "Tipo");
+        _gr.AgregarRecurso(usuario, "Nombre", "Tipo");
     }
 }

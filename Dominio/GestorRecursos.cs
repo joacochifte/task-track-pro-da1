@@ -6,7 +6,7 @@ public class GestorRecursos
 {
     public List<Recurso> Recursos { get; } = [];
 
-    public void AgregarRecurso(Recurso recurso)
+    public void AgregarRecurso(Usuario usuario, Recurso recurso)
     {
         if (Recursos.Any(r => r.Nombre == recurso.Nombre))
         {
@@ -15,7 +15,7 @@ public class GestorRecursos
         Recursos.Add(recurso);
     }
 
-    public void AgregarRecurso(string nombre, string tipo, string? descripcion = null)
+    public void AgregarRecurso(Usuario usuario, string nombre, string tipo, string? descripcion = null)
     {
         if (Recursos.Any(r => r.Nombre == nombre))
         {
