@@ -17,6 +17,10 @@ public class GestorRecursos
 
     public void AgregarRecurso(string nombre, string tipo, string? descripcion = null)
     {
+        if (Recursos.Any(r => r.Nombre == nombre))
+        {
+            throw new RecursoYaExisteException(nombre);
+        }
         var recurso = new Recurso();
         recurso.Nombre = nombre;
         recurso.Tipo = tipo;
