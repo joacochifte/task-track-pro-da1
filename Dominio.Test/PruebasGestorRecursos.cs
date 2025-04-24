@@ -74,4 +74,12 @@ public class PruebasGestorRecursos
         _gr.AgregarRecurso(usuario, "Nombre", "Tipo");
         _gr.AgregarRecurso(usuario, "Nombre", "Tipo");
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(NoAutorizadoException))]
+    public void UsuariosNormalesNoPuedenAgregarRecursos()
+    {
+        var usuario = new Usuario();
+        _gr.AgregarRecurso(usuario, "Nombre", "Tipo");
+    }
 }
