@@ -56,4 +56,12 @@ public class PruebasGestorRecursos
         _gr.AgregarRecurso("Nombre", "Tipo");
         Assert.AreEqual("", _gr.Recursos.First().Descripcion);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(RecursoYaExisteException))]
+    public void AgregarRecursoPorAtributosQueYaExiste()
+    {
+        _gr.AgregarRecurso("Nombre", "Tipo");
+        _gr.AgregarRecurso("Nombre", "Tipo");
+    }
 }
