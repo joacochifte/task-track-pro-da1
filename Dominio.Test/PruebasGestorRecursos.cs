@@ -22,4 +22,12 @@ public class PruebasGestorRecursos
     {
         CollectionAssert.AreEqual(new List<Recurso>(), _gr.Recursos);
     }
+
+    [TestMethod]
+    public void AgregarRecursoComoObjeto()
+    {
+        var recurso = new Recurso();
+        _gr.AgregarRecurso(recurso);
+        CollectionAssert.Contains(_gr.Recursos, recurso);
+    }
 }
