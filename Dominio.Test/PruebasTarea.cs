@@ -32,9 +32,9 @@ public class PruebasTarea
     public void AsignarFechaInicioTarea()
     {
         Tarea t = new Tarea();
-        DateTime fecha = new DateTime(2025, 4, 13);
-        t.FechaInicio = fecha ;
-        Assert.AreEqual(t.FechaInicio,  new DateTime(2025, 4, 13));
+        DateTime fecha = DateTime.Today;
+        t.FechaInicio = fecha;
+        Assert.AreEqual(t.FechaInicio,  fecha);
     }
     
     [TestMethod]
@@ -282,5 +282,13 @@ public class PruebasTarea
         t.ComienzoMasTemprano = 0;
         t.FinMasTardio = 150;
         Assert.AreEqual(50, t.Holgura);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void NoAsignarFechaInicioMenorAHoy()
+    {
+        Tarea t = new Tarea();
+        t.FechaInicio = DateTime.Today.AddDays(-1);
     }
 }

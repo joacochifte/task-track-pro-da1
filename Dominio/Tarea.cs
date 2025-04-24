@@ -7,6 +7,7 @@ public class Tarea
     private int _holgura;
     private int _comienzoMasTemprano = -1;
     private int _finMasTardio = int.MaxValue;
+    private DateTime _fechaInicio =  DateTime.Today;
     public string Titulo
     {
         get => _titulo;
@@ -21,7 +22,19 @@ public class Tarea
     }
 
     public string Descripcion { get; set; } = "";
-    public DateTime FechaInicio { get; set; }
+    public DateTime FechaInicio
+    {
+        get => _fechaInicio;
+        set
+        {
+            if (value.CompareTo(DateTime.Today) < 0)
+            {
+                throw new ArgumentException("La fecha de inicio no puede ser anterior a hoy.");
+            }
+            _fechaInicio = value;
+        }
+    }
+
 
     public int Duracion // Duración en horas
     {
