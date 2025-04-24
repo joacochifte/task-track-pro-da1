@@ -8,6 +8,7 @@ public class GestorRecursos
 
     public void AgregarRecurso(Usuario usuario, Recurso recurso)
     {
+        if (!usuario.EsAdminSistema) throw new NoAutorizadoException("Solo administradores pueden agregar nuevos recursos");
         if (Recursos.Any(r => r.Nombre == recurso.Nombre))
         {
             throw new RecursoYaExisteException(recurso.Nombre);
@@ -17,6 +18,7 @@ public class GestorRecursos
 
     public void AgregarRecurso(Usuario usuario, string nombre, string tipo, string? descripcion = null)
     {
+        if (!usuario.EsAdminSistema) throw new NoAutorizadoException("Solo administradores pueden agregar nuevos recursos");
         if (Recursos.Any(r => r.Nombre == nombre))
         {
             throw new RecursoYaExisteException(nombre);
