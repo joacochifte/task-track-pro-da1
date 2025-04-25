@@ -32,4 +32,9 @@ public class GestorRecursos
         }
         Recursos.Add(recurso);
     }
+
+    public void EliminarRecurso(Usuario usuario, string nombre)
+    {
+        Recursos.RemoveAll(r => r.Nombre == nombre);
+    }
 }
