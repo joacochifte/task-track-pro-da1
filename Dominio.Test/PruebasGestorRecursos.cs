@@ -82,4 +82,22 @@ public class PruebasGestorRecursos
         var usuario = new Usuario();
         _gr.AgregarRecurso(usuario, "Nombre", "Tipo");
     }
+
+    [TestMethod]
+    public void EliminarRecurso()
+    {
+        var usuario = new Usuario()
+        {
+            EsAdminSistema = true,
+        };
+
+        var r = new Recurso()
+        {
+            Nombre = "Nombre",
+            Tipo = "Tipo"
+        };
+        _gr.AgregarRecurso(usuario, r);
+        _gr.EliminarRecurso(usuario, "Nombre");
+        CollectionAssert.DoesNotContain(_gr.Recursos, r);
+    }
 }
