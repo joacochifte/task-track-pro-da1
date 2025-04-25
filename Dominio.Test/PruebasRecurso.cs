@@ -115,4 +115,10 @@ public class PruebasRecurso
         Assert.AreNotEqual(recurso1.GetHashCode(), recurso3.GetHashCode());
     }
 
+    [TestMethod]
+    public void Recurso_Es_Exclusivo_Por_Defecto()
+    {
+        var r = new Recurso();
+        Assert.IsTrue(r.EsExclusivo());
+    }
 }
