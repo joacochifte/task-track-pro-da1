@@ -112,4 +112,20 @@ public class PruebasGestorRecursos
         _gr.AgregarRecurso(admin, r);
         _gr.EliminarRecurso(usuario, "Nombre");
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(RecursoEnUsoException))]
+    public void NoSePuedeEliminarUnRecursoEnUso()
+    {
+        var admin = new Usuario() { EsAdminSistema = true };
+        var r = new Recurso() { Nombre = "Nombre", Tipo = "Tipo" };
+        
+        _gr.AgregarRecurso(admin, r);
+        var p = new Proyecto("Nombre", "Tipo", DateTime.Now);
+        var t = new Tarea();
+        p.Tareas.Add(t);
+        p.AsignarRecursoATarea(admin, t, r, 1);
+        
+        _gr.EliminarRecurso(admin, "Nombre");
+    }
 }
