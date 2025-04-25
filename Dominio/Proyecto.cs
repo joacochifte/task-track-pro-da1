@@ -76,10 +76,7 @@ public class Proyecto
     {
         ValidarPermisosDeAsignacionTareaAUsuario(administrador);
         ValidarTareaSeAsignaAMiembroDeProyecto(miembroDeProyecto);
-        if (!Tareas.Contains(tarea))
-        {
-            throw new InvalidOperationException("No se puede asignarle al usuario una tarea que no es del proyecto");
-        }
+        ValidarTareaQueSeAsignaPerteneceAlProyecto(tarea);
         
         tarea.UsuariosAsignados.Add(miembroDeProyecto);
         miembroDeProyecto.TareasAsignadas.Add(tarea);
@@ -98,6 +95,14 @@ public class Proyecto
         if (!MiembrosDelProyecto.Contains(usuario))
         {
             throw new InvalidOperationException("No se puede asignar la tarea a un usuario que no es miembro del proyecto.");
+        }
+    }
+    
+    private void ValidarTareaQueSeAsignaPerteneceAlProyecto(Tarea tarea)
+    {
+        if (!Tareas.Contains(tarea))
+        {
+            throw new InvalidOperationException("No se puede asignarle al usuario una tarea que no es del proyecto");
         }
     }
     
