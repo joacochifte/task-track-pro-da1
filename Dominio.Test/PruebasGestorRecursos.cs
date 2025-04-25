@@ -100,4 +100,16 @@ public class PruebasGestorRecursos
         _gr.EliminarRecurso(usuario, "Nombre");
         CollectionAssert.DoesNotContain(_gr.Recursos, r);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(NoAutorizadoException))]
+    public void UsuariosNormalesNoPuedenEliminarRecursos()
+    {
+        var admin = new Usuario() { EsAdminSistema = true };
+        var usuario = new Usuario();
+        
+        var r = new Recurso() { Nombre = "Nombre", Tipo = "Tipo" };
+        _gr.AgregarRecurso(admin, r);
+        _gr.EliminarRecurso(usuario, "Nombre");
+    }
 }
