@@ -2,6 +2,7 @@ namespace Dominio;
 
 public class Recurso
 {
+    private int _proyectos = 0;
     private string _nombre = "Sin nombre";
     private string _tipo = "Sin tipo";
     public string Nombre
@@ -49,6 +50,11 @@ public class Recurso
 
     public bool EsExclusivo()
     {
-        return true;
+        return _proyectos <= 1;
+    }
+
+    public void IncrementarProyectos()
+    {
+        _proyectos++;
     }
 }
