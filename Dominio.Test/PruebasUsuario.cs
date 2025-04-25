@@ -221,4 +221,12 @@ public class PruebasUsuario
         _usuario.FechaNacimiento = fechaActual;
     }
     
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void NoAsignarFechaDeUsuarioMenorDeEdadPorUnDia()
+    {
+        var fechaEjemplo = new DateTime(2007,04,24);
+        _usuario.FechaNacimiento = fechaEjemplo;
+    }
+    
 }
