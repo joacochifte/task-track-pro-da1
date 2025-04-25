@@ -36,9 +36,9 @@ public class PruebasUsuario
     [TestMethod]
     public void AsignarFechaNacimiento()
     {
-        var fechaActual = DateTime.Now;
-        _usuario.FechaNacimiento = fechaActual;
-        Assert.AreEqual(_usuario.FechaNacimiento, fechaActual);
+        var fechaEjemplo = new DateTime(2000, 1, 1);
+        _usuario.FechaNacimiento = fechaEjemplo;
+        Assert.AreEqual(_usuario.FechaNacimiento, fechaEjemplo);
     }
 
     [TestMethod]
@@ -220,4 +220,5 @@ public class PruebasUsuario
         var fechaActual = DateTime.Today;
         _usuario.FechaNacimiento = fechaActual;
     }
+    
 }
