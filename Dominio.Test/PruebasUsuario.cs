@@ -225,7 +225,7 @@ public class PruebasUsuario
     [ExpectedException(typeof(ArgumentException))]
     public void NoAsignarFechaDeUsuarioMenorDeEdadPorUnDia()
     {
-        var fechaEjemplo = new DateTime(2007,04,24);
+        var fechaEjemplo = new DateTime(2007,04,26);
         _usuario.FechaNacimiento = fechaEjemplo;
     }
     

@@ -176,6 +176,10 @@ public class Usuario
     {
         var hoy = DateTime.Today;
         var edad = hoy.Year - fechaNacimiento.Year;
+        if (fechaNacimiento.Date > hoy.AddYears(-edad)) // Caso borde: Aún no cumplió 18 pero lo hace este año.
+        {
+            edad--;
+        }
         return edad >= 18;
     }
 }
