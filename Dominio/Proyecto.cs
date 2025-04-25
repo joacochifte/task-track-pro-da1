@@ -85,6 +85,7 @@ public class Proyecto
     public void EliminarAsignacionDeTarea(Usuario miembroDeProyecto, Tarea tarea, Usuario administrador)
     {
         tarea.UsuariosAsignados.Remove(miembroDeProyecto);
+        miembroDeProyecto.TareasAsignadas.Remove(tarea);
     }
     
     private void ValidarPermisosDeAsignacionTareaAUsuario(Usuario usuario)
