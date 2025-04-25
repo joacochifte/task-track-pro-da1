@@ -75,6 +75,7 @@ public class Proyecto
     public void AsignarMiembroATarea(Usuario miembroDeProyecto, Tarea tarea, Usuario administrador)
     {
         tarea.UsuariosAsignados.Add(miembroDeProyecto);
+        miembroDeProyecto.TareasAsignadas.Add(tarea);
     }
     
     public override bool Equals(object? obj)
