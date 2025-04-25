@@ -212,4 +212,12 @@ public class PruebasUsuario
         _usuario.RestablecerContrasenaPorDefecto();
         Assert.IsTrue(_usuario.ComprobarContrasena("Usuario123!"));
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void NoAsignarFechaDeUsuarioMenorDeEdad()
+    {
+        var fechaActual = DateTime.Today;
+        _usuario.FechaNacimiento = fechaActual;
+    }
 }
