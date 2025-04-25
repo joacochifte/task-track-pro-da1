@@ -152,6 +152,22 @@ public class PruebasProyecto
         Proyecto p = new Proyecto();
         CollectionAssert.AreEqual(new List<Tarea>(), p.Tareas);
     }
+    
+    [TestMethod]
+    public void AsignarMiembroATareaAgregaUsuarioALaListaDeAsignados()
+    {
+        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var miembroDeProyecto = new Usuario("Ana", "López", "ana@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var proyecto = new Proyecto("Nombre", "Descripción", DateTime.Today, administrador);
+        var tarea = new Tarea();
+
+        proyecto.MiembrosDelProyecto.Add(miembroDeProyecto);
+        proyecto.Tareas.Add(tarea);
+
+        proyecto.AsignarMiembroATarea(miembroDeProyecto, tarea, administrador);
+
+        Assert.IsTrue(tarea.UsuariosAsignados.Contains(miembroDeProyecto));
+    }
 
     [TestMethod]
     public void CaminoCriticoSinTareas()
