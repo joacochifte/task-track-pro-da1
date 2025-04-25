@@ -6,6 +6,8 @@ namespace Dominio.Test;
 public class PruebasGestorUsuarios
 {
     private GestorUsuarios _gu;
+    private readonly DateTime _fechaEjemplo = new DateTime(2000, 1, 1);
+
     
     [TestInitialize]
     public void Setup()
@@ -41,7 +43,7 @@ public class PruebasGestorUsuarios
     [TestMethod]
     public void AgregarAdministrador()
     {
-        _gu.AgregarAdministrador("Nombre", "Apellido", "mail@prueba.com", DateTime.Now, "Contraseña_Inicial1");
+        _gu.AgregarAdministrador("Nombre", "Apellido", "mail@prueba.com", _fechaEjemplo, "Contraseña_Inicial1");
         _gu.IniciarSesion("mail@prueba.com", "Contraseña_Inicial1");
         var u = _gu.ObtenerUsuarioLoggeado();
         Assert.IsTrue(u.EsAdminSistema);
@@ -50,18 +52,18 @@ public class PruebasGestorUsuarios
     [TestMethod]
     public void IniciarSesion()
     {
-        _gu.AgregarAdministrador("Nombre", "Apellido", "mail@prueba.com", DateTime.Now, "Contraseña_Prueba1");
+        _gu.AgregarAdministrador("Nombre", "Apellido", "mail@prueba.com", _fechaEjemplo, "Contraseña_Prueba1");
         _gu.IniciarSesion("mail@prueba.com", "Contraseña_Prueba1");
-        Assert.AreEqual(new Usuario("Nombre", "Apellido", "mail@prueba.com", DateTime.Now, "Contraseña_Prueba1"),_gu.ObtenerUsuarioLoggeado());
+        Assert.AreEqual(new Usuario("Nombre", "Apellido", "mail@prueba.com", _fechaEjemplo, "Contraseña_Prueba1"),_gu.ObtenerUsuarioLoggeado());
     }
 
     [TestMethod]
     [ExpectedException(typeof(NoAutorizadoException))]
     public void AgregarAdministradorSiNoEsElPrimero()
     {
-        _gu.AgregarAdministrador("Nombre", "Apellido", "mail@prueba.com", DateTime.Now, "Contraseña_Inicial1");
+        _gu.AgregarAdministrador("Nombre", "Apellido", "mail@prueba.com", _fechaEjemplo, "Contraseña_Inicial1");
         // Solo el primer administrador es permitido agregarse sin estar loggeado como administrador.
-        _gu.AgregarAdministrador("Nombre2", "Apellido2", "mail2@prueba.com", DateTime.Now, "Contraseña_Inicial2");
+        _gu.AgregarAdministrador("Nombre2", "Apellido2", "mail2@prueba.com", _fechaEjemplo, "Contraseña_Inicial2");
     }
     
     [TestMethod]
@@ -71,7 +73,7 @@ public class PruebasGestorUsuarios
         const string nombre = "Nombre";
         const string apellido = "Apellido";
         const string email = "prueba@mail.com";
-        var fechaNac = DateTime.Now;
+        var fechaNac = _fechaEjemplo;
         const string contrasena = "Contraseña_Inicial1";
         
         _gu.AgregarUsuario(nombre, apellido, email, fechaNac, contrasena);
@@ -80,11 +82,11 @@ public class PruebasGestorUsuarios
     [TestMethod]
     public void AdministradorPuedeCrearUsuario()
     {
-        _gu.AgregarAdministrador("Nombre", "Apellido", "mail@prueba.com", DateTime.Now, "Contraseña_Prueba1");
+        _gu.AgregarAdministrador("Nombre", "Apellido", "mail@prueba.com", _fechaEjemplo, "Contraseña_Prueba1");
         _gu.IniciarSesion("mail@prueba.com", "Contraseña_Prueba1");
         
-        _gu.AgregarUsuario("Nombre", "Apellido", "mail2@prueba.com", DateTime.Now, "Contraseña_Inicial1");
-        CollectionAssert.Contains(_gu.ListaUsuarios, new Usuario("Nombre", "Apellido", "mail2@prueba.com", DateTime.Now, "Contraseña_Inicial1"));
+        _gu.AgregarUsuario("Nombre", "Apellido", "mail2@prueba.com", _fechaEjemplo, "Contraseña_Inicial1");
+        CollectionAssert.Contains(_gu.ListaUsuarios, new Usuario("Nombre", "Apellido", "mail2@prueba.com", _fechaEjemplo, "Contraseña_Inicial1"));
     }
 
     [TestMethod]
@@ -92,11 +94,11 @@ public class PruebasGestorUsuarios
     public void CrearUsuarioConMailYaExistente()
     {
         // Agrego admin para que pueda crear los usuarios
-        _gu.AgregarAdministrador("Nombre", "Apellido", "mail@prueba.com", DateTime.Now, "Contraseña_Inicial1");
+        _gu.AgregarAdministrador("Nombre", "Apellido", "mail@prueba.com", _fechaEjemplo, "Contraseña_Inicial1");
         _gu.IniciarSesion("mail@prueba.com", "Contraseña_Inicial1");
         
-        _gu.AgregarUsuario("Nombnre", "Apellido", "mail@prueba.com", DateTime.Now, "Contraseña_Inicial1");
-        _gu.AgregarUsuario("Nombre2", "Apellido2", "mail@prueba.com", DateTime.Now, "Contraseña_Inicial2");
+        _gu.AgregarUsuario("Nombnre", "Apellido", "mail@prueba.com", _fechaEjemplo, "Contraseña_Inicial1");
+        _gu.AgregarUsuario("Nombre2", "Apellido2", "mail@prueba.com", _fechaEjemplo, "Contraseña_Inicial2");
     }
     
     [TestMethod]
@@ -104,20 +106,20 @@ public class PruebasGestorUsuarios
     public void IniciarSesionConContrasenaInvalida()
     {
         // Agrego admin para que pueda agregar el usuario
-        _gu.AgregarAdministrador("Nombre", "Apellido", "admin@prueba.com", DateTime.Now, "Contraseña_Inicial1");
+        _gu.AgregarAdministrador("Nombre", "Apellido", "admin@prueba.com", _fechaEjemplo, "Contraseña_Inicial1");
         _gu.IniciarSesion("admin@prueba.com", "Contraseña_Inicial1");
         
-        _gu.AgregarUsuario("Nombre", "Apellido", "mail@prueba.com", DateTime.Now, "Contraseña_Prueba1");
+        _gu.AgregarUsuario("Nombre", "Apellido", "mail@prueba.com", _fechaEjemplo, "Contraseña_Prueba1");
         _gu.IniciarSesion("mail@prueba.com", "Contraseña_Incorrecta1");
     }
 
     [TestMethod]
     public void AdministradorPuedeResetearContrasena()
     {
-        _gu.AgregarAdministrador("Nombre", "Apellido", "admin@prueba.com", DateTime.Now, "Contraseña_Inicial1");
+        _gu.AgregarAdministrador("Nombre", "Apellido", "admin@prueba.com", _fechaEjemplo, "Contraseña_Inicial1");
         _gu.IniciarSesion("admin@prueba.com", "Contraseña_Inicial1");
         
-        _gu.AgregarUsuario("Nombre", "Apellido", "mail@prueba.com", DateTime.Now, "Contraseña_Prueba1");
+        _gu.AgregarUsuario("Nombre", "Apellido", "mail@prueba.com", _fechaEjemplo, "Contraseña_Prueba1");
         string nuevaContrasena = _gu.ResetearContrasena("mail@prueba.com");
         _gu.IniciarSesion("mail@prueba.com", nuevaContrasena);
         Assert.IsTrue(_gu.ObtenerUsuarioLoggeado().ComprobarContrasena(nuevaContrasena));
@@ -127,7 +129,7 @@ public class PruebasGestorUsuarios
     [ExpectedException(typeof(ArgumentException))]
     public void AdministradorReseteaContrasenaDeMailNoExistente()
     {
-        _gu.AgregarAdministrador("Nombre", "Apellido", "admin@prueba.com", DateTime.Now, "Contraseña_Inicial1");
+        _gu.AgregarAdministrador("Nombre", "Apellido", "admin@prueba.com", _fechaEjemplo, "Contraseña_Inicial1");
         _gu.IniciarSesion("admin@prueba.com", "Contraseña_Inicial1");
         _gu.ResetearContrasena("mail@prueba.com");
     }
@@ -135,19 +137,19 @@ public class PruebasGestorUsuarios
     [TestMethod]
     public void AdministradorPuedeBorrarUsuario()
     {
-        _gu.AgregarAdministrador("Nombre", "Apellido", "admin@prueba.com", DateTime.Now, "Contraseña_Inicial1");
+        _gu.AgregarAdministrador("Nombre", "Apellido", "admin@prueba.com", _fechaEjemplo, "Contraseña_Inicial1");
         _gu.IniciarSesion("admin@prueba.com", "Contraseña_Inicial1");
         
-        _gu.AgregarUsuario("Nombre", "Apellido", "mail@prueba.com", DateTime.Now, "Contraseña_Prueba1");
+        _gu.AgregarUsuario("Nombre", "Apellido", "mail@prueba.com", _fechaEjemplo, "Contraseña_Prueba1");
         _gu.EliminarUsuario("mail@prueba.com");
-        CollectionAssert.DoesNotContain(_gu.ListaUsuarios, new Usuario("", "", "mail@prueba.com", DateTime.Now, "Contraseña_Prueba1"));
+        CollectionAssert.DoesNotContain(_gu.ListaUsuarios, new Usuario("", "", "mail@prueba.com", _fechaEjemplo, "Contraseña_Prueba1"));
     }
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
     public void BorrarUsuarioConMailNoExistente()
     {
-        _gu.AgregarAdministrador("Nombre", "Apellido", "admin@prueba.com", DateTime.Now, "Contraseña_Inicial1");
+        _gu.AgregarAdministrador("Nombre", "Apellido", "admin@prueba.com", _fechaEjemplo, "Contraseña_Inicial1");
         _gu.IniciarSesion("admin@prueba.com", "Contraseña_Inicial1");
         
         _gu.EliminarUsuario("mail@prueba.com");
@@ -157,10 +159,10 @@ public class PruebasGestorUsuarios
     [ExpectedException(typeof(NoAutorizadoException))]
     public void BorrarUsuarioSinAdminLoggeado()
     {
-        _gu.AgregarAdministrador("Nombre", "Apellido", "admin@prueba.com", DateTime.Now, "Contraseña_Inicial1");
+        _gu.AgregarAdministrador("Nombre", "Apellido", "admin@prueba.com", _fechaEjemplo, "Contraseña_Inicial1");
         _gu.IniciarSesion("admin@prueba.com", "Contraseña_Inicial1");
         
-        _gu.AgregarUsuario("Nombre", "Apellido", "mail@prueba.com", DateTime.Now, "Contraseña_Prueba1");
+        _gu.AgregarUsuario("Nombre", "Apellido", "mail@prueba.com", _fechaEjemplo, "Contraseña_Prueba1");
         _gu.IniciarSesion("mail@prueba.com", "Contraseña_Prueba1");
         
         _gu.EliminarUsuario("mail@prueba.com");
@@ -169,10 +171,10 @@ public class PruebasGestorUsuarios
     [TestMethod]
     public void AdministradorPuedeRestablacerAContrasenaPorDefecto()
     {
-        _gu.AgregarAdministrador("Nombre", "Apellido", "admin@prueba.com", DateTime.Now, "Contraseña_Inicial1");
+        _gu.AgregarAdministrador("Nombre", "Apellido", "admin@prueba.com", _fechaEjemplo, "Contraseña_Inicial1");
         _gu.IniciarSesion("admin@prueba.com", "Contraseña_Inicial1");
         
-        _gu.AgregarUsuario("Nombre", "Apellido", "mail@prueba.com", DateTime.Now, "Contraseña_Prueba1");
+        _gu.AgregarUsuario("Nombre", "Apellido", "mail@prueba.com", _fechaEjemplo, "Contraseña_Prueba1");
 
         _gu.RestablecerContrasenaPorDefecto("mail@prueba.com");
         _gu.IniciarSesion("mail@prueba.com", "Usuario123!");
@@ -183,7 +185,7 @@ public class PruebasGestorUsuarios
     [ExpectedException(typeof(ArgumentException))]
     public void AdministradorIntentaRestablecerContrasenaDeUsuarioNoExistente()
     {
-        _gu.AgregarAdministrador("Nombre", "Apellido", "admin@prueba.com", DateTime.Now, "Contraseña_Inicial1");
+        _gu.AgregarAdministrador("Nombre", "Apellido", "admin@prueba.com", _fechaEjemplo, "Contraseña_Inicial1");
         _gu.IniciarSesion("admin@prueba.com", "Contraseña_Inicial1");
         
         _gu.RestablecerContrasenaPorDefecto("mail@prueba.com");
@@ -193,10 +195,10 @@ public class PruebasGestorUsuarios
     [ExpectedException(typeof(NoAutorizadoException))]
     public void UsuariosNoPuedenResetearAContrasenaPorDefecto()
     {
-        _gu.AgregarAdministrador("Nombre", "Apellido", "admin@prueba.com", DateTime.Now, "Contraseña_Inicial1");
+        _gu.AgregarAdministrador("Nombre", "Apellido", "admin@prueba.com", _fechaEjemplo, "Contraseña_Inicial1");
         _gu.IniciarSesion("admin@prueba.com", "Contraseña_Inicial1");
         
-        _gu.AgregarUsuario("Nombre", "Apellido", "mail@prueba.com", DateTime.Now, "Contraseña_Prueba1");
+        _gu.AgregarUsuario("Nombre", "Apellido", "mail@prueba.com", _fechaEjemplo, "Contraseña_Prueba1");
         _gu.IniciarSesion("mail@prueba.com", "Contraseña_Prueba1");
         
         _gu.RestablecerContrasenaPorDefecto("mail@prueba.com");
