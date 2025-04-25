@@ -75,6 +75,10 @@ public class Proyecto
     public void AsignarMiembroATarea(Usuario miembroDeProyecto, Tarea tarea, Usuario administrador)
     {
         ValidarPermisosDeAsignacionTareaAUsuario(administrador);
+        if (!MiembrosDelProyecto.Contains(miembroDeProyecto))
+        {
+            throw new InvalidOperationException("No se puede asignar la tarea a un usuario que no es miembro del proyecto.");
+        }
         
         tarea.UsuariosAsignados.Add(miembroDeProyecto);
         miembroDeProyecto.TareasAsignadas.Add(tarea);
