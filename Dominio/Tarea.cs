@@ -106,11 +106,9 @@ public class Tarea
         Duracion = unaDuracion;
     }
     
-    public Tarea(string unTitulo, string unaDescripcion, int unaDuracion)
+    public Tarea(string unTitulo, string unaDescripcion, int unaDuracion) : this(unTitulo, unaDescripcion, DateTime.Today, unaDuracion)
     {
-        Titulo = unTitulo;
-        Descripcion = unaDescripcion;
-        Duracion = unaDuracion;
+        
     }
     
     public void AgregarRecurso(Recurso recurso, int cantidad)
@@ -119,10 +117,10 @@ public class Tarea
         {
             throw new ArgumentNullException();
         }
-        if (cantidad <= 0)
+        if (!EsCantidadDeRecursosValida(cantidad))
             throw new ArgumentException("La cantidad debe ser mayor a cero.");
 
-        if (!Recursos.ContainsKey(recurso))
+        if (!ExisteRecurso(recurso))
         {
             Recursos.Add(recurso, cantidad);
         }
@@ -186,5 +184,15 @@ public class Tarea
             }
         }
         return false;
+    }
+
+    private static bool EsCantidadDeRecursosValida(int cantidad)
+    {
+        return cantidad > 0;
+    }
+
+    private bool ExisteRecurso(Recurso recurso)
+    {
+        return Recursos.ContainsKey(recurso);
     }
 }
