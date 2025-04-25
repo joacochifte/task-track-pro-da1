@@ -225,8 +225,13 @@ public class PruebasUsuario
     [ExpectedException(typeof(ArgumentException))]
     public void NoAsignarFechaDeUsuarioMenorDeEdadPorUnDia()
     {
-        var fechaEjemplo = new DateTime(2007,04,26);
-        _usuario.FechaNacimiento = fechaEjemplo;
+        var fechaActual = DateTime.Today;
+        int añoEjemplo = fechaActual.Year - 18;
+        int mesEjemplo = fechaActual.Month;
+        int diaEjemplo = fechaActual.Day; // No le sumo un día acá porque puedo pasarme del útlimo día del mes.
+        var fechaEjemplo = new DateTime(añoEjemplo,mesEjemplo,diaEjemplo);
+        var fechaFinal = fechaEjemplo.AddDays(1); // Se lo sumo acá, AddDays maneja esos casos correctamente.
+        _usuario.FechaNacimiento = fechaFinal;
     }
     
 }
