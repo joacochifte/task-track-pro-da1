@@ -3,6 +3,7 @@ namespace Dominio;
 public class Recurso
 {
     private int _proyectos = 0;
+    private int _tareas = 0;
     private string _nombre = "Sin nombre";
     private string _tipo = "Sin tipo";
     public string Nombre
@@ -56,5 +57,20 @@ public class Recurso
     public void IncrementarProyectos()
     {
         _proyectos++;
+    }
+
+    public bool EnUso()
+    {
+        return _tareas > 0;
+    }
+
+    public void IncrementarTareas()
+    {
+        _tareas++;
+    }
+
+    public void DecrementarTareas()
+    {
+        _tareas--;
     }
 }

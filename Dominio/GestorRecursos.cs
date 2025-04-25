@@ -36,6 +36,8 @@ public class GestorRecursos
     public void EliminarRecurso(Usuario usuario, string nombre)
     {
         if (!usuario.EsAdminSistema) throw new NoAutorizadoException("Solo administradores pueden eliminar recursos");
+        var recurso = Recursos.First(r => r.Nombre == nombre);
+        if (recurso.EnUso()) throw new RecursoEnUsoException();
         Recursos.RemoveAll(r => r.Nombre == nombre);
     }
 }

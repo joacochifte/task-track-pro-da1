@@ -123,6 +123,7 @@ public class Tarea
         if (!ExisteRecurso(recurso))
         {
             Recursos.Add(recurso, cantidad);
+            recurso.IncrementarTareas();
         }
         else
         {
