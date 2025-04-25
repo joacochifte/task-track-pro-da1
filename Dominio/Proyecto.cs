@@ -74,6 +74,10 @@ public class Proyecto
 
     public void AsignarMiembroATarea(Usuario miembroDeProyecto, Tarea tarea, Usuario administrador)
     {
+        if (!administrador.Equals(Administrador))
+        {
+            throw new UnauthorizedAccessException("Solo los administradores de proyecto pueden asignar una tarea a un usuario.");
+        }
         tarea.UsuariosAsignados.Add(miembroDeProyecto);
         miembroDeProyecto.TareasAsignadas.Add(tarea);
     }
