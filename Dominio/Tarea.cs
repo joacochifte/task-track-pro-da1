@@ -168,6 +168,10 @@ public class Tarea
     {
         Estado = EstadoTarea.Completado;
         FechaCompletada = DateTime.Today;
+        foreach (var recurso in Recursos.Keys.Where(recurso => Recursos[recurso] > 0))
+        {
+            recurso.DecrementarTareas();
+        }
     }
 
     public void EstablecerTareaPendiente()
