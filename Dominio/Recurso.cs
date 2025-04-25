@@ -47,4 +47,8 @@ public class Recurso
         return HashCode.Combine(Nombre, Tipo);
     }
 
+    public bool EsExclusivo()
+    {
+        return true;
+    }
 }
