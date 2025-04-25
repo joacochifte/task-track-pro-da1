@@ -9,7 +9,7 @@ public class Usuario
     private string _email = "default@mail.com";
     private byte[] _sal = [];
     private byte[] _hashContrasena = [];
-    
+    private DateTime _fechaNacimiento;
 
     public Usuario(): this("Usuario123!")
     {
@@ -44,7 +44,19 @@ public class Usuario
 
     public string Nombre { get; set; } = "";
     public string Apellido { get; set; } = "";
-    public DateTime FechaNacimiento { get; set; }
+
+    public DateTime FechaNacimiento
+    {
+        get => _fechaNacimiento;
+        set
+        {
+            if (!EsMayorDeEdad(value))
+            {
+                throw new ArgumentException("El usuario debe ser mayor de edad");
+            }
+            _fechaNacimiento = value;
+        }
+    }
     public bool EsAdminSistema { get; set; } = false;
     public List<Proyecto> ProyectosEnLosQueEsMiembro { get; set; } = [];
 
@@ -158,5 +170,16 @@ public class Usuario
         var (hash, sal) = HashearContrasena(nuevaContrasena);
         _hashContrasena = hash;
         _sal = sal;
+    }
+    
+    private bool EsMayorDeEdad(DateTime fechaNacimiento)
+    {
+        var hoy = DateTime.Today;
+        var edad = hoy.Year - fechaNacimiento.Year;
+        if (fechaNacimiento.Date > hoy.AddYears(-edad)) // Caso borde: Aún no cumplió 18 pero lo hace este año.
+        {
+            edad--;
+        }
+        return edad >= 18;
     }
 }

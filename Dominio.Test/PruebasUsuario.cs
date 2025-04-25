@@ -36,9 +36,9 @@ public class PruebasUsuario
     [TestMethod]
     public void AsignarFechaNacimiento()
     {
-        var fechaActual = DateTime.Now;
-        _usuario.FechaNacimiento = fechaActual;
-        Assert.AreEqual(_usuario.FechaNacimiento, fechaActual);
+        var fechaEjemplo = new DateTime(2000, 1, 1);
+        _usuario.FechaNacimiento = fechaEjemplo;
+        Assert.AreEqual(_usuario.FechaNacimiento, fechaEjemplo);
     }
 
     [TestMethod]
@@ -212,4 +212,26 @@ public class PruebasUsuario
         _usuario.RestablecerContrasenaPorDefecto();
         Assert.IsTrue(_usuario.ComprobarContrasena("Usuario123!"));
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void NoAsignarFechaDeUsuarioMenorDeEdad()
+    {
+        var fechaActual = DateTime.Today;
+        _usuario.FechaNacimiento = fechaActual;
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void NoAsignarFechaDeUsuarioMenorDeEdadPorUnDia()
+    {
+        var fechaActual = DateTime.Today;
+        int añoEjemplo = fechaActual.Year - 18;
+        int mesEjemplo = fechaActual.Month;
+        int diaEjemplo = fechaActual.Day; // No le sumo un día acá porque puedo pasarme del útlimo día del mes.
+        var fechaEjemplo = new DateTime(añoEjemplo,mesEjemplo,diaEjemplo);
+        var fechaFinal = fechaEjemplo.AddDays(1); // Se lo sumo acá, AddDays maneja esos casos correctamente.
+        _usuario.FechaNacimiento = fechaFinal;
+    }
+    
 }

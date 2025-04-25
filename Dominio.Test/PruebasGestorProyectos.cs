@@ -3,6 +3,8 @@
 [TestClass]
 public class PruebasGestorProyectos
 {
+    private readonly DateTime _fechaEjemplo = new DateTime(2000, 1, 1);
+    
     [TestMethod]
     public void CrearGestorProyectos()
     {
@@ -64,8 +66,8 @@ public class PruebasGestorProyectos
     [ExpectedException(typeof(UnauthorizedAccessException))]
     public void UsuarioNoAdministradorNoPuedeModificarFechaInicio()
     {
-        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", DateTime.Today, "Abcd1234*");
-        var otroUsuario = new Usuario("Ana", "López", "ana@mail.com", DateTime.Today, "Abcd1234*");
+        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", _fechaEjemplo, "Abcd1234*");
+        var otroUsuario = new Usuario("Ana", "López", "ana@mail.com", _fechaEjemplo, "Abcd1234*");
         var fechaInicio = DateTime.Today;
         var fechaNueva = DateTime.Today.AddDays(1);
         var proyecto = new Proyecto("Nombre", "Descripción", fechaInicio, administrador);
@@ -113,8 +115,8 @@ public class PruebasGestorProyectos
     [ExpectedException(typeof(UnauthorizedAccessException))]
     public void UsuarioNoAdministradorNoPuedeModificarDescripcion()
     {
-        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", DateTime.Today, "Abcd1234*");
-        var otroUsuario = new Usuario("Ana", "López", "ana@mail.com", DateTime.Today, "Abcd1234*");
+        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", _fechaEjemplo, "Abcd1234*");
+        var otroUsuario = new Usuario("Ana", "López", "ana@mail.com", _fechaEjemplo, "Abcd1234*");
         var descripcion = "Descripción";
         var nuevaDescripcion = "Descripción 2";
         var proyecto = new Proyecto("Nombre", descripcion, DateTime.Today, administrador);
@@ -163,9 +165,9 @@ public class PruebasGestorProyectos
     public void UsuarioNoAdministradorDeProyectoNoPuedeAsignarUsuarioAProyecto()
     {
         var gestorProyectos = new GestorProyectos();
-        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", DateTime.Today, "Abcd1234*");
-        var falsoAdministrador = new Usuario("Ana", "López", "ana@mail.com", DateTime.Today, "Abcd1234*");
-        var usuarioAAsignar = new Usuario("Marcos", "González", "marcos@mail.com", DateTime.Today, "Abcd1234*");
+        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", _fechaEjemplo, "Abcd1234*");
+        var falsoAdministrador = new Usuario("Ana", "López", "ana@mail.com", _fechaEjemplo, "Abcd1234*");
+        var usuarioAAsignar = new Usuario("Marcos", "González", "marcos@mail.com", _fechaEjemplo, "Abcd1234*");
         var proyecto = new Proyecto("Proyecto", "Descripción", DateTime.Today, administrador);
 
         gestorProyectos.AsignarUsuarioAProyecto(usuarioAAsignar, proyecto, falsoAdministrador);
@@ -175,8 +177,8 @@ public class PruebasGestorProyectos
     public void AsignarUsuarioAProyecto()
     {
         var gestorProyectos = new GestorProyectos();
-        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", DateTime.Today, "Abcd1234*");
-        var usuarioAAsignar = new Usuario("Marcos", "González", "marcos@mail.com", DateTime.Today, "Abcd1234*");
+        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", _fechaEjemplo, "Abcd1234*");
+        var usuarioAAsignar = new Usuario("Marcos", "González", "marcos@mail.com", _fechaEjemplo, "Abcd1234*");
         var proyecto = new Proyecto("Proyecto", "Descripción", DateTime.Today, administrador);
 
         gestorProyectos.AsignarUsuarioAProyecto(usuarioAAsignar, proyecto, administrador);
@@ -188,9 +190,9 @@ public class PruebasGestorProyectos
     public void AdministradorDeSistemaPuedeAsignarUsuarioAProyecto()
     {
         var gestorProyectos = new GestorProyectos();
-        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", DateTime.Today, "Abcd1234*");
+        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", _fechaEjemplo, "Abcd1234*");
         administrador.EsAdminSistema = true;
-        var usuarioAAsignar = new Usuario("Marcos", "González", "marcos@mail.com", DateTime.Today, "Abcd1234*");
+        var usuarioAAsignar = new Usuario("Marcos", "González", "marcos@mail.com", _fechaEjemplo, "Abcd1234*");
         var proyecto = new Proyecto("Proyecto", "Descripción", DateTime.Today);
 
         gestorProyectos.AsignarUsuarioAProyecto(usuarioAAsignar, proyecto, administrador);
@@ -202,8 +204,8 @@ public class PruebasGestorProyectos
     public void AsignarUsuarioAProyectoAgregaAsignacionEnUsuario()
     {
         var gestorProyectos = new GestorProyectos();
-        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", DateTime.Today, "Abcd1234*");
-        var usuarioAAsignar = new Usuario("Marcos", "González", "marcos@mail.com", DateTime.Today, "Abcd1234*");
+        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", _fechaEjemplo, "Abcd1234*");
+        var usuarioAAsignar = new Usuario("Marcos", "González", "marcos@mail.com", _fechaEjemplo, "Abcd1234*");
         var proyecto = new Proyecto("Proyecto", "Descripción", DateTime.Today,  administrador);
 
         gestorProyectos.AsignarUsuarioAProyecto(usuarioAAsignar, proyecto, administrador);
@@ -215,8 +217,8 @@ public class PruebasGestorProyectos
     public void AsignacionTieneDatosCorrectos()
     {
         var gestorProyectos = new GestorProyectos();
-        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", DateTime.Today, "Abcd1234*");
-        var usuarioAAsignar = new Usuario("Marcos", "González", "marcos@mail.com", DateTime.Today, "Abcd1234*");
+        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", _fechaEjemplo, "Abcd1234*");
+        var usuarioAAsignar = new Usuario("Marcos", "González", "marcos@mail.com", _fechaEjemplo, "Abcd1234*");
         var proyecto = new Proyecto("Proyecto", "Descripción", DateTime.Today, administrador);
 
         gestorProyectos.AsignarUsuarioAProyecto(usuarioAAsignar, proyecto, administrador);
@@ -230,8 +232,8 @@ public class PruebasGestorProyectos
     public void EliminarAsignacionEliminaUsuarioDeMiembrosDelProyecto()
     {
         var gestorProyectos = new GestorProyectos();
-        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", DateTime.Today, "Abcd1234*");
-        var usuarioAsignado = new Usuario("Marcos", "González", "marcos@mail.com", DateTime.Today, "Abcd1234*");
+        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", _fechaEjemplo, "Abcd1234*");
+        var usuarioAsignado = new Usuario("Marcos", "González", "marcos@mail.com", _fechaEjemplo, "Abcd1234*");
         var proyecto = new Proyecto("Proyecto", "Descripción", DateTime.Today, administrador);
         
         proyecto.MiembrosDelProyecto.Add(usuarioAsignado);
@@ -248,8 +250,8 @@ public class PruebasGestorProyectos
     public void EliminarAsignacionQueNoExisteDaError()
     {
         var gestorProyectos = new GestorProyectos();
-        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", DateTime.Today, "Abcd1234*");
-        var usuarioAsignado = new Usuario("Marcos", "González", "marcos@mail.com", DateTime.Today, "Abcd1234*");
+        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", _fechaEjemplo, "Abcd1234*");
+        var usuarioAsignado = new Usuario("Marcos", "González", "marcos@mail.com", _fechaEjemplo, "Abcd1234*");
         var proyecto = new Proyecto("Proyecto", "Descripción", DateTime.Today, administrador);
 
         gestorProyectos.EliminarUsuarioDeProyecto(usuarioAsignado, proyecto, administrador);
@@ -259,8 +261,8 @@ public class PruebasGestorProyectos
     public void EliminarAsignacionEliminaProyectoDeProyectosEnLosQueEsMiembro()
     {
         var gestorProyectos = new GestorProyectos();
-        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", DateTime.Today, "Abcd1234*");
-        var usuarioAsignado = new Usuario("Marcos", "González", "marcos@mail.com", DateTime.Today, "Abcd1234*");
+        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", _fechaEjemplo, "Abcd1234*");
+        var usuarioAsignado = new Usuario("Marcos", "González", "marcos@mail.com", _fechaEjemplo, "Abcd1234*");
         var proyecto = new Proyecto("Proyecto", "Descripción", DateTime.Today, administrador);
         
         proyecto.MiembrosDelProyecto.Add(usuarioAsignado);
@@ -276,9 +278,9 @@ public class PruebasGestorProyectos
     public void UsuarioNoAdministradorDeProyectoNoPuedeEliminarAUsuarioDeProyecto()
     {
         var gestorProyectos = new GestorProyectos();
-        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", DateTime.Today, "Abcd1234*");
-        var falsoAdministrador = new Usuario("Ana", "López", "ana@mail.com", DateTime.Today, "Abcd1234*");
-        var usuarioAsignado = new Usuario("Marcos", "González", "marcos@mail.com", DateTime.Today, "Abcd1234*");
+        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", _fechaEjemplo, "Abcd1234*");
+        var falsoAdministrador = new Usuario("Ana", "López", "ana@mail.com", _fechaEjemplo, "Abcd1234*");
+        var usuarioAsignado = new Usuario("Marcos", "González", "marcos@mail.com", _fechaEjemplo, "Abcd1234*");
         var proyecto = new Proyecto("Proyecto", "Descripción", DateTime.Today, administrador);
 
         proyecto.MiembrosDelProyecto.Add(usuarioAsignado);
@@ -291,9 +293,9 @@ public class PruebasGestorProyectos
     public void AdministradorDeSistemaPuedeEliminarAUsuarioDeProyecto()
     {
         var gestorProyectos = new GestorProyectos();
-        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", DateTime.Today, "Abcd1234*");
+        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", _fechaEjemplo, "Abcd1234*");
         administrador.EsAdminSistema = true;
-        var usuarioAsignado = new Usuario("Marcos", "González", "marcos@mail.com", DateTime.Today, "Abcd1234*");
+        var usuarioAsignado = new Usuario("Marcos", "González", "marcos@mail.com", _fechaEjemplo, "Abcd1234*");
         var proyecto = new Proyecto("Proyecto", "Descripción", DateTime.Today);
 
         proyecto.MiembrosDelProyecto.Add(usuarioAsignado);
