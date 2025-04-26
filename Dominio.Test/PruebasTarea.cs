@@ -300,4 +300,12 @@ public class PruebasTarea
         t.Holgura = holgura;
         Assert.AreEqual(holgura, t.Holgura);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void NoAsignarDescripcionVacio()
+    {
+        Tarea t = new Tarea();
+        t.Descripcion = null;
+    }
 }

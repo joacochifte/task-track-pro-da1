@@ -15,7 +15,7 @@ public class Tarea
         {
             if (!EsTituloValido(value))
             {
-                throw new ArgumentException("Titulo no puede ser vacio");
+                throw new ArgumentException("Titulo no puede ser vacio.");
             }
             _titulo = value;
         }
