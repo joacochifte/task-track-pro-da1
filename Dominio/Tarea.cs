@@ -155,10 +155,7 @@ public class Tarea
 
     public void CompletarTarea()
     {
-        if (Estado == EstadoTarea.Bloqueado)
-        {
-            throw new InvalidOperationException("No se puede completar una tarea bloqueada");
-        }
+        ValidarSePuedeCompletarTarea();
         Estado = EstadoTarea.Completado;
         FechaCompletada = DateTime.Today;
     }
@@ -178,5 +175,13 @@ public class Tarea
             }
         }
         return false;
+    }
+    
+    private void ValidarSePuedeCompletarTarea()
+    {
+        if (Estado == EstadoTarea.Bloqueado)
+        {
+            throw new InvalidOperationException("No se puede completar una tarea bloqueada");
+        }
     }
 }
