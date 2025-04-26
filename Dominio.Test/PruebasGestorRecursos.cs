@@ -145,4 +145,23 @@ public class PruebasGestorRecursos
         
         _gr.EliminarRecurso(admin, "Nombre");
     }
+
+    [TestMethod]
+    public void AdminDeProyectoPuedeEliminarRecursosExclusivos()
+    {
+        var adminSistema = new Usuario() { EsAdminSistema = true };
+        var r = new Recurso() { Nombre = "NombreRecurso", Tipo = "Tipo" };
+        _gr.AgregarRecurso(adminSistema, r);
+        
+        var p = new Proyecto("Nombre", "Tipo", DateTime.Now);
+        var adminProy = new Usuario();
+        p.Administrador = adminProy;
+        var t = new Tarea();
+        p.Tareas.Add(t);
+        p.AsignarRecursoATarea(adminSistema, t, r, 1);
+        
+        t.CompletarTarea();
+        
+        _gr.EliminarRecurso(adminProy, "NombreRecurso");
+    }
 }
