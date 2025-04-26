@@ -206,6 +206,14 @@ public class PruebasGestorRecursos
         _gr.ModificarNombre(adminProy, "NombreRecurso", "NuevoNombre");
         Assert.IsTrue(_gr.Recursos.Any(r => r.Nombre == "NuevoNombre"));
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void ModificarNombreDeRecursoNoExistenteTiraExcepcion()
+    {
+        var adminSistema = new Usuario() { EsAdminSistema = true };
+        _gr.ModificarNombre(adminSistema, "Nombre", "NuevoNombre");
+    }
     
     [TestMethod]
     public void ModificarTipoRecurso()
