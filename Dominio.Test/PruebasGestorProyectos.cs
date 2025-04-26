@@ -303,4 +303,32 @@ public class PruebasGestorProyectos
         
         gestorProyectos.EliminarUsuarioDeProyecto(usuarioAsignado, proyecto, administrador);
     }
+    
+    [TestMethod]
+    public void EliminarMiembroDeProyectoEliminaAsignacionesDeTareas()
+    {
+        var gestorProyectos = new GestorProyectos();
+        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", _fechaEjemplo, "Abcd1234*");
+        var usuarioAsignado = new Usuario("Marcos", "González", "marcos@mail.com", _fechaEjemplo, "Abcd1234*");
+        var proyecto = new Proyecto("Proyecto", "Descripción", DateTime.Today, administrador);
+        var tarea1 = new Tarea();
+        var tarea2 = new Tarea();
+        var tarea3 = new Tarea();
+    
+        proyecto.MiembrosDelProyecto.Add(usuarioAsignado);
+        proyecto.Tareas.Add(tarea1);
+        proyecto.Tareas.Add(tarea2);
+        proyecto.Tareas.Add(tarea3);
+        
+        tarea1.UsuariosAsignados.Add(usuarioAsignado);
+        usuarioAsignado.TareasAsignadas.Add(tarea1);
+        tarea2.UsuariosAsignados.Add(usuarioAsignado);
+        usuarioAsignado.TareasAsignadas.Add(tarea2);
+        tarea3.UsuariosAsignados.Add(usuarioAsignado);
+        usuarioAsignado.TareasAsignadas.Add(tarea3);
+
+        gestorProyectos.EliminarUsuarioDeProyecto(usuarioAsignado, proyecto, administrador);
+
+        Assert.IsFalse(tarea1.UsuariosAsignados.Contains(usuarioAsignado) && tarea2.UsuariosAsignados.Contains(usuarioAsignado) && tarea3.UsuariosAsignados.Contains(usuarioAsignado));
+    }
 }
