@@ -175,4 +175,17 @@ public class PruebasGestorRecursos
         
         Assert.IsTrue(_gr.Recursos.Any(r => r.Nombre == "NuevoNombre"));
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(NoAutorizadoException))]
+    public void UsuariosNormalesNoPuedeModificarNombreRecursos()
+    {
+        var adminSistema = new Usuario() { EsAdminSistema = true };
+        var usuario = new Usuario();
+        var rec = new Recurso() { Nombre = "Nombre", Tipo = "Tipo" };
+        _gr.AgregarRecurso(adminSistema, rec);
+        _gr.ModificarNombre(usuario, "Nombre", "NuevoNombre");
+        
+        Assert.IsTrue(_gr.Recursos.Any(r => r.Nombre == "NuevoNombre"));
+    }
 }
