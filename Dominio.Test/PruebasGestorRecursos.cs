@@ -166,6 +166,14 @@ public class PruebasGestorRecursos
     }
 
     [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void EliminarRecursoNoExistenteTiraExcepcion()
+    {
+        var adminSistema = new Usuario() { EsAdminSistema = true };
+        _gr.EliminarRecurso(adminSistema, "Nombre");
+    }
+
+    [TestMethod]
     public void ModificarNombreRecurso()
     {
         var adminSistema = new Usuario() { EsAdminSistema = true };
