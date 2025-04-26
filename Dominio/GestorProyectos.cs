@@ -42,8 +42,21 @@ public class GestorProyectos
         ValidarMiembroDelProyecto(usuarioAEliminar, proyecto);
         ValidarPermisosDeEliminacionYAsignacion(usuarioQueIntentaEliminar, proyecto);
         
+        foreach (var tarea in proyecto.Tareas)
+        {
+            tarea.UsuariosAsignados.Remove(usuarioAEliminar);
+        }
+        
         proyecto.MiembrosDelProyecto.Remove(usuarioAEliminar);
         usuarioAEliminar.ProyectosEnLosQueEsMiembro.Remove(proyecto);
+    }
+    
+    public void ModificarAdministradorDeProyecto(Proyecto proyecto, Usuario nuevoAdministradorDeProyecto,
+        Usuario administradorDeSistema)
+    {
+        ValidarProyectoPerteneceAListaDeProyectos(proyecto);
+        ValidarPermisosModificacionDeAdministrador(administradorDeSistema);
+        proyecto.Administrador = nuevoAdministradorDeProyecto;
     }
     
     private void ValidarProyectoPerteneceAListaDeProyectos(Proyecto proyecto)
@@ -81,5 +94,13 @@ public class GestorProyectos
     private bool EsAdministradorDeProyecto(Proyecto proyecto, Usuario usuario)
     {
         return usuario.Equals(proyecto.Administrador);
+    }
+    
+    private void ValidarPermisosModificacionDeAdministrador(Usuario usuario)
+    {
+        if (!usuario.EsAdminSistema)
+        {
+            throw new UnauthorizedAccessException("Solo los administradores de sistema pueden realizar esta acción.");
+        }
     }
 }
