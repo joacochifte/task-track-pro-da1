@@ -54,6 +54,10 @@ public class GestorProyectos
     public void ModificarAdministradorDeProyecto(Proyecto proyecto, Usuario nuevoAdministradorDeProyecto,
         Usuario administradorDeSistema)
     {
+        if (!administradorDeSistema.EsAdminSistema)
+        {
+            throw new UnauthorizedAccessException("Solo los administradores de sistema pueden realizar esta acción.");
+        }
         proyecto.Administrador = nuevoAdministradorDeProyecto;
     }
     
