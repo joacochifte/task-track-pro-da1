@@ -58,9 +58,9 @@ public class GestorRecursos
 
     public void ModificarNombre(Usuario usuario, string antiguoNombre, string nombre)
     {
-        if (!usuario.EsAdminSistema)
-            throw new NoAutorizadoException("Solo los administradores pueden modificar recursos");
         var recurso = Recursos.First(r => r.Nombre == antiguoNombre);
+        if (!EstaAutorizado(usuario, recurso))
+            throw new NoAutorizadoException("Solo los administradores pueden modificar recursos");
         recurso.Nombre = nombre;
     }
 }
