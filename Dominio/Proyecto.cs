@@ -74,16 +74,13 @@ public class Proyecto
      
     public void AgregarTarea(Tarea tarea, Usuario administrador)
     {
-        if (!administrador.Equals(Administrador))
-        {
-            throw new UnauthorizedAccessException("Solo los administradores de proyecto pueden realizar esta acción.");
-        }
+        ValidarPermisosDeAdministradorProyecto(administrador);
         Tareas.Add(tarea);
     }
 
     public void AsignarMiembroATarea(Usuario miembroDeProyecto, Tarea tarea, Usuario administrador)
     {
-        ValidarPermisosDeAsignacionYEliminacionTareaAUsuario(administrador);
+        ValidarPermisosDeAdministradorProyecto(administrador);
         ValidarTareaSeAsignaAMiembroDeProyecto(miembroDeProyecto);
         ValidarTareaQueSeAsignaPerteneceAlProyecto(tarea);
         
@@ -93,7 +90,7 @@ public class Proyecto
     
     public void EliminarAsignacionDeTarea(Usuario miembroDeProyecto, Tarea tarea, Usuario administrador)
     {
-        ValidarPermisosDeAsignacionYEliminacionTareaAUsuario(administrador);
+        ValidarPermisosDeAdministradorProyecto(administrador);
         ValidarQueExisteLaAsignacionTareaUsuario(tarea, miembroDeProyecto);
         
         tarea.UsuariosAsignados.Remove(miembroDeProyecto);
@@ -106,11 +103,11 @@ public class Proyecto
         tarea.CompletarTarea();
     }
     
-    private void ValidarPermisosDeAsignacionYEliminacionTareaAUsuario(Usuario usuario)
+    private void ValidarPermisosDeAdministradorProyecto(Usuario usuario)
     {
         if (!usuario.Equals(Administrador))
         {
-            throw new UnauthorizedAccessException("Solo los administradores de proyecto pueden asignar una tarea a un usuario o eliminar la asignación.");
+            throw new UnauthorizedAccessException("Solo los administradores de proyecto pueden realizar esta acción.");
         }
     }
     
