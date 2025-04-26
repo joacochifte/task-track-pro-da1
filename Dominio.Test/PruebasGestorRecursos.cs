@@ -164,4 +164,15 @@ public class PruebasGestorRecursos
         
         _gr.EliminarRecurso(adminProy, "NombreRecurso");
     }
+
+    [TestMethod]
+    public void ModificarNombreRecurso()
+    {
+        var adminSistema = new Usuario() { EsAdminSistema = true };
+        var rec = new Recurso() { Nombre = "Nombre", Tipo = "Tipo" };
+        _gr.AgregarRecurso(adminSistema, rec);
+        _gr.ModificarNombre(adminSistema, "Nombre", "NuevoNombre");
+        
+        Assert.IsTrue(_gr.Recursos.Any(r => r.Nombre == "NuevoNombre"));
+    }
 }
