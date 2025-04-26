@@ -51,6 +51,12 @@ public class GestorProyectos
         usuarioAEliminar.ProyectosEnLosQueEsMiembro.Remove(proyecto);
     }
     
+    public void ModificarAdministradorDeProyecto(Proyecto proyecto, Usuario nuevoAdministradorDeProyecto,
+        Usuario administradorDeSistema)
+    {
+        proyecto.Administrador = nuevoAdministradorDeProyecto;
+    }
+    
     private void ValidarProyectoPerteneceAListaDeProyectos(Proyecto proyecto)
     {
         if (!Proyectos.Contains(proyecto))
