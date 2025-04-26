@@ -285,6 +285,21 @@ public class PruebasProyecto
 
         proyecto.EliminarAsignacionDeTarea(miembroDeProyecto, tarea, falsoAdmin);
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void NoSePuedeEliminarAsignacionSiUsuarioNoEstabaAsignadoALaTarea()
+    {
+        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var miembroDeProyecto = new Usuario("Ana", "López", "ana@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var proyecto = new Proyecto("Nombre", "Descripción", DateTime.Today, administrador);
+        var tarea = new Tarea();
+
+        proyecto.MiembrosDelProyecto.Add(miembroDeProyecto);
+        proyecto.Tareas.Add(tarea);
+
+        proyecto.EliminarAsignacionDeTarea(miembroDeProyecto, tarea, administrador);
+    }
 
     [TestMethod]
     public void CaminoCriticoSinTareas()
