@@ -84,9 +84,14 @@ public class Proyecto
     
     public void EliminarAsignacionDeTarea(Usuario miembroDeProyecto, Tarea tarea, Usuario administrador)
     {
+        if (!administrador.Equals(Administrador))
+        {
+            throw new UnauthorizedAccessException("Solo los administradores de proyecto pueden eliminar una asignación.");
+        }
         tarea.UsuariosAsignados.Remove(miembroDeProyecto);
         miembroDeProyecto.TareasAsignadas.Remove(tarea);
     }
+
     
     private void ValidarPermisosDeAsignacionTareaAUsuario(Usuario usuario)
     {
