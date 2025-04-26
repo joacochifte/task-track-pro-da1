@@ -304,9 +304,8 @@ public class PruebasProyecto
     [TestMethod]
     public void MiembroAsignadoPuedeMarcarTareaComoEfectuada()
     {
-        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
         var miembroDeProyecto = new Usuario("Ana", "López", "ana@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
-        var proyecto = new Proyecto("Nombre", "Descripción", DateTime.Today, administrador);
+        var proyecto = new Proyecto();
         var tarea = new Tarea();
 
         proyecto.MiembrosDelProyecto.Add(miembroDeProyecto);
@@ -324,9 +323,8 @@ public class PruebasProyecto
     [ExpectedException(typeof(InvalidOperationException))]
     public void MiembroNoAsignadoNoPuedeMarcarTareaComoEfectuada()
     {
-        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
         var miembroDeProyecto = new Usuario("Ana", "López", "ana@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
-        var proyecto = new Proyecto("Nombre", "Descripción", DateTime.Today, administrador);
+        var proyecto = new Proyecto();
         var tarea = new Tarea();
 
         proyecto.MiembrosDelProyecto.Add(miembroDeProyecto);
