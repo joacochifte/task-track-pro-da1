@@ -246,6 +246,14 @@ public class PruebasGestorRecursos
         _gr.ModificarTipo(adminProy, "NombreRecurso", "NuevoTipo");
         Assert.IsTrue(_gr.Recursos.Any(r => r.Tipo == "NuevoTipo"));
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void ModificarTipoRecursoNoExistenteTiraExcepcion()
+    {
+        var adminSistema = new Usuario() { EsAdminSistema = true };
+        _gr.ModificarTipo(adminSistema, "Nombre", "NuevoTipo");
+    }
     
     // TODO:
     // Admins Proy pueden modificar nombre recurso exclusivo
