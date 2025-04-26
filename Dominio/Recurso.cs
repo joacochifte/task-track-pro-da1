@@ -4,6 +4,7 @@ public class Recurso
 {
     private int _proyectos = 0;
     private int _tareas = 0;
+    private Proyecto? _proyecto;
     private string _nombre = "Sin nombre";
     private string _tipo = "Sin tipo";
     public string Nombre
@@ -54,8 +55,9 @@ public class Recurso
         return _proyectos <= 1;
     }
 
-    public void IncrementarProyectos()
+    public void IncrementarProyectos(Proyecto proyecto)
     {
+        _proyecto = proyecto;
         _proyectos++;
     }
 
@@ -72,5 +74,14 @@ public class Recurso
     public void DecrementarTareas()
     {
         _tareas--;
+    }
+
+    /// <summary>
+    /// Devuelve un proyecto solamente si el recurso es exclusivo del proyecto
+    /// </summary>
+    /// <returns>El proyecto del que el recurso es exclusivo</returns>
+    public Proyecto? ObtenerProyectoExclusivo()
+    {
+        return EsExclusivo() ? _proyecto : null;
     }
 }

@@ -35,8 +35,19 @@ public class GestorRecursos
 
     public void EliminarRecurso(Usuario usuario, string nombre)
     {
-        if (!usuario.EsAdminSistema) throw new NoAutorizadoException("Solo administradores pueden eliminar recursos");
         var recurso = Recursos.First(r => r.Nombre == nombre);
+        var estaAturotizado = false;
+        if (usuario.EsAdminSistema) estaAturotizado = true;
+        if (recurso.EsExclusivo() && !estaAturotizado)
+        {
+            var proy = recurso.ObtenerProyectoExclusivo();
+            if (proy != null)
+            {
+                if (proy.Administrador.Equals(usuario)) estaAturotizado = true;
+            }
+        }
+
+        if (!estaAturotizado) throw new NoAutorizadoException("Solo los administradores pueden eliminar recursos");
         if (recurso.EnUso()) throw new RecursoEnUsoException();
         Recursos.RemoveAll(r => r.Nombre == nombre);
     }

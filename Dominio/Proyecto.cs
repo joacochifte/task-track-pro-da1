@@ -255,7 +255,7 @@ public class Proyecto
 
         if (!ObtenerRecursosDeTareas().Contains(recurso))
         {
-            recurso.IncrementarProyectos();
+            recurso.IncrementarProyectos(this);
         }
         tarea.AgregarRecurso(recurso, cantidad);
     }
