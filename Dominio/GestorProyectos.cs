@@ -54,6 +54,7 @@ public class GestorProyectos
     public void ModificarAdministradorDeProyecto(Proyecto proyecto, Usuario nuevoAdministradorDeProyecto,
         Usuario administradorDeSistema)
     {
+        ValidarProyectoPerteneceAListaDeProyectos(proyecto);
         ValidarPermisosModificacionDeAdministrador(administradorDeSistema);
         proyecto.Administrador = nuevoAdministradorDeProyecto;
     }
