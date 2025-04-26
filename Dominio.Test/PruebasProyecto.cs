@@ -319,6 +319,21 @@ public class PruebasProyecto
 
         Assert.IsTrue(tarea.Estado == EstadoTarea.Completado);
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void MiembroNoAsignadoNoPuedeMarcarTareaComoEfectuada()
+    {
+        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var miembroDeProyecto = new Usuario("Ana", "López", "ana@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var proyecto = new Proyecto("Nombre", "Descripción", DateTime.Today, administrador);
+        var tarea = new Tarea();
+
+        proyecto.MiembrosDelProyecto.Add(miembroDeProyecto);
+        proyecto.Tareas.Add(tarea);
+
+        proyecto.MarcarTareaComoEfectuada(miembroDeProyecto, tarea);
+    }
 
     [TestMethod]
     public void CaminoCriticoSinTareas()
