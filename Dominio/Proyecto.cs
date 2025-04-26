@@ -75,8 +75,10 @@ public class Proyecto
     public void AgregarTarea(Tarea tarea, Usuario administrador)
     {
         ValidarPermisosDeAdministradores(administrador);
-        
-        Tareas.Add(tarea);
+        if (!Tareas.Contains(tarea))
+        {
+            Tareas.Add(tarea);
+        }
     }
 
     public void AsignarMiembroATarea(Usuario miembroDeProyecto, Tarea tarea, Usuario administrador)
