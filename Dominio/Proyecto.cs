@@ -75,6 +75,7 @@ public class Proyecto
     public void AgregarTarea(Tarea tarea, Usuario administrador)
     {
         ValidarPermisosDeAdministradores(administrador);
+        
         Tareas.Add(tarea);
     }
 
