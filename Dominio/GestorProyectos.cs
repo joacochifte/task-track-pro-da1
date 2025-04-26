@@ -42,6 +42,11 @@ public class GestorProyectos
         ValidarMiembroDelProyecto(usuarioAEliminar, proyecto);
         ValidarPermisosDeEliminacionYAsignacion(usuarioQueIntentaEliminar, proyecto);
         
+        foreach (var tarea in proyecto.Tareas)
+        {
+            tarea.UsuariosAsignados.Remove(usuarioAEliminar);
+        }
+        
         proyecto.MiembrosDelProyecto.Remove(usuarioAEliminar);
         usuarioAEliminar.ProyectosEnLosQueEsMiembro.Remove(proyecto);
     }
