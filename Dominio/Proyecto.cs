@@ -85,10 +85,7 @@ public class Proyecto
     public void EliminarAsignacionDeTarea(Usuario miembroDeProyecto, Tarea tarea, Usuario administrador)
     {
         ValidarPermisosDeAsignacionYEliminacionTareaAUsuario(administrador);
-        if (!tarea.UsuariosAsignados.Contains(miembroDeProyecto) && !miembroDeProyecto.TareasAsignadas.Contains(tarea))
-        {
-            throw new InvalidOperationException("No se puede eliminar la asignación del usuario a la tarea, porque esta asignación no existe.");
-        }
+        ValidarQueExisteLaAsignacionTareaUsuario(tarea, miembroDeProyecto);
         
         tarea.UsuariosAsignados.Remove(miembroDeProyecto);
         miembroDeProyecto.TareasAsignadas.Remove(tarea);
@@ -115,6 +112,14 @@ public class Proyecto
         if (!Tareas.Contains(tarea))
         {
             throw new InvalidOperationException("No se puede asignarle al usuario una tarea que no es del proyecto");
+        }
+    }
+
+    private void ValidarQueExisteLaAsignacionTareaUsuario(Tarea tarea, Usuario usuario)
+    {
+        if (!tarea.UsuariosAsignados.Contains(usuario) && !usuario.TareasAsignadas.Contains(tarea))
+        {
+            throw new InvalidOperationException("No se puede eliminar la asignación del usuario a la tarea, porque esta asignación no existe.");
         }
     }
     
