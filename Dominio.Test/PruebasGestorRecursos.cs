@@ -292,6 +292,24 @@ public class PruebasGestorRecursos
         _gr.ModificarDescripcion(usuario, "Nombre", "NuevaDescripcion");
     }
     
+    [TestMethod]
+    public void AdminsProyectoPuedenModificarDescripcionRecursosExclusivos()
+    {
+        var adminSistema = new Usuario() { EsAdminSistema = true };
+        var rec = new Recurso() { Nombre = "NombreRecurso", Tipo = "Tipo" };
+        _gr.AgregarRecurso(adminSistema, rec);
+        var adminProy = new Usuario();
+        var p = new Proyecto("Nombre", "Tipo", DateTime.Now)
+        {
+            Administrador = adminProy,
+        };
+        var t = new Tarea();
+        p.Tareas.Add(t);
+        p.AsignarRecursoATarea(adminSistema, t, rec, 1);
+        _gr.ModificarDescripcion(adminProy, "NombreRecurso", "NuevaDescripcion");
+        Assert.IsTrue(_gr.Recursos.Any(r => r.Descripcion == "NuevaDescripcion"));
+    }
+    
     // TODO:
     // Admins Proy pueden modificar nombre recurso exclusivo
     // Repetir para descripción y tipo
