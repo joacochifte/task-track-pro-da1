@@ -3,8 +3,9 @@
 public class Tarea
 {
     private string _titulo = "Sin título";
+    private string _descripcion = "Sin descripcion";
     private int _duracion;
-    private int _holgura;
+    private float _holgura;
     private int _comienzoMasTemprano = -1;
     private int _finMasTardio = int.MaxValue;
     private DateTime _fechaInicio =  DateTime.Today;
@@ -15,13 +16,23 @@ public class Tarea
         {
             if (!EsTituloValido(value))
             {
-                throw new ArgumentException("Titulo no puede ser vacio");
+                throw new ArgumentException("El título no puede ser vacio.");
             }
             _titulo = value;
         }
     }
 
-    public string Descripcion { get; set; } = "";
+    public string Descripcion {
+        get => _descripcion;
+        set
+        {
+            if (value == null)
+            {
+                throw new ArgumentException("La descripción debe de ser una cadena de caracteres.");
+            }
+            _descripcion = value;
+        } 
+    }
     public DateTime FechaInicio
     {
         get => _fechaInicio;
@@ -41,19 +52,20 @@ public class Tarea
         get => _duracion;
         set
         {
-            if (!EsMayorACero(value))
-                throw new ArgumentException("La duración no puede ser negativa");
+            if (!EsMayorOIgualACero(value))
+                throw new ArgumentException("La duración no puede ser negativa.");
             _duracion = value;
         }
     }
 
-    public int Holgura
+    public float Holgura
     {
         get => _holgura;
         set
         {
-            if (!EsMayorACero(value))
-                throw new ArgumentException("La holgura no puede ser negativa");
+            int valor = (int)value;
+            if (!EsMayorOIgualACero(valor))
+                throw new ArgumentException("La holgura no puede ser negativa.");
             _holgura = value;
         }
     }
@@ -149,12 +161,12 @@ public class Tarea
     {
         if (Estado == EstadoTarea.Completado)
         {
-            throw new InvalidOperationException("No se puede bloquar una tarea completada");
+            throw new InvalidOperationException("No se puede bloquear una tarea previamente completada.");
         }
         Estado = EstadoTarea.Bloqueado;
     }
 
-    private bool EsMayorACero(int n)
+    private bool EsMayorOIgualACero(int n)
     {
         return n >= 0;
     }

@@ -307,4 +307,21 @@ public class PruebasTarea
         Tarea t = new Tarea();
         t.FechaInicio = DateTime.Today.AddDays(-1);
     }
+
+    [TestMethod]
+    public void AsignarHolguraDecimal()
+    {
+        Tarea t = new Tarea();
+        float holgura = 1.5f;
+        t.Holgura = holgura;
+        Assert.AreEqual(holgura, t.Holgura);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void NoAsignarDescripcionVacio()
+    {
+        Tarea t = new Tarea();
+        t.Descripcion = null;
+    }
 }
