@@ -77,6 +77,8 @@ public class GestorRecursos
     public void ModificarDescripcion(Usuario usuario, string nombre, string nuevaDescripcion)
     {
         var recurso = Recursos.First(r => r.Nombre == nombre);
+        if (!usuario.EsAdminSistema)
+            throw new NoAutorizadoException("Solo los administradores pueden modificar recursos");
         recurso.Descripcion = nuevaDescripcion;
     }
 }
