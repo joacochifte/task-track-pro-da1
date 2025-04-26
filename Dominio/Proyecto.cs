@@ -83,6 +83,7 @@ public class Proyecto
 
     public void EliminarTarea(Tarea tarea, Usuario administrador)
     {
+        ValidarPermisosDeAdministradorProyecto(administrador);
         Tareas.Remove(tarea);
     }
 
