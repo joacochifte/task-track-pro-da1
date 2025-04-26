@@ -71,6 +71,11 @@ public class Proyecto
             MiembrosDelProyecto.Add(usuario); 
         }
     }
+     
+    public void AgregarTarea(Tarea tarea, Usuario administrador)
+    {
+        Tareas.Add(tarea);
+    }
 
     public void AsignarMiembroATarea(Usuario miembroDeProyecto, Tarea tarea, Usuario administrador)
     {
