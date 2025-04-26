@@ -86,6 +86,15 @@ public class PruebasTarea
         
         Assert.AreEqual(t.Estado, EstadoTarea.Completado);
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void NoSePuedeCompletarTareaBloqueada()
+    {
+        Tarea tarea = new Tarea();
+        tarea.BloquearTarea();
+        tarea.CompletarTarea();
+    }
 
     [TestMethod]
     public void BloquearTarea()
