@@ -331,4 +331,20 @@ public class PruebasGestorProyectos
 
         Assert.IsFalse(tarea1.UsuariosAsignados.Contains(usuarioAsignado) && tarea2.UsuariosAsignados.Contains(usuarioAsignado) && tarea3.UsuariosAsignados.Contains(usuarioAsignado));
     }
+    
+    [TestMethod]
+    public void AdminDeSistemaPuedeCambiarAdministradorDeProyecto()
+    {
+        var gestorProyectos = new GestorProyectos();
+        var administradorDeProyecto = new Usuario("Juan", "Pérez", "juan@mail.com", _fechaEjemplo, "Abcd1234*");
+        var nuevoAdministradorDeProyecto = new Usuario("Marcos", "González", "marcos@mail.com", _fechaEjemplo, "Abcd1234*");
+        var administradorDeSistema = new Usuario("Camila", "Rodríguez", "camila@mail.com", _fechaEjemplo, "Abcd1234*");
+        var proyecto = new Proyecto("Proyecto", "Descripción", DateTime.Today, administradorDeProyecto);
+
+        administradorDeSistema.EsAdminSistema = true;
+        gestorProyectos.Proyectos.Add(proyecto);
+        gestorProyectos.ModificarAdministradorDeProyecto(proyecto, nuevoAdministradorDeProyecto, administradorDeSistema);
+
+        Assert.AreEqual(nuevoAdministradorDeProyecto, proyecto.Administrador);
+    }
 }
