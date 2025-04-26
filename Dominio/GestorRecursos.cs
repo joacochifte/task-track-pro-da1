@@ -55,4 +55,10 @@ public class GestorRecursos
 
         return false;
     }
+
+    public void ModificarNombre(Usuario usuario, string antiguoNombre, string nombre)
+    {
+        var recurso = Recursos.First(r => r.Nombre == antiguoNombre);
+        recurso.Nombre = nombre;
+    }
 }
