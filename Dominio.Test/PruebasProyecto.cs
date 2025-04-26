@@ -246,6 +246,34 @@ public class PruebasProyecto
     }
     
     [TestMethod]
+    public void EliminarTareaEliminaAsignacionesMiembrosATarea()
+    {
+        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var usuarioAsignado1 = new Usuario("Marcos", "González", "marcos@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var usuarioAsignado2 = new Usuario("Felipe", "Rodríguez", "felipe@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var usuarioAsignado3 = new Usuario("Germán", "López", "german@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var proyecto = new Proyecto("Proyecto", "Descripción", DateTime.Today, administrador);
+        var tarea = new Tarea();
+
+    
+        proyecto.MiembrosDelProyecto.Add(usuarioAsignado1);
+        proyecto.MiembrosDelProyecto.Add(usuarioAsignado2);
+        proyecto.MiembrosDelProyecto.Add(usuarioAsignado3);
+        proyecto.Tareas.Add(tarea);
+        
+        tarea.UsuariosAsignados.Add(usuarioAsignado1);
+        usuarioAsignado1.TareasAsignadas.Add(tarea);
+        tarea.UsuariosAsignados.Add(usuarioAsignado2);
+        usuarioAsignado2.TareasAsignadas.Add(tarea);
+        tarea.UsuariosAsignados.Add(usuarioAsignado3);
+        usuarioAsignado3.TareasAsignadas.Add(tarea);
+
+        proyecto.EliminarTarea(tarea, administrador);
+
+        Assert.IsFalse(usuarioAsignado1.TareasAsignadas.Contains(tarea) && usuarioAsignado1.TareasAsignadas.Contains(tarea) && usuarioAsignado1.TareasAsignadas.Contains(tarea));
+    }
+    
+    [TestMethod]
     public void AsignarMiembroATareaAgregaUsuarioALaListaDeAsignados()
     {
         var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
