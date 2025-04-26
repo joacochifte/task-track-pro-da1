@@ -71,6 +71,63 @@ public class Proyecto
             MiembrosDelProyecto.Add(usuario); 
         }
     }
+
+    public void AsignarMiembroATarea(Usuario miembroDeProyecto, Tarea tarea, Usuario administrador)
+    {
+        ValidarPermisosDeAsignacionYEliminacionTareaAUsuario(administrador);
+        ValidarTareaSeAsignaAMiembroDeProyecto(miembroDeProyecto);
+        ValidarTareaQueSeAsignaPerteneceAlProyecto(tarea);
+        
+        tarea.UsuariosAsignados.Add(miembroDeProyecto);
+        miembroDeProyecto.TareasAsignadas.Add(tarea);
+    }
+    
+    public void EliminarAsignacionDeTarea(Usuario miembroDeProyecto, Tarea tarea, Usuario administrador)
+    {
+        ValidarPermisosDeAsignacionYEliminacionTareaAUsuario(administrador);
+        ValidarQueExisteLaAsignacionTareaUsuario(tarea, miembroDeProyecto);
+        
+        tarea.UsuariosAsignados.Remove(miembroDeProyecto);
+        miembroDeProyecto.TareasAsignadas.Remove(tarea);
+    }
+
+    public void MarcarTareaComoEfectuada(Usuario miembroDeProyecto, Tarea tarea)
+    {
+        ValidarQueExisteLaAsignacionTareaUsuario(tarea,  miembroDeProyecto);
+        tarea.CompletarTarea();
+    }
+    
+    private void ValidarPermisosDeAsignacionYEliminacionTareaAUsuario(Usuario usuario)
+    {
+        if (!usuario.Equals(Administrador))
+        {
+            throw new UnauthorizedAccessException("Solo los administradores de proyecto pueden asignar una tarea a un usuario o eliminar la asignación.");
+        }
+    }
+    
+    private void ValidarTareaSeAsignaAMiembroDeProyecto(Usuario usuario)
+    {
+        if (!MiembrosDelProyecto.Contains(usuario))
+        {
+            throw new InvalidOperationException("No se puede asignar la tarea a un usuario que no es miembro del proyecto.");
+        }
+    }
+    
+    private void ValidarTareaQueSeAsignaPerteneceAlProyecto(Tarea tarea)
+    {
+        if (!Tareas.Contains(tarea))
+        {
+            throw new InvalidOperationException("No se puede asignarle al usuario una tarea que no es del proyecto");
+        }
+    }
+
+    private void ValidarQueExisteLaAsignacionTareaUsuario(Tarea tarea, Usuario usuario)
+    {
+        if (!tarea.UsuariosAsignados.Contains(usuario) && !usuario.TareasAsignadas.Contains(tarea))
+        {
+            throw new InvalidOperationException("El usuario no está asignado a esta tarea.");
+        }
+    }
     
     public override bool Equals(object? obj)
     {

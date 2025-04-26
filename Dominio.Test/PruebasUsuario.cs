@@ -189,6 +189,12 @@ public class PruebasUsuario
     }
     
     [TestMethod]
+    public void ObtenerTareasAsignadas()
+    {
+        CollectionAssert.AreEqual(new List<Tarea>(), _usuario.TareasAsignadas);
+    }
+    
+    [TestMethod]
     public void NoAgregarAsignacionRepetida()
     {
         var proyecto = new Proyecto();
