@@ -74,10 +74,7 @@ public class Proyecto
      
     public void AgregarTarea(Tarea tarea, Usuario administrador)
     {
-        if (!administrador.Equals(Administrador) && !administrador.EsAdminSistema)
-        {
-            throw new UnauthorizedAccessException("Solo los administradores pueden realizar esta acción.");
-        }
+        ValidarPermisosDeAdministradores(administrador);
         Tareas.Add(tarea);
     }
 
@@ -111,6 +108,14 @@ public class Proyecto
         if (!usuario.Equals(Administrador))
         {
             throw new UnauthorizedAccessException("Solo los administradores de proyecto pueden realizar esta acción.");
+        }
+    }
+    
+    private void ValidarPermisosDeAdministradores(Usuario usuario)
+    {
+        if (!usuario.Equals(Administrador) && !usuario.EsAdminSistema)
+        {
+            throw new UnauthorizedAccessException("Solo los administradores pueden realizar esta acción.");
         }
     }
     
