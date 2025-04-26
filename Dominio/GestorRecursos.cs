@@ -35,7 +35,8 @@ public class GestorRecursos
 
     public void EliminarRecurso(Usuario usuario, string nombre)
     {
-        var recurso = Recursos.First(r => r.Nombre == nombre);
+        var recurso = Recursos.FirstOrDefault(r => r.Nombre == nombre) ??
+                      throw new ArgumentException($"No existe ningún recurso con nombre {nombre}");
         var estaAutorizado = EstaAutorizado(usuario, recurso);
 
         if (!estaAutorizado) throw new NoAutorizadoException("Solo los administradores pueden eliminar recursos");
