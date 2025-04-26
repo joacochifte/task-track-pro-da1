@@ -73,4 +73,10 @@ public class GestorRecursos
         if (!EstaAutorizado(usuario, recurso)) throw new NoAutorizadoException("Solo administradores pueden modificar recursos");
         recurso.Tipo = nuevoTipo;
     }
+
+    public void ModificarDescripcion(Usuario usuario, string nombre, string nuevaDescripcion)
+    {
+        var recurso = Recursos.First(r => r.Nombre == nombre);
+        recurso.Descripcion = nuevaDescripcion;
+    }
 }
