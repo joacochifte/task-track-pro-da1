@@ -266,6 +266,25 @@ public class PruebasProyecto
 
         Assert.IsFalse(miembroDeProyecto.TareasAsignadas.Contains(tarea));
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(UnauthorizedAccessException))]
+    public void NoAdminDelProyectoNoPuedeEliminarAsignacionMiembroATarea()
+    {
+        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var falsoAdmin = new Usuario("Marcos", "González", "marcos@mail.com", new DateTime(2000, 1, 1),  "Abcd1234*");
+        var miembroDeProyecto = new Usuario("Ana", "López", "ana@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var proyecto = new Proyecto("Nombre", "Descripción", DateTime.Today, administrador);
+        var tarea = new Tarea();
+        
+        proyecto.MiembrosDelProyecto.Add(miembroDeProyecto);
+        proyecto.Tareas.Add(tarea);
+        
+        tarea.UsuariosAsignados.Add(miembroDeProyecto);
+        miembroDeProyecto.TareasAsignadas.Add(tarea);
+
+        proyecto.EliminarAsignacionDeTarea(miembroDeProyecto, tarea, falsoAdmin);
+    }
 
     [TestMethod]
     public void CaminoCriticoSinTareas()
