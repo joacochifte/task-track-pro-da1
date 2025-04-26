@@ -154,6 +154,126 @@ public class PruebasProyecto
     }
     
     [TestMethod]
+    public void AdministradorDeProyectoAgregaTareas()
+    {
+        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var proyecto = new Proyecto("Nombre", "Descripción", DateTime.Today, administrador);
+        Tarea tarea = new Tarea();
+
+        proyecto.AgregarTarea(tarea, administrador);
+        
+        Assert.IsTrue(proyecto.Tareas.Contains(tarea));
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(UnauthorizedAccessException))]
+    public void NoAdministradorDeProyectoNoAgregaTareas()
+    {
+        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var falsoAdmin = new Usuario("Marcos", "González", "marcos@mail.com", new DateTime(2000, 1, 1),  "Abcd1234*");
+        var proyecto = new Proyecto("Nombre", "Descripción", DateTime.Today, administrador);
+        Tarea tarea = new Tarea();
+
+        proyecto.AgregarTarea(tarea, falsoAdmin);
+    }
+    
+    [TestMethod]
+    public void AdministradorDeSistemasAgregaTareas()
+    {
+        var administradorDeProyecto = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var administradorDeSistema = new Usuario("Marcos", "González", "marcos@mail.com", new DateTime(2000, 1, 1),  "Abcd1234*");
+        var proyecto = new Proyecto("Nombre", "Descripción", DateTime.Today, administradorDeProyecto);
+        Tarea tarea = new Tarea();
+        administradorDeSistema.EsAdminSistema = true;
+
+        proyecto.AgregarTarea(tarea, administradorDeSistema);
+        
+        Assert.IsTrue(proyecto.Tareas.Contains(tarea));
+    }
+    
+    [TestMethod]
+    public void NoAgregaTareasRepetidas()
+    {
+        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var proyecto = new Proyecto("Nombre", "Descripción", DateTime.Today, administrador);
+        Tarea tarea = new Tarea();
+
+        proyecto.AgregarTarea(tarea, administrador);
+        proyecto.AgregarTarea(tarea, administrador);
+        
+        Assert.AreEqual(1, proyecto.Tareas.Count);
+    }
+    
+    [TestMethod]
+    public void AdministradorDeProyectoEliminaTareas()
+    {
+        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var proyecto = new Proyecto("Nombre", "Descripción", DateTime.Today, administrador);
+        Tarea tarea = new Tarea();
+        proyecto.Tareas.Add(tarea);
+        
+        proyecto.EliminarTarea(tarea, administrador);
+        
+        Assert.IsFalse(proyecto.Tareas.Contains(tarea));
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(UnauthorizedAccessException))]
+    public void NoAdministradorDeProyectoNoEliminaTareas()
+    {
+        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var falsoAdmin = new Usuario("Marcos", "González", "marcos@mail.com", new DateTime(2000, 1, 1),  "Abcd1234*");
+        var proyecto = new Proyecto("Nombre", "Descripción", DateTime.Today, administrador);
+        Tarea tarea = new Tarea();
+        proyecto.Tareas.Add(tarea);
+        
+        proyecto.EliminarTarea(tarea, falsoAdmin);
+    }
+    
+    [TestMethod]
+    public void AdministradorDeSistemasEliminaTareas()
+    {
+        var administradorDeProyecto = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var administradorDeSistema = new Usuario("Marcos", "González", "marcos@mail.com", new DateTime(2000, 1, 1),  "Abcd1234*");
+        var proyecto = new Proyecto("Nombre", "Descripción", DateTime.Today, administradorDeProyecto);
+        Tarea tarea = new Tarea();
+        administradorDeSistema.EsAdminSistema = true;
+        proyecto.Tareas.Add(tarea);
+        
+        proyecto.EliminarTarea(tarea, administradorDeSistema);
+        
+        Assert.IsFalse(proyecto.Tareas.Contains(tarea));
+    }
+    
+    [TestMethod]
+    public void EliminarTareaEliminaAsignacionesMiembrosATarea()
+    {
+        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var usuarioAsignado1 = new Usuario("Marcos", "González", "marcos@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var usuarioAsignado2 = new Usuario("Felipe", "Rodríguez", "felipe@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var usuarioAsignado3 = new Usuario("Germán", "López", "german@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var proyecto = new Proyecto("Proyecto", "Descripción", DateTime.Today, administrador);
+        var tarea = new Tarea();
+
+    
+        proyecto.MiembrosDelProyecto.Add(usuarioAsignado1);
+        proyecto.MiembrosDelProyecto.Add(usuarioAsignado2);
+        proyecto.MiembrosDelProyecto.Add(usuarioAsignado3);
+        proyecto.Tareas.Add(tarea);
+        
+        tarea.UsuariosAsignados.Add(usuarioAsignado1);
+        usuarioAsignado1.TareasAsignadas.Add(tarea);
+        tarea.UsuariosAsignados.Add(usuarioAsignado2);
+        usuarioAsignado2.TareasAsignadas.Add(tarea);
+        tarea.UsuariosAsignados.Add(usuarioAsignado3);
+        usuarioAsignado3.TareasAsignadas.Add(tarea);
+
+        proyecto.EliminarTarea(tarea, administrador);
+
+        Assert.IsFalse(usuarioAsignado1.TareasAsignadas.Contains(tarea) && usuarioAsignado1.TareasAsignadas.Contains(tarea) && usuarioAsignado1.TareasAsignadas.Contains(tarea));
+    }
+    
+    [TestMethod]
     public void AsignarMiembroATareaAgregaUsuarioALaListaDeAsignados()
     {
         var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
