@@ -361,4 +361,18 @@ public class PruebasGestorProyectos
         gestorProyectos.Proyectos.Add(proyecto);
         gestorProyectos.ModificarAdministradorDeProyecto(proyecto, nuevoAdministradorDeProyecto, administradorDeSistema);
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void AdminDeSistemaNoPuedeCambiarAdministradorDeProyectoDeProyectoNoEnLista()
+    {
+        var gestorProyectos = new GestorProyectos();
+        var administradorDeProyecto = new Usuario("Juan", "Pérez", "juan@mail.com", _fechaEjemplo, "Abcd1234*");
+        var nuevoAdministradorDeProyecto = new Usuario("Marcos", "González", "marcos@mail.com", _fechaEjemplo, "Abcd1234*");
+        var administradorDeSistema = new Usuario("Camila", "Rodríguez", "camila@mail.com", _fechaEjemplo, "Abcd1234*");
+        var proyecto = new Proyecto("Proyecto", "Descripción", DateTime.Today, administradorDeProyecto);
+        
+        administradorDeSistema.EsAdminSistema = true;
+        gestorProyectos.ModificarAdministradorDeProyecto(proyecto, nuevoAdministradorDeProyecto, administradorDeSistema);
+    }
 }
