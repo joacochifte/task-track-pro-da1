@@ -16,7 +16,7 @@ public class Tarea
         {
             if (!EsTituloValido(value))
             {
-                throw new ArgumentException("Título no puede ser vacio.");
+                throw new ArgumentException("El título no puede ser vacio.");
             }
             _titulo = value;
         }
@@ -52,8 +52,8 @@ public class Tarea
         get => _duracion;
         set
         {
-            if (!EsMayorACero(value))
-                throw new ArgumentException("La duración no puede ser negativa");
+            if (!EsMayorOIgualACero(value))
+                throw new ArgumentException("La duración no puede ser negativa.");
             _duracion = value;
         }
     }
@@ -64,8 +64,8 @@ public class Tarea
         set
         {
             int valor = (int)value;
-            if (!EsMayorACero(valor))
-                throw new ArgumentException("La holgura no puede ser negativa");
+            if (!EsMayorOIgualACero(valor))
+                throw new ArgumentException("La holgura no puede ser negativa.");
             _holgura = value;
         }
     }
@@ -160,12 +160,12 @@ public class Tarea
     {
         if (Estado == EstadoTarea.Completado)
         {
-            throw new InvalidOperationException("No se puede bloquar una tarea completada");
+            throw new InvalidOperationException("No se puede bloquear una tarea previamente completada.");
         }
         Estado = EstadoTarea.Bloqueado;
     }
 
-    private bool EsMayorACero(int n)
+    private bool EsMayorOIgualACero(int n)
     {
         return n >= 0;
     }
