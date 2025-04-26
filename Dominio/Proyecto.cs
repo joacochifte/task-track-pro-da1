@@ -74,7 +74,10 @@ public class Proyecto
      
     public void AgregarTarea(Tarea tarea, Usuario administrador)
     {
-        ValidarPermisosDeAdministradorProyecto(administrador);
+        if (!administrador.Equals(Administrador) && !administrador.EsAdminSistema)
+        {
+            throw new UnauthorizedAccessException("Solo los administradores pueden realizar esta acción.");
+        }
         Tareas.Add(tarea);
     }
 
