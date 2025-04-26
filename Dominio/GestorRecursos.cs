@@ -57,13 +57,13 @@ public class GestorRecursos
         return false;
     }
 
-    public void ModificarNombre(Usuario usuario, string antiguoNombre, string nombre)
+    public void ModificarNombre(Usuario usuario, string antiguoNombre, string nuevoNombre)
     {
         var recurso = Recursos.FirstOrDefault(r => r.Nombre == antiguoNombre) ??
-                      throw new ArgumentException($"No existe un recurso con el nombre {nombre}");
+                      throw new ArgumentException($"No existe un recurso con el nombre {nuevoNombre}");
         if (!EstaAutorizado(usuario, recurso))
             throw new NoAutorizadoException("Solo los administradores pueden modificar recursos");
-        recurso.Nombre = nombre;
+        recurso.Nombre = nuevoNombre;
     }
 
     public void ModificarTipo(Usuario usuario, string nombre, string nuevoTipo)

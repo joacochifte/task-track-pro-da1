@@ -317,8 +317,4 @@ public class PruebasGestorRecursos
         var adminSistema = new Usuario() { EsAdminSistema = true };
         _gr.ModificarDescripcion(adminSistema, "nombre", "NuevaDescripcion");
     }
-    
-    // TODO:
-    // Admins Proy pueden modificar nombre recurso exclusivo
-    // Repetir para descripción y tipo
 }
