@@ -52,7 +52,8 @@ public class Tarea
         get => _holgura;
         set
         {
-            if (value < 0)
+            int valor = (int)value;
+            if (!EsMayorACero(valor))
                 throw new ArgumentException("La holgura no puede ser negativa");
             _holgura = value;
         }
