@@ -281,6 +281,17 @@ public class PruebasGestorRecursos
         Assert.IsTrue(_gr.Recursos.Any(r => r.Descripcion == "NuevaDescripcion"));
     }
     
+    [TestMethod]
+    [ExpectedException(typeof(NoAutorizadoException))]
+    public void UsuariosNormalesNoPuedeModificarDescripcionRecursos()
+    {
+        var adminSistema = new Usuario() { EsAdminSistema = true };
+        var usuario = new Usuario();
+        var rec = new Recurso() { Nombre = "Nombre", Tipo = "Tipo" };
+        _gr.AgregarRecurso(adminSistema, rec);
+        _gr.ModificarDescripcion(usuario, "Nombre", "NuevaDescripcion");
+    }
+    
     // TODO:
     // Admins Proy pueden modificar nombre recurso exclusivo
     // Repetir para descripción y tipo
