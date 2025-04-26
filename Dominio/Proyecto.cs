@@ -90,6 +90,11 @@ public class Proyecto
         tarea.UsuariosAsignados.Remove(miembroDeProyecto);
         miembroDeProyecto.TareasAsignadas.Remove(tarea);
     }
+
+    public void MarcarTareaComoEfectuada(Usuario miembroDeProyecto, Tarea tarea)
+    {
+        tarea.CompletarTarea();
+    }
     
     private void ValidarPermisosDeAsignacionYEliminacionTareaAUsuario(Usuario usuario)
     {
