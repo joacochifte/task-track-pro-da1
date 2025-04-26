@@ -66,7 +66,8 @@ public class GestorRecursos
 
     public void ModificarTipo(Usuario usuario, string nombre, string nuevoTipo)
     {
-        var recurso = Recursos.First(r => r.Nombre == nombre);
+        var recurso = Recursos.FirstOrDefault(r => r.Nombre == nombre) ?? throw new ArgumentException(
+            $"No existe un recurso con el nombre {nombre}");
         if (!EstaAutorizado(usuario, recurso)) throw new NoAutorizadoException("Solo administradores pueden modificar recursos");
         recurso.Tipo = nuevoTipo;
     }
