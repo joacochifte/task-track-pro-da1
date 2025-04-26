@@ -4,7 +4,7 @@ public class Tarea
 {
     private string _titulo = "Sin título";
     private int _duracion;
-    private int _holgura;
+    private float _holgura;
     private int _comienzoMasTemprano = -1;
     private int _finMasTardio = int.MaxValue;
     private DateTime _fechaInicio =  DateTime.Today;
@@ -47,12 +47,12 @@ public class Tarea
         }
     }
 
-    public int Holgura
+    public float Holgura
     {
         get => _holgura;
         set
         {
-            if (!EsMayorACero(value))
+            if (value < 0)
                 throw new ArgumentException("La holgura no puede ser negativa");
             _holgura = value;
         }
