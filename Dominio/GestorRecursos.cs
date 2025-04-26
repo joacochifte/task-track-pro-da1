@@ -67,6 +67,7 @@ public class GestorRecursos
     public void ModificarTipo(Usuario usuario, string nombre, string nuevoTipo)
     {
         var recurso = Recursos.First(r => r.Nombre == nombre);
+        if (!usuario.EsAdminSistema) throw new NoAutorizadoException("Solo administradores pueden modificar recursos");
         recurso.Tipo = nuevoTipo;
     }
 }
