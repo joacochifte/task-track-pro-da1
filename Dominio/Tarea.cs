@@ -61,6 +61,7 @@ public class Tarea
     public List<Sucesor> Dependencias { get; set; } = new List<Sucesor>();
     public EstadoTarea Estado { get; private set; } = EstadoTarea.Pendiente;
     public DateTime FechaCompletada { get; set; }
+    public List<Usuario> UsuariosAsignados { get; set; } = [];
 
     public int ComienzoMasTemprano
     {
@@ -165,6 +166,7 @@ public class Tarea
 
     public void CompletarTarea()
     {
+        ValidarSePuedeCompletarTarea();
         Estado = EstadoTarea.Completado;
         FechaCompletada = DateTime.Today;
     }
@@ -184,6 +186,14 @@ public class Tarea
             }
         }
         return false;
+    }
+    
+    private void ValidarSePuedeCompletarTarea()
+    {
+        if (Estado == EstadoTarea.Bloqueado)
+        {
+            throw new InvalidOperationException("No se puede completar una tarea bloqueada");
+        }
     }
 
     private static bool EsCantidadDeRecursosValida(int cantidad)

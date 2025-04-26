@@ -86,12 +86,28 @@ public class PruebasTarea
         
         Assert.AreEqual(t.Estado, EstadoTarea.Completado);
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void NoSePuedeCompletarTareaBloqueada()
+    {
+        Tarea tarea = new Tarea();
+        tarea.BloquearTarea();
+        tarea.CompletarTarea();
+    }
 
     [TestMethod]
     public void BloquearTarea()
     {
         Tarea t = new Tarea();
         t.BloquearTarea();
+    }
+    
+    [TestMethod]
+    public void ObtenerUsuariosAsignados()
+    {
+        Tarea tarea = new Tarea();
+        CollectionAssert.AreEqual(new List<Usuario>(), tarea.UsuariosAsignados);
     }
 
     [TestMethod]

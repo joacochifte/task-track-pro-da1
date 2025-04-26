@@ -152,6 +152,186 @@ public class PruebasProyecto
         Proyecto p = new Proyecto();
         CollectionAssert.AreEqual(new List<Tarea>(), p.Tareas);
     }
+    
+    [TestMethod]
+    public void AsignarMiembroATareaAgregaUsuarioALaListaDeAsignados()
+    {
+        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var miembroDeProyecto = new Usuario("Ana", "López", "ana@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var proyecto = new Proyecto("Nombre", "Descripción", DateTime.Today, administrador);
+        var tarea = new Tarea();
+
+        proyecto.MiembrosDelProyecto.Add(miembroDeProyecto);
+        proyecto.Tareas.Add(tarea);
+
+        proyecto.AsignarMiembroATarea(miembroDeProyecto, tarea, administrador);
+
+        Assert.IsTrue(tarea.UsuariosAsignados.Contains(miembroDeProyecto));
+    }
+    
+    [TestMethod]
+    public void AsignarMiembroATareaAgregaTareaALaListaDeTareasAsignadas()
+    {
+        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var miembroDeProyecto = new Usuario("Ana", "López", "ana@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var proyecto = new Proyecto("Nombre", "Descripción", DateTime.Today, administrador);
+        var tarea = new Tarea();
+
+        proyecto.MiembrosDelProyecto.Add(miembroDeProyecto);
+        proyecto.Tareas.Add(tarea);
+
+        proyecto.AsignarMiembroATarea(miembroDeProyecto, tarea, administrador);
+
+        Assert.IsTrue(miembroDeProyecto.TareasAsignadas.Contains(tarea));
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(UnauthorizedAccessException))]
+    public void NoAdminDelProyectoNoPuedeAsignarMiembroATarea()
+    {
+        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var falsoAdmin = new Usuario("Marcos", "González", "marcos@mail.com", new DateTime(2000, 1, 1),  "Abcd1234*");
+        var miembroDeProyecto = new Usuario("Ana", "López", "ana@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var proyecto = new Proyecto("Nombre", "Descripción", DateTime.Today, administrador);
+        var tarea = new Tarea();
+        
+        proyecto.MiembrosDelProyecto.Add(miembroDeProyecto);
+        proyecto.Tareas.Add(tarea);
+
+        proyecto.AsignarMiembroATarea(miembroDeProyecto, tarea, falsoAdmin);
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void NoMiembroDeProyectoNoPuedeSerAsignadoATarea()
+    {
+        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var noMiembroDeProyecto = new Usuario("Ana", "López", "ana@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var proyecto = new Proyecto("Nombre", "Descripción", DateTime.Today, administrador);
+        var tarea = new Tarea();
+
+        proyecto.Tareas.Add(tarea);
+
+        proyecto.AsignarMiembroATarea(noMiembroDeProyecto, tarea, administrador);
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void NoTareaDeProyectoNoPuedeSerAsignada()
+    {
+        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var miembroDeProyecto = new Usuario("Ana", "López", "ana@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var proyecto = new Proyecto("Nombre", "Descripción", DateTime.Today, administrador);
+        var tarea = new Tarea();
+
+        proyecto.MiembrosDelProyecto.Add(miembroDeProyecto);
+
+        proyecto.AsignarMiembroATarea(miembroDeProyecto, tarea, administrador);
+    }
+    
+    [TestMethod]
+    public void EliminarAsignacionDeTareaQuitaUsuarioDeListaDeAsignados()
+    {
+        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var miembroDeProyecto = new Usuario("Ana", "López", "ana@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var proyecto = new Proyecto("Nombre", "Descripción", DateTime.Today, administrador);
+        var tarea = new Tarea();
+
+        proyecto.MiembrosDelProyecto.Add(miembroDeProyecto);
+        proyecto.Tareas.Add(tarea);
+        
+        tarea.UsuariosAsignados.Add(miembroDeProyecto);
+        miembroDeProyecto.TareasAsignadas.Add(tarea);
+
+        proyecto.EliminarAsignacionDeTarea(miembroDeProyecto, tarea, administrador);
+
+        Assert.IsFalse(tarea.UsuariosAsignados.Contains(miembroDeProyecto));
+    }
+    
+    [TestMethod]
+    public void EliminarAsignacionDeTareaQuitaTareaDeListaDeTareasAsignadas()
+    {
+        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var miembroDeProyecto = new Usuario("Ana", "López", "ana@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var proyecto = new Proyecto("Nombre", "Descripción", DateTime.Today, administrador);
+        var tarea = new Tarea();
+
+        proyecto.MiembrosDelProyecto.Add(miembroDeProyecto);
+        proyecto.Tareas.Add(tarea);
+        
+        tarea.UsuariosAsignados.Add(miembroDeProyecto);
+        miembroDeProyecto.TareasAsignadas.Add(tarea);
+
+        proyecto.EliminarAsignacionDeTarea(miembroDeProyecto, tarea, administrador);
+
+        Assert.IsFalse(miembroDeProyecto.TareasAsignadas.Contains(tarea));
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(UnauthorizedAccessException))]
+    public void NoAdminDelProyectoNoPuedeEliminarAsignacionMiembroATarea()
+    {
+        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var falsoAdmin = new Usuario("Marcos", "González", "marcos@mail.com", new DateTime(2000, 1, 1),  "Abcd1234*");
+        var miembroDeProyecto = new Usuario("Ana", "López", "ana@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var proyecto = new Proyecto("Nombre", "Descripción", DateTime.Today, administrador);
+        var tarea = new Tarea();
+        
+        proyecto.MiembrosDelProyecto.Add(miembroDeProyecto);
+        proyecto.Tareas.Add(tarea);
+        
+        tarea.UsuariosAsignados.Add(miembroDeProyecto);
+        miembroDeProyecto.TareasAsignadas.Add(tarea);
+
+        proyecto.EliminarAsignacionDeTarea(miembroDeProyecto, tarea, falsoAdmin);
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void NoSePuedeEliminarAsignacionSiUsuarioNoEstabaAsignadoALaTarea()
+    {
+        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var miembroDeProyecto = new Usuario("Ana", "López", "ana@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var proyecto = new Proyecto("Nombre", "Descripción", DateTime.Today, administrador);
+        var tarea = new Tarea();
+
+        proyecto.MiembrosDelProyecto.Add(miembroDeProyecto);
+        proyecto.Tareas.Add(tarea);
+
+        proyecto.EliminarAsignacionDeTarea(miembroDeProyecto, tarea, administrador);
+    }
+    
+    [TestMethod]
+    public void MiembroAsignadoPuedeMarcarTareaComoEfectuada()
+    {
+        var miembroDeProyecto = new Usuario("Ana", "López", "ana@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var proyecto = new Proyecto();
+        var tarea = new Tarea();
+
+        proyecto.MiembrosDelProyecto.Add(miembroDeProyecto);
+        proyecto.Tareas.Add(tarea);
+        
+        tarea.UsuariosAsignados.Add(miembroDeProyecto);
+        miembroDeProyecto.TareasAsignadas.Add(tarea);
+
+        proyecto.MarcarTareaComoEfectuada(miembroDeProyecto, tarea);
+
+        Assert.IsTrue(tarea.Estado == EstadoTarea.Completado);
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void MiembroNoAsignadoNoPuedeMarcarTareaComoEfectuada()
+    {
+        var miembroDeProyecto = new Usuario("Ana", "López", "ana@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var proyecto = new Proyecto();
+        var tarea = new Tarea();
+
+        proyecto.MiembrosDelProyecto.Add(miembroDeProyecto);
+        proyecto.Tareas.Add(tarea);
+
+        proyecto.MarcarTareaComoEfectuada(miembroDeProyecto, tarea);
+    }
 
     [TestMethod]
     public void CaminoCriticoSinTareas()
