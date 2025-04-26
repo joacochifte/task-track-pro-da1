@@ -84,6 +84,12 @@ public class Proyecto
     public void EliminarTarea(Tarea tarea, Usuario administrador)
     {
         ValidarPermisosDeAdministradores(administrador);
+        
+        foreach (var miembro in MiembrosDelProyecto)
+        {
+            miembro.TareasAsignadas.Remove(tarea);
+        }
+        
         Tareas.Remove(tarea);
     }
 
