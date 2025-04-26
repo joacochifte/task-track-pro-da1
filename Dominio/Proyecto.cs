@@ -93,6 +93,10 @@ public class Proyecto
 
     public void MarcarTareaComoEfectuada(Usuario miembroDeProyecto, Tarea tarea)
     {
+        if (!tarea.UsuariosAsignados.Contains(miembroDeProyecto) && !miembroDeProyecto.TareasAsignadas.Contains(tarea))
+        {
+            throw new InvalidOperationException("No se puede marcar la tarea como completada, porque el usuario no está asignado a esta tarea.");
+        }
         tarea.CompletarTarea();
     }
     
