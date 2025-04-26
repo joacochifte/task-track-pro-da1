@@ -81,6 +81,11 @@ public class Proyecto
         }
     }
 
+    public void EliminarTarea(Tarea tarea, Usuario administrador)
+    {
+        Tareas.Remove(tarea);
+    }
+
     public void AsignarMiembroATarea(Usuario miembroDeProyecto, Tarea tarea, Usuario administrador)
     {
         ValidarPermisosDeAdministradorProyecto(administrador);
