@@ -115,4 +115,29 @@ public class PruebasRecurso
         Assert.AreNotEqual(recurso1.GetHashCode(), recurso3.GetHashCode());
     }
 
+    [TestMethod]
+    public void Recurso_Es_Exclusivo_Por_Defecto()
+    {
+        var r = new Recurso();
+        Assert.IsTrue(r.EsExclusivo());
+    }
+
+    [TestMethod]
+    public void Recurso_No_Es_Exclusivo_Agregado_A_2_Proyectos()
+    {
+        var u = new Usuario()
+        {
+            EsAdminSistema = true
+        };
+        var r = new Recurso();
+        var p1 = new Proyecto();
+        var p2 = new Proyecto();
+        var t1 = new Tarea();
+        var t2 = new Tarea();
+        p1.Tareas.Add(t1);
+        p2.Tareas.Add(t2);
+        p1.AsignarRecursoATarea(u, t1, r, 1);
+        p2.AsignarRecursoATarea(u, t2, r, 1);
+        Assert.IsFalse(r.EsExclusivo());
+    }
 }

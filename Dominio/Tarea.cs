@@ -136,6 +136,7 @@ public class Tarea
         if (!ExisteRecurso(recurso))
         {
             Recursos.Add(recurso, cantidad);
+            recurso.IncrementarTareas();
         }
         else
         {
@@ -181,6 +182,10 @@ public class Tarea
         ValidarSePuedeCompletarTarea();
         Estado = EstadoTarea.Completado;
         FechaCompletada = DateTime.Today;
+        foreach (var recurso in Recursos.Keys.Where(recurso => Recursos[recurso] > 0))
+        {
+            recurso.DecrementarTareas();
+        }
     }
 
     public void EstablecerTareaPendiente()

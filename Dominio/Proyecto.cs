@@ -309,6 +309,29 @@ public class Proyecto
         {
             throw new InvalidOperationException("No se puede asignar recursos a una tarea completada.");
         }
+
+        if (!ObtenerRecursosDeTareas().Contains(recurso))
+        {
+            recurso.IncrementarProyectos(this);
+        }
         tarea.AgregarRecurso(recurso, cantidad);
+    }
+    
+    /// <summary>
+    /// Devuelve la lista de todos los recursos usados por las tareas del proyecto
+    /// </summary>
+    /// <returns>Los recursos usados por el proyecto</returns>
+    private List<Recurso> ObtenerRecursosDeTareas()
+    {
+        var recursos = new List<Recurso>();
+        foreach (var tarea in Tareas)
+        {
+            foreach (var recurso in tarea.Recursos.Keys)
+            {
+                if (tarea.Recursos[recurso] > 0) recursos.Add(recurso);
+            }
+        }
+        
+        return recursos;
     }
 }
