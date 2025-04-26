@@ -3,6 +3,7 @@
 public class Tarea
 {
     private string _titulo = "Sin título";
+    private string _descripcion = "Sin descripcion";
     private int _duracion;
     private float _holgura;
     private int _comienzoMasTemprano = -1;
@@ -15,13 +16,23 @@ public class Tarea
         {
             if (!EsTituloValido(value))
             {
-                throw new ArgumentException("Titulo no puede ser vacio.");
+                throw new ArgumentException("Título no puede ser vacio.");
             }
             _titulo = value;
         }
     }
 
-    public string Descripcion { get; set; } = "";
+    public string Descripcion {
+        get => _descripcion;
+        set
+        {
+            if (value == null)
+            {
+                throw new ArgumentException("La descripción debe de ser una cadena de caracteres.");
+            }
+            _descripcion = value;
+        } 
+    }
     public DateTime FechaInicio
     {
         get => _fechaInicio;
