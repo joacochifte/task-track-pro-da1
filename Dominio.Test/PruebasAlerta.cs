@@ -9,4 +9,11 @@ public class PruebasAlerta
         var a = new Alerta();
         Assert.IsInstanceOfType<Alerta>(a);
     }
+
+    [TestMethod]
+    public void ObtenerVistaPorDefectoEnFalso()
+    {
+        var a = new Alerta();
+        Assert.IsFalse(a.Vista);
+    }
 }
