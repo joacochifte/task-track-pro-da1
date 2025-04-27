@@ -60,7 +60,7 @@ public class Usuario
     public bool EsAdminSistema { get; set; } = false;
     public List<Proyecto> ProyectosEnLosQueEsMiembro { get; set; } = [];
     public List<Tarea> TareasAsignadas { get; set; } = [];
-
+    public List<Alerta> Alertas { get; } = [];
     public string Email {
         get => _email;
         set
