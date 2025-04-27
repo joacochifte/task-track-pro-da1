@@ -324,4 +324,11 @@ public class PruebasTarea
         Tarea t = new Tarea();
         t.Descripcion = null;
     }
+
+    [TestMethod]
+    public void ObtenerAtrasadaPorDefecto()
+    {
+        var t = new Tarea();
+        Assert.IsFalse(t.Atrasada);
+    }
 }
