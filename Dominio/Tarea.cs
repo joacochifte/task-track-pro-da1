@@ -106,7 +106,7 @@ public class Tarea
     }
 
     public int ComienzoMasTardio { get; private set; } = -1;
-    public bool Atrasada { get; }
+    public bool Atrasada { get; set; }
     public Tarea()
     {
         
