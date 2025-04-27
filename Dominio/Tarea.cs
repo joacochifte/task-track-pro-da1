@@ -164,6 +164,9 @@ public class Tarea
         if (ExisteDependenciaConMismaTarea(d.Tarea))
             throw new InvalidOperationException("Ya existe una dependencia con la misma tarea");
         Dependencias.Add(d);
+        var sucesor = new Sucesor();
+        sucesor.Tarea = this;
+        d.Tarea.AgregarSucesor(sucesor);
     }
 
     public void BloquearTarea()
