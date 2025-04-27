@@ -49,4 +49,11 @@ public class PruebasAlerta
     {
         _a.Titulo = "";
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void TituloNoPuedeSerEspaciosVacios()
+    {
+        _a.Titulo = "     ";
+    }
 }
