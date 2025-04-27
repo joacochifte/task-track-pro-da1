@@ -35,4 +35,11 @@ public class PruebasAlerta
     {
         Assert.AreEqual("Sin título", _a.Titulo);
     }
+
+    [TestMethod]
+    public void ModificarTitulo()
+    {
+        _a.Titulo = "Nuevo título";
+        Assert.AreEqual("Nuevo título", _a.Titulo);
+    }
 }
