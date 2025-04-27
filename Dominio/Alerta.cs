@@ -19,6 +19,11 @@ public class Alerta
 
     public override bool Equals(object? obj)
     {
-        return true;
+        if (obj is Alerta a)
+        {
+            return a.Titulo == Titulo;
+        }
+
+        return false;
     }
 }
