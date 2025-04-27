@@ -339,4 +339,17 @@ public class PruebasTarea
         t.Atrasada = true;
         Assert.IsTrue(t.Atrasada);
     }
+
+    [TestMethod]
+    public void AlertarUsuariosPorAtraso()
+    {
+        var t = new Tarea("Nombre", "", 10);
+        var u = new Usuario();
+        t.UsuariosAsignados.Add(u);
+
+        t.Holgura = 0;
+        t.Atrasada = true;
+        
+        CollectionAssert.Contains(u.Alertas, new Alerta() { Titulo = $"Atraso tarea {t.Titulo}"});
+    }
 }
