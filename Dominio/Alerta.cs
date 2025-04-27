@@ -14,4 +14,6 @@ public class Alerta
             _titulo = value;
         }
     }
+
+    public string Mensaje { get; } = "";
 }
