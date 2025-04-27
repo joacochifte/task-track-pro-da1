@@ -245,4 +245,11 @@ public class PruebasUsuario
     {
         CollectionAssert.AreEqual(new List<Alerta>(), _usuario.Alertas);
     }
+
+    [TestMethod]
+    public void AgregarAlerta()
+    {
+        _usuario.AgregarAlerta("Título", "Mensaje");
+        CollectionAssert.Contains(_usuario.Alertas, new Alerta() {Titulo = "Título"});
+    }
 }
