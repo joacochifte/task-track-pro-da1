@@ -2,5 +2,5 @@ namespace Dominio;
 
 public class Alerta
 {
-    public bool Vista { get; set; } = false;
+    public bool Vista { get; set; }
 }
