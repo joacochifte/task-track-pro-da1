@@ -16,4 +16,12 @@ public class PruebasAlerta
         var a = new Alerta();
         Assert.IsFalse(a.Vista);
     }
+
+    [TestMethod]
+    public void MarcarComoVista()
+    {
+        var a = new Alerta();
+        a.Vista = true;
+        Assert.IsTrue(a.Vista);
+    }
 }
