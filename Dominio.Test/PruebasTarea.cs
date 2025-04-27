@@ -347,7 +347,6 @@ public class PruebasTarea
     }
 
     [TestMethod]
-    [ExpectedException(typeof(InvalidOperationException))]
     public void NoEsPosibleAgregarDependenciasRepetidas()
     {
         Tarea t1 = new Tarea();
@@ -363,6 +362,8 @@ public class PruebasTarea
         
         t1.AgregarDependencia(d1);
         t1.AgregarDependencia(d2);
+        
+        Assert.AreEqual(1, t1.Dependencias.Count(d => d.Tarea == t2));
     }
 
     [TestMethod]

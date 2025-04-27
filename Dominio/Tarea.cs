@@ -156,13 +156,15 @@ public class Tarea
         if (!ExisteSucesorConMismaTarea(d.Tarea))
         {
             Sucesores.Add(d);
+            var dependencia = new Dependencia();
+            dependencia.Tarea = this;
+            d.Tarea?.AgregarDependencia(dependencia);
         }
     }
 
     public void AgregarDependencia(Dependencia d)
     {
-        if (ExisteDependenciaConMismaTarea(d.Tarea))
-            throw new InvalidOperationException("Ya existe una dependencia con la misma tarea");
+        if (ExisteDependenciaConMismaTarea(d.Tarea)) return;
         Dependencias.Add(d);
         var sucesor = new Sucesor();
         sucesor.Tarea = this;
