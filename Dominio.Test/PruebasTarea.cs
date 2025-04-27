@@ -378,4 +378,17 @@ public class PruebasTarea
         
         CollectionAssert.Contains(u.Alertas, new Alerta() { Titulo = $"Cambio duración tarea {t.Titulo}"});
     }
+        
+    [TestMethod]
+    public void NoAlertarPorCambioEnDuracionTareaNoCritica()
+    {
+        var t = new Tarea("Nombre", "", 10);
+        var u = new Usuario();
+        t.UsuariosAsignados.Add(u);
+        
+        t.Holgura = 10;
+        t.Duracion = 20;
+        
+        CollectionAssert.DoesNotContain(u.Alertas, new Alerta() { Titulo = $"Cambio duración tarea {t.Titulo}"});
+    }
 }
