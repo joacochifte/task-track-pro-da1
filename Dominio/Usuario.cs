@@ -183,4 +183,10 @@ public class Usuario
         }
         return edad >= 18;
     }
+
+    public void AgregarAlerta(string titulo, string mensaje)
+    {
+        var a = new Alerta() { Titulo = titulo, Mensaje = mensaje };
+        Alertas.Add(a);
+    }
 }
