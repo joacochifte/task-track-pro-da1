@@ -26,4 +26,9 @@ public class Alerta
 
         return false;
     }
+
+    public override int GetHashCode()
+    {
+        return Titulo.GetHashCode();
+    }
 }
