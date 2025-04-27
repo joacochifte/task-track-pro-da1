@@ -114,7 +114,7 @@ public class Tarea
         set
         {
             _atrasada = value;
-            if (value)
+            if (value && Holgura == 0)
             {
                 foreach (var u in UsuariosAsignados)
                 {
