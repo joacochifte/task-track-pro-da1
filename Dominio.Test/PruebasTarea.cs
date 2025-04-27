@@ -378,4 +378,18 @@ public class PruebasTarea
         t1.AgregarDependencia(d);
         Assert.IsTrue(t2.Sucesores.Any(s => s.Tarea == t1));
     }
+
+    [TestMethod]
+    public void AlAgregarSucesoresSeActualizanDependencias()
+    {
+        Tarea t1 = new Tarea();
+        Tarea t2 = new Tarea();
+        var s = new Sucesor()
+        {
+            Tarea = t2
+        };
+        t1.AgregarSucesor(s);
+        
+        Assert.IsTrue(t2.Dependencias.Any(d => d.Tarea == t1));
+    }
 }
