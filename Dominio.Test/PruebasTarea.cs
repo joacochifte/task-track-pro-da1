@@ -324,4 +324,11 @@ public class PruebasTarea
         Tarea t = new Tarea();
         t.Descripcion = null;
     }
+    
+    [TestMethod]
+    public void ObtenerListaDependencias()
+    {
+        Tarea t = new Tarea();
+        Assert.IsInstanceOfType<List<Dependencia>>(t.Dependencias);
+    }
 }
