@@ -3,25 +3,30 @@ namespace Dominio.Test;
 [TestClass]
 public class PruebasAlerta
 {
+    private Alerta _a;
+    
+    [TestInitialize]
+    public void Setup()
+    {
+        _a = new Alerta();
+    }
+    
     [TestMethod]
     public void CrearAlerta()
     {
-        var a = new Alerta();
-        Assert.IsInstanceOfType<Alerta>(a);
+        Assert.IsInstanceOfType<Alerta>(_a);
     }
 
     [TestMethod]
     public void ObtenerVistaPorDefectoEnFalso()
     {
-        var a = new Alerta();
-        Assert.IsFalse(a.Vista);
+        Assert.IsFalse(_a.Vista);
     }
 
     [TestMethod]
     public void MarcarComoVista()
     {
-        var a = new Alerta();
-        a.Vista = true;
-        Assert.IsTrue(a.Vista);
+        _a.Vista = true;
+        Assert.IsTrue(_a.Vista);
     }
 }
