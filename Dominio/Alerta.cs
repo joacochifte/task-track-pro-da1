@@ -10,7 +10,7 @@ public class Alerta
         get => _titulo;
         set
         {
-            if (value == "") throw new ArgumentException("El título no puede ser vacío.");
+            if (string.IsNullOrWhiteSpace(value)) throw new ArgumentException("El título no puede ser vacío.");
             _titulo = value;
         }
     }
