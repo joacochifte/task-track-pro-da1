@@ -56,4 +56,10 @@ public class PruebasAlerta
     {
         _a.Titulo = "     ";
     }
+
+    [TestMethod]
+    public void ObtenerMensajePorDefecto()
+    {
+        Assert.AreEqual("", _a.Mensaje);
+    }
 }
