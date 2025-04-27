@@ -29,4 +29,10 @@ public class PruebasAlerta
         _a.Vista = true;
         Assert.IsTrue(_a.Vista);
     }
+
+    [TestMethod]
+    public void ObtenerTituloPorDefecto()
+    {
+        Assert.AreEqual("Sin título", _a.Titulo);
+    }
 }
