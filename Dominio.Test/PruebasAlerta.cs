@@ -77,4 +77,12 @@ public class PruebasAlerta
         
         Assert.IsTrue(_a.Equals(a2));
     }
+
+    [TestMethod]
+    public void EqualsRetornaFalseConTitulosDistintos()
+    {
+        var a2 = new Alerta();
+        a2.Titulo = "Otro título";
+        Assert.IsFalse(_a.Equals(a2));
+    }
 }
