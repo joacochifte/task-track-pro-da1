@@ -187,6 +187,6 @@ public class Usuario
     public void AgregarAlerta(string titulo, string mensaje)
     {
         var a = new Alerta() { Titulo = titulo, Mensaje = mensaje };
-        Alertas.Add(a);
+        if (!Alertas.Contains(a)) Alertas.Add(a);
     }
 }
