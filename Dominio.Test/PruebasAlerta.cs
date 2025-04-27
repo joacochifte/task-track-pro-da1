@@ -62,4 +62,11 @@ public class PruebasAlerta
     {
         Assert.AreEqual("", _a.Mensaje);
     }
+
+    [TestMethod]
+    public void ModificarMensaje()
+    {
+        _a.Mensaje = "Nuevo mensaje";
+        Assert.AreEqual("Nuevo mensaje", _a.Mensaje);
+    }
 }
