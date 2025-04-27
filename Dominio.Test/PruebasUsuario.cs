@@ -252,4 +252,12 @@ public class PruebasUsuario
         _usuario.AgregarAlerta("Título", "Mensaje");
         CollectionAssert.Contains(_usuario.Alertas, new Alerta() {Titulo = "Título"});
     }
+
+    [TestMethod]
+    public void NoAgregarAlertaRepetida()
+    {
+        _usuario.AgregarAlerta("Título", "Mensaje");
+        _usuario.AgregarAlerta("Título", "Mensaje");
+        Assert.AreEqual(1, _usuario.Alertas.Count(alerta => alerta.Titulo == "Título"));
+    }
 }
