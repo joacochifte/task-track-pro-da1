@@ -9,6 +9,7 @@ public class Tarea
     private int _comienzoMasTemprano = -1;
     private int _finMasTardio = int.MaxValue;
     private DateTime _fechaInicio =  DateTime.Today;
+    private bool _atrasada;
     public string Titulo
     {
         get => _titulo;
@@ -106,7 +107,23 @@ public class Tarea
     }
 
     public int ComienzoMasTardio { get; private set; } = -1;
-    public bool Atrasada { get; set; }
+
+    public bool Atrasada
+    {
+        get => _atrasada;
+        set
+        {
+            _atrasada = value;
+            if (value)
+            {
+                foreach (var u in UsuariosAsignados)
+                {
+                    u.AgregarAlerta($"Atraso tarea {Titulo}", "La tarea crítica {Titulo} a sufrido un atraso.");
+                }
+            }
+        }
+    }
+
     public Tarea()
     {
         
