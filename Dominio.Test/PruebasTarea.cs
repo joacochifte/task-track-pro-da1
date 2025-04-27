@@ -331,4 +331,18 @@ public class PruebasTarea
         Tarea t = new Tarea();
         Assert.IsInstanceOfType<List<Dependencia>>(t.Dependencias);
     }
+
+    [TestMethod]
+    public void AgregarDependencia()
+    {
+        Tarea t1 = new Tarea();
+        Tarea t2 = new Tarea();
+        Dependencia d = new Dependencia()
+        {
+            Tarea = t2
+        };
+        t1.AgregarDependencia(d);
+        
+        CollectionAssert.Contains(t1.Dependencias, d);
+    }
 }
