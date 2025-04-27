@@ -71,6 +71,7 @@ public class Tarea
     }
     public Dictionary<Recurso, int> Recursos { get; set; } = new();
     public List<Sucesor> Sucesores { get; set; } = new List<Sucesor>();
+    public List<Dependencia> Dependencias { get; } = [];
     public EstadoTarea Estado { get; private set; } = EstadoTarea.Pendiente;
     public DateTime FechaCompletada { get; set; }
     public List<Usuario> UsuariosAsignados { get; set; } = [];
