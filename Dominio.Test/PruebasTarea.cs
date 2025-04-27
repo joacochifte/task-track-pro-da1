@@ -324,4 +324,13 @@ public class PruebasTarea
         Tarea t = new Tarea();
         t.Descripcion = null;
     }
+
+    [TestMethod]
+    public void TareasConIdDiferenciadosPorUnaUnidad()
+    {
+        Tarea t1 = new Tarea();
+        Tarea t2 = new Tarea();
+        
+        Assert.AreEqual(t1.Id + 1, t2.Id);
+    }
 }
