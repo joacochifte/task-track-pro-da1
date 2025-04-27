@@ -345,4 +345,23 @@ public class PruebasTarea
         
         CollectionAssert.Contains(t1.Dependencias, d);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void NoEsPosibleAgregarDependenciasRepetidas()
+    {
+        Tarea t1 = new Tarea();
+        Tarea t2 = new Tarea();
+        var d1 = new Dependencia()
+        {
+            Tarea = t2
+        };
+        var d2 = new Dependencia()
+        {
+            Tarea = t2
+        };
+        
+        t1.AgregarDependencia(d1);
+        t1.AgregarDependencia(d2);
+    }
 }
