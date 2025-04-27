@@ -352,4 +352,17 @@ public class PruebasTarea
         
         CollectionAssert.Contains(u.Alertas, new Alerta() { Titulo = $"Atraso tarea {t.Titulo}"});
     }
+
+    [TestMethod]
+    public void NoAlertarPorAtrasoSiTareaNoCritica()
+    {
+        var t = new Tarea("Nombre", "", 10);
+        var u = new Usuario();
+        t.UsuariosAsignados.Add(u);
+
+        t.Holgura = 10;
+        t.Atrasada = true;
+        
+        CollectionAssert.DoesNotContain(u.Alertas, new Alerta() { Titulo = $"Atraso tarea {t.Titulo}"});
+    }
 }
