@@ -161,6 +161,8 @@ public class Tarea
 
     public void AgregarDependencia(Dependencia d)
     {
+        if (ExisteDependenciaConMismaTarea(d.Tarea))
+            throw new InvalidOperationException("Ya existe una dependencia con la misma tarea");
         Dependencias.Add(d);
     }
 
@@ -209,6 +211,11 @@ public class Tarea
             }
         }
         return false;
+    }
+
+    private bool ExisteDependenciaConMismaTarea(Tarea t)
+    {
+        return Dependencias.Any(d => d.Tarea == t);
     }
     
     private void ValidarSePuedeCompletarTarea()
