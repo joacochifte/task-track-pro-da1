@@ -331,4 +331,12 @@ public class PruebasTarea
         var t = new Tarea();
         Assert.IsFalse(t.Atrasada);
     }
+
+    [TestMethod]
+    public void EstablecerAtrasada()
+    {
+        var t = new Tarea();
+        t.Atrasada = true;
+        Assert.IsTrue(t.Atrasada);
+    }
 }
