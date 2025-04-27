@@ -159,6 +159,11 @@ public class Tarea
         }
     }
 
+    public void AgregarDependencia(Dependencia d)
+    {
+        Dependencias.Add(d);
+    }
+
     public void BloquearTarea()
     {
         if (Estado == EstadoTarea.Completado)
