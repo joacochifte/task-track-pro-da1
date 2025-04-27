@@ -341,7 +341,7 @@ public class PruebasTarea
     }
 
     [TestMethod]
-    public void AlertarUsuariosPorAtraso()
+    public void AlertarUsuariosPorAtrasoEnTareaCritica()
     {
         var t = new Tarea("Nombre", "", 10);
         var u = new Usuario();
