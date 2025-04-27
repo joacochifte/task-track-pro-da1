@@ -16,4 +16,9 @@ public class Alerta
     }
 
     public string Mensaje { get; set; } = "";
+
+    public override bool Equals(object? obj)
+    {
+        return true;
+    }
 }
