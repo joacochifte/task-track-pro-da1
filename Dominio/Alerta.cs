@@ -15,5 +15,5 @@ public class Alerta
         }
     }
 
-    public string Mensaje { get; } = "";
+    public string Mensaje { get; set; } = "";
 }
