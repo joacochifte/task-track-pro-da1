@@ -2,6 +2,16 @@ namespace Dominio;
 
 public class Alerta
 {
+    private string _titulo = "Sin título";
     public bool Vista { get; set; }
-    public string Titulo { get; set; } = "Sin título";
+
+    public string Titulo
+    {
+        get => _titulo;
+        set
+        {
+            if (value == "") throw new ArgumentException("El título no puede ser vacío.");
+            _titulo = value;
+        }
+    }
 }
