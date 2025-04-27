@@ -239,5 +239,10 @@ public class PruebasUsuario
         var fechaFinal = fechaEjemplo.AddDays(1); // Se lo sumo acá, AddDays maneja esos casos correctamente.
         _usuario.FechaNacimiento = fechaFinal;
     }
-    
+
+    [TestMethod]
+    public void ObtenerListaDeAlertas()
+    {
+        CollectionAssert.AreEqual(new List<Alerta>(), _usuario.Alertas);
+    }
 }
