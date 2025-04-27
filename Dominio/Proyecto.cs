@@ -317,7 +317,7 @@ public class Proyecto
 
         foreach (var t in tareasPendientes)
         {
-            sucesoresPendientes[t] = t.Dependencias.Where(d => d.Tarea.Estado != EstadoTarea.Completado).ToList();
+            sucesoresPendientes[t] = t.Sucesores.Where(d => d.Tarea.Estado != EstadoTarea.Completado).ToList();
             
         }
         

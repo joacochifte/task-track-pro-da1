@@ -72,10 +72,10 @@ public class PruebasTarea
     {
         Tarea t = new Tarea();
         Sucesor d = new Sucesor();
-        t.AgregarDependencia(d);
+        t.AgregarSucesor(d);
         
-        Assert.AreEqual(1, t.Dependencias.Count);
-        Assert.AreSame(d, t.Dependencias[0]);
+        Assert.AreEqual(1, t.Sucesores.Count);
+        Assert.AreSame(d, t.Sucesores[0]);
     }
 
     [TestMethod]
@@ -175,7 +175,7 @@ public class PruebasTarea
     public void NoAgregarDependenciaVacia()
     {
         Tarea t = new Tarea();
-        t.AgregarDependencia(null);
+        t.AgregarSucesor(null);
     }
     
     [TestMethod]
@@ -206,10 +206,10 @@ public class PruebasTarea
         d1.Tarea = aux;
         d2.Tarea = aux;
         
-        t.AgregarDependencia(d1);
-        t.AgregarDependencia(d2);
+        t.AgregarSucesor(d1);
+        t.AgregarSucesor(d2);
 
-        Assert.AreEqual(1, t.Dependencias.Count);
+        Assert.AreEqual(1, t.Sucesores.Count);
     }
 
     [TestMethod]
