@@ -42,4 +42,11 @@ public class PruebasAlerta
         _a.Titulo = "Nuevo título";
         Assert.AreEqual("Nuevo título", _a.Titulo);
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void TituloNoPuedeSerVacio()
+    {
+        _a.Titulo = "";
+    }
 }
