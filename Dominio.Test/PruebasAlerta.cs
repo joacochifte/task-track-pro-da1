@@ -69,4 +69,12 @@ public class PruebasAlerta
         _a.Mensaje = "Nuevo mensaje";
         Assert.AreEqual("Nuevo mensaje", _a.Mensaje);
     }
+    
+    [TestMethod]
+    public void EqualsRetornaTrueConTitulosIguales()
+    {
+        var a2 = new Alerta();
+        
+        Assert.IsTrue(_a.Equals(a2));
+    }
 }
