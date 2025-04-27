@@ -68,7 +68,7 @@ public class PruebasTarea
     }
     
     [TestMethod]
-    public void AsignarDependenciaTarea()
+    public void AsignarSucesorTarea()
     {
         Tarea t = new Tarea();
         Sucesor d = new Sucesor();
@@ -172,7 +172,7 @@ public class PruebasTarea
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentNullException))]
-    public void NoAgregarDependenciaVacia()
+    public void NoAgregarSucesorVacio()
     {
         Tarea t = new Tarea();
         t.AgregarSucesor(null);
@@ -196,7 +196,7 @@ public class PruebasTarea
     }
 
     [TestMethod]
-    public void NoAgregarDependenciasConMismaTarea()
+    public void NoAgregarSucesoresConMismaTarea()
     {
         Tarea t = new Tarea();
         Tarea aux = new Tarea();
