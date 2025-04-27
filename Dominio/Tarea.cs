@@ -56,9 +56,12 @@ public class Tarea
             if (!EsMayorOIgualACero(value))
                 throw new ArgumentException("La duración no puede ser negativa.");
             _duracion = value;
-            foreach (var u in UsuariosAsignados)
+            if (Holgura == 0)
             {
-                u.AgregarAlerta($"Cambio duración tarea {Titulo}", $"La nueva duración de la tarea {Titulo} es {value}");
+                foreach (var u in UsuariosAsignados)
+                {
+                    u.AgregarAlerta($"Cambio duración tarea {Titulo}", $"La nueva duración de la tarea {Titulo} es {value}");
+                }
             }
         }
     }
