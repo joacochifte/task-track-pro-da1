@@ -781,5 +781,13 @@ public class PruebasProyecto
         }
         Assert.IsFalse(hayIguales);
     }
-
+    
+    [TestMethod]
+    public void ProyectosConIdDiferenciadosPorUnaUnidad()
+    {
+        var p1 = new Proyecto();
+        var p2 = new Proyecto();
+    
+        Assert.AreEqual(p1.Id + 1, p2.Id);
+    }
 }
