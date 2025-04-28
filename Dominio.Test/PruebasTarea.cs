@@ -68,14 +68,14 @@ public class PruebasTarea
     }
     
     [TestMethod]
-    public void AsignarDependenciaTarea()
+    public void AsignarSucesorTarea()
     {
         Tarea t = new Tarea();
         Sucesor d = new Sucesor();
-        t.AgregarDependencia(d);
+        t.AgregarSucesor(d);
         
-        Assert.AreEqual(1, t.Dependencias.Count);
-        Assert.AreSame(d, t.Dependencias[0]);
+        Assert.AreEqual(1, t.Sucesores.Count);
+        Assert.AreSame(d, t.Sucesores[0]);
     }
 
     [TestMethod]
@@ -172,10 +172,10 @@ public class PruebasTarea
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentNullException))]
-    public void NoAgregarDependenciaVacia()
+    public void NoAgregarSucesorVacio()
     {
         Tarea t = new Tarea();
-        t.AgregarDependencia(null);
+        t.AgregarSucesor(null);
     }
     
     [TestMethod]
@@ -196,7 +196,7 @@ public class PruebasTarea
     }
 
     [TestMethod]
-    public void NoAgregarDependenciasConMismaTarea()
+    public void NoAgregarSucesoresConMismaTarea()
     {
         Tarea t = new Tarea();
         Tarea aux = new Tarea();
@@ -206,10 +206,10 @@ public class PruebasTarea
         d1.Tarea = aux;
         d2.Tarea = aux;
         
-        t.AgregarDependencia(d1);
-        t.AgregarDependencia(d2);
+        t.AgregarSucesor(d1);
+        t.AgregarSucesor(d2);
 
-        Assert.AreEqual(1, t.Dependencias.Count);
+        Assert.AreEqual(1, t.Sucesores.Count);
     }
 
     [TestMethod]
@@ -323,6 +323,75 @@ public class PruebasTarea
     {
         Tarea t = new Tarea();
         t.Descripcion = null;
+    }
+    
+    [TestMethod]
+    public void ObtenerListaDependencias()
+    {
+        Tarea t = new Tarea();
+        Assert.IsInstanceOfType<List<Dependencia>>(t.Dependencias);
+    }
+
+    [TestMethod]
+    public void AgregarDependencia()
+    {
+        Tarea t1 = new Tarea();
+        Tarea t2 = new Tarea();
+        Dependencia d = new Dependencia()
+        {
+            Tarea = t2
+        };
+        t1.AgregarDependencia(d);
+        
+        CollectionAssert.Contains(t1.Dependencias, d);
+    }
+
+    [TestMethod]
+    public void NoEsPosibleAgregarDependenciasRepetidas()
+    {
+        Tarea t1 = new Tarea();
+        Tarea t2 = new Tarea();
+        var d1 = new Dependencia()
+        {
+            Tarea = t2
+        };
+        var d2 = new Dependencia()
+        {
+            Tarea = t2
+        };
+        
+        t1.AgregarDependencia(d1);
+        t1.AgregarDependencia(d2);
+        
+        Assert.AreEqual(1, t1.Dependencias.Count(d => d.Tarea == t2));
+    }
+
+    [TestMethod]
+    public void AlAgregarDependenciasSeActualizanSucesores()
+    {
+        Tarea t1 = new Tarea();
+        Tarea t2 = new Tarea();
+        var d = new Dependencia()
+        {
+            Tarea = t2
+        };
+        
+        t1.AgregarDependencia(d);
+        Assert.IsTrue(t2.Sucesores.Any(s => s.Tarea == t1));
+    }
+
+    [TestMethod]
+    public void AlAgregarSucesoresSeActualizanDependencias()
+    {
+        Tarea t1 = new Tarea();
+        Tarea t2 = new Tarea();
+        var s = new Sucesor()
+        {
+            Tarea = t2
+        };
+        t1.AgregarSucesor(s);
+        
+        Assert.IsTrue(t2.Dependencias.Any(d => d.Tarea == t1));
     }
 
     [TestMethod]

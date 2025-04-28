@@ -80,7 +80,8 @@ public class Tarea
         }
     }
     public Dictionary<Recurso, int> Recursos { get; set; } = new();
-    public List<Sucesor> Dependencias { get; set; } = new List<Sucesor>();
+    public List<Sucesor> Sucesores { get; set; } = new List<Sucesor>();
+    public List<Dependencia> Dependencias { get; } = [];
     public EstadoTarea Estado { get; private set; } = EstadoTarea.Pendiente;
     public DateTime FechaCompletada { get; set; }
     public List<Usuario> UsuariosAsignados { get; set; } = [];
@@ -172,17 +173,29 @@ public class Tarea
 
     }
 
-    public void AgregarDependencia(Sucesor d)
+    public void AgregarSucesor(Sucesor d)
     {
         if (d == null)
         {
             throw new ArgumentNullException();
         }
 
-        if (!ExisteDependenciaConMismaTarea(d.Tarea))
+        if (!ExisteSucesorConMismaTarea(d.Tarea))
         {
-            Dependencias.Add(d);
+            Sucesores.Add(d);
+            var dependencia = new Dependencia();
+            dependencia.Tarea = this;
+            d.Tarea?.AgregarDependencia(dependencia);
         }
+    }
+
+    public void AgregarDependencia(Dependencia d)
+    {
+        if (ExisteDependenciaConMismaTarea(d.Tarea)) return;
+        Dependencias.Add(d);
+        var sucesor = new Sucesor();
+        sucesor.Tarea = this;
+        d.Tarea.AgregarSucesor(sucesor);
     }
 
     public void BloquearTarea()
@@ -220,9 +233,9 @@ public class Tarea
         Estado = EstadoTarea.Pendiente;
     }
 
-    private bool ExisteDependenciaConMismaTarea(Tarea t)
+    private bool ExisteSucesorConMismaTarea(Tarea t)
     {
-        foreach (var d in Dependencias)
+        foreach (var d in Sucesores)
         {
             if (d.Tarea == t)
             {
@@ -230,6 +243,11 @@ public class Tarea
             }
         }
         return false;
+    }
+
+    private bool ExisteDependenciaConMismaTarea(Tarea t)
+    {
+        return Dependencias.Any(d => d.Tarea == t);
     }
     
     private void ValidarSePuedeCompletarTarea()

@@ -479,11 +479,11 @@ public class PruebasProyecto
 
         var a_b = new Sucesor();
         a_b.Tarea = b;
-        a.Dependencias.Add(a_b);
+        a.Sucesores.Add(a_b);
         
         var b_c = new Sucesor();
         b_c.Tarea = c;
-        b.Dependencias.Add(b_c);
+        b.Sucesores.Add(b_c);
 
         var p = new Proyecto();
         p.Tareas.Add(b);
@@ -503,11 +503,11 @@ public class PruebasProyecto
 
         var a_b = new Sucesor();
         a_b.Tarea = b;
-        a.Dependencias.Add(a_b);
+        a.Sucesores.Add(a_b);
         
         var a_c = new Sucesor();
         a_c.Tarea = c;
-        a.Dependencias.Add(a_c);
+        a.Sucesores.Add(a_c);
         
         var p = new Proyecto();
         p.Tareas.Add(a);
@@ -529,15 +529,15 @@ public class PruebasProyecto
 
         var a_b = new Sucesor();
         a_b.Tarea = b;
-        a.Dependencias.Add(a_b);
+        a.Sucesores.Add(a_b);
 
         var b_c = new Sucesor();
         b_c.Tarea = c;
-        b.Dependencias.Add(b_c);
+        b.Sucesores.Add(b_c);
 
         var c_a = new Sucesor();
         c_a.Tarea = a;
-        c.Dependencias.Add(c_a);
+        c.Sucesores.Add(c_a);
 
         var p = new Proyecto();
         p.Tareas.Add(a);
@@ -557,11 +557,11 @@ public class PruebasProyecto
         
         var a_b = new Sucesor();
         a_b.Tarea = b;
-        a.Dependencias.Add(a_b);
+        a.Sucesores.Add(a_b);
         
         var c_d = new Sucesor();
         c_d.Tarea = d;
-        c.Dependencias.Add(c_d);
+        c.Sucesores.Add(c_d);
         
         var p = new Proyecto();
         p.Tareas.Add(a);
@@ -653,11 +653,11 @@ public class PruebasProyecto
         
         var a_b = new Sucesor();
         a_b.Tarea = b;
-        a.Dependencias.Add(a_b);
+        a.Sucesores.Add(a_b);
         
         var a_c = new Sucesor();
         a_c.Tarea = c;
-        a.Dependencias.Add(a_c);
+        a.Sucesores.Add(a_c);
         
         var p = new Proyecto();
         p.Tareas.Add(a);
@@ -683,16 +683,16 @@ public class PruebasProyecto
         
         var a_b = new Sucesor();
         a_b.Tarea = b;
-        a.Dependencias.Add(a_b);
+        a.Sucesores.Add(a_b);
         
         var b_c = new Sucesor();
         b_c.Tarea = c;
-        b.Dependencias.Add(b_c);
+        b.Sucesores.Add(b_c);
 
         var b_d = new Sucesor();
         b_d.Tarea = d;
         b_d.Tipo = TipoDependencia.InicioAInicio;
-        b.Dependencias.Add(b_d);
+        b.Sucesores.Add(b_d);
         
         var p = new Proyecto();
         p.Tareas.Add(a);
@@ -735,11 +735,11 @@ public class PruebasProyecto
         
         var a_b = new Sucesor();
         a_b.Tarea = b;
-        a.Dependencias.Add(a_b);
+        a.Sucesores.Add(a_b);
         
         var b_c = new Sucesor();
         b_c.Tarea = c;
-        b.Dependencias.Add(b_c);
+        b.Sucesores.Add(b_c);
         
         var p = new Proyecto();
         p.Tareas.Add(a);
