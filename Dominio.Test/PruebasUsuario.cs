@@ -260,4 +260,13 @@ public class PruebasUsuario
         _usuario.AgregarAlerta("Título", "Mensaje");
         Assert.AreEqual(1, _usuario.Alertas.Count(alerta => alerta.Titulo == "Título"));
     }
+    
+    [TestMethod]
+    public void UsuariosConIdDiferenciadosPorUnaUnidad()
+    {
+        var u1 = new Usuario();
+        var u2 = new Usuario();
+    
+        Assert.AreEqual(u1.Id + 1, u2.Id);
+    }
 }

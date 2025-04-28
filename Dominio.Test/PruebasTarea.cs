@@ -391,4 +391,13 @@ public class PruebasTarea
         
         CollectionAssert.DoesNotContain(u.Alertas, new Alerta() { Titulo = $"Cambio duración tarea {t.Titulo}"});
     }
+  
+    [TestMethod]
+    public void TareasConIdDiferenciadosPorUnaUnidad()
+    {
+        Tarea t1 = new Tarea();
+        Tarea t2 = new Tarea();
+        
+        Assert.AreEqual(t1.Id + 1, t2.Id);
+    }
 }
