@@ -37,7 +37,7 @@ public class Proyecto
     
     public List<Tarea> Tareas { get; } = [];
     public Usuario Administrador { get; set; }
-    public int Id { get; set; }
+    public int Id { get; private set; }
     public Proyecto()
     {
         Id = _contadorIds++;
