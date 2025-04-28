@@ -62,7 +62,7 @@ public class Usuario
     public bool EsAdminSistema { get; set; } = false;
     public List<Proyecto> ProyectosEnLosQueEsMiembro { get; set; } = [];
     public List<Tarea> TareasAsignadas { get; set; } = [];
-
+    public List<Alerta> Alertas { get; } = [];
     public string Email {
         get => _email;
         set
@@ -184,5 +184,11 @@ public class Usuario
             edad--;
         }
         return edad >= 18;
+    }
+
+    public void AgregarAlerta(string titulo, string mensaje)
+    {
+        var a = new Alerta() { Titulo = titulo, Mensaje = mensaje };
+        if (!Alertas.Contains(a)) Alertas.Add(a);
     }
 }

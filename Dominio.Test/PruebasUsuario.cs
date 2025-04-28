@@ -239,6 +239,27 @@ public class PruebasUsuario
         var fechaFinal = fechaEjemplo.AddDays(1); // Se lo sumo acá, AddDays maneja esos casos correctamente.
         _usuario.FechaNacimiento = fechaFinal;
     }
+
+    [TestMethod]
+    public void ObtenerListaDeAlertas()
+    {
+        CollectionAssert.AreEqual(new List<Alerta>(), _usuario.Alertas);
+    }
+
+    [TestMethod]
+    public void AgregarAlerta()
+    {
+        _usuario.AgregarAlerta("Título", "Mensaje");
+        CollectionAssert.Contains(_usuario.Alertas, new Alerta() {Titulo = "Título"});
+    }
+
+    [TestMethod]
+    public void NoAgregarAlertaRepetida()
+    {
+        _usuario.AgregarAlerta("Título", "Mensaje");
+        _usuario.AgregarAlerta("Título", "Mensaje");
+        Assert.AreEqual(1, _usuario.Alertas.Count(alerta => alerta.Titulo == "Título"));
+    }
     
     [TestMethod]
     public void UsuariosConIdDiferenciadosPorUnaUnidad()
@@ -248,6 +269,4 @@ public class PruebasUsuario
     
         Assert.AreEqual(u1.Id + 1, u2.Id);
     }
-
-    
 }

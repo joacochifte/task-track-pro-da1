@@ -9,6 +9,7 @@ public class Tarea
     private int _comienzoMasTemprano = -1;
     private int _finMasTardio = int.MaxValue;
     private DateTime _fechaInicio =  DateTime.Today;
+    private bool _atrasada;
     private static int _contadorIds = 1;
     public int Id { get; private set; }
     public string Titulo
@@ -57,6 +58,13 @@ public class Tarea
             if (!EsMayorOIgualACero(value))
                 throw new ArgumentException("La duración no puede ser negativa.");
             _duracion = value;
+            if (Holgura == 0)
+            {
+                foreach (var u in UsuariosAsignados)
+                {
+                    u.AgregarAlerta($"Cambio duración tarea {Titulo}", $"La nueva duración de la tarea {Titulo} es {value}");
+                }
+            }
         }
     }
 
@@ -108,6 +116,23 @@ public class Tarea
     }
 
     public int ComienzoMasTardio { get; private set; } = -1;
+
+    public bool Atrasada
+    {
+        get => _atrasada;
+        set
+        {
+            _atrasada = value;
+            if (value && Holgura == 0)
+            {
+                foreach (var u in UsuariosAsignados)
+                {
+                    u.AgregarAlerta($"Atraso tarea {Titulo}", "La tarea crítica {Titulo} a sufrido un atraso.");
+                }
+            }
+        }
+    }
+
     public Tarea()
     {
         Id = _contadorIds++;
