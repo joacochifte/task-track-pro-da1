@@ -10,9 +10,11 @@ public class Usuario
     private byte[] _sal = [];
     private byte[] _hashContrasena = [];
     private DateTime _fechaNacimiento;
+    private static int _contadorIds = 1;
 
     public Usuario(): this("Usuario123!")
     {
+        Id = _contadorIds++;
     }
     public Usuario(string contrasena)
     {
@@ -41,7 +43,7 @@ public class Usuario
 
         return false;
     }
-
+    public int Id { get; private set; }
     public string Nombre { get; set; } = "";
     public string Apellido { get; set; } = "";
 
@@ -60,7 +62,7 @@ public class Usuario
     public bool EsAdminSistema { get; set; } = false;
     public List<Proyecto> ProyectosEnLosQueEsMiembro { get; set; } = [];
     public List<Tarea> TareasAsignadas { get; set; } = [];
-
+    public List<Alerta> Alertas { get; } = [];
     public string Email {
         get => _email;
         set
@@ -182,5 +184,11 @@ public class Usuario
             edad--;
         }
         return edad >= 18;
+    }
+
+    public void AgregarAlerta(string titulo, string mensaje)
+    {
+        var a = new Alerta() { Titulo = titulo, Mensaje = mensaje };
+        if (!Alertas.Contains(a)) Alertas.Add(a);
     }
 }

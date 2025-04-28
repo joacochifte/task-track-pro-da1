@@ -393,4 +393,80 @@ public class PruebasTarea
         
         Assert.IsTrue(t2.Dependencias.Any(d => d.Tarea == t1));
     }
+
+    [TestMethod]
+    public void ObtenerAtrasadaPorDefecto()
+    {
+        var t = new Tarea();
+        Assert.IsFalse(t.Atrasada);
+    }
+
+    [TestMethod]
+    public void EstablecerAtrasada()
+    {
+        var t = new Tarea();
+        t.Atrasada = true;
+        Assert.IsTrue(t.Atrasada);
+    }
+
+    [TestMethod]
+    public void AlertarUsuariosPorAtrasoEnTareaCritica()
+    {
+        var t = new Tarea("Nombre", "", 10);
+        var u = new Usuario();
+        t.UsuariosAsignados.Add(u);
+
+        t.Holgura = 0;
+        t.Atrasada = true;
+        
+        CollectionAssert.Contains(u.Alertas, new Alerta() { Titulo = $"Atraso tarea {t.Titulo}"});
+    }
+
+    [TestMethod]
+    public void NoAlertarPorAtrasoSiTareaNoCritica()
+    {
+        var t = new Tarea("Nombre", "", 10);
+        var u = new Usuario();
+        t.UsuariosAsignados.Add(u);
+
+        t.Holgura = 10;
+        t.Atrasada = true;
+        
+        CollectionAssert.DoesNotContain(u.Alertas, new Alerta() { Titulo = $"Atraso tarea {t.Titulo}"});
+    }
+
+    [TestMethod]
+    public void AlertarUsuariosPorCambioEnDuracionTareaCritica()
+    {
+        var t = new Tarea("Nombre", "", 10);
+        var u = new Usuario();
+        t.UsuariosAsignados.Add(u);
+
+        t.Holgura = 0;
+        t.Duracion = 20;
+        
+        CollectionAssert.Contains(u.Alertas, new Alerta() { Titulo = $"Cambio duración tarea {t.Titulo}"});
+    }
+        
+    [TestMethod]
+    public void NoAlertarPorCambioEnDuracionTareaNoCritica()
+    {
+        var t = new Tarea("Nombre", "", 10);
+        var u = new Usuario();
+        t.UsuariosAsignados.Add(u);
+        
+        t.Holgura = 10;
+        t.Duracion = 20;
+        
+        CollectionAssert.DoesNotContain(u.Alertas, new Alerta() { Titulo = $"Cambio duración tarea {t.Titulo}"});
+    }
+  
+    [TestMethod]
+    public void TareasConIdDiferenciadosPorUnaUnidad()
+    {
+        Tarea t1 = new Tarea();
+        Tarea t2 = new Tarea();
+        
+        Assert.AreEqual(t1.Id + 1, t2.Id);
+    }
 }

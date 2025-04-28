@@ -7,6 +7,7 @@ public class Recurso
     private Proyecto? _proyecto;
     private string _nombre = "Sin nombre";
     private string _tipo = "Sin tipo";
+    private static int _contadorIds = 1;
     public string Nombre
     {
         get => _nombre;
@@ -30,7 +31,11 @@ public class Recurso
     }
 
     public string Descripcion { get; set; } = "";
-
+    public int Id { get; private set; }
+    public Recurso()
+    {
+        Id = _contadorIds++;
+    }
     private static bool EsStringValido(string input)
     {
         return !string.IsNullOrEmpty(input) && !string.IsNullOrWhiteSpace(input);

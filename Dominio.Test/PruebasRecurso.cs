@@ -140,4 +140,13 @@ public class PruebasRecurso
         p2.AsignarRecursoATarea(u, t2, r, 1);
         Assert.IsFalse(r.EsExclusivo());
     }
+    
+    [TestMethod]
+    public void RecursosConIdDiferenciadosPorUnaUnidad()
+    {
+        var r1 = new Recurso();
+        var r2 = new Recurso();
+    
+        Assert.AreEqual(r1.Id + 1, r2.Id);
+    }
 }
