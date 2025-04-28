@@ -751,4 +751,43 @@ public class PruebasProyecto
         CollectionAssert.AreEqual(new List<Tarea>() { b, c }, p.CaminoCritico());
         Assert.AreEqual(0, b.ComienzoMasTemprano);
     }
+    
+    [TestMethod]
+    public void Tarea_IdsSonUnicos()
+    {
+        Proyecto proyecto = new Proyecto();
+        for (int i = 0; i < 7; i++)
+        {
+            proyecto.Tareas.Add(new Tarea());
+        }
+        bool hayIguales = false;
+        foreach (Tarea tarea in proyecto.Tareas)
+        {
+            int idTarea = tarea.Id;
+            int contador = 0;
+            foreach (Tarea tarea2 in proyecto.Tareas)
+            {
+                int idTarea2 = tarea2.Id;
+                if (idTarea == idTarea2)
+                {
+                    contador++;
+                }
+            }
+
+            if (contador > 1)
+            {
+                hayIguales = true;
+            }
+        }
+        Assert.IsFalse(hayIguales);
+    }
+    
+    [TestMethod]
+    public void ProyectosConIdDiferenciadosPorUnaUnidad()
+    {
+        var p1 = new Proyecto();
+        var p2 = new Proyecto();
+    
+        Assert.AreEqual(p1.Id + 1, p2.Id);
+    }
 }
