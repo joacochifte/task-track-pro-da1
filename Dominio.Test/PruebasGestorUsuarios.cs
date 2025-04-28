@@ -24,7 +24,7 @@ public class PruebasGestorUsuarios
     [TestMethod]
     public void ObtenerListaUsuarios()
     {
-        CollectionAssert.AreEqual(new List<Usuario>(), _gu.ListaUsuarios);
+        CollectionAssert.AreEqual(new List<Usuario>(), _gu.Usuarios);
     }
     
     [TestMethod]
@@ -86,7 +86,7 @@ public class PruebasGestorUsuarios
         _gu.IniciarSesion("mail@prueba.com", "Contraseña_Prueba1");
         
         _gu.AgregarUsuario("Nombre", "Apellido", "mail2@prueba.com", _fechaEjemplo, "Contraseña_Inicial1");
-        CollectionAssert.Contains(_gu.ListaUsuarios, new Usuario("Nombre", "Apellido", "mail2@prueba.com", _fechaEjemplo, "Contraseña_Inicial1"));
+        CollectionAssert.Contains(_gu.Usuarios, new Usuario("Nombre", "Apellido", "mail2@prueba.com", _fechaEjemplo, "Contraseña_Inicial1"));
     }
 
     [TestMethod]
@@ -142,7 +142,7 @@ public class PruebasGestorUsuarios
         
         _gu.AgregarUsuario("Nombre", "Apellido", "mail@prueba.com", _fechaEjemplo, "Contraseña_Prueba1");
         _gu.EliminarUsuario("mail@prueba.com");
-        CollectionAssert.DoesNotContain(_gu.ListaUsuarios, new Usuario("", "", "mail@prueba.com", _fechaEjemplo, "Contraseña_Prueba1"));
+        CollectionAssert.DoesNotContain(_gu.Usuarios, new Usuario("", "", "mail@prueba.com", _fechaEjemplo, "Contraseña_Prueba1"));
     }
 
     [TestMethod]
