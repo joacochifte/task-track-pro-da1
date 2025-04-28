@@ -240,4 +240,14 @@ public class PruebasUsuario
         _usuario.FechaNacimiento = fechaFinal;
     }
     
+    [TestMethod]
+    public void UsuariosConIdDiferenciadosPorUnaUnidad()
+    {
+        var u1 = new Usuario();
+        var u2 = new Usuario();
+    
+        Assert.AreEqual(u1.Id + 1, u2.Id);
+    }
+
+    
 }
