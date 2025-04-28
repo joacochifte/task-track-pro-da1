@@ -43,7 +43,7 @@ public class Usuario
 
         return false;
     }
-    public int Id { get; set; }
+    public int Id { get; private set; }
     public string Nombre { get; set; } = "";
     public string Apellido { get; set; } = "";
 

@@ -10,7 +10,7 @@ public class Tarea
     private int _finMasTardio = int.MaxValue;
     private DateTime _fechaInicio =  DateTime.Today;
     private static int _id = 1;
-    public int Id { get; set; }
+    public int Id { get; private set; }
     public string Titulo
     {
         get => _titulo;
