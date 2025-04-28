@@ -31,7 +31,7 @@ public class Recurso
     }
 
     public string Descripcion { get; set; } = "";
-    public int Id { get; set; }
+    public int Id { get; private set; }
     public Recurso()
     {
         Id = _contadorIds++;
