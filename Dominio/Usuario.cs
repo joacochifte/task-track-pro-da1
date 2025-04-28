@@ -10,9 +10,11 @@ public class Usuario
     private byte[] _sal = [];
     private byte[] _hashContrasena = [];
     private DateTime _fechaNacimiento;
+    private static int _contadorIds = 1;
 
     public Usuario(): this("Usuario123!")
     {
+        Id = _contadorIds++;
     }
     public Usuario(string contrasena)
     {
@@ -41,7 +43,7 @@ public class Usuario
 
         return false;
     }
-
+    public int Id { get; set; }
     public string Nombre { get; set; } = "";
     public string Apellido { get; set; } = "";
 
