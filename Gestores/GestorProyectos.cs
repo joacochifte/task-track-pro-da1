@@ -1,4 +1,6 @@
-﻿namespace Dominio;
+﻿using Dominio;
+
+namespace Gestores;
 
 public class GestorProyectos
 {
