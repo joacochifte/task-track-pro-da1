@@ -5,7 +5,7 @@ namespace Dominio;
 public class Proyecto
 {
     public string Nombre { get; set; } = "";
-    
+    private static int _contadorIds = 1;
     private string _descripcion = "";
     public string Descripcion {
         get => _descripcion;
@@ -37,10 +37,10 @@ public class Proyecto
     
     public List<Tarea> Tareas { get; } = [];
     public Usuario Administrador { get; set; }
-    
+    public int Id { get; set; }
     public Proyecto()
     {
-        
+        Id = _contadorIds++;
     }
     public Proyecto(string nombre, string descripcion, DateTime fechaInicio)
     {
