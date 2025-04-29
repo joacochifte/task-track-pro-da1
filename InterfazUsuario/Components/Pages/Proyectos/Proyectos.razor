@@ -4,6 +4,32 @@
 
 @inject GestorProyectos gestorProyectos
 
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th>Fecha de Inicio</th>
+            <th>Id</th>
+            <th></th> <!-- para el botón "Ver" -->
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var proyecto in gestorProyectos.Proyectos)
+    {
+        <tr>
+            <td>@proyecto.Nombre</td>
+            <td>@proyecto.Descripcion</td>
+            <td>@proyecto.FechaInicio.ToShortDateString()</td>
+            <td>@proyecto.Id</td>
+            <td>
+                <button class="btn btn-primary btn-sm">Ver</button>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+
 
 @code {
 
