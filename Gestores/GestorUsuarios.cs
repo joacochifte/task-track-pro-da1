@@ -6,7 +6,7 @@ namespace Gestores;
 public class GestorUsuarios
 {
     private Usuario? _usuarioLoggeado;
-    public List<Usuario> ListaUsuarios { get; } = [];
+    public List<Usuario> Usuarios { get; } = [];
 
     public void AgregarUsuario(string nombre, string apellido, string email, DateTime fechaNac, string contrasena)
     {
@@ -20,11 +20,11 @@ public class GestorUsuarios
     
     public void IniciarSesion(string email, string contrasena)
     {
-        if (ListaUsuarios.All(u => u.Email != email))
+        if (Usuarios.All(u => u.Email != email))
         {
             throw new CredencialesInvalidasException();
         }
-        var usuario = ListaUsuarios.Find(u => u.Email == email) ?? throw new NullReferenceException();
+        var usuario = Usuarios.Find(u => u.Email == email) ?? throw new NullReferenceException();
         if (!usuario.ComprobarContrasena(contrasena))
         {
             throw new CredencialesInvalidasException();
@@ -40,7 +40,7 @@ public class GestorUsuarios
 
     public void AgregarAdministrador(string nombre, string apellido, string email, DateTime fechaNac, string contrasena)
     {
-        if (ListaUsuarios.Exists(u => u.EsAdminSistema))
+        if (Usuarios.Exists(u => u.EsAdminSistema))
         {
             throw new NoAutorizadoException("Debe ser un administrador de sistema para agregar nuevos administradores");
         }
@@ -50,17 +50,17 @@ public class GestorUsuarios
 
     private void AgregarUsuarioHelper(Usuario u, bool esAdminSistema)
     {
-        if (ListaUsuarios.Any(user => user.Email == u.Email))
+        if (Usuarios.Any(user => user.Email == u.Email))
         {
             throw new MailYaExisteException(u.Email);
         }
         u.EsAdminSistema = esAdminSistema;
-        ListaUsuarios.Add(u);
+        Usuarios.Add(u);
     }
 
     public string ResetearContrasena(string email)
     {
-        var u = ListaUsuarios.Find(u => u.Email == email) ?? throw new ArgumentException("No existe un usuario asociado con ese correo");
+        var u = Usuarios.Find(u => u.Email == email) ?? throw new ArgumentException("No existe un usuario asociado con ese correo");
         var nuevaContrasena = u.ResetearContrasena();
         return nuevaContrasena;
     }
@@ -71,8 +71,8 @@ public class GestorUsuarios
         {
             throw new NoAutorizadoException("Solo los administradores pueden borrar usuarios");
         }
-        var u = ListaUsuarios.Find(u => u.Email == email) ?? throw new ArgumentException("No existe un usuario asociado con ese correo");
-        ListaUsuarios.Remove(u);
+        var u = Usuarios.Find(u => u.Email == email) ?? throw new ArgumentException("No existe un usuario asociado con ese correo");
+        Usuarios.Remove(u);
     }
 
     public void RestablecerContrasenaPorDefecto(string email)
@@ -82,7 +82,7 @@ public class GestorUsuarios
             throw new NoAutorizadoException("Solo los administradores pueden resetear la contraseña de usuarios");
         }
         
-        var u = ListaUsuarios.Find(u => u.Email == email) ?? throw new ArgumentException("No existe un usuario asociado con ese correo");
+        var u = Usuarios.Find(u => u.Email == email) ?? throw new ArgumentException("No existe un usuario asociado con ese correo");
         u.RestablecerContrasenaPorDefecto();
     }
 }
