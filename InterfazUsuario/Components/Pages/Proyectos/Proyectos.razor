@@ -6,8 +6,9 @@
 @inject GestorProyectos gestorProyectos
 @inject NavigationManager navigationManager
 
-<table class="table">
-    <thead>
+<div class="container mt-4">
+    <table class="table">
+        <thead>
         <tr>
             <th>Nombre</th>
             <th>Descripción</th>
@@ -15,22 +16,29 @@
             <th>Id</th>
             <th></th> <!-- para el botón "Ver" -->
         </tr>
-    </thead>
-    <tbody>
-    @foreach (var proyecto in gestorProyectos.Proyectos)
-    {
-        <tr>
-            <td>@proyecto.Nombre</td>
-            <td>@proyecto.Descripcion</td>
-            <td>@proyecto.FechaInicio.ToShortDateString()</td>
-            <td>@proyecto.Id</td>
-            <td>
-                <button class="btn btn-primary btn-sm"@onclick="() => VerProyecto(proyecto)">Ver</button>
-            </td>
-        </tr>
-    }
-    </tbody>
-</table>
+        </thead>
+        <tbody>
+        @foreach (var proyecto in gestorProyectos.Proyectos)
+        {
+            <tr>
+                <td>@proyecto.Nombre</td>
+                <td>@proyecto.Descripcion</td>
+                <td>@proyecto.FechaInicio.ToShortDateString()</td>
+                <td>@proyecto.Id</td>
+                <td>
+                    <button class="btn btn-primary btn-sm"@onclick="() => VerProyecto(proyecto)">Ver</button>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    <div class="d-flex justify-content-end mt-4">
+        <button class="btn btn-primary btn-sm"@onclick="()=>AgregarProyecto()">
+            Agregar Proyecto
+        </button>
+    </div>
+</div>
+
 
 
 @code {
@@ -47,5 +55,10 @@
     public void VerProyecto(Proyecto proyecto)
     {
         navigationManager.NavigateTo($"/proyectos/{proyecto.Id}");
+    }
+
+    public void AgregarProyecto()
+    {
+        navigationManager.NavigateTo($"/proyectos/agregar-proyecto");
     }
 }
