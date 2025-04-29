@@ -42,7 +42,7 @@ public class Proyecto
     {
         Id = _contadorIds++;
     }
-    public Proyecto(string nombre, string descripcion, DateTime fechaInicio)
+    public Proyecto(string nombre, string descripcion, DateTime fechaInicio) : this()
     {
         Nombre = nombre;
         Descripcion = descripcion;

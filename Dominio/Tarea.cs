@@ -139,7 +139,7 @@ public class Tarea
         Id = _contadorIds++;
     }
 
-    public Tarea(string unTitulo, string unaDescripcion, DateTime unaFechaInicio, int unaDuracion)
+    public Tarea(string unTitulo, string unaDescripcion, DateTime unaFechaInicio, int unaDuracion) : this()
     {
         Titulo = unTitulo;
         Descripcion = unaDescripcion;

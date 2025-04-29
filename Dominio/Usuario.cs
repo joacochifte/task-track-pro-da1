@@ -14,8 +14,9 @@ public class Usuario
 
     public Usuario(): this("Usuario123!")
     {
-        Id = _contadorIds++;
+        
     }
+    
     public Usuario(string contrasena)
     {
         if (!EsContrasenaValida(contrasena))
@@ -23,6 +24,7 @@ public class Usuario
             throw new ArgumentException("Contrasena invalida");
         }
         SetearContrasena(contrasena);
+        Id = _contadorIds++;
     }
 
     public Usuario(string nombre, string apellido, string email, DateTime fechaNac, string contrasena) :
