@@ -32,5 +32,13 @@
 
 
 @code {
-
+    protected override void OnInitialized()
+    {
+        if (!gestorProyectos.Proyectos.Any())
+        {
+            gestorProyectos.AgregarProyecto("Recolector de basura", "Logistica", DateTime.Today.AddDays(10));
+            gestorProyectos.AgregarProyecto("Inventario", "Manejo de Stock", DateTime.Today.AddDays(5));
+            gestorProyectos.AgregarProyecto("Taxi", "Aplicación móvil", DateTime.Today);
+        }
+    }
 }
