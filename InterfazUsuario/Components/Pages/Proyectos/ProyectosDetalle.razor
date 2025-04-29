@@ -1,10 +1,25 @@
 ﻿@page "/proyectos/{Id:int}"
 @using Gestores
+@using Dominio
 @rendermode InteractiveServer
 
 @inject GestorProyectos gestorProyectos
 <h3>Detalle del proyecto: </h3>
 
+<PageTitle>Home</PageTitle>
+
+<h1>Hello, world!</h1>
+
+Welcome to your new app.
+
 @code {
-    
+    [Parameter]
+    public int Id { get; set; }
+
+    private Proyecto? proyecto;
+
+    protected override void OnInitialized()
+    {
+        proyecto = gestorProyectos.Proyectos.Find(p => p.Id == Id);
+    }
 }

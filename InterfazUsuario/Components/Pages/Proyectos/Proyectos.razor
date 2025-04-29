@@ -1,8 +1,10 @@
 ﻿@page "/proyectos"
 @using Gestores
+@using Dominio
 @rendermode InteractiveServer
 
 @inject GestorProyectos gestorProyectos
+@inject NavigationManager navigationManager
 
 <table class="table">
     <thead>
@@ -23,7 +25,7 @@
             <td>@proyecto.FechaInicio.ToShortDateString()</td>
             <td>@proyecto.Id</td>
             <td>
-                <button class="btn btn-primary btn-sm">Ver</button>
+                <button class="btn btn-primary btn-sm"@onclick="() => VerProyecto(proyecto)">Ver</button>
             </td>
         </tr>
     }
@@ -42,8 +44,8 @@
         }
     }
 
-    public void VerProyecto()
+    public void VerProyecto(Proyecto proyecto)
     {
-        
+        navigationManager.NavigateTo($"/proyectos/{proyecto.Id}");
     }
 }
