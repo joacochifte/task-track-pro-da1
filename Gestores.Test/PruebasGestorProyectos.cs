@@ -1,4 +1,6 @@
-﻿namespace Dominio.Test;
+﻿using Dominio;
+
+namespace Gestores.Test;
 
 [TestClass]
 public class PruebasGestorProyectos
