@@ -16,6 +16,7 @@ public class Usuario
     {
         Id = _contadorIds++;
     }
+
     public Usuario(string contrasena)
     {
         if (!EsContrasenaValida(contrasena))
