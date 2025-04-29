@@ -24,6 +24,7 @@ public class Usuario
             throw new ArgumentException("Contrasena invalida");
         }
         SetearContrasena(contrasena);
+        Id = _contadorIds++;
     }
 
     public Usuario(string nombre, string apellido, string email, DateTime fechaNac, string contrasena) :
