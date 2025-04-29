@@ -14,7 +14,7 @@ public class Usuario
 
     public Usuario(): this("Usuario123!")
     {
-        Id = _contadorIds++;
+        
     }
 
     public Usuario(string contrasena)
