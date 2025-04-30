@@ -35,7 +35,7 @@
     <hr />
 
     <h5>Tareas</h5>
-    @if (!tareasProyecto.Any())
+    @if (!tareas.Any())
     {
         <p>No hay tareas asignadas.</p>
     }
@@ -51,7 +51,7 @@
             </tr>
             </thead>
             <tbody>
-            @foreach (var tarea in tareasProyecto)
+            @foreach (var tarea in tareas)
             {
                 <tr>
                     <td>@tarea.Titulo</td>
@@ -82,21 +82,23 @@
 
     private Proyecto? proyecto;
     private List<Usuario> miembros = new();
-    private List<Tarea> tareasProyecto = new();
+    private List<Tarea> tareas = new();
     
     protected override void OnInitialized()
     {
         proyecto = gestorProyectos.Proyectos.Find(p => p.Id == Id);
-        ActualizarTareasProyecto();
+        ActualizarTareas();
+        ActualizarMiembros();
     }
 
-    public void ActualizarTareasProyecto()
+    public void ActualizarTareas()
     {
-        tareasProyecto = proyecto.Tareas.ToList();
+        tareas = proyecto.Tareas.ToList();
     }
 
-    public void ActualizarMiembrosProyecto()
+    public void ActualizarMiembros()
     {
+        miembros.Add(new Usuario("Joaco", "Chifte", "joacochifte@gmail.com", new DateTime(2004, 06, 10), "Holakdk22kfndnfdkn!3"));
         miembros = proyecto.MiembrosDelProyecto.ToList();
     }
 }
