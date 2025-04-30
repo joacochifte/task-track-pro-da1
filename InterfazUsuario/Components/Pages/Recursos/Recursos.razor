@@ -1,5 +1,32 @@
 ﻿@page "/Recursos"
+@using Gestores
+@inject GestorRecursos GestorRecursos
+@rendermode InteractiveServer
+
 <h3>Recursos</h3>
+
+<table class="table">
+    <thead>
+    <tr>
+        <th>Nombre</th>
+        <th>Tipo</th>
+        <th>Descripción</th>
+        <th>Id</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var recurso in GestorRecursos.Recursos)
+    {
+        <tr>
+            <td>@recurso.Nombre</td>
+            <td>@recurso.Tipo</td>
+            <td>@recurso.Descripcion</td>
+            <td>@recurso.Id</td>
+        </tr>
+    }
+    </tbody>
+</table>
+
 
 @code {
     
