@@ -18,14 +18,14 @@
     <hr />
 
     <h5>Miembros del Proyecto</h5>
-    @if (!proyecto.MiembrosDelProyecto.Any())
+    @if (!miembros.Any())
     {
         <p>No hay miembros asignados.</p>
     }
     else
     {
         <ul>
-            @foreach (var miembro in proyecto.MiembrosDelProyecto)
+            @foreach (var miembro in miembros)
             {
                 <li>@miembro.Nombre (@miembro.Email)</li>
             }
@@ -81,6 +81,7 @@
     public int Id { get; set; }
 
     private Proyecto? proyecto;
+    private List<Usuario> miembros = new();
     private List<Tarea> tareasProyecto = new();
     
     protected override void OnInitialized()
@@ -92,5 +93,10 @@
     public void ActualizarTareasProyecto()
     {
         tareasProyecto = proyecto.Tareas.ToList();
+    }
+
+    public void ActualizarMiembrosProyecto()
+    {
+        miembros = proyecto.MiembrosDelProyecto.ToList();
     }
 }
