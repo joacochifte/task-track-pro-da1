@@ -87,6 +87,26 @@
     protected override void OnInitialized()
     {
         proyecto = gestorProyectos.Proyectos.Find(p => p.Id == Id);
+        var u1 = new Usuario("Test123!");
+        u1.Nombre = "Ana";
+        u1.Email = "ana@mail.com";
+
+        var u2 = new Usuario("Test123!");
+        u2.Nombre = "Luis";
+        u2.Email = "luis@mail.com";
+        
+        proyecto.AgregarMiembro(u1);
+        proyecto.AgregarMiembro(u2);
+        
+        if (proyecto != null && proyecto.Tareas.Count == 0)
+        {
+            var admin = proyecto.Administrador ?? new Usuario("Admin123!");
+            proyecto.Administrador = admin;
+
+            proyecto.AgregarTarea(new Tarea("Diseñar", "UI", DateTime.Today, 5), admin);
+            proyecto.AgregarTarea(new Tarea("Implementar", "Backend", DateTime.Today.AddDays(1), 7), admin);
+        }
+        
         ActualizarTareas();
         ActualizarMiembros();
     }
@@ -98,7 +118,6 @@
 
     public void ActualizarMiembros()
     {
-        miembros.Add(new Usuario("Joaco", "Chifte", "joacochifte@gmail.com", new DateTime(2004, 06, 10), "Holakdk22kfndnfdkn!3"));
         miembros = proyecto.MiembrosDelProyecto.ToList();
     }
 }
