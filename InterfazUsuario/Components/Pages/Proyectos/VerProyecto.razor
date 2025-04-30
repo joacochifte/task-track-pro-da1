@@ -1,8 +1,10 @@
 ﻿@page "/proyectos/{Id:int}"
 @using Gestores
 @using Dominio
+
 @rendermode InteractiveServer
 
+@inject NavigationManager navigationManager
 @inject GestorProyectos gestorProyectos
 <PageTitle>@proyecto.Nombre (@Id)</PageTitle>
 <h1>Detalle del proyecto: @proyecto.Nombre</h1>
@@ -71,7 +73,7 @@
     <hr />
 
     <div class="d-flex justify-content-between mt-4">
-        <button class="btn btn-primary">Volver</button>
+        <button class="btn btn-primary" @onclick="() => Volver()">Volver</button>
 
         <div>
             <button class="btn-primary btn me-2">Editar</button>
@@ -115,13 +117,18 @@
         ActualizarMiembros();
     }
 
-    public void ActualizarTareas()
+    private void ActualizarTareas()
     {
         tareas = proyecto.Tareas.ToList();
     }
 
-    public void ActualizarMiembros()
+    private void ActualizarMiembros()
     {
         miembros = proyecto.MiembrosDelProyecto.ToList();
+    }
+    
+    private void Volver()
+    {
+        navigationManager.NavigateTo($"/proyectos");
     }
 }
