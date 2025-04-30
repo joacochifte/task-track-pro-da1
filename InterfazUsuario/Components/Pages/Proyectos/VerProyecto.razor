@@ -7,14 +7,90 @@
 <PageTitle>@proyecto.Nombre (@Id)</PageTitle>
 <h1>Detalle del proyecto: @proyecto.Nombre</h1>
 
+<div class="card p-4 mt-4 shadow">
+    <h4 class="mb-3">Detalles del Proyecto</h4>
+
+    <p><strong>Nombre:</strong> @proyecto.Nombre</p>
+    <p><strong>Descripción:</strong> @proyecto.Descripcion</p>
+    <p><strong>Fecha de Inicio:</strong> @proyecto.FechaInicio.ToShortDateString()</p>
+    <p><strong>Administrador:</strong> @(proyecto.Administrador?.Nombre)</p>
+
+    <hr />
+
+    <h5>Miembros del Proyecto</h5>
+    @if (!proyecto.MiembrosDelProyecto.Any())
+    {
+        <p>No hay miembros asignados.</p>
+    }
+    else
+    {
+        <ul>
+            @foreach (var miembro in proyecto.MiembrosDelProyecto)
+            {
+                <li>@miembro.Nombre (@miembro.Email)</li>
+            }
+        </ul>
+    }
+
+    <hr />
+
+    <h5>Tareas</h5>
+    @if (!tareasProyecto.Any())
+    {
+        <p>No hay tareas asignadas.</p>
+    }
+    else
+    {
+        <table class="table table-bordered table-sm">
+            <thead>
+            <tr>
+                <th>Título</th>
+                <th>Estado</th>
+                <th>Duración</th>
+                <th>Holgura</th>
+            </tr>
+            </thead>
+            <tbody>
+            @foreach (var tarea in tareasProyecto)
+            {
+                <tr>
+                    <td>@tarea.Titulo</td>
+                    <td>@tarea.Estado</td>
+                    <td>@tarea.Duracion</td>
+                    <td>@tarea.Holgura</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    }
+
+    <hr />
+
+    <div class="d-flex justify-content-between mt-4">
+        <button class="btn btn-primary">Volver</button>
+
+        <div>
+            <button class="btn-primary btn me-2">Editar</button>
+            <button class="btn-primary btn">Eliminar</button>
+        </div>
+    </div>
+</div>
+
 @code {
     [Parameter]
     public int Id { get; set; }
 
     private Proyecto? proyecto;
-
+    private List<Tarea> tareasProyecto = new();
+    
     protected override void OnInitialized()
     {
         proyecto = gestorProyectos.Proyectos.Find(p => p.Id == Id);
+        ActualizarTareasProyecto();
+    }
+
+    public void ActualizarTareasProyecto()
+    {
+        tareasProyecto = proyecto.Tareas.ToList();
     }
 }
