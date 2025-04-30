@@ -1,0 +1,14 @@
+@page "/usuarios"
+
+@using Gestores
+@inject GestorUsuarios Gu
+
+<h3>Usuarios</h3>
+
+@foreach (var usuario in Gu.Usuarios)
+{
+    <span>@usuario.Nombre - @usuario.Email</span><button>Ver</button>
+}
+
+@code {
+}
