@@ -1,7 +1,8 @@
 @page "/usuarios"
-
+@rendermode InteractiveServer
 @using Gestores
 @inject GestorUsuarios Gu
+@inject NavigationManager Navigation
 
 <h3>Usuarios</h3>
 
@@ -10,5 +11,12 @@
     <span>@usuario.Nombre - @usuario.Email</span><button>Ver</button>
 }
 
+<button @onclick="RedirigirACrearUsuario">Agregar Usuario</button>
+
 @code {
+
+    private void RedirigirACrearUsuario()
+    {
+        Navigation.NavigateTo("usuarios/crear");
+    }
 }
