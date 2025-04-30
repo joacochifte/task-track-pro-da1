@@ -2,6 +2,7 @@
 @using Gestores
 @using Dominio
 @inject GestorRecursos GestorRecursos
+@inject NavigationManager Navigation
 @rendermode InteractiveServer
 
 <h3>Recursos</h3>
@@ -28,6 +29,8 @@
     </tbody>
 </table>
 
+<button class="btn btn-primary" @onclick="IrAIngresarRecurso">Agregar Recurso</button>
+
 
 @code {
     List<Recurso> _listaRecursos = new List<Recurso>();
@@ -35,5 +38,10 @@
     protected override void OnInitialized()
     {
         _listaRecursos = GestorRecursos.Recursos;
+    }
+    
+    void IrAIngresarRecurso()
+    {
+        Navigation.NavigateTo("/IngresarRecurso");
     }
 }
