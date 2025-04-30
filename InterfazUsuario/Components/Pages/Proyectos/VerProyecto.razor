@@ -6,8 +6,10 @@
 
 @inject NavigationManager navigationManager
 @inject GestorProyectos gestorProyectos
+
 <PageTitle>@proyecto.Nombre (@Id)</PageTitle>
-<h1>Detalle del proyecto: @proyecto.Nombre</h1>
+
+<h1>Detalle del proyecto: @proyecto.Nombre (@proyecto.Id)</h1>
 
 <div class="card p-4 mt-4 shadow">
     <h4 class="mb-3">Detalles del Proyecto</h4>
@@ -16,6 +18,7 @@
     <p><strong>Descripción:</strong> @proyecto.Descripcion</p>
     <p><strong>Fecha de Inicio:</strong> @proyecto.FechaInicio.ToShortDateString()</p>
     <p><strong>Administrador:</strong> @(proyecto.Administrador?.Nombre)</p>
+    <p><strong>Id:</strong> @(proyecto.Id)</p>
 
     <hr />
 
@@ -50,7 +53,7 @@
                 <th>Estado</th>
                 <th>Duración</th>
                 <th>Holgura</th>
-                <th>Vista<th/>
+                <th>Vista</th>
             </tr>
             </thead>
             <tbody>
