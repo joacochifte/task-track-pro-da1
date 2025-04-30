@@ -8,7 +8,7 @@
 
 @foreach (var usuario in Gu.Usuarios)
 {
-    <span>@usuario.Nombre - @usuario.Email</span><button>Ver</button>
+    <div><span>@usuario.Nombre - @usuario.Email</span><button>Ver</button></div>
 }
 
 <button @onclick="RedirigirACrearUsuario">Agregar Usuario</button>
