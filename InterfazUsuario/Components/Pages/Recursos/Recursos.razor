@@ -1,5 +1,6 @@
 ﻿@page "/Recursos"
 @using Gestores
+@using Dominio
 @inject GestorRecursos GestorRecursos
 @rendermode InteractiveServer
 
@@ -15,7 +16,7 @@
     </tr>
     </thead>
     <tbody>
-    @foreach (var recurso in GestorRecursos.Recursos)
+    @foreach (var recurso in _listaRecursos)
     {
         <tr>
             <td>@recurso.Nombre</td>
@@ -29,5 +30,10 @@
 
 
 @code {
-    
+    List<Recurso> _listaRecursos = new List<Recurso>();
+
+    protected override void OnInitialized()
+    {
+        _listaRecursos = GestorRecursos.Recursos;
+    }
 }
