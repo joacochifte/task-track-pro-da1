@@ -46,6 +46,11 @@
     
     private void Guardar()
     {
+        if (string.IsNullOrWhiteSpace(nombre) || string.IsNullOrWhiteSpace(tipo) || string.IsNullOrWhiteSpace(descripcion))
+        {
+            _mensajeError = "Todos los campos son obligatorios.";
+            return;
+        }
         try
         {
             GestorRecursos.AgregarRecurso(new Usuario() { EsAdminSistema = true }, nombre, tipo, descripcion);
