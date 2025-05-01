@@ -1,4 +1,9 @@
 ﻿@page "/IngresarRecurso"
+@using Gestores
+@using Dominio
+@inject GestorRecursos GestorRecursos
+@inject NavigationManager Navigation
+@rendermode InteractiveServer
 
 <h3>Ingresar Recurso</h3>
 
@@ -19,6 +24,7 @@
             <label for="descripcion" class="form-label">Descripción</label>
             <input id="descripcion" class="form-control" @bind="descripcion" />
         </div>
+        <button type="button" class="btn btn-primary" @onclick="Guardar">Guardar</button>
     </form>
 </div>
 
@@ -27,4 +33,10 @@
     private string nombre;
     private string tipo;
     private string descripcion;
+    
+    private void Guardar()
+    {
+        GestorRecursos.AgregarRecurso(new Usuario() { EsAdminSistema = true }, nombre, tipo, descripcion);
+        Navigation.NavigateTo("/Recursos");
+    }
 }
