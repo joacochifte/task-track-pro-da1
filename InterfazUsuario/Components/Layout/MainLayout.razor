@@ -1,4 +1,7 @@
-﻿@inherits LayoutComponentBase
+﻿@using Gestores
+@inherits LayoutComponentBase
+@inject GestorUsuarios Gu
+@inject NavigationManager Navigation
 
 <div class="page">
     <div class="sidebar">
@@ -21,3 +24,28 @@
     <a href="" class="reload">Reload</a>
     <a class="dismiss">🗙</a>
 </div>
+
+@code {
+    protected override void OnInitialized()
+    {
+
+        if (!YaSeEncuentraEnLoginOCrearAdmin())
+        {
+            if (Gu.Usuarios.Count == 0)
+            {
+                Navigation.NavigateTo("/usuarios/primer-admin");
+            } else if (Gu.ObtenerUsuarioLoggeado() == null)
+            {
+                Navigation.NavigateTo("/usuarios/login");
+            }
+        }
+    }
+
+    private bool YaSeEncuentraEnLoginOCrearAdmin()
+    {
+        var uriActual = Navigation.ToBaseRelativePath(Navigation.Uri);
+        var estaEnCrearAdmin = uriActual.StartsWith("usuarios/primer-admin", StringComparison.OrdinalIgnoreCase);
+        var estaEnLogin = uriActual.StartsWith("usuarios/login", StringComparison.OrdinalIgnoreCase);
+        return estaEnLogin || estaEnCrearAdmin;
+    }
+}
