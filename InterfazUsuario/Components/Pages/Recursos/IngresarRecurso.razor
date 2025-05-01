@@ -1,6 +1,30 @@
 ﻿@page "/IngresarRecurso"
+
 <h3>Ingresar Recurso</h3>
 
+
+<div>
+    <form>
+        <div class="form group">
+            <label for="nombre" class="form-label">Nombre</label>
+            <input id="nombre" class="form-control" @bind="nombre" />
+        </div>
+
+        <div class="form group">
+            <label for="tipo" class="form-label">Tipo</label>
+            <input id="tipo" class="form-control" @bind="tipo" />
+        </div>
+
+        <div class="form group">
+            <label for="descripcion" class="form-label">Descripción</label>
+            <input id="descripcion" class="form-control" @bind="descripcion" />
+        </div>
+    </form>
+</div>
+
+
 @code {
-    
+    private string nombre;
+    private string tipo;
+    private string descripcion;
 }
