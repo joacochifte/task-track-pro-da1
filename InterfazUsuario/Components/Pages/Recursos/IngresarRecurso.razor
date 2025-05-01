@@ -1,6 +1,7 @@
 ﻿@page "/IngresarRecurso"
 @using Gestores
 @using Dominio
+@using Dominio.Excepciones
 @inject GestorRecursos GestorRecursos
 @inject NavigationManager Navigation
 @rendermode InteractiveServer
@@ -12,34 +13,49 @@
     <form>
         <div class="form group">
             <label for="nombre" class="form-label">Nombre</label>
-            <input id="nombre" class="form-control" @bind="nombre" />
+            <input id="nombre" class="form-control" @bind="nombre"/>
         </div>
 
         <div class="form group">
             <label for="tipo" class="form-label">Tipo</label>
-            <input id="tipo" class="form-control" @bind="tipo" />
+            <input id="tipo" class="form-control" @bind="tipo"/>
         </div>
 
         <div class="form group">
             <label for="descripcion" class="form-label">Descripción</label>
-            <input id="descripcion" class="form-control" @bind="descripcion" />
+            <input id="descripcion" class="form-control" @bind="descripcion"/>
         </div>
-        
+
         <button type="button" class="btn btn-primary" @onclick="Guardar">Guardar</button>
         <button type="button" class="btn btn-primary" @onclick="Cancelar">Cancelar</button>
     </form>
 </div>
 
+@if (!string.IsNullOrEmpty(_mensajeError))
+{
+    <div class="alert alert-danger">@_mensajeError</div>
+}
+
 
 @code {
+    private string? _mensajeError;
+    
     private string nombre;
     private string tipo;
     private string descripcion;
     
     private void Guardar()
     {
-        GestorRecursos.AgregarRecurso(new Usuario() { EsAdminSistema = true }, nombre, tipo, descripcion);
-        Navigation.NavigateTo("/Recursos");
+        try
+        {
+            GestorRecursos.AgregarRecurso(new Usuario() { EsAdminSistema = true }, nombre, tipo, descripcion);
+            _mensajeError = null;
+            Navigation.NavigateTo("/Recursos");
+        }
+        catch (RecursoYaExisteException e)
+        {
+            _mensajeError = e.Message;
+        }
     }
     
     private void Cancelar()
