@@ -1,6 +1,7 @@
+using Dominio;
 using Dominio.Excepciones;
 
-namespace Dominio.Test;
+namespace Gestores.Test;
 
 [TestClass]
 public class PruebasGestorUsuarios

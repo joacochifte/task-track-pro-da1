@@ -88,7 +88,7 @@ public class Usuario
         SetearContrasena(nuevaContrasena);
     }
 
-    internal string ResetearContrasena()
+    public string ResetearContrasena()
     {
         string nuevaContrasena = GenerarContrasena();
         SetearContrasena(nuevaContrasena);
