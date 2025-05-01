@@ -24,7 +24,9 @@
             <label for="descripcion" class="form-label">Descripción</label>
             <input id="descripcion" class="form-control" @bind="descripcion" />
         </div>
+        
         <button type="button" class="btn btn-primary" @onclick="Guardar">Guardar</button>
+        <button type="button" class="btn btn-primary" @onclick="Cancelar">Cancelar</button>
     </form>
 </div>
 
@@ -38,5 +40,10 @@
     {
         GestorRecursos.AgregarRecurso(new Usuario() { EsAdminSistema = true }, nombre, tipo, descripcion);
         Navigation.NavigateTo("/Recursos");
+    }
+    
+    private void Cancelar()
+    {
+        Navigation.NavigateTo("/recursos");
     }
 }
