@@ -30,11 +30,12 @@
         try
         {
             Gu.IniciarSesion(_email, _contrasena);
+            _mensajeError = null;
             Navigation.NavigateTo("/");
         }
         catch (CredencialesInvalidasException e)
         {
-            
+            _mensajeError = e.Message;
         }
     }
 }

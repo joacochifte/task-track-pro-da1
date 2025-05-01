@@ -10,7 +10,10 @@
 
     <main>
         <div class="top-row px-4">
-            <a class="" @onclick="CerrarSesion" >Cerrar Sesión</a>
+            @if (Gu.ObtenerUsuarioLoggeado() != null)
+            {
+                <a class="" @onclick="CerrarSesion">Cerrar Sesión</a>
+            }
         </div>
 
         <article class="content px-4">
@@ -51,6 +54,7 @@
 
     private void CerrarSesion()
     {
-        // TODO: Falta método de cerrar sesión en GestorUsuarios
+        Gu.CerrarSesion();
+        Navigation.NavigateTo("/usuarios/login");
     }
 }
