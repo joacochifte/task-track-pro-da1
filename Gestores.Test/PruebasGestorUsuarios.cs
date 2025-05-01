@@ -204,4 +204,14 @@ public class PruebasGestorUsuarios
         
         _gu.RestablecerContrasenaPorDefecto("mail@prueba.com");
     }
+
+    [TestMethod]
+    public void CerrarSesionSeteaUsuarioLogeadoEnNull()
+    {
+        _gu.AgregarAdministrador("Nombre", "Apellido", "admin@prueba.com", _fechaEjemplo, "Contraseña_Inicial1");
+        _gu.IniciarSesion("admin@prueba.com", "Contraseña_Inicial1");
+
+        _gu.CerrarSesion();
+        Assert.IsNull(_gu.ObtenerUsuarioLoggeado());
+    }
 }
