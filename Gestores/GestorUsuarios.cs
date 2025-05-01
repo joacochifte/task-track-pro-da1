@@ -33,6 +33,11 @@ public class GestorUsuarios
         _usuarioLoggeado = usuario;
     }
 
+    public void CerrarSesion()
+    {
+        _usuarioLoggeado = null;
+    }
+
     public Usuario? ObtenerUsuarioLoggeado()
     {
         return _usuarioLoggeado;
