@@ -90,4 +90,9 @@ public class GestorUsuarios
         var u = Usuarios.Find(u => u.Email == email) ?? throw new ArgumentException("No existe un usuario asociado con ese correo");
         u.RestablecerContrasenaPorDefecto();
     }
+
+    public Usuario ObtenerUsuarioPorId(int id)
+    {
+        return Usuarios.FirstOrDefault(u => u.Id == id) ?? throw new ArgumentException($"No existe un usuario asociado con el id {id}");
+    }
 }
