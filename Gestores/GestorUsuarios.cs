@@ -93,6 +93,6 @@ public class GestorUsuarios
 
     public Usuario ObtenerUsuarioPorId(int id)
     {
-        return Usuarios.First(u => u.Id == id);
+        return Usuarios.FirstOrDefault(u => u.Id == id) ?? throw new ArgumentException($"No existe un usuario asociado con el id {id}");
     }
 }
