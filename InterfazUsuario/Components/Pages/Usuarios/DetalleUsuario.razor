@@ -1,13 +1,108 @@
-@page "/usuarios/{UserId}"
+@page "/usuarios/{UserId:int}"
 @rendermode InteractiveServer
 
+@using Dominio
 @using Gestores
 @inject GestorUsuarios Gu
 @inject NavigationManager Navigation
 
-<h3>DetalleUsuario</h3>
-
+<h3>Detalle de usuario @_usuario.Nombre @_usuario.Apellido</h3>
+<div class="d-flex flex-column">
+    @if (_modificarNombre)
+    {
+        <span>
+            <strong>Nombre: </strong><input @bind="_nuevoNombre"/>
+            <button @onclick="ModificarNombre">Confirmar</button>
+            <button @onclick="() => _modificarNombre=false">Cancelar</button>
+        </span>
+    }
+    else
+    {
+        <span>
+            <strong>Nombre: </strong>@_usuario.Nombre
+            <button @onclick="() => _modificarNombre=true">Modificar</button>
+        </span>   
+    }
+    @if (_modificarApellido)
+    {
+        <span>
+            <strong>Apellido: </strong><input @bind="_nuevoApellido"/>
+            <button @onclick="ModificarApellido">Confirmar</button>
+            <button @onclick="() => _modificarApellido=false">Cancelar</button>
+        </span>
+    }
+    else
+    {
+        <span>
+            <strong>Apellido: </strong>@_usuario.Apellido
+            <button @onclick="() => _modificarApellido=true">Modificar</button>
+        </span>
+    }
+    @if (_modificarEmail)
+    {
+        <span>
+            <strong>Email: </strong><input @bind="_nuevoEmail"/>
+            <button @onclick="ModificarEmail">Confirmar</button>
+            <button @onclick="() => _modificarEmail=false">Cancelar</button>
+        </span>
+    }
+    else
+    {
+        <span>
+            <strong>Email: </strong>@_usuario.Email
+            <button @onclick="() => _modificarEmail=true">Modificar</button>
+        </span>
+    }
+    <span><strong>Fecha de nacimiento: </strong>@_usuario.FechaNacimiento.ToString("dd/MM/yyyy")</span>
+</div>
+<button @onclick="EliminarUsuario">Eliminar</button>
+<button @onclick="Volver">Volver</button>
 
 @code {
+    [Parameter]
+    public int UserId { get; set; }
     
+    Usuario _usuario;
+
+    private bool _modificarNombre;
+    private bool _modificarApellido;
+    private bool _modificarEmail;
+
+    private string _nuevoNombre;
+    private string _nuevoApellido;
+    private string _nuevoEmail;
+
+    protected override void OnInitialized()
+    {
+        _usuario = Gu.ObtenerUsuarioPorId(UserId);
+        _nuevoNombre = _usuario.Nombre;
+        _nuevoApellido = _usuario.Apellido;
+        _nuevoEmail = _usuario.Email;
+    }
+
+    private void Volver()
+    {
+        Navigation.NavigateTo("/usuarios");
+    }
+
+    private void EliminarUsuario()
+    {
+        Gu.EliminarUsuario(_usuario.Email);
+        Volver();
+    }
+
+    private void ModificarNombre()
+    {
+        // TODO: falta método de GestorUsuario
+    }
+
+    private void ModificarApellido()
+    {
+        // TODO: falta método de GestorUsuario
+    }
+
+    private void ModificarEmail()
+    {
+        // TODO: falta método de GestorUsuario
+    }
 }

@@ -8,7 +8,7 @@
 
 @foreach (var usuario in Gu.Usuarios)
 {
-    <div><span>@usuario.Nombre - @usuario.Email</span><button>Ver</button></div>
+    <div><span>@usuario.Nombre - @usuario.Email</span><button @onclick="VerDetalleUsuario(usuario.Id)">Ver</button></div>
 }
 
 <button @onclick="RedirigirACrearUsuario">Agregar Usuario</button>
@@ -18,5 +18,10 @@
     private void RedirigirACrearUsuario()
     {
         Navigation.NavigateTo("usuarios/crear");
+    }
+
+    private Action VerDetalleUsuario(int id)
+    {
+        return () => { Navigation.NavigateTo($"/usuarios/{id}"); };
     }
 }
