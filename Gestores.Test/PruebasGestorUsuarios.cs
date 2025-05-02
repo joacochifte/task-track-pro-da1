@@ -214,4 +214,14 @@ public class PruebasGestorUsuarios
         _gu.CerrarSesion();
         Assert.IsNull(_gu.ObtenerUsuarioLoggeado());
     }
+
+    [TestMethod]
+    public void ObtenerUsuarioPorId()
+    {
+        _gu.AgregarAdministrador("Nombre", "Apellido", "admin@prueba.com", _fechaEjemplo, "Contraseña_Inicial1");
+        _gu.IniciarSesion("admin@prueba.com", "Contraseña_Inicial1");
+
+        var usuario = _gu.ObtenerUsuarioPorId(1);
+        Assert.AreEqual(1, usuario.Id);
+    }
 }
