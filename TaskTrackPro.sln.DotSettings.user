@@ -9,6 +9,7 @@
 	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=d5613fa4_002D09c3_002D44d2_002D8352_002D2a2fad9e5c2e/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="All tests from PruebasTarea.cs" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
   &lt;TestAncestor&gt;
     &lt;TestId&gt;MSTest::592539E9-EB53-440A-98BB-7E284BE4BF09::net8.0::Gestores.Test.PruebasGestorUsuarios.ObtenerUsuarioPorId&lt;/TestId&gt;
+    &lt;TestId&gt;MSTest::592539E9-EB53-440A-98BB-7E284BE4BF09::net8.0::Gestores.Test.PruebasGestorUsuarios.ObtenerUsuarioPorIdNoExistenteTiraExcepcion&lt;/TestId&gt;
   &lt;/TestAncestor&gt;
 &lt;/SessionState&gt;</s:String>
 </wpf:ResourceDictionary>

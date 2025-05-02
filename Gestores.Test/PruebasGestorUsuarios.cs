@@ -224,4 +224,11 @@ public class PruebasGestorUsuarios
         var usuario = _gu.ObtenerUsuarioPorId(1);
         Assert.AreEqual(1, usuario.Id);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void ObtenerUsuarioPorIdNoExistenteTiraExcepcion()
+    {
+        var usuario = _gu.ObtenerUsuarioPorId(0);
+    }
 }
