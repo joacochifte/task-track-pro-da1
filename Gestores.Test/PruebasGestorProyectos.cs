@@ -53,6 +53,25 @@ public class PruebasGestorProyectos
     }
     
     [TestMethod]
+    [ExpectedException(typeof(UnauthorizedAccessException))]
+    public void EliminarProyectoSinSerAdministrador()
+    {
+        var nombre = "Nombre";
+        var descripcion = "Descripción";
+        var fechaInicio = DateTime.Today;
+        Usuario usuario = new Usuario();
+        
+        GestorProyectos gestorProyecto = new GestorProyectos();
+        Proyecto proyecto = new Proyecto(nombre, descripcion, fechaInicio);
+        gestorProyecto.Proyectos.Add(proyecto);
+        
+        
+        gestorProyecto.EliminarProyecto(proyecto, usuario);
+        
+        CollectionAssert.DoesNotContain(gestorProyecto.Proyectos, proyecto);
+    }
+    
+    [TestMethod]
     [ExpectedException(typeof(InvalidOperationException))]
     public void EliminarProyectoQueNoEstaEnLista()
     {
