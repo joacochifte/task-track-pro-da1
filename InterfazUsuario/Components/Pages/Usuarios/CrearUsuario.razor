@@ -35,8 +35,6 @@
     {
         try
         {
-            Gu.AgregarAdministrador("Nombre", "Apellido", "admin@mail.com", DateTime.Today.AddYears(-20), "Contraseña_Admin1");
-            Gu.IniciarSesion("admin@mail.com", "Contraseña_Admin1");
             Gu.AgregarUsuario(_nombre, _apellido, _email, _fechaNacimiento, _contrasena);
             Navigation.NavigateTo("/usuarios");
             _codigoError = null;
