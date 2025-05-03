@@ -98,6 +98,10 @@ public class GestorUsuarios
 
     public void ModificarNombre(string email, string nuevoNombre)
     {
+        if (_usuarioLoggeado == null || !_usuarioLoggeado.EsAdminSistema)
+        {
+            throw new NoAutorizadoException("Solo los administradores pueden modificar el nombre de un usuario");
+        }
         var usuario = Usuarios.FirstOrDefault(u => u.Email == email);
         usuario.Nombre = nuevoNombre;
     }
