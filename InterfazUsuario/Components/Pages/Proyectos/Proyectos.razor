@@ -45,8 +45,10 @@
 
 
 @code {
+    private List<Proyecto> _proyectos = new();
     protected override void OnInitialized()
     {
+        _proyectos = gestorProyectos.Proyectos.ToList();
         if (!gestorProyectos.Proyectos.Any())
         {
             gestorProyectos.AgregarProyecto("Recolector de basura", "Logistica", DateTime.Today.AddDays(10));
