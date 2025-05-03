@@ -399,4 +399,19 @@ public class PruebasGestorProyectos
         administradorDeSistema.EsAdminSistema = true;
         gestorProyectos.ModificarAdministradorDeProyecto(proyecto, nuevoAdministradorDeProyecto, administradorDeSistema);
     }
-}
+
+    [TestMethod]
+    public void DarProyectoConId()
+    {
+        var nombre = "Nombre";
+        var descripcion = "descripción";
+        var fechaInicio = DateTime.Today;
+        
+        GestorProyectos gestorProyecto = new GestorProyectos();
+        gestorProyecto.AgregarProyecto(nombre, descripcion, fechaInicio);
+
+        var proyectoAgregado = gestorProyecto.Proyectos.First();
+        int idProyectoAgregado = proyectoAgregado.Id;
+        
+        Assert.AreEqual(gestorProyecto.ObtenerProyectoPorId(idProyectoAgregado), proyectoAgregado);
+    }
