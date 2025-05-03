@@ -1,4 +1,8 @@
-﻿<div class="top-row ps-3 navbar navbar-dark">
+﻿@using Gestores
+@using Dominio
+@inject GestorUsuarios Gu
+
+<div class="top-row ps-3 navbar navbar-dark">
     <div class="container-fluid">
         <a class="navbar-brand" href="">InterfazUsuario</a>
     </div>
@@ -26,10 +30,24 @@
             </NavLink>
         </div>
 
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="usuarios">
-                <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Usuarios
-            </NavLink>
-        </div>
+        @if (_usuario?.EsAdminSistema ?? false)
+        {
+            <div class="nav-item px-3">
+                <NavLink class="nav-link" href="usuarios">
+                    <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Usuarios
+                </NavLink>
+            </div>
+        }
     </nav>
 </div>
+
+@code {
+
+    private Usuario? _usuario;
+    
+    protected override void OnInitialized()
+    {
+        _usuario = Gu.ObtenerUsuarioLoggeado();
+    }
+
+}
