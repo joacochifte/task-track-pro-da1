@@ -424,4 +424,21 @@ public class PruebasGestorProyectos
 
         Assert.AreEqual(gestorProyecto.ObtenerProyectoPorId(idProyectoAgregado), proyectoAgregado);
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void DarProyectoConIdNoEncontrado()
+    {
+        var nombre = "Nombre";
+        var descripcion = "descripción";
+        var fechaInicio = DateTime.Today;
+
+        GestorProyectos gestorProyecto = new GestorProyectos();
+        gestorProyecto.AgregarProyecto(nombre, descripcion, fechaInicio);
+
+        var proyectoAgregado = gestorProyecto.Proyectos.First();
+        int idProyectoAgregado = proyectoAgregado.Id;
+
+        Assert.AreEqual(gestorProyecto.ObtenerProyectoPorId(idProyectoAgregado + 1), proyectoAgregado);
+    }
 }
