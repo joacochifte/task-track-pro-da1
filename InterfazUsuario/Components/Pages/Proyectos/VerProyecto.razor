@@ -15,15 +15,50 @@
 
 <div class="card p-4 mt-4 shadow">
     <h4 class="mb-3">Detalles del Proyecto</h4>
+    @if(!@_editar)
+    {
+        <p><strong>Nombre:</strong> @_proyecto.Nombre</p>
+        <p><strong>Descripción:</strong> @_proyecto.Descripcion</p>
+        <p><strong>Fecha de Inicio:</strong> @_proyecto.FechaInicio.ToShortDateString()</p>
+        <p><strong>Administrador:</strong> @(_proyecto.Administrador?.Nombre)</p>
+        <p><strong>Id:</strong> @(_proyecto.Id)</p>
 
-    <p><strong>Nombre:</strong> @_proyecto.Nombre</p>
-    <p><strong>Descripción:</strong> @_proyecto.Descripcion</p>
-    <p><strong>Fecha de Inicio:</strong> @_proyecto.FechaInicio.ToShortDateString()</p>
-    <p><strong>Administrador:</strong> @(_proyecto.Administrador?.Nombre)</p>
-    <p><strong>Id:</strong> @(_proyecto.Id)</p>
+        <div class="d-flex justify-content-between mt-2">
+            <button class="btn-primary btn me-2"@onclick="() => EditarProyecto()">Editar</button>
+        </div>
+    }
+    else
+    {
+        <div class="mb-3">
+            <p><strong>Nombre:</strong> @_proyecto.Nombre</p>
+        </div>
 
+        <div class="mb-3">
+            <label><strong>Descripción:</strong></label>
+            <InputText @bind-Value="_nuevaDescripcion" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <p><strong>Fecha de Inicio:</strong> @_proyecto.FechaInicio.ToShortDateString()</p>
+        </div>
+
+        <p><strong>Administrador:</strong> @(_proyecto.Administrador?.Nombre)</p>
+        <p><strong>Id:</strong> @_proyecto.Id</p>
+
+        <div class="d-flex gap-2 mt-3">
+            <button class="btn btn-success" @onclick="() => AplicarCambios(_nuevaDescripcion)">Aplicar</button>
+            <button class="btn btn-secondary" @onclick="() => CancelarCambios()">Cancelar</button>
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(_mensajeError))
+        {
+            <p class="text-danger mt-2">@_mensajeError</p>
+        }
+    }
+   
+    
     <hr />
-
+    
     <h5>Miembros del Proyecto</h5>
     @if (!_miembros.Any())
     {
@@ -83,7 +118,7 @@
         <button class="btn btn-primary" @onclick="() => Volver()">Volver</button>
 
         <div>
-            <button class="btn-primary btn me-2">Editar</button>
+            
             <button class="btn-primary btn"@onclick="() => EliminarProyecto(_proyecto)">Eliminar Proyecto</button>
         </div>
     </div>
@@ -98,12 +133,18 @@
     private Proyecto? _proyecto;
     private List<Usuario> _miembros = new();
     private List<Tarea> _tareas = new();
+    
+    private string _nuevaDescripcion;
+    private string? _mensajeError;
 
     private bool _editar;
     
     protected override void OnInitialized()
     {
-        _usuarioLogueado = Gu.ObtenerUsuarioLoggeado();
+        // _usuarioLogueado = Gu.ObtenerUsuarioLoggeado();
+        _usuarioLogueado = new Usuario();
+        _usuarioLogueado.EsAdminSistema = true;
+        
         _proyecto = GestorProyectos.ObtenerProyectoPorId(Id);
         var u1 = new Usuario("Test123!");
         u1.Nombre = "Ana";
@@ -124,9 +165,18 @@
             _proyecto.AgregarTarea(new Tarea("Diseñar", "UI", DateTime.Today, 5), admin);
             _proyecto.AgregarTarea(new Tarea("Implementar", "Backend", DateTime.Today.AddDays(1), 7), admin);
         }
-        
+
+        _editar = false;
         ActualizarTareas();
         ActualizarMiembros();
+        
+    }
+    
+    private void RefrescarVista()
+    {
+        ActualizarTareas();
+        ActualizarMiembros();
+        _editar = false;
     }
 
     private void ActualizarTareas()
@@ -146,8 +196,42 @@
 
     private void EliminarProyecto(Proyecto p)
     {
-        GestorProyectos.EliminarProyecto(p, _usuarioLogueado);
-        Volver();
+        try
+        {
+            GestorProyectos.EliminarProyecto(p, _usuarioLogueado);
+            Volver();
+            _mensajeError = null;
+        }
+        catch (Exception e)
+        {
+            _mensajeError = e.Message;
+        }
+    }
+
+    private void EditarProyecto()
+    {
+        _nuevaDescripcion = _proyecto.Descripcion;
+        _editar = true;
     }
     
+    private void AplicarCambios(string descripcionNueva)
+    {
+        try
+        {
+            GestorProyectos.ModificarDescripcion(_proyecto, descripcionNueva, _usuarioLogueado);
+            _mensajeError = null;
+            RefrescarVista();
+        }
+        catch (Exception e)
+        {
+            _mensajeError = e.Message;
+        }
+    }
+
+
+    private void CancelarCambios()
+    {
+        _editar = false;
+        RefrescarVista();
+    }
 }
