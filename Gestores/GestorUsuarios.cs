@@ -119,4 +119,10 @@ public class GestorUsuarios
                       throw new ArgumentException($"No existe un usuario asociado con el email {email}");
         usuario.Apellido = nuevoApellido;
     }
+
+    public void ModificarEmail(string antiguoEmail, string nuevoEmail)
+    {
+        var usuario = Usuarios.FirstOrDefault(u => u.Email == antiguoEmail);
+        usuario.Email = nuevoEmail;
+    }
 }
