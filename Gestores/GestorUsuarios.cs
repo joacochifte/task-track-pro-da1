@@ -45,7 +45,7 @@ public class GestorUsuarios
 
     public void AgregarAdministrador(string nombre, string apellido, string email, DateTime fechaNac, string contrasena)
     {
-        if (Usuarios.Exists(u => u.EsAdminSistema))
+        if (Usuarios.Exists(u => u.EsAdminSistema) && !(_usuarioLoggeado?.EsAdminSistema ?? false))
         {
             throw new NoAutorizadoException("Debe ser un administrador de sistema para agregar nuevos administradores");
         }

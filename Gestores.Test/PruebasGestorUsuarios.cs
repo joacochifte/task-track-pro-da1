@@ -1,3 +1,4 @@
+using System.Reflection;
 using Dominio;
 using Dominio.Excepciones;
 
@@ -88,6 +89,16 @@ public class PruebasGestorUsuarios
         
         _gu.AgregarUsuario("Nombre", "Apellido", "mail2@prueba.com", _fechaEjemplo, "Contraseña_Inicial1");
         CollectionAssert.Contains(_gu.Usuarios, new Usuario("Nombre", "Apellido", "mail2@prueba.com", _fechaEjemplo, "Contraseña_Inicial1"));
+    }
+
+    [TestMethod]
+    public void AdministradorPuedeCrearOtroAdministrador()
+    {
+        _gu.AgregarAdministrador("Nombre", "Apellido", "mail@prueba.com", _fechaEjemplo, "Contraseña_Prueba1");
+        _gu.IniciarSesion("mail@prueba.com", "Contraseña_Prueba1");
+        
+        _gu.AgregarAdministrador("Nombre2", "Apellido2", "admin2@mail.com", _fechaEjemplo, "Contraseña_Prueba1");
+        Assert.IsTrue(_gu.Usuarios.Any(u => u.Email == "admin2@mail.com" && u.EsAdminSistema));
     }
 
     [TestMethod]
@@ -218,6 +229,8 @@ public class PruebasGestorUsuarios
     [TestMethod]
     public void ObtenerUsuarioPorId()
     {
+        typeof(Usuario).GetField("_contadorIds", BindingFlags.NonPublic | BindingFlags.Static).SetValue(null, 1);
+        
         _gu.AgregarAdministrador("Nombre", "Apellido", "admin@prueba.com", _fechaEjemplo, "Contraseña_Inicial1");
         _gu.IniciarSesion("admin@prueba.com", "Contraseña_Inicial1");
 
