@@ -254,4 +254,16 @@ public class PruebasGestorUsuarios
         var nuevoNombre = "NuevoNombre";
         _gu.ModificarNombre(email, nuevoNombre);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void ModificarNombreDeMailNoExistenteTiraExcepcion()
+    {
+        var email = "admin@prueba.com";
+        _gu.AgregarAdministrador("Nombre", "Apellido", email, _fechaEjemplo, "Contraseña_Inicial1");
+        _gu.IniciarSesion("admin@prueba.com", "Contraseña_Inicial1");
+
+        var nuevoNombre = "NuevoNombre";
+        _gu.ModificarNombre("no@existe.com", nuevoNombre);
+    }
 }
