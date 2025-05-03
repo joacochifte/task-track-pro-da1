@@ -243,4 +243,15 @@ public class PruebasGestorUsuarios
         _gu.ModificarNombre(email, nuevoNombre);
         Assert.AreEqual(nuevoNombre, _gu.ObtenerUsuarioLoggeado().Nombre);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(NoAutorizadoException))]
+    public void UsuariosNoAdminsNoPuedenModificarNombre()
+    {
+        var email = "admin@prueba.com";
+        _gu.AgregarAdministrador("Nombre", "Apellido", email, _fechaEjemplo, "Contraseña_Inicial1");
+        
+        var nuevoNombre = "NuevoNombre";
+        _gu.ModificarNombre(email, nuevoNombre);
+    }
 }
