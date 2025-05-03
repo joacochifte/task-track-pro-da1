@@ -106,4 +106,9 @@ public class GestorProyectos
             throw new UnauthorizedAccessException("Solo los administradores de sistema pueden realizar esta acción.");
         }
     }
+
+    public Proyecto ObtenerProyectoPorId(int id)
+    {
+        return Proyectos.FirstOrDefault(p => p.Id == id) ?? throw new ArgumentException($"No existe un proyecto asociado con el id {id}");
+    }
 }
