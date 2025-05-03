@@ -110,6 +110,11 @@ public class GestorUsuarios
 
     public void ModificarApellido(string email, string nuevoApellido)
     {
+        if (_usuarioLoggeado == null || !_usuarioLoggeado.EsAdminSistema)
+        {
+            throw new NoAutorizadoException("Solo los administradores pueden modificar el nombre de un usuario");
+        }
+        
         var usuario = Usuarios.FirstOrDefault(u => u.Email == email);
         usuario.Apellido = nuevoApellido;
     }
