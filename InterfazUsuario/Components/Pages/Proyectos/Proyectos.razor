@@ -1,10 +1,11 @@
-﻿@page "/proyectos"
+﻿@page "/proyectos/{UserId:int}"
 @using Gestores
 @using Dominio
 @rendermode InteractiveServer
 
-@inject GestorProyectos gestorProyectos
-@inject NavigationManager navigationManager
+@inject GestorProyectos GestorProyectos
+@inject GestorUsuarios Gu;
+@inject NavigationManager NavigationManager
 
 <PageTitle>Proyectos</PageTitle>
 
@@ -21,7 +22,7 @@
         </tr>
         </thead>
         <tbody>
-        @foreach (var proyecto in gestorProyectos.Proyectos)
+        @foreach (var proyecto in GestorProyectos.Proyectos)
         {
             <tr>
                 <td>@proyecto.Nombre</td>
@@ -45,25 +46,29 @@
 
 
 @code {
+
+    private Usuario _usuarioLogueado;
     private List<Proyecto> _proyectos = new();
+    
     protected override void OnInitialized()
     {
-        _proyectos = gestorProyectos.Proyectos.ToList();
-        if (!gestorProyectos.Proyectos.Any())
+        _usuarioLogueado = Gu.ObtenerUsuarioLoggeado();
+        _proyectos = GestorProyectos.Proyectos.ToList();
+        if (!GestorProyectos.Proyectos.Any())
         {
-            gestorProyectos.AgregarProyecto("Recolector de basura", "Logistica", DateTime.Today.AddDays(10));
-            gestorProyectos.AgregarProyecto("Inventario", "Manejo de Stock", DateTime.Today.AddDays(5));
-            gestorProyectos.AgregarProyecto("Taxi", "Aplicación móvil", DateTime.Today);
+            GestorProyectos.AgregarProyecto("Recolector de basura", "Logistica", DateTime.Today.AddDays(10));
+            GestorProyectos.AgregarProyecto("Inventario", "Manejo de Stock", DateTime.Today.AddDays(5));
+            GestorProyectos.AgregarProyecto("Taxi", "Aplicación móvil", DateTime.Today);
         }
     }
 
     public void VerProyecto(Proyecto proyecto)
     {
-        navigationManager.NavigateTo($"/proyectos/{proyecto.Id}");
+        NavigationManager.NavigateTo($"/proyectos/{proyecto.Id}");
     }
 
     public void AgregarProyecto()
     {
-        navigationManager.NavigateTo($"/proyectos/agregar-proyecto");
+        NavigationManager.NavigateTo($"/proyectos/agregar-proyecto");
     }
 }

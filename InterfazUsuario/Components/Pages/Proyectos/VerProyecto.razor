@@ -4,33 +4,35 @@
 
 @rendermode InteractiveServer
 
-@inject NavigationManager navigationManager
-@inject GestorProyectos gestorProyectos
+@inject NavigationManager NavigationManager
+@inject GestorProyectos GestorProyectos
+@inject GestorUsuarios Gu
 
-<PageTitle>@proyecto.Nombre (@Id)</PageTitle>
 
-<h1>Detalle del proyecto: @proyecto.Nombre (@proyecto.Id)</h1>
+<PageTitle>@_proyecto.Nombre (@Id)</PageTitle>
+
+<h1>Detalle del proyecto: @_proyecto.Nombre (@_proyecto.Id)</h1>
 
 <div class="card p-4 mt-4 shadow">
     <h4 class="mb-3">Detalles del Proyecto</h4>
 
-    <p><strong>Nombre:</strong> @proyecto.Nombre</p>
-    <p><strong>Descripción:</strong> @proyecto.Descripcion</p>
-    <p><strong>Fecha de Inicio:</strong> @proyecto.FechaInicio.ToShortDateString()</p>
-    <p><strong>Administrador:</strong> @(proyecto.Administrador?.Nombre)</p>
-    <p><strong>Id:</strong> @(proyecto.Id)</p>
+    <p><strong>Nombre:</strong> @_proyecto.Nombre</p>
+    <p><strong>Descripción:</strong> @_proyecto.Descripcion</p>
+    <p><strong>Fecha de Inicio:</strong> @_proyecto.FechaInicio.ToShortDateString()</p>
+    <p><strong>Administrador:</strong> @(_proyecto.Administrador?.Nombre)</p>
+    <p><strong>Id:</strong> @(_proyecto.Id)</p>
 
     <hr />
 
     <h5>Miembros del Proyecto</h5>
-    @if (!miembros.Any())
+    @if (!_miembros.Any())
     {
         <p>No hay miembros asignados.</p>
     }
     else
     {
         <ul>
-            @foreach (var miembro in miembros)
+            @foreach (var miembro in _miembros)
             {
                 <li>@miembro.Nombre (@miembro.Email) (@miembro.Id) <button class="btn-primary btn-sm">Ver</button></li>
                 
@@ -42,7 +44,7 @@
     <hr />
 
     <h5>Tareas</h5>
-    @if (!tareas.Any())
+    @if (!_tareas.Any())
     {
         <p>No hay tareas asignadas.</p>
     }
@@ -59,7 +61,7 @@
             </tr>
             </thead>
             <tbody>
-            @foreach (var tarea in tareas)
+            @foreach (var tarea in _tareas)
             {
                 <tr>
                     <td>@tarea.Titulo</td>
@@ -82,7 +84,7 @@
 
         <div>
             <button class="btn-primary btn me-2">Editar</button>
-            <button class="btn-primary btn"@onclick="() => EliminarProyecto(proyecto)">Eliminar Proyecto</button>
+            <button class="btn-primary btn"@onclick="() => EliminarProyecto(_proyecto)">Eliminar Proyecto</button>
         </div>
     </div>
 </div>
@@ -91,13 +93,18 @@
     [Parameter]
     public int Id { get; set; }
 
-    private Proyecto? proyecto;
-    private List<Usuario> miembros = new();
-    private List<Tarea> tareas = new();
+    Usuario? _usuarioLogueado;
+
+    private Proyecto? _proyecto;
+    private List<Usuario> _miembros = new();
+    private List<Tarea> _tareas = new();
+
+    private bool _editar;
     
     protected override void OnInitialized()
     {
-        proyecto = gestorProyectos.Proyectos.Find(p => p.Id == Id);
+        _usuarioLogueado = Gu.ObtenerUsuarioLoggeado();
+        _proyecto = GestorProyectos.Proyectos.Find(p => p.Id == Id); // HACER METODO EN GESTOR
         var u1 = new Usuario("Test123!");
         u1.Nombre = "Ana";
         u1.Email = "ana@mail.com";
@@ -106,16 +113,16 @@
         u2.Nombre = "Luis";
         u2.Email = "luis@mail.com";
         
-        proyecto.AgregarMiembro(u1);
-        proyecto.AgregarMiembro(u2);
+        _proyecto.AgregarMiembro(u1);
+        _proyecto.AgregarMiembro(u2);
         
-        if (proyecto != null && proyecto.Tareas.Count == 0)
+        if (_proyecto != null && _proyecto.Tareas.Count == 0)
         {
-            var admin = proyecto.Administrador ?? new Usuario("Admin123!");
-            proyecto.Administrador = admin;
+            var admin = _proyecto.Administrador ?? new Usuario("Admin123!");
+            _proyecto.Administrador = admin;
 
-            proyecto.AgregarTarea(new Tarea("Diseñar", "UI", DateTime.Today, 5), admin);
-            proyecto.AgregarTarea(new Tarea("Implementar", "Backend", DateTime.Today.AddDays(1), 7), admin);
+            _proyecto.AgregarTarea(new Tarea("Diseñar", "UI", DateTime.Today, 5), admin);
+            _proyecto.AgregarTarea(new Tarea("Implementar", "Backend", DateTime.Today.AddDays(1), 7), admin);
         }
         
         ActualizarTareas();
@@ -124,22 +131,23 @@
 
     private void ActualizarTareas()
     {
-        tareas = proyecto.Tareas.ToList();
+        _tareas = _proyecto.Tareas.ToList();
     }
 
     private void ActualizarMiembros()
     {
-        miembros = proyecto.MiembrosDelProyecto.ToList();
+        _miembros = _proyecto.MiembrosDelProyecto.ToList();
     }
     
     private void Volver()
     {
-        navigationManager.NavigateTo($"/proyectos");
+        NavigationManager.NavigateTo($"/proyectos");
     }
 
     private void EliminarProyecto(Proyecto p)
     {
-        gestorProyectos.EliminarProyecto(p);
+        GestorProyectos.EliminarProyecto(p);
         Volver();
     }
+    
 }
