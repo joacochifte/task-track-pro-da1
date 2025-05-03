@@ -12,9 +12,10 @@ public class GestorProyectos
         Proyectos.Add(p);
     }
     
-    public void EliminarProyecto(Proyecto p)
+    public void EliminarProyecto(Proyecto p, Usuario usuarioQueIntentaEliminar)
     {
         ValidarProyectoPerteneceAListaDeProyectos(p);
+        ValidarPermisosDeEliminacionYAsignacion(usuarioQueIntentaEliminar, p);
         Proyectos.Remove(p);
     }
     public void ModificarFechaInicio(Proyecto p, DateTime nuevaFecha, Usuario usuarioQueIntentaModificar)
@@ -104,5 +105,10 @@ public class GestorProyectos
         {
             throw new UnauthorizedAccessException("Solo los administradores de sistema pueden realizar esta acción.");
         }
+    }
+
+    public Proyecto ObtenerProyectoPorId(int id)
+    {
+        return Proyectos.FirstOrDefault(p => p.Id == id) ?? throw new ArgumentException($"No existe un proyecto asociado con el id {id}");
     }
 }
