@@ -9,11 +9,14 @@
 
 <form @onsubmit="EnviarFormulario" @onsubmit:preventDefault>
     <div class="d-flex flex-column"><label for="input-nombre">Nombre:</label><input @bind="_nombre" name="nombre" id="input-nombre"/>
-    <label for="input-apellido">Apellido:</label><input @bind="_apellido" name="apellido" id="input-apellido"/>
-    <label for="input-email">Email:</label><input type="email" @bind="_email" name="email" id="input-email"/>
-    <label for="input-fecha-nacimiento">Fecha de nacimiento:</label><input type="date" @bind="_fechaNacimiento" name="fecha-nacimiento" id="input-fecha-nacimiento" />
-    <label for="input-contrasena">Contraseña:</label><input type="password" @bind="_contrasena" name="contrasena" id="input-contrasena" />
-    <input type="submit" value="Agregar"/></div>
+        <label for="input-apellido">Apellido:</label><input @bind="_apellido" name="apellido" id="input-apellido"/>
+        <label for="input-email">Email:</label><input type="email" @bind="_email" name="email" id="input-email"/>
+        <label for="input-fecha-nacimiento">Fecha de nacimiento:</label><input type="date" @bind="_fechaNacimiento" name="fecha-nacimiento" id="input-fecha-nacimiento" />
+        <label for="input-contrasena">Contraseña:</label><input type="password" @bind="_contrasena" name="contrasena" id="input-contrasena" />
+    </div>
+    <label for="input-administrador">Administrador</label><input type="checkbox" @bind="_esAdministrador" name="administrador" id="input-administrador" />
+    <br/>
+    <input type="submit" value="Agregar"/>
 </form>
 <button @onclick="Volver">Volver</button>
 
@@ -28,6 +31,7 @@
     private string _email = "";
     private string _contrasena = "";
     private DateTime _fechaNacimiento = new DateTime(2000, 6, 15);
+    private bool _esAdministrador;
 
     private string? _codigoError;
     
@@ -35,7 +39,14 @@
     {
         try
         {
-            Gu.AgregarUsuario(_nombre, _apellido, _email, _fechaNacimiento, _contrasena);
+            if (_esAdministrador)
+            {
+                Gu.AgregarAdministrador(_nombre, _apellido, _email, _fechaNacimiento, _contrasena);    
+            }
+            else
+            {
+                Gu.AgregarUsuario(_nombre, _apellido, _email, _fechaNacimiento, _contrasena);
+            }
             Navigation.NavigateTo("/usuarios");
             _codigoError = null;
         }
