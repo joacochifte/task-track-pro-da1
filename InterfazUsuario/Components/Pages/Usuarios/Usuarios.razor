@@ -5,13 +5,31 @@
 @inject NavigationManager Navigation
 
 <h3>Usuarios</h3>
+<table class="table">
+    <thead>
+    <tr>
+        <th scope="col">Nombre</th>
+        <th scope="col">Apellido</th>
+        <th scope="col">Email</th>
+        <th scope="col"></th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var usuario in Gu.Usuarios)
+    {
+        <tr>
+            <td>@usuario.Nombre</td>
+            <td>@usuario.Apellido</td>
+            <td>@usuario.Email</td>
+            <td>
+                <button @onclick="VerDetalleUsuario(usuario.Id)" class="btn btn-primary btn-sm">Ver</button>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
 
-@foreach (var usuario in Gu.Usuarios)
-{
-    <div><span>@usuario.Nombre - @usuario.Email</span><button @onclick="VerDetalleUsuario(usuario.Id)">Ver</button></div>
-}
-
-<button @onclick="RedirigirACrearUsuario">Agregar Usuario</button>
+<button @onclick="RedirigirACrearUsuario" class="btn btn-primary">Agregar Usuario</button>
 
 @code {
 
