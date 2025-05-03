@@ -15,6 +15,12 @@
     <label for="input-contrasena">Contraseña:</label><input type="password" @bind="_contrasena" name="contrasena" id="input-contrasena" />
     <input type="submit" value="Agregar"/></div>
 </form>
+<button @onclick="Volver">Volver</button>
+
+@if (!string.IsNullOrWhiteSpace(_codigoError))
+{
+    <p>@_codigoError</p>
+}
 
 @code {
     private string _nombre = "";
@@ -23,12 +29,26 @@
     private string _contrasena = "";
     private DateTime _fechaNacimiento = new DateTime(2000, 6, 15);
 
-    private void EnviarFormulario(EventArgs obj)
+    private string? _codigoError;
+    
+    private void EnviarFormulario()
     {
-        Gu.AgregarAdministrador("Nombre", "Apellido", "admin@mail.com", DateTime.Today.AddYears(-20), "Contraseña_Admin1");
-        Gu.IniciarSesion("admin@mail.com", "Contraseña_Admin1");
-        Gu.AgregarUsuario(_nombre, _apellido, _email, _fechaNacimiento, _contrasena);
-        Navigation.NavigateTo("/usuarios");
+        try
+        {
+            Gu.AgregarAdministrador("Nombre", "Apellido", "admin@mail.com", DateTime.Today.AddYears(-20), "Contraseña_Admin1");
+            Gu.IniciarSesion("admin@mail.com", "Contraseña_Admin1");
+            Gu.AgregarUsuario(_nombre, _apellido, _email, _fechaNacimiento, _contrasena);
+            Navigation.NavigateTo("/usuarios");
+            _codigoError = null;
+        }
+        catch (Exception e)
+        {
+            _codigoError = e.Message;
+        }
     }
 
+    private void Volver()
+    {
+        Navigation.NavigateTo("/usuarios");
+    }
 }
