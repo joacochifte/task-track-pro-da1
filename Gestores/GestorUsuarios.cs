@@ -127,7 +127,8 @@ public class GestorUsuarios
             throw new NoAutorizadoException("Solo los administradores pueden modificar el nombre de un usuario");
         }
         
-        var usuario = Usuarios.FirstOrDefault(u => u.Email == antiguoEmail);
+        var usuario = Usuarios.FirstOrDefault(u => u.Email == antiguoEmail) ??
+                      throw new ArgumentException($"No existe un usuario asociado con el email {antiguoEmail}");
         usuario.Email = nuevoEmail;
     }
 }
