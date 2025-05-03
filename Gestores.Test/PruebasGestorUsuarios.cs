@@ -313,4 +313,15 @@ public class PruebasGestorUsuarios
         _gu.ModificarEmail(antiguoMail, nuevoMail);
         Assert.AreEqual(nuevoMail, _gu.ObtenerUsuarioLoggeado().Email);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(NoAutorizadoException))]
+    public void UsuariosNoAdminsNoPuedenModificarEmail()
+    {
+        var antiguoMail = "admin@prueba.com";
+        _gu.AgregarAdministrador("Nombre", "Apellido", antiguoMail, _fechaEjemplo, "Contraseña_Inicial1");
+        
+        var nuevoMail = "nuevo@mail.com";
+        _gu.ModificarEmail(antiguoMail, nuevoMail);
+    }
 }
