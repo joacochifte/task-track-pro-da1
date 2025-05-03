@@ -7,56 +7,56 @@
 @inject NavigationManager Navigation
 
 <h3>Detalle de usuario @_usuario.Nombre @_usuario.Apellido</h3>
-<div class="d-flex flex-column">
+<ul class="list-group list-group-flush">
     @if (_modificarNombre)
     {
-        <span>
+        <li class="list-group-item">
             <strong>Nombre: </strong><input @bind="_nuevoNombre"/>
-            <button @onclick="ModificarNombre">Confirmar</button>
-            <button @onclick="() => _modificarNombre=false">Cancelar</button>
-        </span>
+            <button @onclick="ModificarNombre" class="btn btn-primary btn-sm">Confirmar</button>
+            <button @onclick="() => _modificarNombre=false" class="btn btn-secondary btn-sm">Cancelar</button>
+        </li>
     }
     else
     {
-        <span>
+        <li class="list-group-item">
             <strong>Nombre: </strong>@_usuario.Nombre
-            <button @onclick="() => _modificarNombre=true">Modificar</button>
-        </span>   
+            <button @onclick="() => _modificarNombre=true" class="btn btn-primary btn-sm">Modificar</button>
+        </li>   
     }
     @if (_modificarApellido)
     {
-        <span>
+        <li class="list-group-item">
             <strong>Apellido: </strong><input @bind="_nuevoApellido"/>
-            <button @onclick="ModificarApellido">Confirmar</button>
-            <button @onclick="() => _modificarApellido=false">Cancelar</button>
-        </span>
+            <button @onclick="ModificarApellido" class="btn btn-primary btn-sm">Confirmar</button>
+            <button @onclick="() => _modificarApellido=false" class="btn btn-secondary btn-sm">Cancelar</button>
+        </li>
     }
     else
     {
-        <span>
+        <li class="list-group-item">
             <strong>Apellido: </strong>@_usuario.Apellido
-            <button @onclick="() => _modificarApellido=true">Modificar</button>
-        </span>
+            <button @onclick="() => _modificarApellido=true" class="btn btn-primary btn-sm">Modificar</button>
+        </li>
     }
     @if (_modificarEmail)
     {
-        <span>
+        <li class="list-group-item">
             <strong>Email: </strong><input @bind="_nuevoEmail"/>
-            <button @onclick="ModificarEmail">Confirmar</button>
-            <button @onclick="() => _modificarEmail=false">Cancelar</button>
-        </span>
+            <button @onclick="ModificarEmail" class="btn btn-primary btn-sm">Confirmar</button>
+            <button @onclick="() => _modificarEmail=false" class="btn btn-secondary btn-sm">Cancelar</button>
+        </li>
     }
     else
     {
-        <span>
+        <li class="list-group-item">
             <strong>Email: </strong>@_usuario.Email
-            <button @onclick="() => _modificarEmail=true">Modificar</button>
-        </span>
+            <button @onclick="() => _modificarEmail=true" class="btn btn-primary btn-sm">Modificar</button>
+        </li>
     }
-    <span><strong>Fecha de nacimiento: </strong>@_usuario.FechaNacimiento.ToString("dd/MM/yyyy")</span>
-</div>
-<button @onclick="EliminarUsuario">Eliminar</button>
-<button @onclick="Volver">Volver</button>
+    <li class="list-group-item"><strong>Fecha de nacimiento: </strong>@_usuario.FechaNacimiento.ToString("dd/MM/yyyy")</li>
+</ul>
+<button @onclick="EliminarUsuario" class="btn btn-danger mt-2">Eliminar</button>
+<button @onclick="Volver" class="btn btn-secondary mt-2">Volver</button>
 @if (!string.IsNullOrWhiteSpace(_mensajeError))
 {
     <p>@_mensajeError</p>
