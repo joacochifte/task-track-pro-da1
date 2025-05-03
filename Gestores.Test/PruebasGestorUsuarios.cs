@@ -231,4 +231,16 @@ public class PruebasGestorUsuarios
     {
         var usuario = _gu.ObtenerUsuarioPorId(0);
     }
+
+    [TestMethod]
+    public void ModificarEmailUsuario()
+    {
+        var email = "admin@prueba.com";
+        _gu.AgregarAdministrador("Nombre", "Apellido", email, _fechaEjemplo, "Contraseña_Inicial1");
+        _gu.IniciarSesion("admin@prueba.com", "Contraseña_Inicial1");
+
+        var nuevoNombre = "NuevoNombre";
+        _gu.ModificarNombre(email, nuevoNombre);
+        Assert.AreEqual(nuevoNombre, _gu.ObtenerUsuarioLoggeado().Nombre);
+    }
 }
