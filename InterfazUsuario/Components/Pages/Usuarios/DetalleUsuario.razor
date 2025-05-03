@@ -57,6 +57,11 @@
 </div>
 <button @onclick="EliminarUsuario">Eliminar</button>
 <button @onclick="Volver">Volver</button>
+@if (!string.IsNullOrWhiteSpace(_mensajeError))
+{
+    <p>@_mensajeError</p>
+}
+
 
 @code {
     [Parameter]
@@ -71,6 +76,8 @@
     private string _nuevoNombre;
     private string _nuevoApellido;
     private string _nuevoEmail;
+
+    private string? _mensajeError;
 
     protected override void OnInitialized()
     {
@@ -87,22 +94,52 @@
 
     private void EliminarUsuario()
     {
-        Gu.EliminarUsuario(_usuario.Email);
-        Volver();
+        try
+        {
+            Gu.EliminarUsuario(_usuario.Email);
+            Volver();
+        }
+        catch (Exception e)
+        {
+            _mensajeError = e.Message;
+        }
     }
 
     private void ModificarNombre()
     {
-        // TODO: falta método de GestorUsuario
+        try
+        {
+            Gu.ModificarNombre(_usuario.Email, _nuevoNombre);
+            _mensajeError = null;
+        }
+        catch (Exception e)
+        {
+            _mensajeError = e.Message;
+        }
     }
 
     private void ModificarApellido()
     {
-        // TODO: falta método de GestorUsuario
+        try
+        {
+            Gu.ModificarApellido(_usuario.Email, _nuevoApellido);
+            _mensajeError = null;
+        }
+        catch (Exception e)
+        {
+            _mensajeError = e.Message;
+        }
     }
 
     private void ModificarEmail()
     {
-        // TODO: falta método de GestorUsuario
+        try
+        {
+            Gu.ModificarEmail(_usuario.Email, _nuevoEmail);
+        }
+        catch (Exception e)
+        {
+            _mensajeError = e.Message;
+        }
     }
 }
