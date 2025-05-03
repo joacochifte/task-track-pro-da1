@@ -231,4 +231,109 @@ public class PruebasGestorUsuarios
     {
         var usuario = _gu.ObtenerUsuarioPorId(0);
     }
+
+    [TestMethod]
+    public void ModificarNombreUsuario()
+    {
+        var email = "admin@prueba.com";
+        _gu.AgregarAdministrador("Nombre", "Apellido", email, _fechaEjemplo, "Contraseña_Inicial1");
+        _gu.IniciarSesion("admin@prueba.com", "Contraseña_Inicial1");
+
+        var nuevoNombre = "NuevoNombre";
+        _gu.ModificarNombre(email, nuevoNombre);
+        Assert.AreEqual(nuevoNombre, _gu.ObtenerUsuarioLoggeado().Nombre);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(NoAutorizadoException))]
+    public void UsuariosNoAdminsNoPuedenModificarNombre()
+    {
+        var email = "admin@prueba.com";
+        _gu.AgregarAdministrador("Nombre", "Apellido", email, _fechaEjemplo, "Contraseña_Inicial1");
+        
+        var nuevoNombre = "NuevoNombre";
+        _gu.ModificarNombre(email, nuevoNombre);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void ModificarNombreDeMailNoExistenteTiraExcepcion()
+    {
+        var email = "admin@prueba.com";
+        _gu.AgregarAdministrador("Nombre", "Apellido", email, _fechaEjemplo, "Contraseña_Inicial1");
+        _gu.IniciarSesion("admin@prueba.com", "Contraseña_Inicial1");
+
+        var nuevoNombre = "NuevoNombre";
+        _gu.ModificarNombre("no@existe.com", nuevoNombre);
+    }
+
+    [TestMethod]
+    public void ModificarApellidoUsuario()
+    {
+        var email = "admin@prueba.com";
+        _gu.AgregarAdministrador("Nombre", "Apellido", email, _fechaEjemplo, "Contraseña_Inicial1");
+        _gu.IniciarSesion("admin@prueba.com", "Contraseña_Inicial1");
+
+        var nuevoApellido = "NuevoApellido";
+        _gu.ModificarApellido(email, nuevoApellido);
+        Assert.AreEqual(nuevoApellido, _gu.ObtenerUsuarioLoggeado().Apellido);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(NoAutorizadoException))]
+    public void UsuariosNoAdminsNoPuedenModificarApellido()
+    {
+        var email = "admin@prueba.com";
+        _gu.AgregarAdministrador("Nombre", "Apellido", email, _fechaEjemplo, "Contraseña_Inicial1");
+
+        var nuevoApellido = "NuevoApellido";
+        _gu.ModificarApellido(email, nuevoApellido);
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void ModificarApellidoDeMailNoExistenteTiraExcepcion()
+    {
+        var email = "admin@prueba.com";
+        _gu.AgregarAdministrador("Nombre", "Apellido", email, _fechaEjemplo, "Contraseña_Inicial1");
+        _gu.IniciarSesion("admin@prueba.com", "Contraseña_Inicial1");
+
+        var nuevoApellido = "NuevoApellido";
+        _gu.ModificarApellido("no@existe.com", nuevoApellido);
+    }
+
+    [TestMethod]
+    public void ModificarEmailUsuario()
+    {
+        var antiguoMail = "admin@prueba.com";
+        _gu.AgregarAdministrador("Nombre", "Apellido", antiguoMail, _fechaEjemplo, "Contraseña_Inicial1");
+        _gu.IniciarSesion("admin@prueba.com", "Contraseña_Inicial1");
+
+        var nuevoMail = "nuevo@mail.com";
+        _gu.ModificarEmail(antiguoMail, nuevoMail);
+        Assert.AreEqual(nuevoMail, _gu.ObtenerUsuarioLoggeado().Email);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(NoAutorizadoException))]
+    public void UsuariosNoAdminsNoPuedenModificarEmail()
+    {
+        var antiguoMail = "admin@prueba.com";
+        _gu.AgregarAdministrador("Nombre", "Apellido", antiguoMail, _fechaEjemplo, "Contraseña_Inicial1");
+        
+        var nuevoMail = "nuevo@mail.com";
+        _gu.ModificarEmail(antiguoMail, nuevoMail);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void ModificarEmailDeMailNoExistenteTiraExcepcion()
+    {
+        var antiguoMail = "admin@prueba.com";
+        _gu.AgregarAdministrador("Nombre", "Apellido", antiguoMail, _fechaEjemplo, "Contraseña_Inicial1");
+        _gu.IniciarSesion("admin@prueba.com", "Contraseña_Inicial1");
+        
+        var nuevoMail = "nuevo@mail.com";
+        _gu.ModificarEmail("no@existe.com", nuevoMail);
+    }
 }

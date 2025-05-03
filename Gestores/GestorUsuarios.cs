@@ -95,4 +95,40 @@ public class GestorUsuarios
     {
         return Usuarios.FirstOrDefault(u => u.Id == id) ?? throw new ArgumentException($"No existe un usuario asociado con el id {id}");
     }
+
+    public void ModificarNombre(string email, string nuevoNombre)
+    {
+        if (_usuarioLoggeado == null || !_usuarioLoggeado.EsAdminSistema)
+        {
+            throw new NoAutorizadoException("Solo los administradores pueden modificar el nombre de un usuario");
+        }
+
+        var usuario = Usuarios.FirstOrDefault(u => u.Email == email) ??
+                      throw new ArgumentException($"No existe un usuario asociado con el email {email}");
+        usuario.Nombre = nuevoNombre;
+    }
+
+    public void ModificarApellido(string email, string nuevoApellido)
+    {
+        if (_usuarioLoggeado == null || !_usuarioLoggeado.EsAdminSistema)
+        {
+            throw new NoAutorizadoException("Solo los administradores pueden modificar el nombre de un usuario");
+        }
+        
+        var usuario = Usuarios.FirstOrDefault(u => u.Email == email) ??
+                      throw new ArgumentException($"No existe un usuario asociado con el email {email}");
+        usuario.Apellido = nuevoApellido;
+    }
+
+    public void ModificarEmail(string antiguoEmail, string nuevoEmail)
+    {
+        if (_usuarioLoggeado == null || !_usuarioLoggeado.EsAdminSistema)
+        {
+            throw new NoAutorizadoException("Solo los administradores pueden modificar el nombre de un usuario");
+        }
+        
+        var usuario = Usuarios.FirstOrDefault(u => u.Email == antiguoEmail) ??
+                      throw new ArgumentException($"No existe un usuario asociado con el email {antiguoEmail}");
+        usuario.Email = nuevoEmail;
+    }
 }
