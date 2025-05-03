@@ -15,9 +15,10 @@
   &lt;/TestAncestor&gt;
 &lt;/SessionState&gt;</s:String>
 	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=8695fcb4_002Dd386_002D4820_002D9510_002D63c3bcbc8933/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="PruebasGestorProyectos" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
-  &lt;TestAncestor&gt;
-    &lt;TestId&gt;MSTest::592539E9-EB53-440A-98BB-7E284BE4BF09::net8.0::Gestores.Test.PruebasGestorProyectos&lt;/TestId&gt;
-  &lt;/TestAncestor&gt;
+  &lt;Or&gt;
+    &lt;Project Location="/Users/chifte/Desktop/290964_282840_282699/Gestores.Test" Presentation="&amp;lt;Gestores.Test&amp;gt;" /&gt;
+    &lt;Project Location="/Users/chifte/Desktop/290964_282840_282699/Dominio.Test" Presentation="&amp;lt;Dominio.Test&amp;gt;" /&gt;
+  &lt;/Or&gt;
 &lt;/SessionState&gt;</s:String>
 	
 	

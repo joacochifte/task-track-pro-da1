@@ -12,9 +12,10 @@ public class GestorProyectos
         Proyectos.Add(p);
     }
     
-    public void EliminarProyecto(Proyecto p)
+    public void EliminarProyecto(Proyecto p, Usuario usuarioQueIntentaEliminar)
     {
         ValidarProyectoPerteneceAListaDeProyectos(p);
+        ValidarPermisosDeEliminacionYAsignacion(usuarioQueIntentaEliminar, p);
         Proyectos.Remove(p);
     }
     public void ModificarFechaInicio(Proyecto p, DateTime nuevaFecha, Usuario usuarioQueIntentaModificar)

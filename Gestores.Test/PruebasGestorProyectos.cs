@@ -59,11 +59,12 @@ public class PruebasGestorProyectos
         var nombre = "Nombre";
         var descripcion = "Descripción";
         var fechaInicio = DateTime.Today;
-
-        GestorProyectos gestorProyecto = new GestorProyectos();
-        Proyecto proyecto = new Proyecto(nombre, descripcion, fechaInicio);
+        var admin = new Usuario();
         
-        gestorProyecto.EliminarProyecto(proyecto);
+        GestorProyectos gestorProyecto = new GestorProyectos();
+        Proyecto proyecto = new Proyecto(nombre, descripcion, fechaInicio, admin);
+        
+        gestorProyecto.EliminarProyecto(proyecto, admin);
     }
 
     [TestMethod]
