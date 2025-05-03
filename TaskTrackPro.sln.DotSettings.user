@@ -15,6 +15,7 @@
     &lt;TestId&gt;MSTest::592539E9-EB53-440A-98BB-7E284BE4BF09::net8.0::Gestores.Test.PruebasGestorUsuarios.ModificarNombreDeMailNoExistenteTiraExcepcion&lt;/TestId&gt;
     &lt;TestId&gt;MSTest::592539E9-EB53-440A-98BB-7E284BE4BF09::net8.0::Gestores.Test.PruebasGestorUsuarios.ModificarApellidoUsuario&lt;/TestId&gt;
     &lt;TestId&gt;MSTest::592539E9-EB53-440A-98BB-7E284BE4BF09::net8.0::Gestores.Test.PruebasGestorUsuarios.UsuariosNoAdminsNoPuedenModificarApellido&lt;/TestId&gt;
+    &lt;TestId&gt;MSTest::592539E9-EB53-440A-98BB-7E284BE4BF09::net8.0::Gestores.Test.PruebasGestorUsuarios.ModificarApellidoDeMailNoExistenteTiraExcepcion&lt;/TestId&gt;
   &lt;/TestAncestor&gt;
 &lt;/SessionState&gt;</s:String>
 </wpf:ResourceDictionary>
