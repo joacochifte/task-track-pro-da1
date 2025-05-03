@@ -1,3 +1,4 @@
+using System.Reflection;
 using Dominio;
 using Dominio.Excepciones;
 
@@ -228,6 +229,8 @@ public class PruebasGestorUsuarios
     [TestMethod]
     public void ObtenerUsuarioPorId()
     {
+        typeof(Usuario).GetField("_contadorIds", BindingFlags.NonPublic | BindingFlags.Static).SetValue(null, 1);
+        
         _gu.AgregarAdministrador("Nombre", "Apellido", "admin@prueba.com", _fechaEjemplo, "Contraseña_Inicial1");
         _gu.IniciarSesion("admin@prueba.com", "Contraseña_Inicial1");
 
