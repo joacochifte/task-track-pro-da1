@@ -441,4 +441,21 @@ public class PruebasGestorProyectos
 
         Assert.AreEqual(gestorProyecto.ObtenerProyectoPorId(idProyectoAgregado + 1), proyectoAgregado);
     }
+    
+    [TestMethod]
+    public void AgregarProyectoConAdmin()
+    {
+        var nombre = "Nombre";
+        var descripcion = "descripción";
+        var fechaInicio = DateTime.Today;
+        var administradorDeSistema = new Usuario();
+        administradorDeSistema.EsAdminSistema = true;
+        Proyecto proyecto = new Proyecto("Proyecto", "Descripción", DateTime.Today, administradorDeSistema);
+
+        GestorProyectos gestorProyecto = new GestorProyectos();
+        gestorProyecto.AgregarProyecto(proyecto, administradorDeSistema);
+
+        Assert.IsTrue(gestorProyecto.Proyectos.Any(proyecto =>
+            proyecto.Nombre == nombre && proyecto.Descripcion == descripcion && proyecto.FechaInicio == fechaInicio));
+    }
 }
