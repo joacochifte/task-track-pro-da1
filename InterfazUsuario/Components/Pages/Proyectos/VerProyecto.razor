@@ -104,7 +104,7 @@
     protected override void OnInitialized()
     {
         _usuarioLogueado = Gu.ObtenerUsuarioLoggeado();
-        _proyecto = GestorProyectos.Proyectos.Find(p => p.Id == Id); // HACER METODO EN GESTOR
+        _proyecto = GestorProyectos.ObtenerProyectoPorId(Id);
         var u1 = new Usuario("Test123!");
         u1.Nombre = "Ana";
         u1.Email = "ana@mail.com";
