@@ -458,4 +458,19 @@ public class PruebasGestorProyectos
         Assert.IsTrue(gestorProyecto.Proyectos.Any(proyecto =>
             proyecto.Nombre == nombre && proyecto.Descripcion == descripcion && proyecto.FechaInicio == fechaInicio));
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(UnauthorizedAccessException))]
+    public void AgregarProyectoConUsuarioNoAdministrador()
+    {
+        var nombre = "Nombre";
+        var descripcion = "descripción";
+        var fechaInicio = DateTime.Today;
+        var usuario = new Usuario();
+        
+        Proyecto proyecto = new Proyecto(nombre, descripcion, fechaInicio, usuario);
+
+        GestorProyectos gestorProyecto = new GestorProyectos();
+        gestorProyecto.AgregarProyecto(proyecto, usuario);
+    }
 }

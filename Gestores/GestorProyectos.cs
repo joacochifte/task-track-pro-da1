@@ -13,7 +13,7 @@ public class GestorProyectos
     }
     public void AgregarProyecto(Proyecto p, Usuario usuarioQueIntentaAgregar)
     {
-        ValidarPermisosDeEliminacionYAsignacion(usuarioQueIntentaAgregar, p);
+        ValidarPermisosDeAgregarProyecto(usuarioQueIntentaAgregar, p);
         Proyectos.Add(p);
     }
     
@@ -72,6 +72,14 @@ public class GestorProyectos
         if (!Proyectos.Contains(proyecto))
         {
             throw new InvalidOperationException("El proyecto no está en la lista.");
+        }
+    }
+    
+    private void ValidarPermisosDeAgregarProyecto(Usuario usuario, Proyecto proyecto)
+    {
+        if (!usuario.EsAdminSistema)
+        {
+            throw new UnauthorizedAccessException("Solamente los administradores del sistema pueden agregar proyectos");
         }
     }
     
