@@ -301,4 +301,16 @@ public class PruebasGestorUsuarios
         var nuevoApellido = "NuevoApellido";
         _gu.ModificarApellido("no@existe.com", nuevoApellido);
     }
+
+    [TestMethod]
+    public void ModificarEmailUsuario()
+    {
+        var antiguoMail = "admin@prueba.com";
+        _gu.AgregarAdministrador("Nombre", "Apellido", antiguoMail, _fechaEjemplo, "Contraseña_Inicial1");
+        _gu.IniciarSesion("admin@prueba.com", "Contraseña_Inicial1");
+
+        var nuevoMail = "nuevo@mail.com";
+        _gu.ModificarEmail(antiguoMail, nuevoMail);
+        Assert.AreEqual(nuevoMail, _gu.ObtenerUsuarioLoggeado().Email);
+    }
 }
