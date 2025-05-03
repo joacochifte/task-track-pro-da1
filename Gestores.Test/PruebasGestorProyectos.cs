@@ -27,9 +27,10 @@ public class PruebasGestorProyectos
         var nombre = "Nombre";
         var descripcion = "descripción";
         var fechaInicio = DateTime.Today;
-
+        var usuarioQueIntentaAgregar = new Usuario();
+        usuarioQueIntentaAgregar.EsAdminSistema = true;
         GestorProyectos gestorProyecto = new GestorProyectos();
-        gestorProyecto.AgregarProyecto(nombre, descripcion, fechaInicio);
+        gestorProyecto.AgregarProyecto(nombre, descripcion, fechaInicio, usuarioQueIntentaAgregar);
 
         Assert.IsTrue(gestorProyecto.Proyectos.Any(proyecto =>
             proyecto.Nombre == nombre && proyecto.Descripcion == descripcion && proyecto.FechaInicio == fechaInicio));
