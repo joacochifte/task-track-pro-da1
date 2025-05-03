@@ -233,7 +233,7 @@ public class PruebasGestorUsuarios
     }
 
     [TestMethod]
-    public void ModificarEmailUsuario()
+    public void ModificarNombreUsuario()
     {
         var email = "admin@prueba.com";
         _gu.AgregarAdministrador("Nombre", "Apellido", email, _fechaEjemplo, "Contraseña_Inicial1");
