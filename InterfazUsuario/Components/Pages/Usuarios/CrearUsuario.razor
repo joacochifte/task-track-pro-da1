@@ -8,17 +8,36 @@
 <h3>Crear Usuario</h3>
 
 <form @onsubmit="EnviarFormulario" @onsubmit:preventDefault>
-    <div class="d-flex flex-column"><label for="input-nombre">Nombre:</label><input @bind="_nombre" name="nombre" id="input-nombre"/>
-        <label for="input-apellido">Apellido:</label><input @bind="_apellido" name="apellido" id="input-apellido"/>
-        <label for="input-email">Email:</label><input type="email" @bind="_email" name="email" id="input-email"/>
-        <label for="input-fecha-nacimiento">Fecha de nacimiento:</label><input type="date" @bind="_fechaNacimiento" name="fecha-nacimiento" id="input-fecha-nacimiento" />
-        <label for="input-contrasena">Contraseña:</label><input type="password" @bind="_contrasena" name="contrasena" id="input-contrasena" />
+    <div class="d-flex flex-column">
+        <div class="mb-3">
+            <label for="input-nombre" class="form-label">Nombre:</label>
+            <input @bind="_nombre" name="nombre" id="input-nombre" class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label for="input-apellido" class="form-label">Apellido:</label>
+            <input @bind="_apellido" name="apellido" id="input-apellido" class="form-control"/>
+        </div>
+        <div class="mb-3">
+            <label for="input-email" class="form-label">Email:</label>
+            <input type="email" @bind="_email" name="email" id="input-email" class="form-control"/>
+        </div>
+        <div class="mb-3">
+            <label for="input-fecha-nacimiento" class="form-label">Fecha de nacimiento:</label>
+            <input type="date" @bind="_fechaNacimiento" name="fecha-nacimiento" id="input-fecha-nacimiento" class="form-control"/>
+        </div>
+        <div class="mb-3">
+            <label for="input-contrasena" class="form-label">Contraseña:</label>
+            <input type="password" @bind="_contrasena" name="contrasena" id="input-contrasena" class="form-control"/>
+        </div>
+        <div class="mb-3">
+            <label for="input-administrador" class="form-check-label">Administrador:</label>
+            <input type="checkbox" @bind="_esAdministrador" name="administrador" id="input-administrador" class="form-check-input"/>
+        </div>
+        <input type="submit" value="Agregar" class="btn btn-primary"/>
     </div>
-    <label for="input-administrador">Administrador</label><input type="checkbox" @bind="_esAdministrador" name="administrador" id="input-administrador" />
-    <br/>
-    <input type="submit" value="Agregar"/>
+   
 </form>
-<button @onclick="Volver">Volver</button>
+<button @onclick="Volver" class="btn btn-secondary mt-3">Volver</button>
 
 @if (!string.IsNullOrWhiteSpace(_codigoError))
 {
