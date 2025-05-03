@@ -95,4 +95,10 @@ public class GestorUsuarios
     {
         return Usuarios.FirstOrDefault(u => u.Id == id) ?? throw new ArgumentException($"No existe un usuario asociado con el id {id}");
     }
+
+    public void ModificarNombre(string email, string nuevoNombre)
+    {
+        var usuario = Usuarios.FirstOrDefault(u => u.Email == email);
+        usuario.Nombre = nuevoNombre;
+    }
 }
