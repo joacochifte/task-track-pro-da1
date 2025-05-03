@@ -1,3 +1,4 @@
+using System.Reflection;
 using Dominio;
 using Dominio.Excepciones;
 
@@ -25,7 +26,7 @@ public class PruebasGestorUsuarios
     [TestMethod]
     public void ObtenerListaUsuarios()
     {
-        CollectionAssert.AreEqual(new List<Usuario>(), _gu.ListaUsuarios);
+        CollectionAssert.AreEqual(new List<Usuario>(), _gu.Usuarios);
     }
     
     [TestMethod]
@@ -87,7 +88,17 @@ public class PruebasGestorUsuarios
         _gu.IniciarSesion("mail@prueba.com", "Contraseña_Prueba1");
         
         _gu.AgregarUsuario("Nombre", "Apellido", "mail2@prueba.com", _fechaEjemplo, "Contraseña_Inicial1");
-        CollectionAssert.Contains(_gu.ListaUsuarios, new Usuario("Nombre", "Apellido", "mail2@prueba.com", _fechaEjemplo, "Contraseña_Inicial1"));
+        CollectionAssert.Contains(_gu.Usuarios, new Usuario("Nombre", "Apellido", "mail2@prueba.com", _fechaEjemplo, "Contraseña_Inicial1"));
+    }
+
+    [TestMethod]
+    public void AdministradorPuedeCrearOtroAdministrador()
+    {
+        _gu.AgregarAdministrador("Nombre", "Apellido", "mail@prueba.com", _fechaEjemplo, "Contraseña_Prueba1");
+        _gu.IniciarSesion("mail@prueba.com", "Contraseña_Prueba1");
+        
+        _gu.AgregarAdministrador("Nombre2", "Apellido2", "admin2@mail.com", _fechaEjemplo, "Contraseña_Prueba1");
+        Assert.IsTrue(_gu.Usuarios.Any(u => u.Email == "admin2@mail.com" && u.EsAdminSistema));
     }
 
     [TestMethod]
@@ -143,7 +154,7 @@ public class PruebasGestorUsuarios
         
         _gu.AgregarUsuario("Nombre", "Apellido", "mail@prueba.com", _fechaEjemplo, "Contraseña_Prueba1");
         _gu.EliminarUsuario("mail@prueba.com");
-        CollectionAssert.DoesNotContain(_gu.ListaUsuarios, new Usuario("", "", "mail@prueba.com", _fechaEjemplo, "Contraseña_Prueba1"));
+        CollectionAssert.DoesNotContain(_gu.Usuarios, new Usuario("", "", "mail@prueba.com", _fechaEjemplo, "Contraseña_Prueba1"));
     }
 
     [TestMethod]
@@ -203,5 +214,139 @@ public class PruebasGestorUsuarios
         _gu.IniciarSesion("mail@prueba.com", "Contraseña_Prueba1");
         
         _gu.RestablecerContrasenaPorDefecto("mail@prueba.com");
+    }
+
+    [TestMethod]
+    public void CerrarSesionSeteaUsuarioLogeadoEnNull()
+    {
+        _gu.AgregarAdministrador("Nombre", "Apellido", "admin@prueba.com", _fechaEjemplo, "Contraseña_Inicial1");
+        _gu.IniciarSesion("admin@prueba.com", "Contraseña_Inicial1");
+
+        _gu.CerrarSesion();
+        Assert.IsNull(_gu.ObtenerUsuarioLoggeado());
+    }
+
+    [TestMethod]
+    public void ObtenerUsuarioPorId()
+    {
+        typeof(Usuario).GetField("_contadorIds", BindingFlags.NonPublic | BindingFlags.Static).SetValue(null, 1);
+        
+        _gu.AgregarAdministrador("Nombre", "Apellido", "admin@prueba.com", _fechaEjemplo, "Contraseña_Inicial1");
+        _gu.IniciarSesion("admin@prueba.com", "Contraseña_Inicial1");
+
+        var usuario = _gu.ObtenerUsuarioPorId(1);
+        Assert.AreEqual(1, usuario.Id);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void ObtenerUsuarioPorIdNoExistenteTiraExcepcion()
+    {
+        var usuario = _gu.ObtenerUsuarioPorId(0);
+    }
+
+    [TestMethod]
+    public void ModificarNombreUsuario()
+    {
+        var email = "admin@prueba.com";
+        _gu.AgregarAdministrador("Nombre", "Apellido", email, _fechaEjemplo, "Contraseña_Inicial1");
+        _gu.IniciarSesion("admin@prueba.com", "Contraseña_Inicial1");
+
+        var nuevoNombre = "NuevoNombre";
+        _gu.ModificarNombre(email, nuevoNombre);
+        Assert.AreEqual(nuevoNombre, _gu.ObtenerUsuarioLoggeado().Nombre);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(NoAutorizadoException))]
+    public void UsuariosNoAdminsNoPuedenModificarNombre()
+    {
+        var email = "admin@prueba.com";
+        _gu.AgregarAdministrador("Nombre", "Apellido", email, _fechaEjemplo, "Contraseña_Inicial1");
+        
+        var nuevoNombre = "NuevoNombre";
+        _gu.ModificarNombre(email, nuevoNombre);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void ModificarNombreDeMailNoExistenteTiraExcepcion()
+    {
+        var email = "admin@prueba.com";
+        _gu.AgregarAdministrador("Nombre", "Apellido", email, _fechaEjemplo, "Contraseña_Inicial1");
+        _gu.IniciarSesion("admin@prueba.com", "Contraseña_Inicial1");
+
+        var nuevoNombre = "NuevoNombre";
+        _gu.ModificarNombre("no@existe.com", nuevoNombre);
+    }
+
+    [TestMethod]
+    public void ModificarApellidoUsuario()
+    {
+        var email = "admin@prueba.com";
+        _gu.AgregarAdministrador("Nombre", "Apellido", email, _fechaEjemplo, "Contraseña_Inicial1");
+        _gu.IniciarSesion("admin@prueba.com", "Contraseña_Inicial1");
+
+        var nuevoApellido = "NuevoApellido";
+        _gu.ModificarApellido(email, nuevoApellido);
+        Assert.AreEqual(nuevoApellido, _gu.ObtenerUsuarioLoggeado().Apellido);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(NoAutorizadoException))]
+    public void UsuariosNoAdminsNoPuedenModificarApellido()
+    {
+        var email = "admin@prueba.com";
+        _gu.AgregarAdministrador("Nombre", "Apellido", email, _fechaEjemplo, "Contraseña_Inicial1");
+
+        var nuevoApellido = "NuevoApellido";
+        _gu.ModificarApellido(email, nuevoApellido);
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void ModificarApellidoDeMailNoExistenteTiraExcepcion()
+    {
+        var email = "admin@prueba.com";
+        _gu.AgregarAdministrador("Nombre", "Apellido", email, _fechaEjemplo, "Contraseña_Inicial1");
+        _gu.IniciarSesion("admin@prueba.com", "Contraseña_Inicial1");
+
+        var nuevoApellido = "NuevoApellido";
+        _gu.ModificarApellido("no@existe.com", nuevoApellido);
+    }
+
+    [TestMethod]
+    public void ModificarEmailUsuario()
+    {
+        var antiguoMail = "admin@prueba.com";
+        _gu.AgregarAdministrador("Nombre", "Apellido", antiguoMail, _fechaEjemplo, "Contraseña_Inicial1");
+        _gu.IniciarSesion("admin@prueba.com", "Contraseña_Inicial1");
+
+        var nuevoMail = "nuevo@mail.com";
+        _gu.ModificarEmail(antiguoMail, nuevoMail);
+        Assert.AreEqual(nuevoMail, _gu.ObtenerUsuarioLoggeado().Email);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(NoAutorizadoException))]
+    public void UsuariosNoAdminsNoPuedenModificarEmail()
+    {
+        var antiguoMail = "admin@prueba.com";
+        _gu.AgregarAdministrador("Nombre", "Apellido", antiguoMail, _fechaEjemplo, "Contraseña_Inicial1");
+        
+        var nuevoMail = "nuevo@mail.com";
+        _gu.ModificarEmail(antiguoMail, nuevoMail);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void ModificarEmailDeMailNoExistenteTiraExcepcion()
+    {
+        var antiguoMail = "admin@prueba.com";
+        _gu.AgregarAdministrador("Nombre", "Apellido", antiguoMail, _fechaEjemplo, "Contraseña_Inicial1");
+        _gu.IniciarSesion("admin@prueba.com", "Contraseña_Inicial1");
+        
+        var nuevoMail = "nuevo@mail.com";
+        _gu.ModificarEmail("no@existe.com", nuevoMail);
     }
 }

@@ -16,7 +16,7 @@ public class Usuario
     {
         
     }
-    
+
     public Usuario(string contrasena)
     {
         if (!EsContrasenaValida(contrasena))
