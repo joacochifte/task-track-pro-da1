@@ -20,8 +20,14 @@
     &lt;Project Location="/Users/chifte/Desktop/290964_282840_282699/Dominio.Test" Presentation="&amp;lt;Dominio.Test&amp;gt;" /&gt;
   &lt;/Or&gt;
 &lt;/SessionState&gt;</s:String>
-	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=df44a392_002Dd720_002D402d_002D92dc_002D6aef50888cfe/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="All tests from &amp;lt;Gestores.Test&amp;gt;" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=dc871d48_002D9026_002D4e41_002Dbde5_002D1eaa697ec8fe/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="All tests from &amp;lt;Gestores.Test&amp;gt; #2" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
   &lt;Project Location="/Users/chifte/Desktop/290964_282840_282699/Gestores.Test" Presentation="&amp;lt;Gestores.Test&amp;gt;" /&gt;
+&lt;/SessionState&gt;</s:String>
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=df44a392_002Dd720_002D402d_002D92dc_002D6aef50888cfe/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="All tests from &amp;lt;Gestores.Test&amp;gt;" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
+  &lt;Or&gt;
+    &lt;Project Location="/Users/chifte/Desktop/290964_282840_282699/Gestores.Test" Presentation="&amp;lt;Gestores.Test&amp;gt;" /&gt;
+    &lt;Project Location="/Users/chifte/Desktop/290964_282840_282699/Dominio.Test" Presentation="&amp;lt;Dominio.Test&amp;gt;" /&gt;
+  &lt;/Or&gt;
 &lt;/SessionState&gt;</s:String>
 	
 	

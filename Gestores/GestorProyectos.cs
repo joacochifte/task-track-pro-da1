@@ -11,6 +11,11 @@ public class GestorProyectos
         Proyecto p = new Proyecto(nombre, descripcion, fechaInicio);
         Proyectos.Add(p);
     }
+    public void AgregarProyecto(Proyecto p, Usuario usuarioQueIntentaAgregar)
+    {
+        ValidarPermisosDeEliminacionYAsignacion(usuarioQueIntentaAgregar, p);
+        Proyectos.Add(p);
+    }
     
     public void EliminarProyecto(Proyecto p, Usuario usuarioQueIntentaEliminar)
     {

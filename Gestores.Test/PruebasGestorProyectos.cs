@@ -450,7 +450,7 @@ public class PruebasGestorProyectos
         var fechaInicio = DateTime.Today;
         var administradorDeSistema = new Usuario();
         administradorDeSistema.EsAdminSistema = true;
-        Proyecto proyecto = new Proyecto("Proyecto", "Descripción", DateTime.Today, administradorDeSistema);
+        Proyecto proyecto = new Proyecto(nombre, descripcion, fechaInicio, administradorDeSistema);
 
         GestorProyectos gestorProyecto = new GestorProyectos();
         gestorProyecto.AgregarProyecto(proyecto, administradorDeSistema);
