@@ -6,14 +6,15 @@ public class GestorProyectos
 {
     public List<Proyecto> Proyectos { get; set; } = [];
     
-    public void AgregarProyecto(string nombre, string descripcion, DateTime fechaInicio)
-    {
+    public void AgregarProyecto(string nombre, string descripcion, DateTime fechaInicio, Usuario usuarioQueIntentaAgregar)
+    {   
+        ValidarPermisosDeAgregarProyecto(usuarioQueIntentaAgregar);
         Proyecto p = new Proyecto(nombre, descripcion, fechaInicio);
         Proyectos.Add(p);
     }
     public void AgregarProyecto(Proyecto p, Usuario usuarioQueIntentaAgregar)
     {
-        ValidarPermisosDeAgregarProyecto(usuarioQueIntentaAgregar, p);
+        ValidarPermisosDeAgregarProyecto(usuarioQueIntentaAgregar);
         Proyectos.Add(p);
     }
     
@@ -75,7 +76,7 @@ public class GestorProyectos
         }
     }
     
-    private void ValidarPermisosDeAgregarProyecto(Usuario usuario, Proyecto proyecto)
+    private void ValidarPermisosDeAgregarProyecto(Usuario usuario)
     {
         if (!usuario.EsAdminSistema)
         {

@@ -416,9 +416,11 @@ public class PruebasGestorProyectos
         var nombre = "Nombre";
         var descripcion = "descripción";
         var fechaInicio = DateTime.Today;
+        Usuario usuarioAdmin = new Usuario();
+        usuarioAdmin.EsAdminSistema = true;
 
         GestorProyectos gestorProyecto = new GestorProyectos();
-        gestorProyecto.AgregarProyecto(nombre, descripcion, fechaInicio);
+        gestorProyecto.AgregarProyecto(nombre, descripcion, fechaInicio, usuarioAdmin);
 
         var proyectoAgregado = gestorProyecto.Proyectos.First();
         int idProyectoAgregado = proyectoAgregado.Id;
@@ -433,9 +435,11 @@ public class PruebasGestorProyectos
         var nombre = "Nombre";
         var descripcion = "descripción";
         var fechaInicio = DateTime.Today;
+        Usuario usuarioAdmin = new Usuario();
+        usuarioAdmin.EsAdminSistema = true;
 
         GestorProyectos gestorProyecto = new GestorProyectos();
-        gestorProyecto.AgregarProyecto(nombre, descripcion, fechaInicio);
+        gestorProyecto.AgregarProyecto(nombre, descripcion, fechaInicio, usuarioAdmin);
 
         var proyectoAgregado = gestorProyecto.Proyectos.First();
         int idProyectoAgregado = proyectoAgregado.Id;
