@@ -122,6 +122,11 @@ public class GestorUsuarios
 
     public void ModificarEmail(string antiguoEmail, string nuevoEmail)
     {
+        if (_usuarioLoggeado == null || !_usuarioLoggeado.EsAdminSistema)
+        {
+            throw new NoAutorizadoException("Solo los administradores pueden modificar el nombre de un usuario");
+        }
+        
         var usuario = Usuarios.FirstOrDefault(u => u.Email == antiguoEmail);
         usuario.Email = nuevoEmail;
     }
