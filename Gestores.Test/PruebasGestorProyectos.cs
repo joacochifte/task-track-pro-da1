@@ -27,9 +27,10 @@ public class PruebasGestorProyectos
         var nombre = "Nombre";
         var descripcion = "descripción";
         var fechaInicio = DateTime.Today;
-
+        var usuarioQueIntentaAgregar = new Usuario();
+        usuarioQueIntentaAgregar.EsAdminSistema = true;
         GestorProyectos gestorProyecto = new GestorProyectos();
-        gestorProyecto.AgregarProyecto(nombre, descripcion, fechaInicio);
+        gestorProyecto.AgregarProyecto(nombre, descripcion, fechaInicio, usuarioQueIntentaAgregar);
 
         Assert.IsTrue(gestorProyecto.Proyectos.Any(proyecto =>
             proyecto.Nombre == nombre && proyecto.Descripcion == descripcion && proyecto.FechaInicio == fechaInicio));
@@ -415,9 +416,11 @@ public class PruebasGestorProyectos
         var nombre = "Nombre";
         var descripcion = "descripción";
         var fechaInicio = DateTime.Today;
+        Usuario usuarioAdmin = new Usuario();
+        usuarioAdmin.EsAdminSistema = true;
 
         GestorProyectos gestorProyecto = new GestorProyectos();
-        gestorProyecto.AgregarProyecto(nombre, descripcion, fechaInicio);
+        gestorProyecto.AgregarProyecto(nombre, descripcion, fechaInicio, usuarioAdmin);
 
         var proyectoAgregado = gestorProyecto.Proyectos.First();
         int idProyectoAgregado = proyectoAgregado.Id;
@@ -432,13 +435,47 @@ public class PruebasGestorProyectos
         var nombre = "Nombre";
         var descripcion = "descripción";
         var fechaInicio = DateTime.Today;
+        Usuario usuarioAdmin = new Usuario();
+        usuarioAdmin.EsAdminSistema = true;
 
         GestorProyectos gestorProyecto = new GestorProyectos();
-        gestorProyecto.AgregarProyecto(nombre, descripcion, fechaInicio);
+        gestorProyecto.AgregarProyecto(nombre, descripcion, fechaInicio, usuarioAdmin);
 
         var proyectoAgregado = gestorProyecto.Proyectos.First();
         int idProyectoAgregado = proyectoAgregado.Id;
 
         Assert.AreEqual(gestorProyecto.ObtenerProyectoPorId(idProyectoAgregado + 1), proyectoAgregado);
+    }
+    
+    [TestMethod]
+    public void AgregarProyectoConAdmin()
+    {
+        var nombre = "Nombre";
+        var descripcion = "descripción";
+        var fechaInicio = DateTime.Today;
+        var administradorDeSistema = new Usuario();
+        administradorDeSistema.EsAdminSistema = true;
+        Proyecto proyecto = new Proyecto(nombre, descripcion, fechaInicio, administradorDeSistema);
+
+        GestorProyectos gestorProyecto = new GestorProyectos();
+        gestorProyecto.AgregarProyecto(proyecto, administradorDeSistema);
+
+        Assert.IsTrue(gestorProyecto.Proyectos.Any(proyecto =>
+            proyecto.Nombre == nombre && proyecto.Descripcion == descripcion && proyecto.FechaInicio == fechaInicio));
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(UnauthorizedAccessException))]
+    public void AgregarProyectoConUsuarioNoAdministrador()
+    {
+        var nombre = "Nombre";
+        var descripcion = "descripción";
+        var fechaInicio = DateTime.Today;
+        var usuario = new Usuario();
+        
+        Proyecto proyecto = new Proyecto(nombre, descripcion, fechaInicio, usuario);
+
+        GestorProyectos gestorProyecto = new GestorProyectos();
+        gestorProyecto.AgregarProyecto(proyecto, usuario);
     }
 }
