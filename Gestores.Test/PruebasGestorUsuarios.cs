@@ -91,6 +91,16 @@ public class PruebasGestorUsuarios
     }
 
     [TestMethod]
+    public void AdministradorPuedeCrearOtroAdministrador()
+    {
+        _gu.AgregarAdministrador("Nombre", "Apellido", "mail@prueba.com", _fechaEjemplo, "Contraseña_Prueba1");
+        _gu.IniciarSesion("mail@prueba.com", "Contraseña_Prueba1");
+        
+        _gu.AgregarAdministrador("Nombre2", "Apellido2", "admin2@mail.com", _fechaEjemplo, "Contraseña_Prueba1");
+        Assert.IsTrue(_gu.Usuarios.Any(u => u.Email == "admin2@mail.com" && u.EsAdminSistema));
+    }
+
+    [TestMethod]
     [ExpectedException(typeof(MailYaExisteException))]
     public void CrearUsuarioConMailYaExistente()
     {
