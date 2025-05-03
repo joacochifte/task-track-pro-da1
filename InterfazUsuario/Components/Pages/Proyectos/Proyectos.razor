@@ -56,9 +56,12 @@
         _proyectos = GestorProyectos.Proyectos.ToList();
         if (!GestorProyectos.Proyectos.Any())
         {
-            GestorProyectos.AgregarProyecto("Recolector de basura", "Logistica", DateTime.Today.AddDays(10));
-            GestorProyectos.AgregarProyecto("Inventario", "Manejo de Stock", DateTime.Today.AddDays(5));
-            GestorProyectos.AgregarProyecto("Taxi", "Aplicación móvil", DateTime.Today);
+            Usuario adminSimulado = new Usuario();
+            adminSimulado.EsAdminSistema = true;
+            _usuarioLogueado = adminSimulado;
+            GestorProyectos.AgregarProyecto("Recolector de basura", "Logistica", DateTime.Today.AddDays(10), adminSimulado);
+            GestorProyectos.AgregarProyecto("Inventario", "Manejo de Stock", DateTime.Today.AddDays(5),adminSimulado);
+            GestorProyectos.AgregarProyecto("Taxi", "Aplicación móvil", DateTime.Today, adminSimulado);
         }
     }
 

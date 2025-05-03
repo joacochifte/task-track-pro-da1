@@ -26,11 +26,11 @@
 
     <div class="mb-3">
         <label><strong>Id del administrador:</strong></label>
-        <InputDate @bind-Value="_idDelAdministrador" class="form-control" />
+        <InputNumber @bind-Value="_idDelAdministrador" class="form-control" />
     </div>
 
     <div class="d-flex gap-2 mt-3">
-        <button class="btn btn-success" @onclick="() => AgregarProyecto(_nuevaDescripcion)">Aplicar</button>
+        <button class="btn btn-success" @onclick="() => CrearProyecto(_nuevoNombre, _nuevaDescripcion, _nuevaFechaInicio, _idDelAdministrador)">Aplicar</button>
         <button class="btn btn-secondary" @onclick="() => CancelarCambios()">Cancelar</button>
     </div>
 </div>
@@ -48,12 +48,13 @@
         _usuarioLogueado = Gu.ObtenerUsuarioLoggeado();
     }
 
-    private void AgregarProyecto(string _nuevoNombre, string _nuevaDescripcion, DateTime _nuevaFechaInicio, int idAdministador)
+    private void CrearProyecto(string _nuevoNombre, string _nuevaDescripcion, DateTime _nuevaFechaInicio, int _idDelAdministrador)
     {
         try
         {
-            GestorProyectos.AgregarProyecto(_nuevoNombre, _nuevaDescripcion, _nuevaFechaInicio); // Falta usuario admin
-            
+            Usuario admin = Gu.ObtenerUsuarioPorId(_idDelAdministrador);
+            Proyecto proyecto = new Proyecto(_nuevoNombre, _nuevaDescripcion, _nuevaFechaInicio, admin);
+            GestorProyectos.AgregarProyecto(proyecto, _usuarioLogueado);
             NavigationManager.NavigateTo("/proyectos");
         }
         catch (Exception e)
