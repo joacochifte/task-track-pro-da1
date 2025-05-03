@@ -40,12 +40,14 @@ public class PruebasGestorProyectos
         var nombre = "Nombre";
         var descripcion = "Descripción";
         var fechaInicio = DateTime.Today;
-
+        Usuario admin = new Usuario();
+        
         GestorProyectos gestorProyecto = new GestorProyectos();
-        Proyecto proyecto = new Proyecto(nombre, descripcion, fechaInicio);
+        Proyecto proyecto = new Proyecto(nombre, descripcion, fechaInicio, admin);
         gestorProyecto.Proyectos.Add(proyecto);
         
-        gestorProyecto.EliminarProyecto(proyecto);
+        
+        gestorProyecto.EliminarProyecto(proyecto, admin);
         
         CollectionAssert.DoesNotContain(gestorProyecto.Proyectos, proyecto);
     }
