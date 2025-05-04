@@ -70,16 +70,16 @@
         <hr/>
 
         <h5>Miembros del Proyecto</h5>
-        @if (!_miembros.Any())
+        @if (!_usuarios.Any())
         {
             <p>No hay miembros asignados.</p>
         }
         else
         {
             <ul>
-                @foreach (var miembro in _miembros)
+                @foreach (var miembro in _usuarios)
                 {
-                    <li>@miembro.Nombre (@miembro.Email) (@miembro.Id) <button class="btn-primary btn-sm">Ver</button></li>
+                    <li>@miembro.Nombre (@miembro.Email) (@miembro.Id) <button @onclick="() => VerUsuario(@miembro.Id)" class="btn-primary btn-sm">Ver</button></li>
 
                     <hr/>
                 }
@@ -144,7 +144,7 @@
     Usuario? _usuarioLogueado;
 
     private Proyecto? _proyecto;
-    private List<Usuario> _miembros = new();
+    private List<Usuario> _usuarios = new();
     private List<Tarea> _tareas = new();
     
     private string _nuevaDescripcion;
@@ -201,7 +201,7 @@
 
     private void ActualizarMiembros()
     {
-        _miembros = _proyecto.MiembrosDelProyecto.ToList();
+        _usuarios = _proyecto.MiembrosDelProyecto.ToList();
     }
     
     private void Volver()
@@ -253,5 +253,10 @@
     private void MostrarConfirmacion()
     {
         _mostrarConfirmacion = true;
+    }
+
+    private void VerUsuario(int id)
+    {
+        NavigationManager.NavigateTo($"/usuarios/{id}");
     }
 }
