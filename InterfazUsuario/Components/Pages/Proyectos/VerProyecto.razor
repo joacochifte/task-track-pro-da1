@@ -79,8 +79,11 @@
             <ul>
                 @foreach (var miembro in _usuarios)
                 {
-                    <li>@miembro.Nombre (@miembro.Email) (@miembro.Id) <button @onclick="() => VerUsuario(@miembro.Id)" class="btn-primary btn-sm">Ver</button></li>
-
+                    <li>
+                        @miembro.Nombre (@miembro.Email) (@miembro.Id) <button @* @onclick="() => VerUsuario(@miembro.Id) "*@ class="btn-primary btn-sm">Ver</button>
+                        <button class="btn btn-danger btn-sm ms-2" @onclick="() => EliminarMiembro(@miembro, _proyecto, _usuarioLogueado)">Eliminar</button>
+                    </li>
+                        
                     <hr/>
                 }
             </ul>
@@ -258,5 +261,18 @@
     private void VerUsuario(int id)
     {
         NavigationManager.NavigateTo($"/usuarios/{id}");
+    }
+
+    private void EliminarMiembro(Usuario usuarioAEliminar, Proyecto proyecto, Usuario usuarioQueIntentaEliminar)
+    {
+        try
+        {
+            GestorProyectos.EliminarUsuarioDeProyecto(usuarioAEliminar, proyecto, usuarioQueIntentaEliminar);
+            ActualizarMiembros();
+        }
+        catch (Exception e)
+        {
+            _mensajeError = e.Message;
+        }
     }
 }
