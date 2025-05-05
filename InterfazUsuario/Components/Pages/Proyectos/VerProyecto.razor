@@ -51,12 +51,23 @@
             <div class="mb-3">
                 <p><strong>Fecha de Inicio:</strong> @_proyecto.FechaInicio.ToShortDateString()</p>
             </div>
-
-            <p><strong>Administrador:</strong> @(_proyecto.Administrador?.Nombre)</p>
+            
+            <div class="mb-3">
+                <p><strong>Administrador:</strong> @(_proyecto.Administrador?.Nombre)</p>
+                <div class="d-flex gap-2 mb-3">
+                    <select class="form-select w-50" @bind="_idNuevoAdmin">
+                        @foreach (var usuario in _usuarios)
+                        {
+                            <option value="@usuario.Id">@usuario.Nombre (@usuario.Email)</option>
+                        }
+                    </select>
+                </div>
+            </div>
+            
             <p><strong>Id:</strong> @_proyecto.Id</p>
 
             <div class="d-flex gap-2 mt-3">
-                <button class="btn btn-success" @onclick="() => AplicarCambios(_nuevaDescripcion)">Aplicar</button>
+                <button class="btn btn-success" @onclick="() => AplicarCambios()">Aplicar</button>
                 <button class="btn btn-secondary" @onclick="() => CancelarCambios()">Cancelar</button>
             </div>
 
@@ -80,15 +91,15 @@
                 @foreach (var miembro in _usuarios)
                 {
                     <li>
-                        @miembro.Nombre (@miembro.Email) (@miembro.Id) <button @* @onclick="() => VerUsuario(@miembro.Id) "*@ class="btn-primary btn-sm">Ver</button>
-                        <button class="btn btn-danger btn-sm ms-2" @onclick="() => EliminarMiembro(miembro.Id, _proyecto, _usuarioLogueado)">Eliminar</button>
+                        @miembro.Nombre (@miembro.Email) (@miembro.Id) <button @* @onclick="() => VerUsuario(@miembro.Id) "*@ class="btn btn-primary btn-sm">Ver</button>
+                        <button class="btn btn-secondary btn-sm ms-2" @onclick="() => EliminarMiembro(miembro.Id, _proyecto, _usuarioLogueado)">Eliminar</button>
                     </li>
                         
                     <hr/>
                 }
             </ul>
         }
-        <h4>Agregar miembro</h4>
+        <h5>Agregar miembro</h5>
         @if (!_usuariosDisponiblesParaAgregar.Any())
         {
             <p>No hay usuarios disponibles para agregar.</p>
@@ -136,6 +147,7 @@
                         <td>@tarea.Holgura</td>
                         <td>
                             <button class="btn btn-primary">Ver</button> @*Agregar onclick a VerTarea*@
+                            <button class="btn btn-secondary">Eliminar</button> @*Agregar onclick a EliminarTarea()*@
                         </td>
                     </tr>
                 }
@@ -149,7 +161,6 @@
             <button class="btn btn-primary" @onclick="() => Volver()">Volver</button>
 
             <div>
-                @* <button class="btn-primary btn"@onclick="() => EliminarProyecto(_proyecto)">Eliminar Proyecto</button> *@
                 <button class="btn btn-danger  btn"@onclick="() => MostrarConfirmacion()">Eliminar Proyecto</button>
 
             </div>
@@ -173,6 +184,7 @@
     private string? _mensajeError;
 
     private int _idUsuarioAAgregar;
+    private int _idNuevoAdmin;
     
     private bool _editar;
     private bool _mostrarConfirmacionEliminarProyecto;
@@ -194,7 +206,7 @@
         // SimulO inicio de sesión como admin
         Gu.IniciarSesion("admin@mail.com", "Test123!");
         _usuarioLogueado = Gu.ObtenerUsuarioLoggeado();
-
+        
         // Agrego usuarios de prueba
         if (!Gu.Usuarios.Any(u => u.Email == "pedro@mail.com"))
         {
@@ -261,20 +273,24 @@
     private void EditarProyecto()
     {
         _nuevaDescripcion = _proyecto.Descripcion;
+        _idNuevoAdmin = _proyecto.Administrador.Id;
         _editar = true;
     }
     
-    private void AplicarCambios(string descripcionNueva)
+    private void AplicarCambios()
     {
         try
         {
-            GestorProyectos.ModificarDescripcion(_proyecto, descripcionNueva, _usuarioLogueado);
+            GestorProyectos.ModificarDescripcion(_proyecto, _nuevaDescripcion, _usuarioLogueado);
+            Usuario nuevoAdmin = Gu.ObtenerUsuarioPorId(_idNuevoAdmin);
+            GestorProyectos.ModificarAdministradorDeProyecto(_proyecto, nuevoAdmin, _usuarioLogueado);
             _mensajeError = null;
             RefrescarVista();
         }
         catch (Exception e)
         {
             _mensajeError = e.Message;
+            
         }
     }
 
