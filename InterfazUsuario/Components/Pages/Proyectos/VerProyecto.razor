@@ -134,17 +134,25 @@
                     <th>Estado</th>
                     <th>Duración</th>
                     <th>Holgura</th>
-                    <th>Vista</th>
+                    <th>Comienzo más temprano</th>
+                    <th>Fin más tardío</th>
+                    <th>¿Atrasada?</th>
+                    <th>Acciones</th>
                 </tr>
                 </thead>
                 <tbody>
                 @foreach (var tarea in _tareas)
                 {
+                    var textoAtrasada = "No";
+                    if (tarea.Atrasada) textoAtrasada = "Si";
                     <tr>
                         <td>@tarea.Titulo</td>
                         <td>@tarea.Estado</td>
                         <td>@tarea.Duracion</td>
                         <td>@tarea.Holgura</td>
+                        <td>@tarea.ComienzoMasTardio</td>
+                        <td>@tarea.ComienzoMasTemprano</td>
+                        <td>@textoAtrasada</td>
                         <td>
                             <button class="btn btn-primary">Ver</button> @*Agregar onclick a VerTarea*@
                             <button class="btn btn-secondary">Eliminar</button> @*Agregar onclick a EliminarTarea()*@
@@ -349,4 +357,5 @@
             _mensajeError = e.Message;
         }
     }
+    
 }
