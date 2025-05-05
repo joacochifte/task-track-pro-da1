@@ -1,4 +1,4 @@
-﻿@page "/tareas/agregar-tarea"
+﻿@page "/tareas/agregar-tarea/{IdProyecto:int}"
 @using Gestores
 @using Dominio
 @rendermode InteractiveServer
@@ -22,30 +22,56 @@
         <label><strong>Fecha de Inicio:</strong></label>
         <InputDate @bind-Value="_nuevaFechaInicio" class="form-control" />
     </div>
+    <div class="mb-3">
+        <label><strong>Duración:</strong></label>
+        <InputNumber @bind-Value="_nuevaDuracion" class="form-control" />
+    </div>
 
     <div class="mb-3">
-        <label><strong>Administrador del proyecto:</strong></label>
-        <select class="form-select" @bind="_idDelAdministrador">
+        <label><strong>Miembros del proyecto a asignar:</strong></label>
+        <select class="form-select" multiple @onchange="OnMiembrosSeleccionadosChanged">
             @foreach (var usuario in _usuariosDisponibles)
             {
                 <option value="@usuario.Id">@usuario.Nombre (@usuario.Email)</option>
             }
         </select>
     </div>
+
     
     <p>@_mensajeError</p>
 
-    @* <div class="d-flex gap-2 mt-3"> *@
-    @*     <button class="btn btn-success" @onclick="() => CrearProyecto(_nuevoNombre, _nuevaDescripcion, _nuevaFechaInicio, _idDelAdministrador)">Aplicar</button> *@
-    @*     <button class="btn btn-secondary" @onclick="() => CancelarCambios()">Cancelar</button> *@
-    @* </div> *@
+    <div class="d-flex gap-2 mt-3">
+        @* <button class="btn btn-success" @onclick="() => CrearProyecto(_nuevoNombre, _nuevaDescripcion, _nuevaFechaInicio, _idDelAdministrador)">Aplicar</button> *@
+        <button class="btn btn-primary" @onclick="() => Volver()">Volver</button>
+    </div>
 </div>
 @code {
+    [Parameter] public int IdProyecto { get; set; }
     private string _nuevoTitulo;
     private string _nuevaDescripcion;
+    private int _nuevaDuracion;
     private DateTime _nuevaFechaInicio = DateTime.Today;
     private string? _mensajeError;
 
     private List<Usuario> _usuariosDisponibles;
+    private List<int> _idsUsuariosSeleccionados;
+
+    private Proyecto _proyecto;
     private Usuario _usuarioLogueado;
+
+    protected override void OnInitialized()
+    {
+        _usuariosDisponibles = Gu.Usuarios.ToList();
+        _proyecto = GestorProyectos.ObtenerProyectoPorId(IdProyecto);
+    }
+    private void OnMiembrosSeleccionadosChanged(ChangeEventArgs e) // DOCUMENTAR
+    {
+        var selectedOptions = ((IEnumerable<string>)e.Value).Select(int.Parse).ToList();
+        _idsUsuariosSeleccionados = selectedOptions;
+    }
+
+    private void Volver()
+    {
+        NavigationManager.NavigateTo($"/proyectos/{IdProyecto}");
+    }
 }

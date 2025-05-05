@@ -162,7 +162,7 @@
             </table>
         }
         <div class="d-flex justify-content-between mt-4">
-            <button class="btn btn-primary">Agregar Tarea</button>
+            <button class="btn btn-primary" @onclick="() => AgregarTarea()">Agregar Tarea</button>
         </div>
         <hr/>
         
@@ -346,5 +346,9 @@
     {
         NavigationManager.NavigateTo($"/tareas/{_proyecto.Id}/{idTarea}");
     }
-    
+
+    private void AgregarTarea()
+    {
+        NavigationManager.NavigateTo($"/tareas/agregar-tarea/{Id}");
+    }
 }
