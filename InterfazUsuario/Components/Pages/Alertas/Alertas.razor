@@ -20,6 +20,10 @@ else
             <button class="btn btn-primary" @onclick="() => { alerta.Vista = true; }">Marcar como vista</button>
         </div>
     }
+    @if (_usuario.Alertas.All(a => a.Vista))
+    {
+        <p>No tienes alertas nuevas.</p>
+    }
 }
 
 @code {
