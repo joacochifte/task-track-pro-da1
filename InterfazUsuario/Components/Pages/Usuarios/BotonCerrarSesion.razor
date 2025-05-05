@@ -1,0 +1,14 @@
+@using Gestores
+@rendermode InteractiveServer
+@inject GestorUsuarios Gu
+@inject NavigationManager Navigation
+
+<button @onclick="CerrarSesion" class="btn btn-primary">Cerrar Sesión</button>
+
+@code {
+    private void CerrarSesion()
+    {
+        Gu.CerrarSesion();
+        Navigation.NavigateTo("/usuarios/login");
+    }
+}
