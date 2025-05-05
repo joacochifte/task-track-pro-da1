@@ -26,6 +26,71 @@
 
 <hr />
 
+<h2>Miembros Asignados:</h2>
+<ul>
+    @if (!_miembros.Any())
+    {
+        <p>No hay miebros asignados para esta tarea.</p>
+    }
+    else
+    {
+        @foreach (var miembro in _miembros)
+        {
+            <li>
+                @miembro.Nombre (@miembro.Email) (@miembro.Id) <button @* @onclick="() => VerUsuario(@miembro.Id) "*@ class="btn btn-primary btn-sm">Ver</button>
+                <button class="btn btn-secondary btn-sm ms-2">Desasignar</button>
+            </li>
+
+            <hr/>
+        }
+    }
+    <div class="d-flex align-items-center gap-2 mb-3">
+        <label><strong>Asignar miembro:</strong></label>
+        <select class="form-select w-50" @bind="_idMiembroAAsignar">
+            @foreach (var u in _miembrosDisponinlesParaAsignar)
+            {
+                <option value="@u.Id">@u.Nombre (@u.Email)</option>
+            }
+        </select>
+        <button class="btn btn-success mt-1">Asignar</button>
+    </div>
+</ul>
+
+<hr />
+
+<h2>Recursos:</h2>
+<ul>
+    @if (!_recursos.Any())
+    {
+        <p>No hay recursos asignados a esta tarea.</p>
+    }
+    else
+    {
+
+        @foreach (var recurso in _recursos)
+        {
+            <li>
+                @recurso.Nombre <button @* @onclick="() => VerUsuario(@miembro.Id) "*@ class="btn btn-primary btn-sm">Ver</button>
+                <button class="btn btn-secondary btn-sm ms-2">Desasignar</button>
+            </li>
+
+            <hr/>
+        }
+    }
+    <div class="d-flex align-items-center gap-2 mb-3">
+        <label><strong>Asignar recurso:</strong></label>
+        <select class="form-select w-50" @bind="_idRecursoAAsignar">
+            @foreach (var r in _recursosDisponiblesParaAsignar)
+            {
+                <option value="@r.Id">@r.Nombre</option>
+            }
+        </select>
+        <button class="btn btn-success mt-1">Asignar</button>
+    </div>
+</ul>
+
+<hr />
+
 <h2>Dependencias: </h2>
 <table class="table table-bordered table-sm">
     <thead>
@@ -55,12 +120,24 @@
             <td>@textoAtrasada</td>
             <td>
                 <button class="btn btn-primary">Ver</button> @*Agregar onclick a VerTarea*@
-                <button class="btn btn-secondary">Eliminar</button> @*Agregar onclick a EliminarTarea()*@
+                <button class="btn btn-secondary">Eliminar Dependencia</button> @*Agregar onclick a EliminarDependencia()*@
             </td>
         </tr>
     }
     </tbody>
 </table>
+<div class="d-flex align-items-center gap-2 mb-3">
+    <label><strong>Asignar dependencia:</strong></label>
+    <select class="form-select w-50" @bind="_idDependenciaAAsignar">
+        @foreach (var d in _dependenciasDisponiblesParaAsignar)
+        {
+            <option value="@d.Id">@d.Titulo</option>
+        }
+    </select>
+    <button class="btn btn-success mt-1">Asignar</button>
+</div>
+
+<hr />
 
 <h2>Sucesores: </h2>
 <table class="table table-bordered table-sm">
@@ -91,69 +168,32 @@
             <td>@textoAtrasada</td>
             <td>
                 <button class="btn btn-primary">Ver</button> @*Agregar onclick a VerTarea*@
-                <button class="btn btn-secondary">Eliminar</button> @*Agregar onclick a EliminarTarea()*@
             </td>
         </tr>
     }
     </tbody>
 </table>
 
-<h2>Miembros Asignados:</h2>
-<ul>
-    @if (!_miembros.Any())
-    {
-        <p>No hay miebros asignados para esta tarea.</p>
-    }
-    else
-    {
-        @foreach (var miembro in _miembros)
-        {
-            <li>
-                @miembro.Nombre (@miembro.Email) (@miembro.Id) <button @* @onclick="() => VerUsuario(@miembro.Id) "*@ class="btn btn-primary btn-sm">Ver</button>
-                <button class="btn btn-secondary btn-sm ms-2">Desasignar</button>
-            </li>
-
-            <hr/>
-        }
-    }
-</ul>
-
-<h2>Recursos:</h2>
-<ul>
-    @if (!_recursos.Any())
-    {
-        <p>No hay recursos asignados a esta tarea.</p>
-    }
-    else
-    {
-
-        @foreach (var recurso in _recursos)
-        {
-            <li>
-                @recurso.Nombre <button @* @onclick="() => VerUsuario(@miembro.Id) "*@ class="btn btn-primary btn-sm">Ver</button>
-                <button class="btn btn-secondary btn-sm ms-2">Desasignar</button>
-            </li>
-
-            <hr/>
-        }
-    }
-</ul>
-<button class="btn btn-primary btn-sm ms-2">Agregar Recurso</button>
-<hr/>
 @code {
     [Parameter] public int IdProyecto { get; set; }
     public int IdTarea { get; set; }
-
+    
     Usuario? _usuarioLogueado;
 
     private Proyecto? _proyecto;
     private Tarea _tarea;
 
     private List<Tarea> _dependencias;
+    private List<Tarea> _dependenciasDisponiblesParaAsignar;
     private List<Tarea> _sucersores;
     private List<Usuario> _miembros;
+    private List<Usuario> _miembrosDisponinlesParaAsignar;
     private List<Recurso> _recursos;
+    private List<Recurso> _recursosDisponiblesParaAsignar;
 
+    private int _idMiembroAAsignar;
+    private int _idDependenciaAAsignar;
+    private int _idRecursoAAsignar;
     protected override void OnInitialized()
     {
         // COMIENZO TEST //////////////////////////////////////////////////////////////////////////////
@@ -170,6 +210,10 @@
         
         _recursos = new List<Recurso>();
         _recursos.Add(new Recurso());
+
+        _dependenciasDisponiblesParaAsignar = new List<Tarea>();
+        _miembrosDisponinlesParaAsignar = new List<Usuario>();
+        _recursosDisponiblesParaAsignar = new List<Recurso>();
 
         // FIN TEST //////////////////////////////////////////////////////////////////////////////
     }
