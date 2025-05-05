@@ -15,11 +15,11 @@
 
 <div class="card p-4 mt-4 shadow">
     <h4 class="mb-3">Detalles del Proyecto</h4>
-    @if (_mostrarConfirmacion)
+    @if (_mostrarConfirmacionEliminarProyecto)
     {
         <div>
             <p>¿Estás seguro que querés eliminar el proyecto <strong>@_proyecto.Nombre</strong> (ID: @_proyecto.Id)?</p>
-            <button class="btn-primary btn"@onclick="() => EliminarProyecto(_proyecto)">Sí, eliminar</button>
+            <button class="btn-primary btn"@onclick="() => EliminarProyecto()">Sí, eliminar</button>
             <button @onclick="() => CancelarCambios()">Cancelar</button>
         </div>
     }
@@ -81,13 +81,31 @@
                 {
                     <li>
                         @miembro.Nombre (@miembro.Email) (@miembro.Id) <button @* @onclick="() => VerUsuario(@miembro.Id) "*@ class="btn-primary btn-sm">Ver</button>
-                        <button class="btn btn-danger btn-sm ms-2" @onclick="() => EliminarMiembro(@miembro, _proyecto, _usuarioLogueado)">Eliminar</button>
+                        <button class="btn btn-danger btn-sm ms-2" @onclick="() => EliminarMiembro(miembro.Id, _proyecto, _usuarioLogueado)">Eliminar</button>
                     </li>
                         
                     <hr/>
                 }
             </ul>
         }
+        <h4>Agregar miembro</h4>
+        @if (!_usuariosDisponiblesParaAgregar.Any())
+        {
+            <p>No hay usuarios disponibles para agregar.</p>
+        }
+        else
+        {
+            <div class="d-flex gap-2 mb-3">
+                <select class="form-select w-50" @bind="_idUsuarioAAgregar">
+                    @foreach (var usuario in _usuariosDisponiblesParaAgregar)
+                    {
+                        <option value="@usuario.Id">@usuario.Nombre (@usuario.Email)</option>
+                    }
+                </select>
+                <button class="btn btn-success" @onclick="() => AgregarMiembro()">Agregar</button>
+            </div>
+        }
+
 
         <hr/>
 
@@ -132,7 +150,7 @@
 
             <div>
                 @* <button class="btn-primary btn"@onclick="() => EliminarProyecto(_proyecto)">Eliminar Proyecto</button> *@
-                <button class="btn-primary btn"@onclick="() => MostrarConfirmacion()">Eliminar Proyecto</button>
+                <button class="btn btn-danger  btn"@onclick="() => MostrarConfirmacion()">Eliminar Proyecto</button>
 
             </div>
         </div>
@@ -149,12 +167,15 @@
     private Proyecto? _proyecto;
     private List<Usuario> _usuarios = new();
     private List<Tarea> _tareas = new();
+    private List<Usuario> _usuariosDisponiblesParaAgregar = new();
     
     private string _nuevaDescripcion;
     private string? _mensajeError;
 
+    private int _idUsuarioAAgregar;
+    
     private bool _editar;
-    private bool _mostrarConfirmacion;
+    private bool _mostrarConfirmacionEliminarProyecto;
     
     protected override void OnInitialized()
     {
@@ -173,7 +194,7 @@
         
         _proyecto.AgregarMiembro(u1); // PARA TESTEAR
         _proyecto.AgregarMiembro(u2); // PARA TESTEAR
-        
+
         if (_proyecto != null && _proyecto.Tareas.Count == 0) // PARA TESTEAR
         {
             var admin = _proyecto.Administrador ?? new Usuario("Admin123!");
@@ -181,19 +202,20 @@
 
             _proyecto.AgregarTarea(new Tarea("Diseñar", "UI", DateTime.Today, 5), admin);
             _proyecto.AgregarTarea(new Tarea("Implementar", "Backend", DateTime.Today.AddDays(1), 7), admin);
-        }
+        } // PARA TESTEAR
 
         _editar = false;
-        _mostrarConfirmacion = false;
+        _mostrarConfirmacionEliminarProyecto = false;
         ActualizarTareas();
         ActualizarMiembros();
-        
+        ActualizarUsuariosDisponibles();
     }
     
     private void RefrescarVista()
     {
         ActualizarTareas();
         ActualizarMiembros();
+        ActualizarUsuariosDisponibles();
         _editar = false;
     }
 
@@ -212,11 +234,11 @@
         NavigationManager.NavigateTo($"/proyectos");
     }
 
-    private void EliminarProyecto(Proyecto p)
+    private void EliminarProyecto()
     {
         try
         {
-            GestorProyectos.EliminarProyecto(p, _usuarioLogueado);
+            GestorProyectos.EliminarProyecto(_proyecto, _usuarioLogueado);
             Volver();
             _mensajeError = null;
         }
@@ -249,13 +271,13 @@
     private void CancelarCambios()
     {
         _editar = false;
-        _mostrarConfirmacion = false;
+        _mostrarConfirmacionEliminarProyecto = false;
         RefrescarVista();
     }
     
     private void MostrarConfirmacion()
     {
-        _mostrarConfirmacion = true;
+        _mostrarConfirmacionEliminarProyecto = true;
     }
 
     private void VerUsuario(int id)
@@ -263,12 +285,38 @@
         NavigationManager.NavigateTo($"/usuarios/{id}");
     }
 
-    private void EliminarMiembro(Usuario usuarioAEliminar, Proyecto proyecto, Usuario usuarioQueIntentaEliminar)
+    private void EliminarMiembro(int idUsuarioAEliminar, Proyecto proyecto, Usuario usuarioQueIntentaEliminar)
     {
         try
         {
+            Usuario usuarioAEliminar = Gu.ObtenerUsuarioPorId(idUsuarioAEliminar);
             GestorProyectos.EliminarUsuarioDeProyecto(usuarioAEliminar, proyecto, usuarioQueIntentaEliminar);
-            ActualizarMiembros();
+            _mensajeError = null;
+            RefrescarVista();
+        }
+        catch (Exception e)
+        {
+            _mensajeError = e.Message;
+        }
+    }
+    private void ActualizarUsuariosDisponibles()
+    {
+        _usuariosDisponiblesParaAgregar = Gu.Usuarios.Where(u => !_proyecto.MiembrosDelProyecto.Contains(u)).ToList();
+
+        if (_usuariosDisponiblesParaAgregar.Any())
+        {
+            _idUsuarioAAgregar = _usuariosDisponiblesParaAgregar.First().Id;
+        }
+    }
+
+    private void AgregarMiembro()
+    {
+        try
+        {
+            Usuario usuario = Gu.ObtenerUsuarioPorId(_idUsuarioAAgregar);
+            GestorProyectos.AsignarUsuarioAProyecto(usuario, _proyecto, _usuarioLogueado);
+            _mensajeError = null;
+            RefrescarVista();
         }
         catch (Exception e)
         {
