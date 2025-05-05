@@ -30,7 +30,7 @@
     <div class="mb-3">
         <label><strong>Miembros del proyecto a asignar:</strong></label>
         <select class="form-select" multiple @onchange="OnMiembrosSeleccionadosChanged">
-            @foreach (var usuario in _idsUsuariosDisponibles)
+            @foreach (var usuario in _proyecto.MiembrosDelProyecto)
             {
                 <option value="@usuario.Id">@usuario.Nombre (@usuario.Email)</option>
             }
@@ -53,7 +53,7 @@
     private DateTime _nuevaFechaInicio = DateTime.Today;
     private string? _mensajeError;
 
-    private List<Usuario> _idsUsuariosDisponibles;
+
     private List<int> _idsUsuariosSeleccionados;
 
     private Proyecto _proyecto;
@@ -61,7 +61,6 @@
 
     protected override void OnInitialized()
     {
-        _idsUsuariosDisponibles = Gu.Usuarios.ToList();
         _proyecto = GestorProyectos.ObtenerProyectoPorId(IdProyecto);
         _usuarioLogueado = Gu.ObtenerUsuarioLoggeado();
     }
@@ -81,9 +80,8 @@
         try
         {
             Tarea tarea = new Tarea(_nuevoTitulo, _nuevaDescripcion, _nuevaFechaInicio, _nuevaDuracion);
-            AgregarUsuariosATarea(_idsUsuariosSeleccionados, tarea);
             _proyecto.AgregarTarea(tarea, _usuarioLogueado);
-            
+            AgregarUsuariosATarea(_idsUsuariosSeleccionados, tarea);
             Volver();
         }
         catch (Exception e)
@@ -94,6 +92,7 @@
 
     private void AgregarUsuariosATarea(List<int> usuarios, Tarea tarea)
     {
+        if (_idsUsuariosSeleccionados == null) return;
         foreach (int idUsuario in _idsUsuariosSeleccionados)
         {
             Usuario usuario = Gu.ObtenerUsuarioPorId(idUsuario);
