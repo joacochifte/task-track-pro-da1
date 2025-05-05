@@ -1,0 +1,79 @@
+@page "/usuarios/crear"
+@using Gestores
+@rendermode InteractiveServer
+
+@inject GestorUsuarios Gu
+@inject NavigationManager Navigation
+
+<h3>Crear Usuario</h3>
+
+<form @onsubmit="EnviarFormulario" @onsubmit:preventDefault>
+    <div class="mb-3">
+        <label for="input-nombre" class="form-label">Nombre:</label>
+        <input @bind="_nombre" name="nombre" id="input-nombre" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label for="input-apellido" class="form-label">Apellido:</label>
+        <input @bind="_apellido" name="apellido" id="input-apellido" class="form-control"/>
+    </div>
+    <div class="mb-3">
+        <label for="input-email" class="form-label">Email:</label>
+        <input type="email" @bind="_email" name="email" id="input-email" class="form-control"/>
+    </div>
+    <div class="mb-3">
+        <label for="input-fecha-nacimiento" class="form-label">Fecha de nacimiento:</label>
+        <input type="date" @bind="_fechaNacimiento" name="fecha-nacimiento" id="input-fecha-nacimiento" class="form-control"/>
+    </div>
+    <div class="mb-3">
+        <label for="input-contrasena" class="form-label">Contraseña:</label>
+        <input type="password" @bind="_contrasena" name="contrasena" id="input-contrasena" class="form-control"/>
+    </div>
+    <div class="mb-3">
+        <label for="input-administrador" class="form-check-label">Administrador:</label>
+        <input type="checkbox" @bind="_esAdministrador" name="administrador" id="input-administrador" class="form-check-input"/>
+    </div>
+    <input type="submit" value="Agregar" class="btn btn-primary"/>
+    <button @onclick="Volver" class="btn btn-secondary">Volver</button>
+</form>
+
+@if (!string.IsNullOrWhiteSpace(_codigoError))
+{
+    <p class="text-danger">@_codigoError</p>
+}
+
+@code {
+    private string _nombre = "";
+    private string _apellido = "";
+    private string _email = "";
+    private string _contrasena = "";
+    private DateTime _fechaNacimiento = new DateTime(2000, 6, 15);
+    private bool _esAdministrador;
+
+    private string? _codigoError;
+    
+    private void EnviarFormulario()
+    {
+        try
+        {
+            if (_esAdministrador)
+            {
+                Gu.AgregarAdministrador(_nombre, _apellido, _email, _fechaNacimiento, _contrasena);    
+            }
+            else
+            {
+                Gu.AgregarUsuario(_nombre, _apellido, _email, _fechaNacimiento, _contrasena);
+            }
+            Navigation.NavigateTo("/usuarios");
+            _codigoError = null;
+        }
+        catch (Exception e)
+        {
+            _codigoError = e.Message;
+        }
+    }
+
+    private void Volver()
+    {
+        Navigation.NavigateTo("/usuarios");
+    }
+}

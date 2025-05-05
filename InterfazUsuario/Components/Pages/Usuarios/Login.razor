@@ -1,0 +1,46 @@
+@page "/usuarios/login"
+@rendermode InteractiveServer
+
+@using Dominio.Excepciones
+@using Gestores
+@inject GestorUsuarios Gu
+@inject NavigationManager Navigation
+
+<h3>Iniciar Sesión</h3>
+<form @onsubmit="ManejarLogin" @onsubmit:preventDefault>
+    <div class="mb-3">
+        <label for="login-email" class="form-label">Email:</label>
+        <input type="email" id="login-email" @bind="_email" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label for="login-contrasnea" class="form-label">Contraseña:</label>
+        <input type="password" id="login-contrasnea" @bind="_contrasena" class="form-control" />
+    </div>
+    <input type="submit" value="Iniciar Sesión" class="btn btn-primary"/>
+    @if (!string.IsNullOrWhiteSpace(_mensajeError))
+    {
+        <p class="text-danger mt-2">@_mensajeError</p>
+    }
+</form>
+
+
+@code {
+    private string? _mensajeError;
+
+    private string _email = "";
+    private string _contrasena = "";
+    
+    private void ManejarLogin()
+    {
+        try
+        {
+            Gu.IniciarSesion(_email, _contrasena);
+            _mensajeError = null;
+            Navigation.NavigateTo("/");
+        }
+        catch (CredencialesInvalidasException e)
+        {
+            _mensajeError = e.Message;
+        }
+    }
+}
