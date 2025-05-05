@@ -19,7 +19,7 @@
     {
         <div>
             <p>¿Estás seguro que querés eliminar el proyecto <strong>@_proyecto.Nombre</strong> (ID: @_proyecto.Id)?</p>
-            <button class="btn-primary btn"@onclick="() => EliminarProyecto()">Sí, eliminar</button>
+            <button class="btn btn-danger btn"@onclick="() => EliminarProyecto()">Sí, eliminar</button>
             <button @onclick="() => CancelarCambios()">Cancelar</button>
         </div>
     }
@@ -182,7 +182,7 @@
         // _usuarioLogueado = Gu.ObtenerUsuarioLoggeado();
         _proyecto = GestorProyectos.ObtenerProyectoPorId(Id);
         
-        // COMIENZO DE LOS OBJETOS DE PRUEBA
+        // COMIENZO DE LOS OBJETOS DE PRUEBA ///////////////////////////////////////////////////////////////
         
         // Si no hay ningún usuario, agrego un admin
         if (!Gu.Usuarios.Any())
@@ -212,7 +212,7 @@
             _proyecto.AgregarTarea(new Tarea("Implementar", "Backend", DateTime.Today.AddDays(1), 7), admin);
         } 
         
-        // FIN DE LOS OBJETOS DE PRUEBA
+        // FIN DE LOS OBJETOS DE PRUEBA ///////////////////////////////////////////////////////////////
 
         _editar = false;
         _mostrarConfirmacionEliminarProyecto = false;
