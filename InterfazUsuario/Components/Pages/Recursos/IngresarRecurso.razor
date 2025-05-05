@@ -3,6 +3,7 @@
 @using Dominio
 @using Dominio.Excepciones
 @inject GestorRecursos GestorRecursos
+@inject GestorUsuarios GestorUsuarios
 @inject NavigationManager Navigation
 @rendermode InteractiveServer
 
@@ -53,11 +54,15 @@
         }
         try
         {
-            GestorRecursos.AgregarRecurso(new Usuario() { EsAdminSistema = true }, nombre, tipo, descripcion);
+            GestorRecursos.AgregarRecurso(GestorUsuarios.ObtenerUsuarioLoggeado(), nombre, tipo, descripcion);
             _mensajeError = null;
             Navigation.NavigateTo("/Recursos");
         }
         catch (RecursoYaExisteException e)
+        {
+            _mensajeError = e.Message;
+        }
+        catch (NoAutorizadoException e)
         {
             _mensajeError = e.Message;
         }
