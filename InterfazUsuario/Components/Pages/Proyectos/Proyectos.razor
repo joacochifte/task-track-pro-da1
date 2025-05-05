@@ -43,8 +43,6 @@
     </div>
 </div>
 
-
-
 @code {
 
     private Usuario _usuarioLogueado;
@@ -53,28 +51,6 @@
     protected override void OnInitialized()
     {
         _usuarioLogueado = Gu.ObtenerUsuarioLoggeado();
-        
-        // COMIENZO DE LOS OBJETOS DE PRUEBA ///////////////////////////////////////////////////////////////
-        
-        // Si no hay ningún admin en GestorUsuarios lo agrego
-        if (!Gu.Usuarios.Any())
-        {
-            Gu.AgregarAdministrador("Admin", "Simulado", "admin@mail.com", new DateTime(1990, 1, 1), "Test123!");
-            Gu.IniciarSesion("admin@mail.com", "Test123!");
-            _usuarioLogueado = Gu.ObtenerUsuarioLoggeado();
-        }
-
-        // Si no hay proyectos agrego algunos de prueba
-        if (!GestorProyectos.Proyectos.Any())
-        {
-            GestorProyectos.AgregarProyecto("Recolector de basura", "Logística", DateTime.Today.AddDays(10), _usuarioLogueado);
-            GestorProyectos.AgregarProyecto("Inventario", "Manejo de Stock", DateTime.Today.AddDays(5), _usuarioLogueado);
-            GestorProyectos.AgregarProyecto("Taxi", "Aplicación móvil", DateTime.Today, _usuarioLogueado);
-        }
-        
-        // FIN DE LOS OBJETOS DE PRUEBA ///////////////////////////////////////////////////////////////
-        
-        // Cargar los proyectos para mostrar en la tabla
         _proyectos = GestorProyectos.Proyectos.ToList();
     }
 

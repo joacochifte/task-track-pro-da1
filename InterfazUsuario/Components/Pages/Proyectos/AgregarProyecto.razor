@@ -7,7 +7,7 @@
 @inject GestorUsuarios Gu;
 @inject NavigationManager NavigationManager
 
-<h3>AgregarProyecto</h3>
+<h3>Agregar Proyecto</h3>
 <div class="card p-4 mt-4 shadow">
     <div class="mb-3">
         <label><strong>Nombre:</strong></label>
@@ -55,8 +55,6 @@
     {
         _usuarioLogueado = Gu.ObtenerUsuarioLoggeado();
         _usuariosDisponibles = Gu.Usuarios.ToList();
-        _usuariosDisponibles.Add(new Usuario("Joaco", "Chifte", "joaco@mail.com", new DateTime(2004, 06, 10), "Qmfd!omfom4")); // Para pruebas
-        
     }
 
     private void CrearProyecto(string _nuevoNombre, string _nuevaDescripcion, DateTime _nuevaFechaInicio, int _idDelAdministrador)

@@ -33,7 +33,7 @@
         <button class="btn btn-success" @onclick="() => Completar()">Completar</button>
     </div>
     <div class="d-flex justify-content-end">
-        <button class="btn btn-danger">Eliminar Tarea</button>
+        <button class="btn btn-danger" @onclick="() => EliminarTarea()">Eliminar Tarea</button>
     </div>
     
 </div>
@@ -192,6 +192,7 @@
 
 <hr />
 
+<button class="btn btn-primary" @onclick="() => Volver()">Volver</button> 
 @code {
     [Parameter] public int IdProyecto { get; set; }
     [Parameter] public int IdTarea { get; set; }
@@ -217,32 +218,18 @@
     
     protected override void OnInitialized()
     {
-        // COMIENZO TEST //////////////////////////////////////////////////////////////////////////////
         
-        // Si no hay ningún usuario, agrego un admin
-        if (!Gu.Usuarios.Any())
-        {
-            // Agrega el primer admin sin restricciones
-            Gu.AgregarAdministrador("Admin", "Inicial", "admin@mail.com", new DateTime(1990, 1, 1), "Test123!");
-        }
-
-        // SimulO inicio de sesión como admin
-        Gu.IniciarSesion("admin@mail.com", "Test123!");
         _usuarioLogueado = Gu.ObtenerUsuarioLoggeado();
 
-        //
 
         _proyecto = GestorProyectos.ObtenerProyectoPorId(IdProyecto);
         _tarea = _proyecto.Tareas.Find(t => t.Id == IdTarea); // HACER METODO PROYECTO
         
         _dependencias = new List<Tarea>();
-        _dependencias.Add(new Tarea("Limpiar", "Limpiar la cocina", 10));
 
         _sucersores = new List<Tarea>();
-        _sucersores.Add(new Tarea("Limpiar", "Limpiar la cocina", 10));
-
+        
         _miembros = new List<Usuario>();
-        _miembros.Add(new Usuario("Diego", "Díaz", "diego@mail.com", new DateTime(2002, 12, 20), "Test123!"));
         
         _recursos = new List<Recurso>();
         _recursos.Add(new Recurso());
@@ -250,8 +237,7 @@
         _dependenciasDisponiblesParaAsignar = new List<Tarea>();
         _miembrosDisponinlesParaAsignar = new List<Usuario>();
         _recursosDisponiblesParaAsignar = new List<Recurso>();
-        
-        // FIN TEST //////////////////////////////////////////////////////////////////////////////
+
         RefrescarVista();
     }
     
@@ -259,7 +245,14 @@
     {
         _miembros = _tarea.UsuariosAsignados.ToList();
         _miembrosDisponinlesParaAsignar = Gu.Usuarios.Where(u => !_miembros.Contains(u)).ToList(); // Agregar metodo en Gu
-        _idMiembroAAsignar = _miembrosDisponinlesParaAsignar.FirstOrDefault().Id;
+        var primerMiembro = _miembrosDisponinlesParaAsignar.FirstOrDefault();
+        _idMiembroAAsignar = primerMiembro != null ? primerMiembro.Id : -1;
+
+    }
+
+    private void Volver()
+    {
+        NavigationManager.NavigateTo($"/proyectos/{IdProyecto}");
     }
     
     private void AsignarMiembro()
@@ -331,4 +324,16 @@
         }
     }
 
+    private void EliminarTarea()
+    {
+        try
+        {
+            _proyecto.EliminarTarea(_tarea, _usuarioLogueado);
+            Volver();
+        }
+        catch (Exception e)
+        {
+            _mensajeError = e.Message;
+        }
+    }
 }

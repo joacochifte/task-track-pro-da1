@@ -91,7 +91,7 @@
                 @foreach (var miembro in _usuarios)
                 {
                     <li>
-                        @miembro.Nombre (@miembro.Email) (@miembro.Id) <button @* @onclick="() => VerUsuario(@miembro.Id) "*@ class="btn btn-primary btn-sm">Ver</button>
+                        @miembro.Nombre (@miembro.Email) (@miembro.Id)
                         <button class="btn btn-secondary btn-sm ms-2" @onclick="() => EliminarMiembro(miembro.Id, _proyecto, _usuarioLogueado)">Eliminar</button>
                     </li>
                         
@@ -155,22 +155,22 @@
                         <td>@textoAtrasada</td>
                         <td>
                             <button class="btn btn-primary" @onclick="() => VerTarea(tarea.Id)">Ver</button> @*Agregar onclick a VerTarea*@
-                            <button class="btn btn-secondary">Eliminar</button> @*Agregar onclick a EliminarTarea()*@
                         </td>
                     </tr>
                 }
                 </tbody>
             </table>
         }
-
+        <div class="d-flex justify-content-between mt-4">
+            <button class="btn btn-primary" @onclick="() => AgregarTarea()">Agregar Tarea</button>
+        </div>
         <hr/>
-
+        
+        
         <div class="d-flex justify-content-between mt-4">
             <button class="btn btn-primary" @onclick="() => Volver()">Volver</button>
-
             <div>
                 <button class="btn btn-danger  btn"@onclick="() => MostrarConfirmacion()">Eliminar Proyecto</button>
-
             </div>
         </div>
         
@@ -199,39 +199,8 @@
     
     protected override void OnInitialized()
     {
-        // _usuarioLogueado = Gu.ObtenerUsuarioLoggeado();
-        _proyecto = GestorProyectos.ObtenerProyectoPorId(Id);
-        
-        // COMIENZO DE LOS OBJETOS DE PRUEBA ///////////////////////////////////////////////////////////////
-        
-        // Si no hay ningún usuario, agrego un admin
-        if (!Gu.Usuarios.Any())
-        {
-            // Agrega el primer admin sin restricciones
-            Gu.AgregarAdministrador("Admin", "Inicial", "admin@mail.com", new DateTime(1990, 1, 1), "Test123!");
-        }
-
-        // SimulO inicio de sesión como admin
-        Gu.IniciarSesion("admin@mail.com", "Test123!");
         _usuarioLogueado = Gu.ObtenerUsuarioLoggeado();
-        
-        // Agrego usuarios de prueba
-        if (!Gu.Usuarios.Any(u => u.Email == "pedro@mail.com"))
-        {
-            Gu.AgregarUsuario("Pedro", "Pérez", "pedro@mail.com", new DateTime(2000, 01, 01), "Test123!");
-            Gu.AgregarUsuario("Lucía", "López", "lucia@mail.com", new DateTime(1999, 05, 15), "Test123!");
-            Gu.AgregarUsuario("Diego", "Díaz", "diego@mail.com", new DateTime(2002, 12, 20), "Test123!");
-        }
-        
-        if (_proyecto != null && _proyecto.Tareas.Count == 0) // PARA TESTEAR
-        {
-            var admin = _proyecto.Administrador ?? new Usuario("Admin123!");
-            _proyecto.Administrador = admin;
-            Tarea t1 = new Tarea("Diseñar", "UI", DateTime.Today, 5);
-            _proyecto.AgregarTarea(t1, admin);
-        } 
-        // FIN DE LOS OBJETOS DE PRUEBA ///////////////////////////////////////////////////////////////
-
+        _proyecto = GestorProyectos.ObtenerProyectoPorId(Id);
         _editar = false;
         _mostrarConfirmacionEliminarProyecto = false;
         ActualizarTareas();
@@ -278,9 +247,18 @@
 
     private void EditarProyecto()
     {
-        _nuevaDescripcion = _proyecto.Descripcion;
-        _idNuevoAdmin = _proyecto.Administrador.Id;
-        _editar = true;
+        try
+        {
+            _nuevaDescripcion = _proyecto.Descripcion;
+            _idNuevoAdmin = _proyecto.Administrador.Id;
+            _editar = true;
+            _mensajeError = null;
+        }
+        catch (Exception e)
+        {
+            _mensajeError = e.Message;
+        }
+        
     }
     
     private void AplicarCambios()
@@ -360,5 +338,9 @@
     {
         NavigationManager.NavigateTo($"/tareas/{_proyecto.Id}/{idTarea}");
     }
-    
+
+    private void AgregarTarea()
+    {
+        NavigationManager.NavigateTo($"/tareas/agregar-tarea/{Id}");
+    }
 }
