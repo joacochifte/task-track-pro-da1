@@ -26,6 +26,12 @@
 <p><strong>Estado</strong> @_tarea.Estado</p>
 <p><strong>Id: </strong> @_tarea.Id</p>
 
+<div class="d-flex align-items-center gap-2 mb-3">
+    <button class="btn btn-danger" @onclick="() => Bloquear()">Bloquear</button>
+    <button class="btn btn-secondary" @onclick="() => EstablecerPendiente()">Establecer Pendiente</button>
+    <button class="btn btn-success" @onclick="() => Completar()">Completar</button>
+</div>
+
 <hr />
 
 <h2>Miembros Asignados:</h2>
@@ -178,9 +184,6 @@
 
 <hr />
 
-<button class="btn btn-danger" @onclick="() => Bloquear()">Bloquear</button>
-<button class="btn btn-secondary" @onclick="() => EstablecerPendiente()">Establecer Pendiente</button>
-<button class="btn btn-success" @onclick="() => Completar()">Completar</button>
 @code {
     [Parameter] public int IdProyecto { get; set; }
     [Parameter] public int IdTarea { get; set; }
