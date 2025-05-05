@@ -33,7 +33,7 @@
         <button class="btn btn-success" @onclick="() => Completar()">Completar</button>
     </div>
     <div class="d-flex justify-content-end">
-        <button class="btn btn-danger">Eliminar Tarea</button>
+        <button class="btn btn-danger" @onclick="() => EliminarTarea()">Eliminar Tarea</button>
     </div>
     
 </div>
@@ -246,6 +246,11 @@
         _miembrosDisponinlesParaAsignar = Gu.Usuarios.Where(u => !_miembros.Contains(u)).ToList(); // Agregar metodo en Gu
         _idMiembroAAsignar = _miembrosDisponinlesParaAsignar.FirstOrDefault().Id;
     }
+
+    private void Volver()
+    {
+        NavigationManager.NavigateTo($"/proyectos/{IdProyecto}");
+    }
     
     private void AsignarMiembro()
     {
@@ -316,4 +321,16 @@
         }
     }
 
+    private void EliminarTarea()
+    {
+        try
+        {
+            _proyecto.EliminarTarea(_tarea, _usuarioLogueado);
+            Volver();
+        }
+        catch (Exception e)
+        {
+            _mensajeError = e.Message;
+        }
+    }
 }

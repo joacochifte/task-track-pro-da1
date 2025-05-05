@@ -201,14 +201,6 @@
     {
         _usuarioLogueado = Gu.ObtenerUsuarioLoggeado();
         _proyecto = GestorProyectos.ObtenerProyectoPorId(Id);
-        
-        if (_proyecto != null && _proyecto.Tareas.Count == 0) // PARA TESTEAR
-        {
-            Tarea t1 = new Tarea("Diseñar", "UI", DateTime.Today, 5);
-            _proyecto.AgregarTarea(t1, _usuarioLogueado);
-        } 
-        // FIN DE LOS OBJETOS DE PRUEBA ///////////////////////////////////////////////////////////////
-
         _editar = false;
         _mostrarConfirmacionEliminarProyecto = false;
         ActualizarTareas();
