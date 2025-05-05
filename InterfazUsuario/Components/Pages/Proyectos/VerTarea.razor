@@ -180,7 +180,7 @@
 
 <button class="btn btn-danger" @onclick="() => Bloquear()">Bloquear</button>
 <button class="btn btn-secondary" @onclick="() => EstablecerPendiente()">Establecer Pendiente</button>
-<button class="btn btn-success">Completar</button>
+<button class="btn btn-success" @onclick="() => Completar()">Completar</button>
 @code {
     [Parameter] public int IdProyecto { get; set; }
     [Parameter] public int IdTarea { get; set; }
@@ -299,6 +299,19 @@
         try
         {
             _tarea.EstablecerTareaPendiente();
+            RefrescarVista();
+        }
+        catch (Exception e)
+        {
+            _mensajeError = e.Message;
+        }
+    }
+    
+    private void Completar()
+    {
+        try
+        {
+            _tarea.CompletarTarea();
             RefrescarVista();
         }
         catch (Exception e)
