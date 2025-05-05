@@ -40,7 +40,7 @@
         {
             <li>
                 @miembro.Nombre (@miembro.Email) (@miembro.Id) <button @* @onclick="() => VerUsuario(@miembro.Id) "*@ class="btn btn-primary btn-sm">Ver</button>
-                <button class="btn btn-secondary btn-sm ms-2">Desasignar</button>
+                <button class="btn btn-secondary btn-sm ms-2" @onclick="() => DesignarMiembro(miembro.Id)">Desasignar</button>
             </li>
 
             <hr/>
@@ -248,7 +248,7 @@
     {
         _miembros = _tarea.UsuariosAsignados.ToList();
         _miembrosDisponinlesParaAsignar = Gu.Usuarios.Where(u => !_miembros.Contains(u)).ToList(); // Agregar metodo en Gu
-        _idMiembroAAsignar = -1;
+        _idMiembroAAsignar = _miembrosDisponinlesParaAsignar.FirstOrDefault().Id;
     }
     
     private void AsignarMiembro()
@@ -257,6 +257,21 @@
         {
             var usuario = Gu.ObtenerUsuarioPorId(_idMiembroAAsignar);
             _proyecto.AsignarMiembroATarea(usuario, _tarea, _usuarioLogueado);
+            RefrescarVista();
+        }
+        catch (Exception e)
+        {
+            _mensajeError = e.Message;
+        }
+        
+    }
+    
+    private void DesignarMiembro(int idMiembro)
+    {
+        try
+        {
+            var usuario = Gu.ObtenerUsuarioPorId(idMiembro);
+            _proyecto.EliminarAsignacionDeTarea(usuario, _tarea, _usuarioLogueado);
             RefrescarVista();
         }
         catch (Exception e)
