@@ -9,6 +9,8 @@ builder.Services.AddRazorComponents()
 
 builder.Services.AddSingleton<GestorRecursos>();
 
+builder.Services.AddSingleton<GestorProyectos>();
+builder.Services.AddSingleton<GestorUsuarios>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

@@ -1,0 +1,66 @@
+﻿@page "/proyectos"
+@using Gestores
+@using Dominio
+@rendermode InteractiveServer
+
+@inject GestorProyectos GestorProyectos
+@inject GestorUsuarios Gu;
+@inject NavigationManager NavigationManager
+
+<PageTitle>Proyectos</PageTitle>
+
+<h1>Proyectos</h1>
+<div class="container mt-4">
+    <table class="table">
+        <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th>Fecha de Inicio</th>
+            <th>Id</th>
+            <th></th> <!-- para el botón "Ver" -->
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var proyecto in GestorProyectos.Proyectos)
+        {
+            <tr>
+                <td>@proyecto.Nombre</td>
+                <td>@proyecto.Descripcion</td>
+                <td>@proyecto.FechaInicio.ToShortDateString()</td>
+                <td>@proyecto.Id</td>
+                <td>
+                    <button class="btn btn-primary btn-sm"@onclick="() => VerProyecto(proyecto)">Ver</button>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    <div class="d-flex justify-content-end mt-4">
+        <button class="btn btn-primary btn-sm"@onclick="()=>AgregarProyecto()">
+            Agregar Proyecto
+        </button>
+    </div>
+</div>
+
+@code {
+
+    private Usuario _usuarioLogueado;
+    private List<Proyecto> _proyectos = new();
+    
+    protected override void OnInitialized()
+    {
+        _usuarioLogueado = Gu.ObtenerUsuarioLoggeado();
+        _proyectos = GestorProyectos.Proyectos.ToList();
+    }
+
+    public void VerProyecto(Proyecto proyecto)
+    {
+        NavigationManager.NavigateTo($"/proyectos/{proyecto.Id}");
+    }
+
+    public void AgregarProyecto()
+    {
+        NavigationManager.NavigateTo($"/proyectos/agregar-proyecto");
+    }
+}

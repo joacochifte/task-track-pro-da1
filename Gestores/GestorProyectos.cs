@@ -6,15 +6,22 @@ public class GestorProyectos
 {
     public List<Proyecto> Proyectos { get; set; } = [];
     
-    public void AgregarProyecto(string nombre, string descripcion, DateTime fechaInicio)
-    {
+    public void AgregarProyecto(string nombre, string descripcion, DateTime fechaInicio, Usuario usuarioQueIntentaAgregar)
+    {   
+        ValidarPermisosDeAgregarProyecto(usuarioQueIntentaAgregar);
         Proyecto p = new Proyecto(nombre, descripcion, fechaInicio);
         Proyectos.Add(p);
     }
+    public void AgregarProyecto(Proyecto p, Usuario usuarioQueIntentaAgregar)
+    {
+        ValidarPermisosDeAgregarProyecto(usuarioQueIntentaAgregar);
+        Proyectos.Add(p);
+    }
     
-    public void EliminarProyecto(Proyecto p)
+    public void EliminarProyecto(Proyecto p, Usuario usuarioQueIntentaEliminar)
     {
         ValidarProyectoPerteneceAListaDeProyectos(p);
+        ValidarPermisosDeEliminacionYAsignacion(usuarioQueIntentaEliminar, p);
         Proyectos.Remove(p);
     }
     public void ModificarFechaInicio(Proyecto p, DateTime nuevaFecha, Usuario usuarioQueIntentaModificar)
@@ -69,6 +76,14 @@ public class GestorProyectos
         }
     }
     
+    private void ValidarPermisosDeAgregarProyecto(Usuario usuario)
+    {
+        if (!usuario.EsAdminSistema)
+        {
+            throw new UnauthorizedAccessException("Solamente los administradores del sistema pueden agregar proyectos");
+        }
+    }
+    
     private void ValidarPermisosDeModificacionDeProyecto(Usuario usuario, Proyecto proyecto)
     {
         if (!EsAdministradorDeProyecto(proyecto, usuario))
@@ -104,5 +119,10 @@ public class GestorProyectos
         {
             throw new UnauthorizedAccessException("Solo los administradores de sistema pueden realizar esta acción.");
         }
+    }
+
+    public Proyecto ObtenerProyectoPorId(int id)
+    {
+        return Proyectos.FirstOrDefault(p => p.Id == id) ?? throw new ArgumentException($"No existe un proyecto asociado con el id {id}");
     }
 }
