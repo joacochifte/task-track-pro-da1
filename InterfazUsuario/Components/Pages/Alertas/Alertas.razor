@@ -1,0 +1,37 @@
+@page "/alertas"
+@rendermode InteractiveServer
+@using Gestores
+@using Dominio
+@inject GestorUsuarios Gu
+
+<h3>Alertas</h3>
+
+@if (_usuario == null)
+{
+    <p class="text-danger">Debes iniciar sesión para ver tus alertas</p>
+}
+else
+{
+    @foreach (var alerta in _usuario.Alertas.Where(a => !a.Vista))
+    {
+        <div class="alert alert-primary" role="alert">
+            <h4 class="alert-heading">@alerta.Titulo</h4>
+            <p>@alerta.Mensaje</p>
+            <button class="btn btn-primary" @onclick="() => { alerta.Vista = true; }">Marcar como vista</button>
+        </div>
+    }
+    @if (_usuario.Alertas.All(a => a.Vista))
+    {
+        <p>No tienes alertas nuevas.</p>
+    }
+}
+
+@code {
+    Usuario? _usuario;
+
+    protected override void OnInitialized()
+    {
+        _usuario = Gu.ObtenerUsuarioLoggeado();
+    }
+
+}
