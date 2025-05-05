@@ -180,21 +180,29 @@
     protected override void OnInitialized()
     {
         // _usuarioLogueado = Gu.ObtenerUsuarioLoggeado();
-        _usuarioLogueado = new Usuario(); // PARA TESTEAR
-        _usuarioLogueado.EsAdminSistema = true; // PARA TESTEAR
-        
         _proyecto = GestorProyectos.ObtenerProyectoPorId(Id);
-        var u1 = new Usuario("Test123!"); // PARA TESTEAR
-        u1.Nombre = "Ana"; // PARA TESTEAR
-        u1.Email = "ana@mail.com"; // PARA TESTEAR
-
-        var u2 = new Usuario("Test123!"); // PARA TESTEAR
-        u2.Nombre = "Luis"; // PARA TESTEAR
-        u2.Email = "luis@mail.com"; // PARA TESTEAR
         
-        _proyecto.AgregarMiembro(u1); // PARA TESTEAR
-        _proyecto.AgregarMiembro(u2); // PARA TESTEAR
+        // COMIENZO DE LOS OBJETOS DE PRUEBA
+        
+        // Si no hay ningún usuario, agrego un admin
+        if (!Gu.Usuarios.Any())
+        {
+            // Agrega el primer admin sin restricciones
+            Gu.AgregarAdministrador("Admin", "Inicial", "admin@mail.com", new DateTime(1990, 1, 1), "Test123!");
+        }
 
+        // SimulO inicio de sesión como admin
+        Gu.IniciarSesion("admin@mail.com", "Test123!");
+        _usuarioLogueado = Gu.ObtenerUsuarioLoggeado();
+
+        // Agrego usuarios de prueba
+        if (!Gu.Usuarios.Any(u => u.Email == "pedro@mail.com"))
+        {
+            Gu.AgregarUsuario("Pedro", "Pérez", "pedro@mail.com", new DateTime(2000, 01, 01), "Test123!");
+            Gu.AgregarUsuario("Lucía", "López", "lucia@mail.com", new DateTime(1999, 05, 15), "Test123!");
+            Gu.AgregarUsuario("Diego", "Díaz", "diego@mail.com", new DateTime(2002, 12, 20), "Test123!");
+        }
+        
         if (_proyecto != null && _proyecto.Tareas.Count == 0) // PARA TESTEAR
         {
             var admin = _proyecto.Administrador ?? new Usuario("Admin123!");
@@ -202,7 +210,9 @@
 
             _proyecto.AgregarTarea(new Tarea("Diseñar", "UI", DateTime.Today, 5), admin);
             _proyecto.AgregarTarea(new Tarea("Implementar", "Backend", DateTime.Today.AddDays(1), 7), admin);
-        } // PARA TESTEAR
+        } 
+        
+        // FIN DE LOS OBJETOS DE PRUEBA
 
         _editar = false;
         _mostrarConfirmacionEliminarProyecto = false;
