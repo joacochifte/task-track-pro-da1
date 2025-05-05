@@ -47,7 +47,7 @@ public class Recurso
         {
             return false;
         }
-        return Nombre == recurso.Nombre && Tipo == recurso.Tipo;
+        return Nombre == recurso.Nombre;
     }
 
     public override int GetHashCode()
