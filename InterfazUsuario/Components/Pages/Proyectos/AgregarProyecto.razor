@@ -55,8 +55,6 @@
     {
         _usuarioLogueado = Gu.ObtenerUsuarioLoggeado();
         _usuariosDisponibles = Gu.Usuarios.ToList();
-        _usuariosDisponibles.Add(new Usuario("Joaco", "Chifte", "joaco@mail.com", new DateTime(2004, 06, 10), "Qmfd!omfom4")); // Para pruebas
-        
     }
 
     private void CrearProyecto(string _nuevoNombre, string _nuevaDescripcion, DateTime _nuevaFechaInicio, int _idDelAdministrador)
