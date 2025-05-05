@@ -1,0 +1,81 @@
+﻿@page "/proyectos/agregar-proyecto"
+@using Gestores
+@using Dominio
+@rendermode InteractiveServer
+
+@inject GestorProyectos GestorProyectos
+@inject GestorUsuarios Gu;
+@inject NavigationManager NavigationManager
+
+<h3>AgregarProyecto</h3>
+<div class="card p-4 mt-4 shadow">
+    <div class="mb-3">
+        <label><strong>Nombre:</strong></label>
+        <InputText @bind-Value="_nuevoNombre" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label><strong>Descripción:</strong></label>
+        <InputText @bind-Value="_nuevaDescripcion" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label><strong>Fecha de Inicio:</strong></label>
+        <InputDate @bind-Value="_nuevaFechaInicio" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label><strong>Administrador del proyecto:</strong></label>
+        <select class="form-select" @bind="_idDelAdministrador">
+            @foreach (var usuario in _usuariosDisponibles)
+            {
+                <option value="@usuario.Id">@usuario.Nombre (@usuario.Email)</option>
+            }
+        </select>
+    </div>
+    
+    <p>@_mensajeError</p>
+
+    <div class="d-flex gap-2 mt-3">
+        <button class="btn btn-success" @onclick="() => CrearProyecto(_nuevoNombre, _nuevaDescripcion, _nuevaFechaInicio, _idDelAdministrador)">Aplicar</button>
+        <button class="btn btn-secondary" @onclick="() => CancelarCambios()">Cancelar</button>
+    </div>
+</div>
+@code {
+    private string _nuevoNombre;
+    private string _nuevaDescripcion;
+    private DateTime _nuevaFechaInicio = DateTime.Today;
+    private int _idDelAdministrador;
+    private string? _mensajeError;
+
+    private List<Usuario> _usuariosDisponibles;
+    private Usuario _usuarioLogueado;
+
+    protected override void OnInitialized()
+    {
+        _usuarioLogueado = Gu.ObtenerUsuarioLoggeado();
+        _usuariosDisponibles = Gu.Usuarios.ToList();
+        _usuariosDisponibles.Add(new Usuario("Joaco", "Chifte", "joaco@mail.com", new DateTime(2004, 06, 10), "Qmfd!omfom4")); // Para pruebas
+        
+    }
+
+    private void CrearProyecto(string _nuevoNombre, string _nuevaDescripcion, DateTime _nuevaFechaInicio, int _idDelAdministrador)
+    {
+        try
+        {
+            Usuario admin = Gu.ObtenerUsuarioPorId(_idDelAdministrador);
+            Proyecto proyecto = new Proyecto(_nuevoNombre, _nuevaDescripcion, _nuevaFechaInicio, admin);
+            GestorProyectos.AgregarProyecto(proyecto, _usuarioLogueado);
+            NavigationManager.NavigateTo("/proyectos");
+        }
+        catch (Exception e)
+        {
+            _mensajeError = e.Message;
+        }
+    }
+
+    private void CancelarCambios()
+    {
+        NavigationManager.NavigateTo("/proyectos");
+    }
+}
