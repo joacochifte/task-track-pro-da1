@@ -30,7 +30,7 @@
     <div class="mb-3">
         <label><strong>Miembros del proyecto a asignar:</strong></label>
         <select class="form-select" multiple @onchange="OnMiembrosSeleccionadosChanged">
-            @foreach (var usuario in _usuariosDisponibles)
+            @foreach (var usuario in _idsUsuariosDisponibles)
             {
                 <option value="@usuario.Id">@usuario.Nombre (@usuario.Email)</option>
             }
@@ -38,10 +38,10 @@
     </div>
 
     
-    <p>@_mensajeError</p>
+    <p class="text-danger">@_mensajeError</p>
 
     <div class="d-flex gap-2 mt-3">
-        @* <button class="btn btn-success" @onclick="() => CrearProyecto(_nuevoNombre, _nuevaDescripcion, _nuevaFechaInicio, _idDelAdministrador)">Aplicar</button> *@
+        <button class="btn btn-success" @onclick="() => Agregar()">Aplicar</button>
         <button class="btn btn-primary" @onclick="() => Volver()">Volver</button>
     </div>
 </div>
@@ -53,7 +53,7 @@
     private DateTime _nuevaFechaInicio = DateTime.Today;
     private string? _mensajeError;
 
-    private List<Usuario> _usuariosDisponibles;
+    private List<Usuario> _idsUsuariosDisponibles;
     private List<int> _idsUsuariosSeleccionados;
 
     private Proyecto _proyecto;
@@ -61,8 +61,9 @@
 
     protected override void OnInitialized()
     {
-        _usuariosDisponibles = Gu.Usuarios.ToList();
+        _idsUsuariosDisponibles = Gu.Usuarios.ToList();
         _proyecto = GestorProyectos.ObtenerProyectoPorId(IdProyecto);
+        _usuarioLogueado = Gu.ObtenerUsuarioLoggeado();
     }
     private void OnMiembrosSeleccionadosChanged(ChangeEventArgs e) // DOCUMENTAR
     {
@@ -73,5 +74,30 @@
     private void Volver()
     {
         NavigationManager.NavigateTo($"/proyectos/{IdProyecto}");
+    }
+
+    private void Agregar()
+    {
+        try
+        {
+            Tarea tarea = new Tarea(_nuevoTitulo, _nuevaDescripcion, _nuevaFechaInicio, _nuevaDuracion);
+            AgregarUsuariosATarea(_idsUsuariosSeleccionados, tarea);
+            _proyecto.AgregarTarea(tarea, _usuarioLogueado);
+            
+            Volver();
+        }
+        catch (Exception e)
+        {
+            _mensajeError = e.Message;
+        }
+    }
+
+    private void AgregarUsuariosATarea(List<int> usuarios, Tarea tarea)
+    {
+        foreach (int idUsuario in _idsUsuariosSeleccionados)
+        {
+            Usuario usuario = Gu.ObtenerUsuarioPorId(idUsuario);
+            _proyecto.AsignarMiembroATarea(usuario, tarea, _usuarioLogueado);
+        }
     }
 }
