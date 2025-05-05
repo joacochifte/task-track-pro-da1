@@ -1,6 +1,177 @@
-﻿@page "/VerTarea"
-<h3>VerTarea</h3>
+﻿@page "/tareas/" 
+@using Gestores
+@using Dominio
 
+@rendermode InteractiveServer
+
+@inject NavigationManager NavigationManager
+@inject GestorProyectos GestorProyectos
+@inject GestorUsuarios Gu
+
+<PageTitle>Tarea</PageTitle> @*  @_tarea.Titulo (@_tarea.Id) *@
+
+<h1>Detalle de la Tarea: </h1> @*  @_tarea.Titulo (@_tarea.Id) *@
+
+
+<p><strong>Titulo:</strong> @_tarea.Titulo</p>
+<p><strong>Descripcion:</strong> @_tarea.Descripcion</p>
+<p><strong>Duracion</strong> @_tarea.Duracion</p>
+<p><strong>Holgura:</strong> @_tarea.Holgura</p>
+<p><strong>Comienzo más temprano:</strong> @(_tarea.ComienzoMasTemprano)</p>
+<p><strong>Fin más tardío:</strong> @(_tarea.FinMasTardio)</p>
+<p><strong>Fecha de inicio: </strong> @_tarea.FechaInicio.ToShortDateString()</p>
+<p><strong>¿Atrasada?</strong> @_tarea.Atrasada</p>
+<p><strong>Estado</strong> @_tarea.Estado</p>
+<p><strong>Id: </strong> @_tarea.Id</p>
+
+<hr />
+
+<h2>Dependencias: </h2>
+<table class="table table-bordered table-sm">
+    <thead>
+    <tr>
+        <th>Título</th>
+        <th>Estado</th>
+        <th>Duración</th>
+        <th>Holgura</th>
+        <th>Comienzo más temprano</th>
+        <th>Fin más tardío</th>
+        <th>¿Atrasada?</th>
+        <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var tarea in _dependencias)
+    {
+        var textoAtrasada = "No";
+        if (tarea.Atrasada) textoAtrasada = "Si";
+        <tr>
+            <td>@tarea.Titulo</td>
+            <td>@tarea.Estado</td>
+            <td>@tarea.Duracion</td>
+            <td>@tarea.Holgura</td>
+            <td>@tarea.ComienzoMasTardio</td>
+            <td>@tarea.ComienzoMasTemprano</td>
+            <td>@textoAtrasada</td>
+            <td>
+                <button class="btn btn-primary">Ver</button> @*Agregar onclick a VerTarea*@
+                <button class="btn btn-secondary">Eliminar</button> @*Agregar onclick a EliminarTarea()*@
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+<h2>Sucesores: </h2>
+<table class="table table-bordered table-sm">
+    <thead>
+    <tr>
+        <th>Título</th>
+        <th>Estado</th>
+        <th>Duración</th>
+        <th>Holgura</th>
+        <th>Comienzo más temprano</th>
+        <th>Fin más tardío</th>
+        <th>¿Atrasada?</th>
+        <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var tarea in _sucersores)
+    {
+        var textoAtrasada = "No";
+        if (tarea.Atrasada) textoAtrasada = "Si";
+        <tr>
+            <td>@tarea.Titulo</td>
+            <td>@tarea.Estado</td>
+            <td>@tarea.Duracion</td>
+            <td>@tarea.Holgura</td>
+            <td>@tarea.ComienzoMasTardio</td>
+            <td>@tarea.ComienzoMasTemprano</td>
+            <td>@textoAtrasada</td>
+            <td>
+                <button class="btn btn-primary">Ver</button> @*Agregar onclick a VerTarea*@
+                <button class="btn btn-secondary">Eliminar</button> @*Agregar onclick a EliminarTarea()*@
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+<h2>Miembros Asignados:</h2>
+<ul>
+    @if (!_miembros.Any())
+    {
+        <p>No hay miebros asignados para esta tarea.</p>
+    }
+    else
+    {
+        @foreach (var miembro in _miembros)
+        {
+            <li>
+                @miembro.Nombre (@miembro.Email) (@miembro.Id) <button @* @onclick="() => VerUsuario(@miembro.Id) "*@ class="btn btn-primary btn-sm">Ver</button>
+                <button class="btn btn-secondary btn-sm ms-2">Desasignar</button>
+            </li>
+
+            <hr/>
+        }
+    }
+</ul>
+
+<h2>Recursos:</h2>
+<ul>
+    @if (!_recursos.Any())
+    {
+        <p>No hay recursos asignados a esta tarea.</p>
+    }
+    else
+    {
+
+        @foreach (var recurso in _recursos)
+        {
+            <li>
+                @recurso.Nombre <button @* @onclick="() => VerUsuario(@miembro.Id) "*@ class="btn btn-primary btn-sm">Ver</button>
+                <button class="btn btn-secondary btn-sm ms-2">Desasignar</button>
+            </li>
+
+            <hr/>
+        }
+    }
+</ul>
+<button class="btn btn-primary btn-sm ms-2">Agregar Recurso</button>
+<hr/>
 @code {
-    
+    [Parameter] public int IdProyecto { get; set; }
+    public int IdTarea { get; set; }
+
+    Usuario? _usuarioLogueado;
+
+    private Proyecto? _proyecto;
+    private Tarea _tarea;
+
+    private List<Tarea> _dependencias;
+    private List<Tarea> _sucersores;
+    private List<Usuario> _miembros;
+    private List<Recurso> _recursos;
+
+    protected override void OnInitialized()
+    {
+        // COMIENZO TEST //////////////////////////////////////////////////////////////////////////////
+        
+        _tarea = new Tarea("Limpiar", "Limpiar la cocina", 10);
+        _dependencias = new List<Tarea>();
+        _dependencias.Add(new Tarea("Limpiar", "Limpiar la cocina", 10));
+
+        _sucersores = new List<Tarea>();
+        _sucersores.Add(new Tarea("Limpiar", "Limpiar la cocina", 10));
+
+        _miembros = new List<Usuario>();
+        _miembros.Add(new Usuario("Diego", "Díaz", "diego@mail.com", new DateTime(2002, 12, 20), "Test123!"));
+        
+        _recursos = new List<Recurso>();
+        _recursos.Add(new Recurso());
+
+        // FIN TEST //////////////////////////////////////////////////////////////////////////////
+    }
+
 }
