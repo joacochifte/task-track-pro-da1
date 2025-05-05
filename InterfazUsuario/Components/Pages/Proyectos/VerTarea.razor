@@ -217,32 +217,18 @@
     
     protected override void OnInitialized()
     {
-        // COMIENZO TEST //////////////////////////////////////////////////////////////////////////////
         
-        // Si no hay ningún usuario, agrego un admin
-        if (!Gu.Usuarios.Any())
-        {
-            // Agrega el primer admin sin restricciones
-            Gu.AgregarAdministrador("Admin", "Inicial", "admin@mail.com", new DateTime(1990, 1, 1), "Test123!");
-        }
-
-        // SimulO inicio de sesión como admin
-        Gu.IniciarSesion("admin@mail.com", "Test123!");
         _usuarioLogueado = Gu.ObtenerUsuarioLoggeado();
 
-        //
 
         _proyecto = GestorProyectos.ObtenerProyectoPorId(IdProyecto);
         _tarea = _proyecto.Tareas.Find(t => t.Id == IdTarea); // HACER METODO PROYECTO
         
         _dependencias = new List<Tarea>();
-        _dependencias.Add(new Tarea("Limpiar", "Limpiar la cocina", 10));
 
         _sucersores = new List<Tarea>();
-        _sucersores.Add(new Tarea("Limpiar", "Limpiar la cocina", 10));
-
+        
         _miembros = new List<Usuario>();
-        _miembros.Add(new Usuario("Diego", "Díaz", "diego@mail.com", new DateTime(2002, 12, 20), "Test123!"));
         
         _recursos = new List<Recurso>();
         _recursos.Add(new Recurso());
@@ -250,8 +236,7 @@
         _dependenciasDisponiblesParaAsignar = new List<Tarea>();
         _miembrosDisponinlesParaAsignar = new List<Usuario>();
         _recursosDisponiblesParaAsignar = new List<Recurso>();
-        
-        // FIN TEST //////////////////////////////////////////////////////////////////////////////
+
         RefrescarVista();
     }
     
