@@ -1,0 +1,364 @@
+﻿@page "/proyectos/{Id:int}"
+@using Gestores
+@using Dominio
+
+@rendermode InteractiveServer
+
+@inject NavigationManager NavigationManager
+@inject GestorProyectos GestorProyectos
+@inject GestorUsuarios Gu
+
+
+<PageTitle>@_proyecto.Nombre (@Id)</PageTitle>
+
+<h1>Detalle del proyecto: @_proyecto.Nombre (@_proyecto.Id)</h1>
+
+<div class="card p-4 mt-4 shadow">
+    <h4 class="mb-3">Detalles del Proyecto</h4>
+    @if (_mostrarConfirmacionEliminarProyecto)
+    {
+        <div>
+            <p>¿Estás seguro que querés eliminar el proyecto <strong>@_proyecto.Nombre</strong> (ID: @_proyecto.Id)?</p>
+            <button class="btn btn-danger btn"@onclick="() => EliminarProyecto()">Sí, eliminar</button>
+            <button @onclick="() => CancelarCambios()">Cancelar</button>
+        </div>
+    }
+    else
+    {
+        @if (!@_editar)
+        {
+            <p><strong>Nombre:</strong> @_proyecto.Nombre</p>
+            <p><strong>Descripción:</strong> @_proyecto.Descripcion</p>
+            <p><strong>Fecha de Inicio:</strong> @_proyecto.FechaInicio.ToShortDateString()</p>
+            <p><strong>Administrador:</strong> @(_proyecto.Administrador?.Nombre)</p>
+            <p><strong>Id:</strong> @(_proyecto.Id)</p>
+
+            <div class="d-flex justify-content-between mt-2">
+                <button class="btn-primary btn me-2"@onclick="() => EditarProyecto()">Editar</button>
+            </div>
+        }
+        else
+        {
+            <div class="mb-3">
+                <p><strong>Nombre:</strong> @_proyecto.Nombre</p>
+            </div>
+
+            <div class="mb-3">
+                <label><strong>Descripción:</strong></label>
+                <InputText @bind-Value="_nuevaDescripcion" class="form-control"/>
+            </div>
+
+            <div class="mb-3">
+                <p><strong>Fecha de Inicio:</strong> @_proyecto.FechaInicio.ToShortDateString()</p>
+            </div>
+            
+            <div class="mb-3">
+                <p><strong>Administrador:</strong> @(_proyecto.Administrador?.Nombre)</p>
+                <div class="d-flex gap-2 mb-3">
+                    <select class="form-select w-50" @bind="_idNuevoAdmin">
+                        @foreach (var usuario in _usuarios)
+                        {
+                            <option value="@usuario.Id">@usuario.Nombre (@usuario.Email)</option>
+                        }
+                    </select>
+                </div>
+            </div>
+            
+            <p><strong>Id:</strong> @_proyecto.Id</p>
+
+            <div class="d-flex gap-2 mt-3">
+                <button class="btn btn-success" @onclick="() => AplicarCambios()">Aplicar</button>
+                <button class="btn btn-secondary" @onclick="() => CancelarCambios()">Cancelar</button>
+            </div>
+
+            @if (!string.IsNullOrWhiteSpace(_mensajeError))
+            {
+                <p class="text-danger mt-2">@_mensajeError</p>
+            }
+        }
+
+
+        <hr/>
+
+        <h5>Miembros del Proyecto</h5>
+        @if (!_usuarios.Any())
+        {
+            <p>No hay miembros asignados.</p>
+        }
+        else
+        {
+            <ul>
+                @foreach (var miembro in _usuarios)
+                {
+                    <li>
+                        @miembro.Nombre (@miembro.Email) (@miembro.Id) <button @* @onclick="() => VerUsuario(@miembro.Id) "*@ class="btn btn-primary btn-sm">Ver</button>
+                        <button class="btn btn-secondary btn-sm ms-2" @onclick="() => EliminarMiembro(miembro.Id, _proyecto, _usuarioLogueado)">Eliminar</button>
+                    </li>
+                        
+                    <hr/>
+                }
+            </ul>
+        }
+        <h5>Agregar miembro</h5>
+        @if (!_usuariosDisponiblesParaAgregar.Any())
+        {
+            <p>No hay usuarios disponibles para agregar.</p>
+        }
+        else
+        {
+            <div class="d-flex gap-2 mb-3">
+                <select class="form-select w-50" @bind="_idUsuarioAAgregar">
+                    @foreach (var usuario in _usuariosDisponiblesParaAgregar)
+                    {
+                        <option value="@usuario.Id">@usuario.Nombre (@usuario.Email)</option>
+                    }
+                </select>
+                <button class="btn btn-success" @onclick="() => AgregarMiembro()">Agregar</button>
+            </div>
+        }
+
+
+        <hr/>
+
+        <h5>Tareas</h5>
+        @if (!_tareas.Any())
+        {
+            <p>No hay tareas asignadas.</p>
+        }
+        else
+        {
+            <table class="table table-bordered table-sm">
+                <thead>
+                <tr>
+                    <th>Título</th>
+                    <th>Estado</th>
+                    <th>Duración</th>
+                    <th>Holgura</th>
+                    <th>Comienzo más temprano</th>
+                    <th>Fin más tardío</th>
+                    <th>¿Atrasada?</th>
+                    <th>Acciones</th>
+                </tr>
+                </thead>
+                <tbody>
+                @foreach (var tarea in _tareas)
+                {
+                    var textoAtrasada = "No";
+                    if (tarea.Atrasada) textoAtrasada = "Si";
+                    <tr>
+                        <td>@tarea.Titulo</td>
+                        <td>@tarea.Estado</td>
+                        <td>@tarea.Duracion</td>
+                        <td>@tarea.Holgura</td>
+                        <td>@tarea.ComienzoMasTardio</td>
+                        <td>@tarea.ComienzoMasTemprano</td>
+                        <td>@textoAtrasada</td>
+                        <td>
+                            <button class="btn btn-primary" @onclick="() => VerTarea(tarea.Id)">Ver</button> @*Agregar onclick a VerTarea*@
+                            <button class="btn btn-secondary">Eliminar</button> @*Agregar onclick a EliminarTarea()*@
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        }
+
+        <hr/>
+
+        <div class="d-flex justify-content-between mt-4">
+            <button class="btn btn-primary" @onclick="() => Volver()">Volver</button>
+
+            <div>
+                <button class="btn btn-danger  btn"@onclick="() => MostrarConfirmacion()">Eliminar Proyecto</button>
+
+            </div>
+        </div>
+        
+    }
+</div>
+
+    @code {
+    [Parameter]
+    public int Id { get; set; }
+
+    Usuario? _usuarioLogueado;
+
+    private Proyecto? _proyecto;
+    private List<Usuario> _usuarios = new();
+    private List<Tarea> _tareas = new();
+    private List<Usuario> _usuariosDisponiblesParaAgregar = new();
+    
+    private string _nuevaDescripcion;
+    private string? _mensajeError;
+
+    private int _idUsuarioAAgregar;
+    private int _idNuevoAdmin;
+    
+    private bool _editar;
+    private bool _mostrarConfirmacionEliminarProyecto;
+    
+    protected override void OnInitialized()
+    {
+        // _usuarioLogueado = Gu.ObtenerUsuarioLoggeado();
+        _proyecto = GestorProyectos.ObtenerProyectoPorId(Id);
+        
+        // COMIENZO DE LOS OBJETOS DE PRUEBA ///////////////////////////////////////////////////////////////
+        
+        // Si no hay ningún usuario, agrego un admin
+        if (!Gu.Usuarios.Any())
+        {
+            // Agrega el primer admin sin restricciones
+            Gu.AgregarAdministrador("Admin", "Inicial", "admin@mail.com", new DateTime(1990, 1, 1), "Test123!");
+        }
+
+        // SimulO inicio de sesión como admin
+        Gu.IniciarSesion("admin@mail.com", "Test123!");
+        _usuarioLogueado = Gu.ObtenerUsuarioLoggeado();
+        
+        // Agrego usuarios de prueba
+        if (!Gu.Usuarios.Any(u => u.Email == "pedro@mail.com"))
+        {
+            Gu.AgregarUsuario("Pedro", "Pérez", "pedro@mail.com", new DateTime(2000, 01, 01), "Test123!");
+            Gu.AgregarUsuario("Lucía", "López", "lucia@mail.com", new DateTime(1999, 05, 15), "Test123!");
+            Gu.AgregarUsuario("Diego", "Díaz", "diego@mail.com", new DateTime(2002, 12, 20), "Test123!");
+        }
+        
+        if (_proyecto != null && _proyecto.Tareas.Count == 0) // PARA TESTEAR
+        {
+            var admin = _proyecto.Administrador ?? new Usuario("Admin123!");
+            _proyecto.Administrador = admin;
+            Tarea t1 = new Tarea("Diseñar", "UI", DateTime.Today, 5);
+            _proyecto.AgregarTarea(t1, admin);
+        } 
+        // FIN DE LOS OBJETOS DE PRUEBA ///////////////////////////////////////////////////////////////
+
+        _editar = false;
+        _mostrarConfirmacionEliminarProyecto = false;
+        ActualizarTareas();
+        ActualizarMiembros();
+        ActualizarUsuariosDisponibles();
+    }
+    
+    private void RefrescarVista()
+    {
+        ActualizarTareas();
+        ActualizarMiembros();
+        ActualizarUsuariosDisponibles();
+        _editar = false;
+    }
+
+    private void ActualizarTareas()
+    {
+        _tareas = _proyecto.Tareas.ToList();
+    }
+
+    private void ActualizarMiembros()
+    {
+        _usuarios = _proyecto.MiembrosDelProyecto.ToList();
+    }
+    
+    private void Volver()
+    {
+        NavigationManager.NavigateTo($"/proyectos");
+    }
+
+    private void EliminarProyecto()
+    {
+        try
+        {
+            GestorProyectos.EliminarProyecto(_proyecto, _usuarioLogueado);
+            Volver();
+            _mensajeError = null;
+        }
+        catch (Exception e)
+        {
+            _mensajeError = e.Message;
+        }
+    }
+
+    private void EditarProyecto()
+    {
+        _nuevaDescripcion = _proyecto.Descripcion;
+        _idNuevoAdmin = _proyecto.Administrador.Id;
+        _editar = true;
+    }
+    
+    private void AplicarCambios()
+    {
+        try
+        {
+            GestorProyectos.ModificarDescripcion(_proyecto, _nuevaDescripcion, _usuarioLogueado);
+            Usuario nuevoAdmin = Gu.ObtenerUsuarioPorId(_idNuevoAdmin);
+            GestorProyectos.ModificarAdministradorDeProyecto(_proyecto, nuevoAdmin, _usuarioLogueado);
+            _mensajeError = null;
+            RefrescarVista();
+        }
+        catch (Exception e)
+        {
+            _mensajeError = e.Message;
+            
+        }
+    }
+
+    private void CancelarCambios()
+    {
+        _editar = false;
+        _mostrarConfirmacionEliminarProyecto = false;
+        RefrescarVista();
+    }
+    
+    private void MostrarConfirmacion()
+    {
+        _mostrarConfirmacionEliminarProyecto = true;
+    }
+
+    private void VerUsuario(int id)
+    {
+        NavigationManager.NavigateTo($"/usuarios/{id}");
+    }
+
+    private void EliminarMiembro(int idUsuarioAEliminar, Proyecto proyecto, Usuario usuarioQueIntentaEliminar)
+    {
+        try
+        {
+            Usuario usuarioAEliminar = Gu.ObtenerUsuarioPorId(idUsuarioAEliminar);
+            GestorProyectos.EliminarUsuarioDeProyecto(usuarioAEliminar, proyecto, usuarioQueIntentaEliminar);
+            _mensajeError = null;
+            RefrescarVista();
+        }
+        catch (Exception e)
+        {
+            _mensajeError = e.Message;
+        }
+    }
+    private void ActualizarUsuariosDisponibles()
+    {
+        _usuariosDisponiblesParaAgregar = Gu.Usuarios.Where(u => !_proyecto.MiembrosDelProyecto.Contains(u)).ToList(); // METODO EN DOMINIO
+
+        if (_usuariosDisponiblesParaAgregar.Any())
+        {
+            _idUsuarioAAgregar = _usuariosDisponiblesParaAgregar.First().Id;
+        }
+    }
+
+    private void AgregarMiembro()
+    {
+        try
+        {
+            Usuario usuario = Gu.ObtenerUsuarioPorId(_idUsuarioAAgregar);
+            GestorProyectos.AsignarUsuarioAProyecto(usuario, _proyecto, _usuarioLogueado);
+            _mensajeError = null;
+            RefrescarVista();
+        }
+        catch (Exception e)
+        {
+            _mensajeError = e.Message;
+        }
+    }
+
+    private void VerTarea(int idTarea)
+    {
+        NavigationManager.NavigateTo($"/tareas/{_proyecto.Id}/{idTarea}");
+    }
+    
+}
