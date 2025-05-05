@@ -30,6 +30,10 @@
     </div>
     <input type="submit" value="Agregar" class="btn btn-primary"/>
 </form>
+@if (!string.IsNullOrWhiteSpace(_mensajeError))
+{
+    <p class="text-danger">@_mensajeError</p>
+}
 
 @code {
     private string _nombre = "";
@@ -38,10 +42,19 @@
     private DateTime _fechaNacimiento = new(2000, 6, 15);
     private string _contrasena = "";
 
+    private string? _mensajeError;
+
     private void EnviarFormulario()
     {
-        Gu.AgregarAdministrador(_nombre, _apellido, _email, _fechaNacimiento, _contrasena);
-        Navigation.NavigateTo("/");
+        try
+        {
+            Gu.AgregarAdministrador(_nombre, _apellido, _email, _fechaNacimiento, _contrasena);
+            Navigation.NavigateTo("/");
+        }
+        catch (Exception e)
+        {
+            _mensajeError = e.Message;
+        }
     }
     
     protected override void OnInitialized()
