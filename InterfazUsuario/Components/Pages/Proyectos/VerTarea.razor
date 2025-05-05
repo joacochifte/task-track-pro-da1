@@ -1,4 +1,5 @@
-﻿@page "/tareas/" 
+﻿@page "/tareas/{IdProyecto:int}/{IdTarea:int}"
+@using System.Runtime.InteropServices.Marshalling
 @using Gestores
 @using Dominio
 
@@ -9,6 +10,7 @@
 @inject GestorUsuarios Gu
 
 <PageTitle>Tarea</PageTitle> @*  @_tarea.Titulo (@_tarea.Id) *@
+<p class="text-danger">@_mensajeError</p>
 
 <h1>Detalle de la Tarea: </h1> @*  @_tarea.Titulo (@_tarea.Id) *@
 
@@ -52,7 +54,7 @@
                 <option value="@u.Id">@u.Nombre (@u.Email)</option>
             }
         </select>
-        <button class="btn btn-success mt-1">Asignar</button>
+        <button class="btn btn-success mt-1" @onclick="() => AsignarMiembro()">Asignar</button>
     </div>
 </ul>
 
@@ -181,7 +183,7 @@
 <button class="btn btn-success">Completar</button>
 @code {
     [Parameter] public int IdProyecto { get; set; }
-    public int IdTarea { get; set; }
+    [Parameter] public int IdTarea { get; set; }
     
     Usuario? _usuarioLogueado;
 
@@ -199,11 +201,29 @@
     private int _idMiembroAAsignar;
     private int _idDependenciaAAsignar;
     private int _idRecursoAAsignar;
+
+    private string? _mensajeError;
+    
     protected override void OnInitialized()
     {
         // COMIENZO TEST //////////////////////////////////////////////////////////////////////////////
         
-        _tarea = new Tarea("Limpiar", "Limpiar la cocina", 10);
+        // Si no hay ningún usuario, agrego un admin
+        if (!Gu.Usuarios.Any())
+        {
+            // Agrega el primer admin sin restricciones
+            Gu.AgregarAdministrador("Admin", "Inicial", "admin@mail.com", new DateTime(1990, 1, 1), "Test123!");
+        }
+
+        // SimulO inicio de sesión como admin
+        Gu.IniciarSesion("admin@mail.com", "Test123!");
+        _usuarioLogueado = Gu.ObtenerUsuarioLoggeado();
+
+        //
+
+        _proyecto = GestorProyectos.ObtenerProyectoPorId(IdProyecto);
+        _tarea = _proyecto.Tareas.Find(t => t.Id == IdTarea); // HACER METODO PROYECTO
+        
         _dependencias = new List<Tarea>();
         _dependencias.Add(new Tarea("Limpiar", "Limpiar la cocina", 10));
 
@@ -219,8 +239,31 @@
         _dependenciasDisponiblesParaAsignar = new List<Tarea>();
         _miembrosDisponinlesParaAsignar = new List<Usuario>();
         _recursosDisponiblesParaAsignar = new List<Recurso>();
-
+        
         // FIN TEST //////////////////////////////////////////////////////////////////////////////
+        RefrescarVista();
     }
     
+    private void RefrescarVista()
+    {
+        _miembros = _tarea.UsuariosAsignados.ToList();
+        _miembrosDisponinlesParaAsignar = Gu.Usuarios.Where(u => !_miembros.Contains(u)).ToList(); // Agregar metodo en Gu
+        _idMiembroAAsignar = -1;
+    }
+    
+    private void AsignarMiembro()
+    {
+        try
+        {
+            var usuario = Gu.ObtenerUsuarioPorId(_idMiembroAAsignar);
+            _proyecto.AsignarMiembroATarea(usuario, _tarea, _usuarioLogueado);
+            RefrescarVista();
+        }
+        catch (Exception e)
+        {
+            _mensajeError = e.Message;
+        }
+        
+    }
+
 }

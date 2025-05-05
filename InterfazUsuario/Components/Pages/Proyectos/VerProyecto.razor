@@ -154,7 +154,7 @@
                         <td>@tarea.ComienzoMasTemprano</td>
                         <td>@textoAtrasada</td>
                         <td>
-                            <button class="btn btn-primary" @onclick="() => VerTarea()">Ver</button> @*Agregar onclick a VerTarea*@
+                            <button class="btn btn-primary" @onclick="() => VerTarea(tarea.Id)">Ver</button> @*Agregar onclick a VerTarea*@
                             <button class="btn btn-secondary">Eliminar</button> @*Agregar onclick a EliminarTarea()*@
                         </td>
                     </tr>
@@ -227,11 +227,9 @@
         {
             var admin = _proyecto.Administrador ?? new Usuario("Admin123!");
             _proyecto.Administrador = admin;
-
-            _proyecto.AgregarTarea(new Tarea("Diseñar", "UI", DateTime.Today, 5), admin);
-            _proyecto.AgregarTarea(new Tarea("Implementar", "Backend", DateTime.Today.AddDays(1), 7), admin);
+            Tarea t1 = new Tarea("Diseñar", "UI", DateTime.Today, 5);
+            _proyecto.AgregarTarea(t1, admin);
         } 
-        
         // FIN DE LOS OBJETOS DE PRUEBA ///////////////////////////////////////////////////////////////
 
         _editar = false;
@@ -358,9 +356,9 @@
         }
     }
 
-    private void VerTarea()
+    private void VerTarea(int idTarea)
     {
-        NavigationManager.NavigateTo($"/tareas/");
+        NavigationManager.NavigateTo($"/tareas/{_proyecto.Id}/{idTarea}");
     }
     
 }
