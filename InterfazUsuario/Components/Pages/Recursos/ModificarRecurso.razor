@@ -1,4 +1,7 @@
 ﻿@page "/ModificarRecurso/{RecursoId:int}"
+@using Dominio
+@using Gestores
+
 <h3>ModificarRecurso</h3>
 
 <div>
@@ -26,4 +29,18 @@
 @code {
     [Parameter]
     public int RecursoId { get; set; }
+
+    Recurso _recurso;
+    
+    private string _nuevoNombre;
+    private string _nuevoTipo;
+    private string _nuevaDescripcion;
+    
+    protected override void OnInitialized()
+    {
+        _recurso = GestorRecursos.ObtenerRecursoPorId(RecursoId);
+        _nuevoNombre = _recurso.Nombre;
+        _nuevoTipo = _recurso.Tipo;
+        _nuevaDescripcion = _recurso.Descripcion;
+    }
 }
