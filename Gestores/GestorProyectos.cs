@@ -70,7 +70,14 @@ public class GestorProyectos
 
     public bool EsAdminDeAlgunProyecto(Usuario usuario)
     {
-        return true;
+        foreach (var proyecto in Proyectos)
+        {
+            if (EsAdministradorDeProyecto(proyecto, usuario))
+            {
+                return true;
+            }
+        }
+        return false;
     }
     
     private void ValidarProyectoPerteneceAListaDeProyectos(Proyecto proyecto)
