@@ -1,4 +1,5 @@
 using Gestores;
+using ApexCharts;
 using InterfazUsuario.Components;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -8,6 +9,9 @@ builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 builder.Services.AddSingleton<GestorProyectos>();
 builder.Services.AddSingleton<GestorUsuarios>();
+
+builder.Services.AddApexCharts();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

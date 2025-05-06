@@ -1,0 +1,77 @@
+﻿@using ApexCharts
+@using Dominio
+@rendermode InteractiveServer
+
+@if (_options is null || Tareas is null || Datos is null)
+{
+    <p>Cargando...</p>
+}
+else
+{
+    <ApexChart TItem="DatoTarea"
+               Title="Incident Severity"
+               Options=_options>
+
+        <ApexRangeSeries TItem="DatoTarea"
+                         Items="Datos"
+                         XValue="@(e => e.Titulo)"
+                         YValue="@(e =>e.Y)"
+                         PointColor="@(e => e.Color)"/>
+
+    </ApexChart>
+}
+
+@code {
+    [Parameter]
+    public List<Tarea>? Tareas { get; set; }
+    
+    private List<DatoTarea>? Datos { get; set; }
+    
+    private ApexChartOptions<DatoTarea>? _options;
+
+    private List<DatoTarea> ParsearTareas()
+    {
+        if (Tareas is null) return [];
+        var res = new List<DatoTarea>();
+        foreach (var tarea in Tareas)
+        {
+            res.Add(new DatoTarea { Titulo = tarea.Titulo, Y = tarea.ComienzoMasTemprano, Color = ObtenerColorDeTarea(tarea)}); 
+            res.Add(new DatoTarea { Titulo = tarea.Titulo, Y = tarea.FinMasTemprano, Color = ObtenerColorDeTarea(tarea)}); 
+        }
+
+        return res;
+    }
+    
+    protected override void OnInitialized()
+    {
+        _options = new ApexChartOptions<DatoTarea>
+        {
+            PlotOptions = new PlotOptions
+            {
+                Bar = new PlotOptionsBar
+                {
+                    Horizontal = true
+                }
+            }
+        };
+        
+        Datos = ParsearTareas();
+    }
+    
+    public class DatoTarea
+    {
+        public int Y { get; set; }
+        public string Titulo { get; set; }
+        public string Color { get; set; }
+    }
+
+    private static string ObtenerColorDeTarea(Tarea tarea)
+    {
+        if (tarea.Holgura == 0)
+        {
+            return "#e3001b";
+        }
+
+        return "#005ba3";
+    }
+}
