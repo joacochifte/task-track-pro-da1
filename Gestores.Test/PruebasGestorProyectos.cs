@@ -421,7 +421,20 @@ public class PruebasGestorProyectos
 
         Assert.IsTrue(gestorProyectos.EsAdminDeAlgunProyecto(administradorDeProyecto));
     }
+    
+    [TestMethod]
+    public void UsuarioNoEsAdminDeNingunProyecto()
+    {
+        var gestorProyectos = new GestorProyectos();
+        var administradorDeProyecto = new Usuario("Juan", "Pérez", "juan@mail.com", _fechaEjemplo, "Abcd1234*");
+        var usuario = new Usuario("Marcos", "González", "marcos@mail.com", _fechaEjemplo, "Abcd1234*");
+        var proyecto = new Proyecto("Proyecto", "Descripción", DateTime.Today, administradorDeProyecto);
+        
+        gestorProyectos.Proyectos.Add(proyecto);
 
+        Assert.IsFalse(gestorProyectos.EsAdminDeAlgunProyecto(usuario));
+    }
+    
     [TestMethod]
     public void DarProyectoConId()
     {
