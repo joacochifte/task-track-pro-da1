@@ -801,4 +801,11 @@ public class PruebasProyecto
         
         Assert.AreEqual(proyecto, t.Proyecto);
     }
+
+    [TestMethod]
+    public void ObtenerDuracionProyectoPorDefectoEn0()
+    {
+        var p = new Proyecto();
+        Assert.AreEqual(0, p.DuracionEnHoras);
+    }
 }
