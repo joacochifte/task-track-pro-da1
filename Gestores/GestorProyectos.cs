@@ -70,14 +70,7 @@ public class GestorProyectos
 
     public bool EsAdminDeAlgunProyecto(Usuario usuario)
     {
-        foreach (var proyecto in Proyectos)
-        {
-            if (EsAdministradorDeProyecto(proyecto, usuario))
-            {
-                return true;
-            }
-        }
-        return false;
+        return Proyectos.Any(p => p.Administrador.Equals(usuario));
     }
     
     private void ValidarProyectoPerteneceAListaDeProyectos(Proyecto proyecto)
