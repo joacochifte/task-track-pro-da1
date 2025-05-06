@@ -469,4 +469,12 @@ public class PruebasTarea
         
         Assert.AreEqual(t1.Id + 1, t2.Id);
     }
+
+    [TestMethod]
+    public void ObtenerProyectoPorDefectoNull()
+    {
+        Tarea t1 = new Tarea();
+        
+        Assert.IsNull(t1.Proyecto);
+    }
 }
