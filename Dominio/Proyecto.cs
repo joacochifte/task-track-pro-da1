@@ -81,6 +81,7 @@ public class Proyecto
         {
             Tareas.Add(tarea);
             tarea.Proyecto = this;
+            CaminoCritico();
         }
     }
 
