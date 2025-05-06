@@ -822,4 +822,18 @@ public class PruebasProyecto
         p.CaminoCritico();
         Assert.AreEqual(10, p.DuracionEnHoras);
     }
+
+    [TestMethod]
+    public void RecalcularRutaCriticaAlAgregarTarea()
+    {
+        var p = new Proyecto();
+        var admin = new Usuario { EsAdminSistema = true };
+        var t = new Tarea()
+        {
+            Duracion = 10
+        };
+        p.AgregarTarea(t, admin);
+        
+        Assert.AreEqual(10, p.DuracionEnHoras);
+    }
 }
