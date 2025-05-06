@@ -808,4 +808,18 @@ public class PruebasProyecto
         var p = new Proyecto();
         Assert.AreEqual(0, p.DuracionEnHoras);
     }
+
+    [TestMethod]
+    public void LaDuracionEnHorasSeEstablaceAlCalcularRutaCritica()
+    {
+        var p = new Proyecto();
+        var admin = new Usuario { EsAdminSistema = true };
+        var t = new Tarea()
+        {
+            Duracion = 10
+        };
+        p.AgregarTarea(t, admin);
+        p.CaminoCritico();
+        Assert.AreEqual(10, p.DuracionEnHoras);
+    }
 }
