@@ -790,4 +790,50 @@ public class PruebasProyecto
     
         Assert.AreEqual(p1.Id + 1, p2.Id);
     }
+
+    [TestMethod]
+    public void AsignarProyectoDeTareaAlAgregarTareaAProyecto()
+    {
+        Proyecto proyecto = new Proyecto();
+        var t = new Tarea();
+        var u = new Usuario { EsAdminSistema = true };
+        proyecto.AgregarTarea(t, u);
+        
+        Assert.AreEqual(proyecto, t.Proyecto);
+    }
+
+    [TestMethod]
+    public void ObtenerDuracionProyectoPorDefectoEn0()
+    {
+        var p = new Proyecto();
+        Assert.AreEqual(0, p.DuracionEnHoras);
+    }
+
+    [TestMethod]
+    public void LaDuracionEnHorasSeEstablaceAlCalcularRutaCritica()
+    {
+        var p = new Proyecto();
+        var admin = new Usuario { EsAdminSistema = true };
+        var t = new Tarea()
+        {
+            Duracion = 10
+        };
+        p.AgregarTarea(t, admin);
+        p.CaminoCritico();
+        Assert.AreEqual(10, p.DuracionEnHoras);
+    }
+
+    [TestMethod]
+    public void RecalcularRutaCriticaAlAgregarTarea()
+    {
+        var p = new Proyecto();
+        var admin = new Usuario { EsAdminSistema = true };
+        var t = new Tarea()
+        {
+            Duracion = 10
+        };
+        p.AgregarTarea(t, admin);
+        
+        Assert.AreEqual(10, p.DuracionEnHoras);
+    }
 }

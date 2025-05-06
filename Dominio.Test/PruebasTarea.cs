@@ -469,4 +469,76 @@ public class PruebasTarea
         
         Assert.AreEqual(t1.Id + 1, t2.Id);
     }
+
+    [TestMethod]
+    public void ObtenerProyectoPorDefectoNull()
+    {
+        Tarea t1 = new Tarea();
+        
+        Assert.IsNull(t1.Proyecto);
+    }
+
+    [TestMethod]
+    public void EstablecerProyectoDeTarea()
+    {
+        var p = new Proyecto();
+        var t = new Tarea();
+        
+        t.Proyecto = p;
+        
+        Assert.AreEqual(p, t.Proyecto);
+    }
+
+    [TestMethod]
+    public void RecalcularRutaCriticaAlCambiarDuracionDeTarea()
+    {
+        var p = new Proyecto();
+        var t = new Tarea()
+        {
+            Duracion = 10
+        };
+        
+        var admin = new Usuario { EsAdminSistema = true };
+        p.AgregarTarea(t, admin);
+        t.Duracion = 20;
+        Assert.AreEqual(20, p.DuracionEnHoras);
+    }
+
+    [TestMethod]
+    public void RecalcularRutaCriticaDelProyectoAlAgregarDependencia()
+    {
+        var p = new Proyecto();
+        var admin = new Usuario { EsAdminSistema = true };
+        var t1 = new Tarea()
+        {
+            Duracion = 10
+        };
+        p.AgregarTarea(t1, admin);
+        var t2 = new Tarea()
+        {
+            Duracion = 20
+        };
+        p.AgregarTarea(t2, admin);
+        var dep = new Dependencia()
+        {
+            Tarea = t1
+        };
+        t2.AgregarDependencia(dep);
+        
+        Assert.AreEqual(30, p.DuracionEnHoras);
+    }
+    
+    [TestMethod]
+    public void MarcarTareaComoCompletadaRecalculaRutaCriticaDelProyecto()
+    {
+        var p = new Proyecto();
+        var t = new Tarea()
+        {
+            Duracion = 10
+        };
+        var admin = new Usuario { EsAdminSistema = true };
+        p.AgregarTarea(t, admin);
+        t.CompletarTarea();
+        Assert.AreEqual(0, p.DuracionEnHoras);
+    }
 }
