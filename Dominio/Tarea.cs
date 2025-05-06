@@ -200,6 +200,7 @@ public class Tarea
         var sucesor = new Sucesor();
         sucesor.Tarea = this;
         d.Tarea.AgregarSucesor(sucesor);
+        Proyecto?.CaminoCritico();
     }
 
     public void BloquearTarea()

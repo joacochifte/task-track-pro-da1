@@ -173,6 +173,7 @@ public class Proyecto
 
     public List<Tarea> CaminoCritico()
     {
+        ResetearTareas();
         var tareasPendientes = Tareas.Where(t=> t.Estado != EstadoTarea.Completado).ToList();
         var sucesoresPendientes = SucesoresPendientes(tareasPendientes);
         
@@ -367,5 +368,14 @@ public class Proyecto
         }
         
         return recursos;
+    }
+
+    private void ResetearTareas()
+    {
+        foreach (var tarea in Tareas.Where(tarea => tarea.Estado != EstadoTarea.Completado))
+        {
+            tarea.FinMasTardio = int.MaxValue/2;
+            tarea.ComienzoMasTemprano = -1;
+        }
     }
 }
