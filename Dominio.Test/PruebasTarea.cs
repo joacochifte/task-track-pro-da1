@@ -477,4 +477,15 @@ public class PruebasTarea
         
         Assert.IsNull(t1.Proyecto);
     }
+
+    [TestMethod]
+    public void EstablecerProyectoDeTarea()
+    {
+        var p = new Proyecto();
+        var t = new Tarea();
+        
+        t.Proyecto = p;
+        
+        Assert.AreEqual(p, t.Proyecto);
+    }
 }
