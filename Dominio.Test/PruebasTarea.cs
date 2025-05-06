@@ -503,4 +503,28 @@ public class PruebasTarea
         t.Duracion = 20;
         Assert.AreEqual(20, p.DuracionEnHoras);
     }
+
+    [TestMethod]
+    public void RecalcularRutaCriticaDelProyectoAlAgregarDependencia()
+    {
+        var p = new Proyecto();
+        var admin = new Usuario { EsAdminSistema = true };
+        var t1 = new Tarea()
+        {
+            Duracion = 10
+        };
+        p.AgregarTarea(t1, admin);
+        var t2 = new Tarea()
+        {
+            Duracion = 20
+        };
+        p.AgregarTarea(t2, admin);
+        var dep = new Dependencia()
+        {
+            Tarea = t1
+        };
+        t2.AgregarDependencia(dep);
+        
+        Assert.AreEqual(30, p.DuracionEnHoras);
+    }
 }
