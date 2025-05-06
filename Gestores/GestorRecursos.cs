@@ -83,4 +83,9 @@ public class GestorRecursos
             throw new NoAutorizadoException("Solo los administradores pueden modificar recursos");
         recurso.Descripcion = nuevaDescripcion;
     }
+      
+    public Recurso ObtenerRecursoPorId(int id)
+    {
+        return Recursos.FirstOrDefault(r => r.Id == id);
+    }
 }
