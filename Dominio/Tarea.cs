@@ -65,6 +65,8 @@ public class Tarea
                     u.AgregarAlerta($"Cambio duración tarea {Titulo}", $"La nueva duración de la tarea {Titulo} es {value}");
                 }
             }
+
+            Proyecto?.CaminoCritico();
         }
     }
 
