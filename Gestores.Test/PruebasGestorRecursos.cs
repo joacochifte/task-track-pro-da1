@@ -330,4 +330,11 @@ public class PruebasGestorRecursos
         var recurso = _gr.ObtenerRecursoPorId(1);
         Assert.AreEqual(1, recurso.Id);
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void ObtenerRecursoPorIdNoExistenteTiraExcepcion()
+    {
+        var recurso = _gr.ObtenerRecursoPorId(0);
+    }
 }
