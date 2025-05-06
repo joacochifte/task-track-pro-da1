@@ -8,6 +8,7 @@
 @inject NavigationManager NavigationManager
 @inject GestorProyectos GestorProyectos
 @inject GestorUsuarios Gu
+@inject GestorRecursos GestorRecursos
 
 <PageTitle>Tarea</PageTitle> @*  @_tarea.Titulo (@_tarea.Id) *@
 <p class="text-danger">@_mensajeError</p>
@@ -86,7 +87,7 @@
         @foreach (var recurso in _recursos)
         {
             <li>
-                @recurso.Nombre <button @* @onclick="() => VerUsuario(@miembro.Id) "*@ class="btn btn-primary btn-sm">Ver</button>
+                @recurso.Nombre <button @* @onclick="() => VerRecurso(@recurso.Id) "*@ class="btn btn-primary btn-sm">Ver</button>
                 <button class="btn btn-secondary btn-sm ms-2">Desasignar</button>
             </li>
 
@@ -230,9 +231,8 @@
         _sucersores = new List<Tarea>();
         
         _miembros = new List<Usuario>();
-        
-        _recursos = new List<Recurso>();
-        _recursos.Add(new Recurso());
+
+        _recursos = GestorRecursos.Recursos;
 
         _dependenciasDisponiblesParaAsignar = new List<Tarea>();
         _miembrosDisponinlesParaAsignar = new List<Usuario>();
@@ -248,6 +248,9 @@
         var primerMiembro = _miembrosDisponinlesParaAsignar.FirstOrDefault();
         _idMiembroAAsignar = primerMiembro != null ? primerMiembro.Id : -1;
 
+        _recursosDisponiblesParaAsignar = GestorRecursos.Recursos;
+        var primerRecurso = _recursosDisponiblesParaAsignar.FirstOrDefault();
+        _idRecursoAAsignar = primerRecurso != null ? primerRecurso.Id : -1;
     }
 
     private void Volver()
@@ -284,7 +287,7 @@
         }
         
     }
-
+    
     private void Bloquear()
     {
         try
