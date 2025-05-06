@@ -1,4 +1,4 @@
-﻿@page "/ModificarRecurso"
+﻿@page "/ModificarRecurso/{RecursoId:int}"
 <h3>ModificarRecurso</h3>
 
 <div>
@@ -24,5 +24,6 @@
 </div>
 
 @code {
-    
+    [Parameter]
+    public int RecursoId { get; set; }
 }
