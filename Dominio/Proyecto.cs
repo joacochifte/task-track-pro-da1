@@ -370,6 +370,9 @@ public class Proyecto
         return recursos;
     }
 
+    /// <summary>
+    /// Devuelve los valores de FinMasTardio y ComienzoMasTemprano de todas las tareas del proyecto a su valor original
+    /// </summary>
     private void ResetearTareas()
     {
         foreach (var tarea in Tareas.Where(tarea => tarea.Estado != EstadoTarea.Completado))
