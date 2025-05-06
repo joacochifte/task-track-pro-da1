@@ -79,6 +79,7 @@ public class Proyecto
         if (!Tareas.Contains(tarea))
         {
             Tareas.Add(tarea);
+            tarea.Proyecto = this;
         }
     }
 
