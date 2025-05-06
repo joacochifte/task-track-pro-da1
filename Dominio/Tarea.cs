@@ -134,7 +134,7 @@ public class Tarea
         }
     }
     
-    public Proyecto? Proyecto { get; }
+    public Proyecto? Proyecto { get; set; }
 
     public Tarea()
     {
