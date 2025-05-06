@@ -1,3 +1,4 @@
+using System.Reflection;
 using Dominio;
 using Dominio.Excepciones;
 
@@ -317,5 +318,23 @@ public class PruebasGestorRecursos
     {
         var adminSistema = new Usuario() { EsAdminSistema = true };
         _gr.ModificarDescripcion(adminSistema, "nombre", "NuevaDescripcion");
+    }
+    
+    [TestMethod]
+    public void ObtenerRecursoPorId()
+    {
+        typeof(Recurso).GetField("_contadorIds", BindingFlags.NonPublic | BindingFlags.Static).SetValue(null, 1);
+        
+        _gr.AgregarRecurso(new Usuario() { EsAdminSistema = true }, new Recurso() { Nombre = "NombreRecurso", Tipo = "Tipo" });
+
+        var recurso = _gr.ObtenerRecursoPorId(1);
+        Assert.AreEqual(1, recurso.Id);
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void ObtenerRecursoPorIdNoExistenteTiraExcepcion()
+    {
+        var recurso = _gr.ObtenerRecursoPorId(0);
     }
 }
