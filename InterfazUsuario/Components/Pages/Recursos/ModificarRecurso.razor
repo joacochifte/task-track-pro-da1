@@ -62,7 +62,7 @@
         {
             GestorRecursos.ModificarNombre(GestorUsuarios.ObtenerUsuarioLoggeado(), _recurso.Nombre, _nuevoNombre);
             GestorRecursos.ModificarTipo(GestorUsuarios.ObtenerUsuarioLoggeado(),  _recurso.Nombre, _nuevoTipo);
-            GestorRecursos.ModificarNombre(GestorUsuarios.ObtenerUsuarioLoggeado(), _recurso.Nombre, _nuevaDescripcion);
+            GestorRecursos.ModificarDescripcion(GestorUsuarios.ObtenerUsuarioLoggeado(), _recurso.Nombre, _nuevaDescripcion);
             _mensajeError = null;
             Navigation.NavigateTo("/recursos");
         }
