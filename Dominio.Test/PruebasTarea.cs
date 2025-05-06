@@ -527,4 +527,18 @@ public class PruebasTarea
         
         Assert.AreEqual(30, p.DuracionEnHoras);
     }
+    
+    [TestMethod]
+    public void MarcarTareaComoCompletadaRecalculaRutaCriticaDelProyecto()
+    {
+        var p = new Proyecto();
+        var t = new Tarea()
+        {
+            Duracion = 10
+        };
+        var admin = new Usuario { EsAdminSistema = true };
+        p.AgregarTarea(t, admin);
+        t.CompletarTarea();
+        Assert.AreEqual(0, p.DuracionEnHoras);
+    }
 }
