@@ -1,4 +1,4 @@
-@page "/usuarios/{UserId:int}"
+@page "/usuarios/{IdUsuario:int}"
 @rendermode InteractiveServer
 
 @using Dominio
@@ -65,7 +65,7 @@
 
 @code {
     [Parameter]
-    public int UserId { get; set; }
+    public int IdUsuario { get; set; }
     
     Usuario _usuario;
 
@@ -81,7 +81,7 @@
 
     protected override void OnInitialized()
     {
-        _usuario = Gu.ObtenerUsuarioPorId(UserId);
+        _usuario = Gu.ObtenerUsuarioPorId(IdUsuario);
         _nuevoNombre = _usuario.Nombre;
         _nuevoApellido = _usuario.Apellido;
         _nuevoEmail = _usuario.Email;
