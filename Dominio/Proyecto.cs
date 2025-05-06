@@ -38,7 +38,7 @@ public class Proyecto
     public List<Tarea> Tareas { get; } = [];
     public Usuario Administrador { get; set; }
     public int Id { get; private set; }
-    public int DuracionEnHoras { get; } = 0;
+    public int DuracionEnHoras { get; private set; } = 0;
     public Proyecto()
     {
         Id = _contadorIds++;
@@ -226,6 +226,7 @@ public class Proyecto
         
         // Calculamos final más temprano máximo de la recorrida anterior (esta es la duración del proyecto)
         var finalTempranoMaximo = tareasPendientes.Select(t => t.FinMasTemprano).Max();
+        DuracionEnHoras = finalTempranoMaximo;
 
         // Todas las tareas sin sucesores tienen el fin más tardío como el final temprano máximo
         // de la recorrida anterior (o la duracion total del proyecto, que es lo mismo).
