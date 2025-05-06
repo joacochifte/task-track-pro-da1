@@ -133,6 +133,8 @@ public class Tarea
             }
         }
     }
+    
+    public Proyecto? Proyecto { get; }
 
     public Tarea()
     {
