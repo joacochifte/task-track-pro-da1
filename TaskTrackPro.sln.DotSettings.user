@@ -8,28 +8,15 @@
 	<s:String x:Key="/Default/CodeInspection/ExcludedFiles/FilesAndFoldersToSkip2/=7020124F_002D9FFC_002D4AC3_002D8F3D_002DAAB8E0240759_002Ff_003ATestMethodInfo_002Ecs_002Fl_003A_002E_002E_003F_002E_002E_003F_002Econfig_003FJetBrains_003FRider2024_002E3_003Fresharper_002Dhost_003FDecompilerCache_003Fdecompiler_003F7a68ce0a7f004fd29a39e7e22579b7e627dc0_003F4d_003Fa8848c64_003FTestMethodInfo_002Ecs/@EntryIndexedValue">ForceIncluded</s:String>
 	<s:String x:Key="/Default/CodeInspection/ExcludedFiles/FilesAndFoldersToSkip2/=7020124F_002D9FFC_002D4AC3_002D8F3D_002DAAB8E0240759_002Ff_003ATestMethodRunner_002Ecs_002Fl_003A_002E_002E_003F_002E_002E_003F_002Econfig_003FJetBrains_003FRider2024_002E3_003Fresharper_002Dhost_003FDecompilerCache_003Fdecompiler_003F7a68ce0a7f004fd29a39e7e22579b7e627dc0_003F2c_003Fc5f76a2b_003FTestMethodRunner_002Ecs/@EntryIndexedValue">ForceIncluded</s:String>
 	<s:String x:Key="/Default/CodeInspection/ExcludedFiles/FilesAndFoldersToSkip2/=7020124F_002D9FFC_002D4AC3_002D8F3D_002DAAB8E0240759_002Ff_003AUnitTestRunner_002Ecs_002Fl_003A_002E_002E_003F_002E_002E_003F_002Econfig_003FJetBrains_003FRider2024_002E3_003Fresharper_002Dhost_003FDecompilerCache_003Fdecompiler_003F7a68ce0a7f004fd29a39e7e22579b7e627dc0_003F02_003F7d0a3a81_003FUnitTestRunner_002Ecs/@EntryIndexedValue">ForceIncluded</s:String>
+	<s:String x:Key="/Default/Environment/Highlighting/HighlightingSourceSnapshotLocation/@EntryValue">C:\Users\USUARIO\AppData\Local\JetBrains\Rider2025.1\resharper-host\temp\Rider\vAny\CoverageData\_TaskTrackPro.1393888143\Snapshot\snapshot.utdcvr</s:String>
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=f31c1baf_002D194b_002D402b_002D83c1_002D49e6dada0354/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="All tests from Solution" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
+  &lt;Solution /&gt;&#xD;
+&lt;/SessionState&gt;</s:String>
 	
 	
-	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=500a837e_002D0cbe_002D40e0_002Dabb8_002D8aefa8671351/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="PruebasGestorUsuarios" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
-  &lt;TestAncestor&gt;&#xD;
-    &lt;TestId&gt;MSTest::592539E9-EB53-440A-98BB-7E284BE4BF09::net8.0::Gestores.Test.PruebasGestorUsuarios&lt;/TestId&gt;&#xD;
-  &lt;/TestAncestor&gt;&#xD;
-&lt;/SessionState&gt;</s:String>
-	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=8695fcb4_002Dd386_002D4820_002D9510_002D63c3bcbc8933/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="PruebasGestorProyectos" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
-  &lt;Or&gt;&#xD;
-    &lt;Project Location="\Users\chifte\Desktop\290964_282840_282699\Gestores.Test" Presentation="&amp;lt;Gestores.Test&amp;gt;" /&gt;&#xD;
-    &lt;Project Location="\Users\chifte\Desktop\290964_282840_282699\Dominio.Test" Presentation="&amp;lt;Dominio.Test&amp;gt;" /&gt;&#xD;
-  &lt;/Or&gt;&#xD;
-&lt;/SessionState&gt;</s:String>
-	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=dc871d48_002D9026_002D4e41_002Dbde5_002D1eaa697ec8fe/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="All tests from &amp;lt;Gestores.Test&amp;gt; #2" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
-  &lt;Project Location="\Users\chifte\Desktop\290964_282840_282699\Gestores.Test" Presentation="&amp;lt;Gestores.Test&amp;gt;" /&gt;&#xD;
-&lt;/SessionState&gt;</s:String>
-	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=df44a392_002Dd720_002D402d_002D92dc_002D6aef50888cfe/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="All tests from &amp;lt;Gestores.Test&amp;gt;" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
-  &lt;Or&gt;&#xD;
-    &lt;Project Location="\Users\chifte\Desktop\290964_282840_282699\Gestores.Test" Presentation="&amp;lt;Gestores.Test&amp;gt;" /&gt;&#xD;
-    &lt;Project Location="\Users\chifte\Desktop\290964_282840_282699\Dominio.Test" Presentation="&amp;lt;Dominio.Test&amp;gt;" /&gt;&#xD;
-  &lt;/Or&gt;&#xD;
-&lt;/SessionState&gt;</s:String>
+	
+	
+	
 	
 	
 </wpf:ResourceDictionary>

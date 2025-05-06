@@ -67,6 +67,11 @@ public class GestorProyectos
         ValidarPermisosModificacionDeAdministrador(administradorDeSistema);
         proyecto.Administrador = nuevoAdministradorDeProyecto;
     }
+
+    public bool EsAdminDeAlgunProyecto(Usuario usuario)
+    {
+        return Proyectos.Any(p => p.Administrador.Equals(usuario));
+    }
     
     private void ValidarProyectoPerteneceAListaDeProyectos(Proyecto proyecto)
     {
