@@ -2,6 +2,8 @@
 @using Gestores
 @using Dominio
 @inject GestorRecursos GestorRecursos
+@inject GestorProyectos GestorProyectos
+@inject GestorUsuarios GestorUsuarios
 @inject NavigationManager Navigation
 @rendermode InteractiveServer
 
@@ -34,7 +36,10 @@
     </tbody>
 </table>
 
-<button class="btn btn-primary" @onclick="IrAIngresarRecurso">Agregar Recurso</button>
+@if (GestorProyectos.EsAdminDeAlgunProyecto(GestorUsuarios.ObtenerUsuarioLoggeado()) || GestorUsuarios.ObtenerUsuarioLoggeado().EsAdminSistema)
+{
+    <button class="btn btn-primary" @onclick="IrAIngresarRecurso">Agregar Recurso</button>
+}
 
 
 @code {
