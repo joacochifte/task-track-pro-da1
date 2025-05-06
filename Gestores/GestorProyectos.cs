@@ -67,6 +67,18 @@ public class GestorProyectos
         ValidarPermisosModificacionDeAdministrador(administradorDeSistema);
         proyecto.Administrador = nuevoAdministradorDeProyecto;
     }
+
+    public bool EsAdminDeAlgunProyecto(Usuario usuario)
+    {
+        foreach (var proyecto in Proyectos)
+        {
+            if (EsAdministradorDeProyecto(proyecto, usuario))
+            {
+                return true;
+            }
+        }
+        return false;
+    }
     
     private void ValidarProyectoPerteneceAListaDeProyectos(Proyecto proyecto)
     {
