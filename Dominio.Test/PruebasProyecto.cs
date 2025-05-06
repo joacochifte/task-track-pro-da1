@@ -790,4 +790,15 @@ public class PruebasProyecto
     
         Assert.AreEqual(p1.Id + 1, p2.Id);
     }
+
+    [TestMethod]
+    public void AsignarProyectoDeTareaAlAgregarTareaAProyecto()
+    {
+        Proyecto proyecto = new Proyecto();
+        var t = new Tarea();
+        var u = new Usuario { EsAdminSistema = true };
+        proyecto.AgregarTarea(t, u);
+        
+        Assert.AreEqual(proyecto, t.Proyecto);
+    }
 }
