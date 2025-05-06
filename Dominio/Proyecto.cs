@@ -38,6 +38,7 @@ public class Proyecto
     public List<Tarea> Tareas { get; } = [];
     public Usuario Administrador { get; set; }
     public int Id { get; private set; }
+    public int DuracionEnHoras { get; private set; } = 0;
     public Proyecto()
     {
         Id = _contadorIds++;
@@ -79,6 +80,8 @@ public class Proyecto
         if (!Tareas.Contains(tarea))
         {
             Tareas.Add(tarea);
+            tarea.Proyecto = this;
+            CaminoCritico();
         }
     }
 
@@ -170,11 +173,13 @@ public class Proyecto
 
     public List<Tarea> CaminoCritico()
     {
+        ResetearTareas();
         var tareasPendientes = Tareas.Where(t=> t.Estado != EstadoTarea.Completado).ToList();
         var sucesoresPendientes = SucesoresPendientes(tareasPendientes);
         
         if (tareasPendientes.Count == 0)
         {
+            DuracionEnHoras = 0;
             return [];
         }
 
@@ -224,6 +229,7 @@ public class Proyecto
         
         // Calculamos final más temprano máximo de la recorrida anterior (esta es la duración del proyecto)
         var finalTempranoMaximo = tareasPendientes.Select(t => t.FinMasTemprano).Max();
+        DuracionEnHoras = finalTempranoMaximo;
 
         // Todas las tareas sin sucesores tienen el fin más tardío como el final temprano máximo
         // de la recorrida anterior (o la duracion total del proyecto, que es lo mismo).
@@ -363,5 +369,17 @@ public class Proyecto
         }
         
         return recursos;
+    }
+
+    /// <summary>
+    /// Devuelve los valores de FinMasTardio y ComienzoMasTemprano de todas las tareas del proyecto a su valor original
+    /// </summary>
+    private void ResetearTareas()
+    {
+        foreach (var tarea in Tareas.Where(tarea => tarea.Estado != EstadoTarea.Completado))
+        {
+            tarea.FinMasTardio = int.MaxValue/2;
+            tarea.ComienzoMasTemprano = -1;
+        }
     }
 }

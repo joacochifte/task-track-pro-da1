@@ -65,6 +65,8 @@ public class Tarea
                     u.AgregarAlerta($"Cambio duración tarea {Titulo}", $"La nueva duración de la tarea {Titulo} es {value}");
                 }
             }
+
+            Proyecto?.CaminoCritico();
         }
     }
 
@@ -133,6 +135,8 @@ public class Tarea
             }
         }
     }
+    
+    public Proyecto? Proyecto { get; set; }
 
     public Tarea()
     {
@@ -196,6 +200,7 @@ public class Tarea
         var sucesor = new Sucesor();
         sucesor.Tarea = this;
         d.Tarea.AgregarSucesor(sucesor);
+        Proyecto?.CaminoCritico();
     }
 
     public void BloquearTarea()
@@ -222,6 +227,7 @@ public class Tarea
         ValidarSePuedeCompletarTarea();
         Estado = EstadoTarea.Completado;
         FechaCompletada = DateTime.Today;
+        Proyecto?.CaminoCritico();
         foreach (var recurso in Recursos.Keys.Where(recurso => Recursos[recurso] > 0))
         {
             recurso.DecrementarTareas();
