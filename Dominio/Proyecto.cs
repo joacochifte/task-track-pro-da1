@@ -179,6 +179,7 @@ public class Proyecto
         
         if (tareasPendientes.Count == 0)
         {
+            DuracionEnHoras = 0;
             return [];
         }
 

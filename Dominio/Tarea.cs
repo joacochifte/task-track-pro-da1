@@ -227,6 +227,7 @@ public class Tarea
         ValidarSePuedeCompletarTarea();
         Estado = EstadoTarea.Completado;
         FechaCompletada = DateTime.Today;
+        Proyecto?.CaminoCritico();
         foreach (var recurso in Recursos.Keys.Where(recurso => Recursos[recurso] > 0))
         {
             recurso.DecrementarTareas();
