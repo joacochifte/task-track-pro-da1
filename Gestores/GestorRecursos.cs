@@ -86,6 +86,6 @@ public class GestorRecursos
       
     public Recurso ObtenerRecursoPorId(int id)
     {
-        return Recursos.FirstOrDefault(r => r.Id == id);
+        return Recursos.FirstOrDefault(r => r.Id == id) ?? throw new ArgumentException($"No existe un recurso asociado con el id {id}");
     }
 }
