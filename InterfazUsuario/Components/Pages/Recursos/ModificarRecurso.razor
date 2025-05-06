@@ -2,6 +2,8 @@
 @using Dominio
 @using Gestores
 @inject GestorRecursos GestorRecursos
+@inject NavigationManager Navigation
+@rendermode InteractiveServer
 
 <h3>ModificarRecurso</h3>
 
@@ -23,7 +25,7 @@
         </div>
 
         <button type="button" class="btn btn-primary">Modificar</button>
-        <button type="button" class="btn btn-primary">Cancelar</button>
+        <button type="button" class="btn btn-primary" @onclick="Cancelar">Cancelar</button>
     </form>
 </div>
 
@@ -43,5 +45,10 @@
         _nuevoNombre = _recurso.Nombre;
         _nuevoTipo = _recurso.Tipo;
         _nuevaDescripcion = _recurso.Descripcion;
+    }
+    
+    private void Cancelar()
+    {
+        Navigation.NavigateTo("/recursos");
     }
 }
