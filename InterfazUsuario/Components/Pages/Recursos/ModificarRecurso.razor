@@ -1,6 +1,7 @@
 ﻿@page "/ModificarRecurso/{RecursoId:int}"
 @using Dominio
 @using Gestores
+@using Dominio.Excepciones
 @inject GestorRecursos GestorRecursos
 @inject GestorUsuarios GestorUsuarios
 @inject NavigationManager Navigation
@@ -30,7 +31,14 @@
     </form>
 </div>
 
+@if (!string.IsNullOrEmpty(_mensajeError))
+{
+    <div class="alert alert-danger">@_mensajeError</div>
+}
+
 @code {
+    private string? _mensajeError;
+    
     [Parameter]
     public int RecursoId { get; set; }
 
@@ -50,10 +58,22 @@
 
     private void Modificar()
     {
-        GestorRecursos.ModificarNombre(GestorUsuarios.ObtenerUsuarioLoggeado(), _recurso.Nombre, _nuevoNombre);
-        GestorRecursos.ModificarTipo(GestorUsuarios.ObtenerUsuarioLoggeado(), _recurso.Nombre, _nuevoTipo);
-        GestorRecursos.ModificarNombre(GestorUsuarios.ObtenerUsuarioLoggeado(), _recurso.Nombre, _nuevaDescripcion);
-        Navigation.NavigateTo("/recursos");
+        try
+        {
+            GestorRecursos.ModificarNombre(GestorUsuarios.ObtenerUsuarioLoggeado(), _recurso.Nombre, _nuevoNombre);
+            GestorRecursos.ModificarTipo(GestorUsuarios.ObtenerUsuarioLoggeado(),  _recurso.Nombre, _nuevoTipo);
+            GestorRecursos.ModificarNombre(GestorUsuarios.ObtenerUsuarioLoggeado(), _recurso.Nombre, _nuevaDescripcion);
+            _mensajeError = null;
+            Navigation.NavigateTo("/recursos");
+        }
+        catch (ArgumentException e)
+        {
+            _mensajeError = e.Message;
+        }
+        catch (NoAutorizadoException e)
+        {
+            _mensajeError = e.Message;
+        }
     }
     
     private void Cancelar()
