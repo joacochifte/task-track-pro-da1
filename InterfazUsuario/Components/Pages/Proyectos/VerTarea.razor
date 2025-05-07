@@ -77,14 +77,14 @@
 
 <h2>Recursos:</h2>
 <ul>
-    @if (!_recursos.Any())
+    @if (!_recursosAsignadosATarea.Any())
     {
         <p>No hay recursos asignados a esta tarea.</p>
     }
     else
     {
 
-        @foreach (var recurso in _recursos)
+        @foreach (var recurso in _recursosAsignadosATarea.Select(par=>par.Key))     //Podría ser un método en recurso
         {
             <li>
                 @recurso.Nombre <button @* @onclick="() => VerRecurso(@recurso.Id) "*@ class="btn btn-primary btn-sm">Ver</button>
@@ -208,7 +208,7 @@
     private List<Tarea> _sucersores;
     private List<Usuario> _miembros;
     private List<Usuario> _miembrosDisponinlesParaAsignar;
-    private List<Recurso> _recursos;
+    private List<KeyValuePair<Recurso, int>> _recursosAsignadosATarea;
     private List<Recurso> _recursosDisponiblesParaAsignar;
 
     private int _idMiembroAAsignar;
@@ -232,7 +232,7 @@
         
         _miembros = new List<Usuario>();
 
-        _recursos = GestorRecursos.Recursos;
+        _recursosAsignadosATarea = new List<KeyValuePair<Recurso, int>>();
 
         _dependenciasDisponiblesParaAsignar = new List<Tarea>();
         _miembrosDisponinlesParaAsignar = new List<Usuario>();
@@ -248,7 +248,8 @@
         var primerMiembro = _miembrosDisponinlesParaAsignar.FirstOrDefault();
         _idMiembroAAsignar = primerMiembro != null ? primerMiembro.Id : -1;
 
-        _recursosDisponiblesParaAsignar = GestorRecursos.Recursos;
+        _recursosAsignadosATarea = _tarea.Recursos.ToList();
+        _recursosDisponiblesParaAsignar = GestorRecursos.Recursos.Where(r => !_recursosAsignadosATarea.Any(par => par.Key.Equals(r))).ToList(); // Agregar métodod en GR
         var primerRecurso = _recursosDisponiblesParaAsignar.FirstOrDefault();
         _idRecursoAAsignar = primerRecurso != null ? primerRecurso.Id : -1;
     }
