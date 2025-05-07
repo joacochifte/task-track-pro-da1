@@ -303,16 +303,12 @@
     {
         try
         {
-            var recurso = GestorRecursos.ObtenerRecursoPorId(_idRecursoAAsignar);
-            _tarea.AgregarRecurso(recurso, _cantidadRecursos);
+            var _recursosParaAsignar = GestorRecursos.ObtenerRecursoPorId(_idRecursoAAsignar);
+            _proyecto.AsignarRecursoATarea(_usuarioLogueado, _tarea, _recursosParaAsignar, _cantidadRecursos);
             _mensajeErrorAsignarRecurso = null;
             RefrescarVista();
         }
-        catch (ArgumentNullException e)
-        {
-            _mensajeErrorAsignarRecurso = e.Message;
-        }
-        catch (ArgumentException e)
+        catch (InvalidOperationException e)
         {
             _mensajeErrorAsignarRecurso = e.Message;
         }
