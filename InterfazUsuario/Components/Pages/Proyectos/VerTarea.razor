@@ -18,12 +18,27 @@
 
 <p><strong>Titulo:</strong> @_tarea.Titulo</p>
 <p><strong>Descripcion:</strong> @_tarea.Descripcion</p>
-<p><strong>Duracion</strong> @_tarea.Duracion</p>
+@if (_modificarDuracion)
+{
+    <td>
+        <input @bind="_nuevaDuracion" type="number"/>
+        <button @onclick="ModificarDuracion" class="btn btn-primary btn-sm">Confirmar</button>
+        <button @onclick="() => _modificarDuracion = false" class="btn btn-secondary btn-sm">Cancelar</button>
+    </td>
+}
+else
+{
+    <span><strong>Duracion</strong> @_tarea.Duracion</span>
+    <button @onclick="() => _modificarDuracion = true" class="btn btn-primary btn-sm">Modificar</button>
+}
 <p><strong>Holgura:</strong> @_tarea.Holgura</p>
 <p><strong>Comienzo más temprano:</strong> @(_tarea.ComienzoMasTemprano)</p>
 <p><strong>Fin más tardío:</strong> @(_tarea.FinMasTardio)</p>
 <p><strong>Fecha de inicio: </strong> @_tarea.FechaInicio.ToShortDateString()</p>
-<p><strong>¿Atrasada?</strong> @_tarea.Atrasada</p>
+<p>
+    <strong>¿Atrasada?</strong> @(_tarea.Atrasada ? "Sí" : "No")
+    <button class="btn-primary btn btn-sm" @onclick="() => _tarea.Atrasada = !_tarea.Atrasada">@(_tarea.Atrasada ? "Marcar como no atrasada" : "Marcar como atrasada")</button>
+</p>
 <p><strong>Estado</strong> @_tarea.Estado</p>
 <p><strong>Id: </strong> @_tarea.Id</p>
 
@@ -216,6 +231,10 @@
     private int _idRecursoAAsignar;
 
     private string? _mensajeError;
+
+    private bool _modificarDuracion;
+
+    private int _nuevaDuracion;
     
     protected override void OnInitialized()
     {
@@ -238,6 +257,8 @@
         _miembrosDisponinlesParaAsignar = new List<Usuario>();
         _recursosDisponiblesParaAsignar = new List<Recurso>();
 
+        _nuevaDuracion = _tarea.Duracion;
+        
         RefrescarVista();
     }
     
@@ -333,6 +354,20 @@
         {
             _proyecto.EliminarTarea(_tarea, _usuarioLogueado);
             Volver();
+        }
+        catch (Exception e)
+        {
+            _mensajeError = e.Message;
+        }
+    }
+
+    private void ModificarDuracion()
+    {
+        try
+        {
+            _tarea.Duracion = _nuevaDuracion;
+            _modificarDuracion = false;
+            _mensajeError = null;
         }
         catch (Exception e)
         {
