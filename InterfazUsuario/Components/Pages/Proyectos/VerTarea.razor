@@ -104,7 +104,7 @@
         </select>
         <label><strong>Cantidad:</strong></label>
         <input id="cantidadRecurso" class="form-control" type="number" @bind="_cantidadRecursos"/>
-        <button class="btn btn-success mt-1">Asignar</button>
+        <button class="btn btn-success mt-1" @onclick="() => AsignarRecurso()">Asignar</button>
     </div>
 </ul>
 
@@ -290,6 +290,13 @@
             _mensajeError = e.Message;
         }
         
+    }
+    
+    private void AsignarRecurso()
+    {
+        var recurso = GestorRecursos.ObtenerRecursoPorId(_idRecursoAAsignar);
+        _tarea.AgregarRecurso(recurso, _cantidadRecursos);
+        RefrescarVista();
     }
     
     private void Bloquear()
