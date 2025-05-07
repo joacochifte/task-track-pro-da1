@@ -531,10 +531,10 @@ public class PruebasGestorProyectos
         var usuario = new Usuario("Usuario123!");
         var p1 = new Proyecto("proyecto 1", "ssss", DateTime.Today);
         var p2 = new Proyecto("proyecto 2", "ssss", DateTime.Today);
-        p1.AgregarMiembro(usuario);
         p2.Administrador = usuario;
         gestor.AgregarProyecto(p1, admin);
         gestor.AgregarProyecto(p2, admin);
+        gestor.AsignarUsuarioAProyecto(usuario, p1, admin);
         
         var proyectos = gestor.ObtenerProyectosVisibles(usuario);
 
