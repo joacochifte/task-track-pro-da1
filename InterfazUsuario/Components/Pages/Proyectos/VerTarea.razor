@@ -88,7 +88,7 @@
         {
             <li>
                 @recurso.Nombre <button @* @onclick="() => VerRecurso(@recurso.Id) "*@ class="btn btn-primary btn-sm">Ver</button>
-                <button class="btn btn-secondary btn-sm ms-2">Desasignar</button>
+                <button class="btn btn-secondary btn-sm ms-2" @onclick="() => DesasignarRecurso(recurso.Id)">Desasignar</button>
             </li>
 
             <hr/>
@@ -313,6 +313,25 @@
             _mensajeErrorAsignarRecurso = e.Message;
         }
         catch (ArgumentException e)
+        {
+            _mensajeErrorAsignarRecurso = e.Message;
+        }
+    }
+    
+    private void DesasignarRecurso(int idRecurso)
+    {
+        try
+        {
+            var recursoAsignado = GestorRecursos.ObtenerRecursoPorId(idRecurso);
+            _tarea.EliminarAsignacionDeRecurso(recursoAsignado, _usuarioLogueado); //TODO
+            _mensajeErrorAsignarRecurso = null;
+            RefrescarVista();
+        }
+        catch (UnauthorizedAccessException e)
+        {
+            _mensajeErrorAsignarRecurso = e.Message;
+        }
+        catch (InvalidOperationException e)
         {
             _mensajeErrorAsignarRecurso = e.Message;
         }
