@@ -260,6 +260,7 @@
         {
             var usuario = Gu.ObtenerUsuarioPorId(_idMiembroAAsignar);
             _proyecto.AsignarMiembroATarea(usuario, _tarea, _usuarioLogueado);
+            _mensajeError = null;
             RefrescarVista();
         }
         catch (Exception e)
@@ -275,6 +276,7 @@
         {
             var usuario = Gu.ObtenerUsuarioPorId(idMiembro);
             _proyecto.EliminarAsignacionDeTarea(usuario, _tarea, _usuarioLogueado);
+            _mensajeError = null;
             RefrescarVista();
         }
         catch (Exception e)
@@ -289,6 +291,7 @@
         try
         {
             _tarea.BloquearTarea();
+            _mensajeError = null;
             RefrescarVista();
         }
         catch (Exception e)
@@ -302,6 +305,7 @@
         try
         {
             _tarea.EstablecerTareaPendiente();
+            _mensajeError = null;
             RefrescarVista();
         }
         catch (Exception e)
@@ -315,6 +319,7 @@
         try
         {
             _tarea.CompletarTarea();
+            _mensajeError = null;
             RefrescarVista();
         }
         catch (Exception e)
@@ -328,6 +333,7 @@
         try
         {
             _proyecto.EliminarTarea(_tarea, _usuarioLogueado);
+            _mensajeError = null;
             Volver();
         }
         catch (Exception e)
