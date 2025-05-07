@@ -521,4 +521,25 @@ public class PruebasGestorProyectos
         Assert.IsTrue(proyectos.Contains(p1));
         Assert.IsTrue(proyectos.Contains(p2));
     }
+    
+    [TestMethod]
+    public void ObtenerProyectosVisiblesParaAdminDeUnProyectoPeroNoMiembro()
+    {
+        var gestor = new GestorProyectos();
+        var admin = new Usuario("Admin123!");
+        admin.EsAdminSistema = true;
+        var usuario = new Usuario("Usuario123!");
+        var p1 = new Proyecto("proyecto 1", "ssss", DateTime.Today);
+        var p2 = new Proyecto("proyecto 2", "ssss", DateTime.Today);
+        p1.AgregarMiembro(usuario);
+        p2.Administrador = usuario;
+        gestor.AgregarProyecto(p1, admin);
+        gestor.AgregarProyecto(p2, admin);
+        
+        var proyectos = gestor.ObtenerProyectosVisibles(usuario);
+
+        Assert.AreEqual(2, proyectos.Count);
+        Assert.IsTrue(proyectos.Contains(p1));
+        Assert.IsTrue(proyectos.Contains(p2));
+    }
 }
