@@ -69,7 +69,7 @@ else
         @foreach (var miembro in _miembros)
         {
             <li>
-                @miembro.Nombre (@miembro.Email) (@miembro.Id) <button @* @onclick="() => VerUsuario(@miembro.Id) "*@ class="btn btn-primary btn-sm">Ver</button>
+                @miembro.Nombre (@miembro.Email) (@miembro.Id)
                 <button class="btn btn-secondary btn-sm ms-2" @onclick="() => DesignarMiembro(miembro.Id)">Desasignar</button>
             </li>
 
@@ -243,7 +243,7 @@ else
 
 
         _proyecto = GestorProyectos.ObtenerProyectoPorId(IdProyecto);
-        _tarea = _proyecto.Tareas.Find(t => t.Id == IdTarea); // HACER METODO PROYECTO
+        _tarea = _proyecto.ObtenerTareaPorId(IdTarea);
         
         _dependencias = new List<Tarea>();
 
@@ -265,7 +265,7 @@ else
     private void RefrescarVista()
     {
         _miembros = _tarea.UsuariosAsignados.ToList();
-        _miembrosDisponinlesParaAsignar = Gu.Usuarios.Where(u => !_miembros.Contains(u)).ToList(); // Agregar metodo en Gu
+        _miembrosDisponinlesParaAsignar = Gu.Usuarios.Where(u => !_miembros.Contains(u) && _proyecto.MiembrosDelProyecto.Contains(u)).ToList(); // Agregar metodo en Gu
         var primerMiembro = _miembrosDisponinlesParaAsignar.FirstOrDefault();
         _idMiembroAAsignar = primerMiembro != null ? primerMiembro.Id : -1;
 
@@ -285,6 +285,7 @@ else
         {
             var usuario = Gu.ObtenerUsuarioPorId(_idMiembroAAsignar);
             _proyecto.AsignarMiembroATarea(usuario, _tarea, _usuarioLogueado);
+            _mensajeError = null;
             RefrescarVista();
         }
         catch (Exception e)
@@ -300,6 +301,7 @@ else
         {
             var usuario = Gu.ObtenerUsuarioPorId(idMiembro);
             _proyecto.EliminarAsignacionDeTarea(usuario, _tarea, _usuarioLogueado);
+            _mensajeError = null;
             RefrescarVista();
         }
         catch (Exception e)
@@ -314,6 +316,7 @@ else
         try
         {
             _tarea.BloquearTarea();
+            _mensajeError = null;
             RefrescarVista();
         }
         catch (Exception e)
@@ -327,6 +330,7 @@ else
         try
         {
             _tarea.EstablecerTareaPendiente();
+            _mensajeError = null;
             RefrescarVista();
         }
         catch (Exception e)
@@ -340,6 +344,7 @@ else
         try
         {
             _tarea.CompletarTarea();
+            _mensajeError = null;
             RefrescarVista();
         }
         catch (Exception e)
@@ -353,6 +358,7 @@ else
         try
         {
             _proyecto.EliminarTarea(_tarea, _usuarioLogueado);
+            _mensajeError = null;
             Volver();
         }
         catch (Exception e)
