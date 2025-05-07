@@ -385,6 +385,11 @@ public class Proyecto
 
     public Tarea ObtenerTareaPorId(int id)
     {
-        return Tareas.SingleOrDefault(t => t.Id == id);
+        var tarea = Tareas.SingleOrDefault(t => t.Id == id);
+        if (tarea == null)
+        {
+            throw new ArgumentException($"No existe una tarea con el id {id}.");
+        }
+        return tarea;
     }
 }
