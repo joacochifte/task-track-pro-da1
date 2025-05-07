@@ -382,4 +382,9 @@ public class Proyecto
             tarea.ComienzoMasTemprano = -1;
         }
     }
+
+    public Tarea ObtenerTareaPorId(int id)
+    {
+        return Tareas.SingleOrDefault(t => t.Id == id);
+    }
 }
