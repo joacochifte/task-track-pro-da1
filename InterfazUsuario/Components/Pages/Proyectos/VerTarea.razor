@@ -23,7 +23,7 @@
 <p><strong>Comienzo más temprano:</strong> @(_tarea.ComienzoMasTemprano)</p>
 <p><strong>Fin más tardío:</strong> @(_tarea.FinMasTardio)</p>
 <p><strong>Fecha de inicio: </strong> @_tarea.FechaInicio.ToShortDateString()</p>
-<p><strong>¿Atrasada?</strong> @_tarea.Atrasada</p>
+<p><strong>¿Atrasada?</strong> @(_tarea.Atrasada ? "Sí" : "No")</p>
 <p><strong>Estado</strong> @_tarea.Estado</p>
 <p><strong>Id: </strong> @_tarea.Id</p>
 
@@ -125,8 +125,6 @@
     <tbody>
     @foreach (var tarea in _dependencias)
     {
-        var textoAtrasada = "No";
-        if (tarea.Atrasada) textoAtrasada = "Si";
         <tr>
             <td>@tarea.Titulo</td>
             <td>@tarea.Estado</td>
@@ -134,7 +132,7 @@
             <td>@tarea.Holgura</td>
             <td>@tarea.ComienzoMasTardio</td>
             <td>@tarea.ComienzoMasTemprano</td>
-            <td>@textoAtrasada</td>
+            <td>(@tarea.Atrasada ? "Sí" : "No")</td>
             <td>
                 <button class="btn btn-primary">Ver</button> @*Agregar onclick a VerTarea*@
                 <button class="btn btn-secondary">Eliminar Dependencia</button> @*Agregar onclick a EliminarDependencia()*@
@@ -173,8 +171,6 @@
     <tbody>
     @foreach (var tarea in _sucersores)
     {
-        var textoAtrasada = "No";
-        if (tarea.Atrasada) textoAtrasada = "Si";
         <tr>
             <td>@tarea.Titulo</td>
             <td>@tarea.Estado</td>
@@ -182,7 +178,7 @@
             <td>@tarea.Holgura</td>
             <td>@tarea.ComienzoMasTardio</td>
             <td>@tarea.ComienzoMasTemprano</td>
-            <td>@textoAtrasada</td>
+            <td>(@tarea.Atrasada ? "Sí" : "No")</td>
             <td>
                 <button class="btn btn-primary">Ver</button> @*Agregar onclick a VerTarea*@
             </td>
