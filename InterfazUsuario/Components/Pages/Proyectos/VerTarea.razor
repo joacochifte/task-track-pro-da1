@@ -69,7 +69,7 @@ else
         @foreach (var miembro in _miembros)
         {
             <li>
-                @miembro.Nombre (@miembro.Email) (@miembro.Id) <button @* @onclick="() => VerUsuario(@miembro.Id) "*@ class="btn btn-primary btn-sm">Ver</button>
+                @miembro.Nombre (@miembro.Email) (@miembro.Id)
                 <button class="btn btn-secondary btn-sm ms-2" @onclick="() => DesignarMiembro(miembro.Id)">Desasignar</button>
             </li>
 
