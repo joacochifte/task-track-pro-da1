@@ -137,7 +137,8 @@ public class GestorProyectos
         {
             return Proyectos;
         }
-
-        return null;
+        var proyectos = usuario.ProyectosEnLosQueEsMiembro.ToList();
+        proyectos.AddRange(Proyectos.Where(p => p.Administrador != null && p.Administrador.Equals(usuario) && !proyectos.Contains(p)));
+        return proyectos;
     }
 }
