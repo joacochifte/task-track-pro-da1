@@ -503,4 +503,22 @@ public class PruebasGestorProyectos
         GestorProyectos gestorProyecto = new GestorProyectos();
         gestorProyecto.AgregarProyecto(proyecto, usuario);
     }
+
+    [TestMethod]
+    public void ObtenerProyectosVisiblesParaAdminSistema()
+    {
+        var gestor = new GestorProyectos();
+        var admin = new Usuario("Admin123!");
+        admin.EsAdminSistema = true;
+        var p1 = new Proyecto("proyecto 1", "ssss", DateTime.Today);
+        var p2 = new Proyecto("proyecto 2", "ssss", DateTime.Today);
+        gestor.AgregarProyecto(p1, admin);
+        gestor.AgregarProyecto(p2, admin);
+
+        var proyectos = gestor.ObtenerProyectosVisibles(admin);
+
+        Assert.AreEqual(2, proyectos.Count);
+        Assert.IsTrue(proyectos.Contains(p1));
+        Assert.IsTrue(proyectos.Contains(p2));
+    }
 }

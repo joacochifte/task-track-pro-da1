@@ -130,4 +130,5 @@ public class GestorProyectos
     {
         return Proyectos.FirstOrDefault(p => p.Id == id) ?? throw new ArgumentException($"No existe un proyecto asociado con el id {id}");
     }
+    
 }
