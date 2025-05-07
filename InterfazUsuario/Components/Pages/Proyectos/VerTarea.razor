@@ -18,12 +18,27 @@
 
 <p><strong>Titulo:</strong> @_tarea.Titulo</p>
 <p><strong>Descripcion:</strong> @_tarea.Descripcion</p>
-<p><strong>Duracion</strong> @_tarea.Duracion</p>
+@if (_modificarDuracion)
+{
+    <td>
+        <input @bind="_nuevaDuracion" type="number"/>
+        <button @onclick="ModificarDuracion" class="btn btn-primary btn-sm">Confirmar</button>
+        <button @onclick="() => _modificarDuracion = false" class="btn btn-secondary btn-sm">Cancelar</button>
+    </td>
+}
+else
+{
+    <span><strong>Duracion</strong> @_tarea.Duracion</span>
+    <button @onclick="() => _modificarDuracion = true" class="btn btn-primary btn-sm">Modificar</button>
+}
 <p><strong>Holgura:</strong> @_tarea.Holgura</p>
 <p><strong>Comienzo más temprano:</strong> @(_tarea.ComienzoMasTemprano)</p>
 <p><strong>Fin más tardío:</strong> @(_tarea.FinMasTardio)</p>
 <p><strong>Fecha de inicio: </strong> @_tarea.FechaInicio.ToShortDateString()</p>
-<p><strong>¿Atrasada?</strong> @(_tarea.Atrasada ? "Sí" : "No")</p>
+<p>
+    <strong>¿Atrasada?</strong> @(_tarea.Atrasada ? "Sí" : "No")
+    <button class="btn-primary btn btn-sm" @onclick="() => _tarea.Atrasada = !_tarea.Atrasada">@(_tarea.Atrasada ? "Marcar como no atrasada" : "Marcar como atrasada")</button>
+</p>
 <p><strong>Estado</strong> @_tarea.Estado</p>
 <p><strong>Id: </strong> @_tarea.Id</p>
 
@@ -125,6 +140,8 @@
     <tbody>
     @foreach (var tarea in _dependencias)
     {
+        var textoAtrasada = "No";
+        if (tarea.Atrasada) textoAtrasada = "Si";
         <tr>
             <td>@tarea.Titulo</td>
             <td>@tarea.Estado</td>
@@ -132,7 +149,7 @@
             <td>@tarea.Holgura</td>
             <td>@tarea.ComienzoMasTardio</td>
             <td>@tarea.ComienzoMasTemprano</td>
-            <td>(@tarea.Atrasada ? "Sí" : "No")</td>
+            <td>@textoAtrasada</td>
             <td>
                 <button class="btn btn-primary">Ver</button> @*Agregar onclick a VerTarea*@
                 <button class="btn btn-secondary">Eliminar Dependencia</button> @*Agregar onclick a EliminarDependencia()*@
@@ -171,6 +188,8 @@
     <tbody>
     @foreach (var tarea in _sucersores)
     {
+        var textoAtrasada = "No";
+        if (tarea.Atrasada) textoAtrasada = "Si";
         <tr>
             <td>@tarea.Titulo</td>
             <td>@tarea.Estado</td>
@@ -178,7 +197,7 @@
             <td>@tarea.Holgura</td>
             <td>@tarea.ComienzoMasTardio</td>
             <td>@tarea.ComienzoMasTemprano</td>
-            <td>(@tarea.Atrasada ? "Sí" : "No")</td>
+            <td>@textoAtrasada</td>
             <td>
                 <button class="btn btn-primary">Ver</button> @*Agregar onclick a VerTarea*@
             </td>
@@ -212,6 +231,10 @@
     private int _idRecursoAAsignar;
 
     private string? _mensajeError;
+
+    private bool _modificarDuracion;
+
+    private int _nuevaDuracion;
     
     protected override void OnInitialized()
     {
@@ -234,6 +257,8 @@
         _miembrosDisponinlesParaAsignar = new List<Usuario>();
         _recursosDisponiblesParaAsignar = new List<Recurso>();
 
+        _nuevaDuracion = _tarea.Duracion;
+        
         RefrescarVista();
     }
     
@@ -335,6 +360,20 @@
             _proyecto.EliminarTarea(_tarea, _usuarioLogueado);
             _mensajeError = null;
             Volver();
+        }
+        catch (Exception e)
+        {
+            _mensajeError = e.Message;
+        }
+    }
+
+    private void ModificarDuracion()
+    {
+        try
+        {
+            _tarea.Duracion = _nuevaDuracion;
+            _modificarDuracion = false;
+            _mensajeError = null;
         }
         catch (Exception e)
         {

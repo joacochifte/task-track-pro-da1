@@ -382,4 +382,14 @@ public class Proyecto
             tarea.ComienzoMasTemprano = -1;
         }
     }
+
+    public Tarea ObtenerTareaPorId(int id)
+    {
+        var tarea = Tareas.SingleOrDefault(t => t.Id == id);
+        if (tarea == null)
+        {
+            throw new ArgumentException($"No existe una tarea con el id {id}.");
+        }
+        return tarea;
+    }
 }
