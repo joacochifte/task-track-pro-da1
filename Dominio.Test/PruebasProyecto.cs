@@ -847,4 +847,13 @@ public class PruebasProyecto
         p.AgregarTarea(t, new Usuario("Admin123!") {EsAdminSistema = true});
         Assert.AreEqual(p.ObtenerTareaPorId(idTarea), t);
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void ObtenerTareaPorIdLanzaExcepcionSiNoExiste()
+    {
+        var p = new Proyecto();
+        p.ObtenerTareaPorId(224);
+    }
+
 }
