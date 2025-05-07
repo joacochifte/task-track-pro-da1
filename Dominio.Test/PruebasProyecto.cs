@@ -836,4 +836,24 @@ public class PruebasProyecto
         
         Assert.AreEqual(10, p.DuracionEnHoras);
     }
+
+    [TestMethod]
+    public void ObtenerTareaPorIdDevuelveCorrecto()
+    {
+        var p = new Proyecto();
+        var t = new Tarea("Limpiar", "Cocina", 2);
+        int idTarea = t.Id;
+        
+        p.AgregarTarea(t, new Usuario("Admin123!") {EsAdminSistema = true});
+        Assert.AreEqual(p.ObtenerTareaPorId(idTarea), t);
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void ObtenerTareaPorIdLanzaExcepcionSiNoExiste()
+    {
+        var p = new Proyecto();
+        p.ObtenerTareaPorId(224);
+    }
+
 }
