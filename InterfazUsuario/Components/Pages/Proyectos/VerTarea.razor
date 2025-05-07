@@ -265,7 +265,7 @@ else
     private void RefrescarVista()
     {
         _miembros = _tarea.UsuariosAsignados.ToList();
-        _miembrosDisponinlesParaAsignar = Gu.Usuarios.Where(u => !_miembros.Contains(u)).ToList(); // Agregar metodo en Gu
+        _miembrosDisponinlesParaAsignar = Gu.Usuarios.Where(u => !_miembros.Contains(u) && _proyecto.MiembrosDelProyecto.Contains(u)).ToList(); // Agregar metodo en Gu
         var primerMiembro = _miembrosDisponinlesParaAsignar.FirstOrDefault();
         _idMiembroAAsignar = primerMiembro != null ? primerMiembro.Id : -1;
 
