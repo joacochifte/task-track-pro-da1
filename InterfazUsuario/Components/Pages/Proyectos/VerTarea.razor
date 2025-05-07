@@ -95,13 +95,15 @@
         }
     }
     <div class="d-flex align-items-center gap-2 mb-3">
-        <label><strong>Asignar recurso:</strong></label>
+        <label><strong>Recurso:</strong></label>
         <select class="form-select w-50" @bind="_idRecursoAAsignar">
             @foreach (var r in _recursosDisponiblesParaAsignar)
             {
                 <option value="@r.Id">@r.Nombre</option>
             }
         </select>
+        <label><strong>Cantidad:</strong></label>
+        <input id="cantidadRecurso" class="form-control" type="number" @bind="_cantidadRecursos"/>
         <button class="btn btn-success mt-1">Asignar</button>
     </div>
 </ul>
@@ -209,6 +211,7 @@
     private List<Usuario> _miembros;
     private List<Usuario> _miembrosDisponinlesParaAsignar;
     private List<KeyValuePair<Recurso, int>> _recursosAsignadosATarea;
+    private int _cantidadRecursos;
     private List<Recurso> _recursosDisponiblesParaAsignar;
 
     private int _idMiembroAAsignar;
