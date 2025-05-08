@@ -176,6 +176,11 @@ public class Tarea
         }
 
     }
+    
+    public void DesasignarRecurso(Recurso recurso)
+    {
+        Recursos.Remove(recurso);
+    }
 
     public void AgregarSucesor(Sucesor d)
     {
