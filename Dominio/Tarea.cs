@@ -273,6 +273,9 @@ public class Tarea
     {
         return Recursos.ContainsKey(recurso);
     }
-    
-    
+
+    public List<Recurso> RecursosSinCantidades()
+    {
+        return Recursos.Select(par => par.Key).ToList();
+    }
 }
