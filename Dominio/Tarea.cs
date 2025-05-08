@@ -273,4 +273,6 @@ public class Tarea
     {
         return Recursos.ContainsKey(recurso);
     }
+    
+    
 }
