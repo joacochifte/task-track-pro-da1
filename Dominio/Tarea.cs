@@ -179,6 +179,10 @@ public class Tarea
     
     public void DesasignarRecurso(Recurso recurso)
     {
+        if (!Recursos.ContainsKey(recurso))
+        {
+            throw new InvalidOperationException("El recurso no se encuentra en la lista de recursos asignados");
+        }
         Recursos.Remove(recurso);
     }
 
