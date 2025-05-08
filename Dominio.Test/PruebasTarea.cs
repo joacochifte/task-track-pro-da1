@@ -85,6 +85,16 @@ public class PruebasTarea
     }
     
     [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void DesasignarRecursoTiraErrorSiRecursoNoEnLista()
+    {
+        Tarea tarea = new Tarea();
+        Recurso recurso1 = new Recurso() { Nombre = "NombreRecurso1", Tipo = "Tipo" };
+
+        tarea.DesasignarRecurso(recurso1);
+    }
+    
+    [TestMethod]
     public void AsignarSucesorTarea()
     {
         Tarea t = new Tarea();
