@@ -68,6 +68,23 @@ public class PruebasTarea
     }
     
     [TestMethod]
+    public void DesasignarRecurso()
+    {
+        Tarea tarea = new Tarea();
+        Recurso recurso1 = new Recurso() { Nombre = "NombreRecurso1", Tipo = "Tipo" };
+        Recurso recurso2 = new Recurso() { Nombre = "NombreRecurso2", Tipo = "Tipo" };
+        
+
+        tarea.Recursos.Add(recurso1, 2);
+        tarea.Recursos.Add(recurso2, 2);
+
+        tarea.DesasignarRecurso(recurso2);
+        
+        Assert.IsTrue(tarea.Recursos.ContainsKey(recurso1) && tarea.Recursos.Count == 1);
+
+    }
+    
+    [TestMethod]
     public void AsignarSucesorTarea()
     {
         Tarea t = new Tarea();
