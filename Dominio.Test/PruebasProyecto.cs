@@ -698,6 +698,22 @@ public class PruebasProyecto
     }
     
     [TestMethod]
+    public void DesasignarRecursoATareaConUsuarioAdministradorSistema()
+    {
+        Proyecto proyecto = new Proyecto();
+        var admin = new Usuario("Marcos", "González", "marcos@mail.com", new DateTime(2000, 1, 1), "Abcd1234*") {EsAdminSistema = true};
+        Tarea tarea = new Tarea("T", "", 20);
+        Recurso recurso = new Recurso();
+        
+        tarea.Recursos.Add(recurso, 2);
+        proyecto.Tareas.Add(tarea);
+        
+        proyecto.DesasignarRecursoDeTarea(admin, tarea, recurso);
+        
+        Assert.IsTrue(!tarea.Recursos.ContainsKey(recurso) && tarea.Recursos.Count == 0);
+    }
+    
+    [TestMethod]
     public void CaminoCriticoConMasDeUnCaminoCriticoPosibleConTareasEnComun()
     {
         var a = new Tarea("A", "", 20);
