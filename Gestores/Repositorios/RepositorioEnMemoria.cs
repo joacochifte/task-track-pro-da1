@@ -2,5 +2,8 @@
 
 public class RepositorioEnMemoria<T>
 {
-    
+    public IEnumerable<T> ObtenerTodos()
+    {
+        return [];
+    }
 }
