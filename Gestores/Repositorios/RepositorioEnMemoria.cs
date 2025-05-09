@@ -1,6 +1,8 @@
-﻿namespace Gestores.Repositorios;
+﻿using Dominio;
 
-public class RepositorioEnMemoria<T>
+namespace Gestores.Repositorios;
+
+public class RepositorioEnMemoria<T> where T : EntidadBase
 {
     private List<T> _entidades = [];
     
@@ -12,5 +14,10 @@ public class RepositorioEnMemoria<T>
     public void Insertar(T entidad)
     {
         _entidades.Add(entidad);
+    }
+
+    public T ObtenerPorId(int id)
+    {
+        return _entidades.FirstOrDefault(item => item.Id == id);
     }
 }
