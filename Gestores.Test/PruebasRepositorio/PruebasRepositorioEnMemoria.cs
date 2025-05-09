@@ -13,4 +13,11 @@ public class PruebasRepositorioEnMemoria
         var repo = new RepositorioEnMemoria<Usuario>();
         Assert.IsInstanceOfType<RepositorioEnMemoria<Usuario>>(repo);
     }
+
+    [TestMethod]
+    public void ObtenerTodosPorDefectoListaVacia()
+    {
+        var repo = new RepositorioEnMemoria<Usuario>();
+        CollectionAssert.AreEqual(new List<Usuario>(), repo.ObtenerTodos().ToList());
+    }
 }
