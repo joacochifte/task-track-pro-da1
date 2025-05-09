@@ -88,4 +88,12 @@ public class PruebasRepositorioEnMemoria
         var usuario1 = new Usuario();
         repo.Actualizar(usuario1);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(NotImplementedException))]
+    public void MetodoGuardarNoImplementadoEnRepoEnMemoria()
+    {
+        var repo = new RepositorioEnMemoria<Usuario>();
+        repo.Guardar();
+    }
 }
