@@ -349,4 +349,10 @@ public class PruebasGestorUsuarios
         var nuevoMail = "nuevo@mail.com";
         _gu.ModificarEmail("no@existe.com", nuevoMail);
     }
+
+    [TestMethod]
+    public void HayUsuariosEsFalseCuandoNoHayUsuarios()
+    {
+        Assert.IsFalse(_gu.HayUsuarios());
+    }
 }
