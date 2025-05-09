@@ -1,0 +1,28 @@
+﻿using Dominio;
+
+namespace Gestores.Interfaces;
+
+public interface IGestorProyectos
+{
+    public void AgregarProyecto(Proyecto p, Usuario usuarioQueIntentaAgregar);
+    
+    public void EliminarProyecto(Proyecto p, Usuario usuarioQueIntentaAgregar);
+
+    public void ModificarFechaInicio(Proyecto p, DateTime nuevaFecha, Usuario usuarioQueIntentaModificar);
+
+    public void ModificarDescripcion(Proyecto p, string nuevaDescripcion, Usuario usuarioQueIntentaModificar);
+
+    public void AsignarUsuarioAProyecto(Usuario usuario, Proyecto proyecto, Usuario usuarioQueIntentaModificar);
+
+    public void EliminarUsuarioDeProyecto(Usuario usuarioAEliminar, Proyecto proyecto,
+        Usuario usuarioQueIntentaEliminar);
+
+    public void ModificarAdministradorDeProyecto(Proyecto proyecto, Usuario nuevoAdministradorDeProyecto,
+        Usuario administradorDeSistema);
+
+    public bool EsAdminDeAlgunProyecto(Usuario usuario);
+
+    public Proyecto ObtenerProyectoPorId(int id);
+
+    public List<Proyecto> ObtenerProyectosVisibles(Usuario usuario);
+}

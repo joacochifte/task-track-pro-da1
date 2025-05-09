@@ -1,8 +1,9 @@
 ﻿using Dominio;
+using Gestores.Interfaces;
 
 namespace Gestores;
 
-public class GestorProyectos
+public class GestorProyectos : IGestorProyectos
 {
     public List<Proyecto> Proyectos { get; set; } = [];
     
