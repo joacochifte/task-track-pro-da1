@@ -355,6 +355,10 @@ public class Proyecto
 
     public void DesasignarRecursoDeTarea(Usuario usuario, Tarea tarea, Recurso recurso)
     {
+        if (!Administrador.Equals(usuario))
+        {
+            throw new UnauthorizedAccessException("Solo el administrador del sistema puede realizar esta acción");
+        }
         tarea.DesasignarRecurso(recurso);
     }
     
