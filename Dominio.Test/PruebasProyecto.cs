@@ -681,6 +681,23 @@ public class PruebasProyecto
     }
     
     [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void DesasignarRecursoATareaQueNoPerteneceAlProyecto()
+    {
+        Proyecto proyecto = new Proyecto();
+        var admin = new Usuario("Marcos", "González", "marcos@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        Tarea tarea = new Tarea("T", "", 20);
+        Recurso recurso = new Recurso();
+        proyecto.Administrador = admin;
+        
+        tarea.Recursos.Add(recurso, 2);
+        proyecto.MiembrosDelProyecto.Add(admin);
+        
+        
+        proyecto.DesasignarRecursoDeTarea(admin, tarea, recurso);
+    }
+    
+    [TestMethod]
     public void CaminoCriticoConMasDeUnCaminoCriticoPosibleConTareasEnComun()
     {
         var a = new Tarea("A", "", 20);
