@@ -663,6 +663,24 @@ public class PruebasProyecto
     }
     
     [TestMethod]
+    [ExpectedException(typeof(UnauthorizedAccessException))]
+    public void DesasignarRecursoATareaConUsuarioNoAdministrador()
+    {
+        Proyecto proyecto = new Proyecto();
+        var usuario = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var admin = new Usuario("Marcos", "González", "marcos@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        Tarea tarea = new Tarea("T", "", 20);
+        Recurso recurso = new Recurso();
+        
+        tarea.Recursos.Add(recurso, 2);
+        proyecto.Tareas.Add(tarea);
+        proyecto.MiembrosDelProyecto.Add(usuario);
+        proyecto.Administrador = admin;
+        
+        proyecto.DesasignarRecursoDeTarea(usuario, tarea, recurso);
+    }
+    
+    [TestMethod]
     public void CaminoCriticoConMasDeUnCaminoCriticoPosibleConTareasEnComun()
     {
         var a = new Tarea("A", "", 20);
