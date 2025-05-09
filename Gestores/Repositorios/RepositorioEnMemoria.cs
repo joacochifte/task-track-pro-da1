@@ -18,6 +18,6 @@ public class RepositorioEnMemoria<T> where T : EntidadBase
 
     public T ObtenerPorId(int id)
     {
-        return _entidades.FirstOrDefault(item => item.Id == id);
+        return _entidades.FirstOrDefault(item => item.Id == id) ?? throw new ArgumentException($"No existe una entidad asociada con el id {id}");
     }
 }
