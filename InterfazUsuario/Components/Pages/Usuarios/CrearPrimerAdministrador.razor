@@ -59,7 +59,7 @@
     
     protected override void OnInitialized()
     {
-        if (Gu.Usuarios.Count > 0)
+        if (Gu.HayUsuarios())
         {
             Navigation.NavigateTo("/");
         }

@@ -35,7 +35,7 @@
 
         if (!YaSeEncuentraEnLoginOCrearAdmin())
         {
-            if (Gu.Usuarios.Count == 0)
+            if (!Gu.HayUsuarios())
             {
                 Navigation.NavigateTo("/usuarios/primer-admin");
             } else if (Gu.ObtenerUsuarioLoggeado() == null)

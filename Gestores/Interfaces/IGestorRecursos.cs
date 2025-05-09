@@ -4,6 +4,8 @@ namespace Gestores.Interfaces;
 
 public interface IGestorRecursos
 {
+    public List<Recurso> Recursos { get; }
+    
     public void AgregarRecurso(Usuario usuario, Recurso recurso);
 
     public void EliminarRecurso(Usuario usuario, string nombre);

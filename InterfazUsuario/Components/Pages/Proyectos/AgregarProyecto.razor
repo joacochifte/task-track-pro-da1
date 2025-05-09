@@ -54,7 +54,7 @@
     protected override void OnInitialized()
     {
         _usuarioLogueado = Gu.ObtenerUsuarioLoggeado();
-        _usuariosDisponibles = Gu.Usuarios.ToList();
+        _usuariosDisponibles = Gu.Usuarios;
     }
 
     private void CrearProyecto(string _nuevoNombre, string _nuevaDescripcion, DateTime _nuevaFechaInicio, int _idDelAdministrador)

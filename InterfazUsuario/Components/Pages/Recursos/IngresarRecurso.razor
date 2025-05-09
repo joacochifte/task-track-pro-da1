@@ -1,4 +1,5 @@
 ﻿@page "/IngresarRecurso"
+@using Dominio
 @using Gestores.Interfaces
 @using Dominio.Excepciones
 @inject IGestorRecursos GestorRecursos
@@ -53,7 +54,11 @@
         }
         try
         {
-            GestorRecursos.AgregarRecurso(GestorUsuarios.ObtenerUsuarioLoggeado(), nombre, tipo, descripcion);
+            var recursoAAgregar = new Recurso()
+            {
+                Nombre = nombre, Tipo = tipo, Descripcion = descripcion
+            };
+            GestorRecursos.AgregarRecurso(GestorUsuarios.ObtenerUsuarioLoggeado(), recursoAAgregar);
             _mensajeError = null;
             Navigation.NavigateTo("/Recursos");
         }
