@@ -1,9 +1,10 @@
 using Dominio;
 using Dominio.Excepciones;
+using Gestores.Interfaces;
 
 namespace Gestores;
 
-public class GestorUsuarios
+public class GestorUsuarios : IGestorUsuarios
 {
     private Usuario? _usuarioLoggeado;
     public List<Usuario> Usuarios { get; } = [];
