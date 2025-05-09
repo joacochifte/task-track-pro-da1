@@ -1,10 +1,10 @@
 ﻿@page "/Recursos"
-@using Gestores
+@using Gestores.Interfaces
 @using Dominio
 @using Dominio.Excepciones
-@inject GestorRecursos GestorRecursos
-@inject GestorProyectos GestorProyectos
-@inject GestorUsuarios GestorUsuarios
+@inject IGestorRecursos GestorRecursos
+@inject IGestorProyectos GestorProyectos
+@inject IGestorUsuarios GestorUsuarios
 @inject NavigationManager Navigation
 @rendermode InteractiveServer
 

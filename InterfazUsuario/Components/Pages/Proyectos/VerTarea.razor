@@ -1,14 +1,13 @@
 ﻿@page "/tareas/{IdProyecto:int}/{IdTarea:int}"
-@using System.Runtime.InteropServices.Marshalling
-@using Gestores
+@using Gestores.Interfaces
 @using Dominio
 
 @rendermode InteractiveServer
 
 @inject NavigationManager NavigationManager
-@inject GestorProyectos GestorProyectos
-@inject GestorUsuarios Gu
-@inject GestorRecursos GestorRecursos
+@inject IGestorProyectos GestorProyectos
+@inject IGestorUsuarios Gu
+@inject IGestorRecursos GestorRecursos
 
 <PageTitle>Tarea</PageTitle> @*  @_tarea.Titulo (@_tarea.Id) *@
 <p class="text-danger">@_mensajeError</p>

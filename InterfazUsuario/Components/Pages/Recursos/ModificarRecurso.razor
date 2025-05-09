@@ -1,9 +1,9 @@
 ﻿@page "/ModificarRecurso/{RecursoId:int}"
 @using Dominio
-@using Gestores
+@using Gestores.Interfaces
 @using Dominio.Excepciones
-@inject GestorRecursos GestorRecursos
-@inject GestorUsuarios GestorUsuarios
+@inject IGestorRecursos GestorRecursos
+@inject IGestorUsuarios GestorUsuarios
 @inject NavigationManager Navigation
 @rendermode InteractiveServer
 

@@ -1,10 +1,10 @@
 ﻿@page "/tareas/agregar-tarea/{IdProyecto:int}"
-@using Gestores
+@using Gestores.Interfaces
 @using Dominio
 @rendermode InteractiveServer
 
-@inject GestorProyectos GestorProyectos
-@inject GestorUsuarios Gu;
+@inject IGestorProyectos GestorProyectos
+@inject IGestorUsuarios Gu;
 @inject NavigationManager NavigationManager
 <h3>AgregarTarea</h3>
 <div class="card p-4 mt-4 shadow">

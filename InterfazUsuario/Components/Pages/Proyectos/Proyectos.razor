@@ -1,10 +1,10 @@
 ﻿@page "/proyectos"
-@using Gestores
+@using Gestores.Interfaces
 @using Dominio
 @rendermode InteractiveServer
 
-@inject GestorProyectos GestorProyectos
-@inject GestorUsuarios Gu;
+@inject IGestorProyectos GestorProyectos
+@inject IGestorUsuarios Gu;
 @inject NavigationManager NavigationManager
 
 <PageTitle>Proyectos</PageTitle>

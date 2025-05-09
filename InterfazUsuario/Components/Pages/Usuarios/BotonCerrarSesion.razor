@@ -1,6 +1,6 @@
-@using Gestores
+@using Gestores.Interfaces
 @rendermode InteractiveServer
-@inject GestorUsuarios Gu
+@inject IGestorUsuarios Gu
 @inject NavigationManager Navigation
 
 <button @onclick="CerrarSesion" class="btn btn-primary">Cerrar Sesión</button>
