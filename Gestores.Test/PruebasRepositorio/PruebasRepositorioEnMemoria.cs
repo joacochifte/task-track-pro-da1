@@ -29,6 +29,18 @@ public class PruebasRepositorioEnMemoria
         repo.Insertar(usuario);
         CollectionAssert.Contains(repo.ObtenerTodos().ToList(), usuario);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void InsertarElementoConIdYaExistenteTiraExcepcion()
+    {
+        var repo = new RepositorioEnMemoria<Usuario>();
+        var usuario1 = new Usuario();
+        var usuario2 = new Usuario();
+        usuario2.Id = usuario1.Id;
+        repo.Insertar(usuario1);
+        repo.Insertar(usuario2);
+    }
     
     [TestMethod]
     public void BuscarPorId()
