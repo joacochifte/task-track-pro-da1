@@ -352,6 +352,11 @@ public class Proyecto
         }
         tarea.AgregarRecurso(recurso, cantidad);
     }
+
+    public void DesasignarRecursoDeTarea(Usuario usuario, Tarea tarea, Recurso recurso)
+    {
+        tarea.DesasignarRecurso(recurso);
+    }
     
     /// <summary>
     /// Devuelve la lista de todos los recursos usados por las tareas del proyecto
