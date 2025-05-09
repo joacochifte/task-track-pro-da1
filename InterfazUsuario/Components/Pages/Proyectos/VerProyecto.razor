@@ -1,14 +1,12 @@
 ﻿@page "/proyectos/{Id:int}"
 @using Gestores.Interfaces
 @using Dominio
-@using InterfazUsuario.Data
 
 @rendermode InteractiveServer
 
 @inject NavigationManager NavigationManager
 @inject IGestorProyectos GestorProyectos
 @inject IGestorUsuarios Gu
-@inject LogicaSesion LogicaSesion
 
 
 <PageTitle>@_proyecto.Nombre (@Id)</PageTitle>
@@ -196,6 +194,7 @@
     
     protected override void OnInitialized()
     {
+        _usuarioLogueado = Gu.ObtenerUsuarioLoggeado();
         _proyecto = GestorProyectos.ObtenerProyectoPorId(Id);
         _editar = false;
         _mostrarConfirmacionEliminarProyecto = false;
@@ -203,12 +202,7 @@
         ActualizarMiembros();
         ActualizarUsuariosDisponibles();
     }
-
-    protected override async Task OnInitializedAsync()
-    {
-        _usuarioLogueado = await LogicaSesion.ObtenerUsuario();
-    }
-
+    
     private void RefrescarVista()
     {
         ActualizarTareas();

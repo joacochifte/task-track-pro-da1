@@ -1,14 +1,14 @@
-@using InterfazUsuario.Data
+@using Gestores.Interfaces
 @rendermode InteractiveServer
-@inject LogicaSesion LogicaSesion
+@inject IGestorUsuarios Gu
 @inject NavigationManager Navigation
 
 <button @onclick="CerrarSesion" class="btn btn-primary">Cerrar Sesión</button>
 
 @code {
-    private async Task CerrarSesion()
+    private void CerrarSesion()
     {
-        await LogicaSesion.CerrarSesion();
+        Gu.CerrarSesion();
         Navigation.NavigateTo("/usuarios/login");
     }
 }

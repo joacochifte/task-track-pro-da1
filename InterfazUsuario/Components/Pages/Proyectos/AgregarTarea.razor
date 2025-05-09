@@ -1,12 +1,10 @@
 ﻿@page "/tareas/agregar-tarea/{IdProyecto:int}"
 @using Gestores.Interfaces
 @using Dominio
-@using InterfazUsuario.Data
 @rendermode InteractiveServer
 
 @inject IGestorProyectos GestorProyectos
 @inject IGestorUsuarios Gu;
-@inject LogicaSesion LogicaSesion
 @inject NavigationManager NavigationManager
 <h3>AgregarTarea</h3>
 <div class="card p-4 mt-4 shadow">
@@ -64,13 +62,8 @@
     protected override void OnInitialized()
     {
         _proyecto = GestorProyectos.ObtenerProyectoPorId(IdProyecto);
+        _usuarioLogueado = Gu.ObtenerUsuarioLoggeado();
     }
-
-    protected override async Task OnInitializedAsync()
-    {
-        _usuarioLogueado = await LogicaSesion.ObtenerUsuario();
-    }
-
     private void OnMiembrosSeleccionadosChanged(ChangeEventArgs e) // DOCUMENTAR
     {
         var selectedOptions = ((IEnumerable<string>)e.Value).Select(int.Parse).ToList();

@@ -2,11 +2,9 @@
 @using Dominio
 @using Gestores.Interfaces
 @using Dominio.Excepciones
-@using InterfazUsuario.Data
 @inject IGestorRecursos GestorRecursos
 @inject IGestorUsuarios GestorUsuarios
 @inject NavigationManager Navigation
-@inject LogicaSesion LogicaSesion
 @rendermode InteractiveServer
 
 <h3>ModificarRecurso</h3>
@@ -49,8 +47,6 @@
     private string _nuevoNombre;
     private string _nuevoTipo;
     private string _nuevaDescripcion;
-
-    private Usuario? _usuarioLogeado;
     
     protected override void OnInitialized()
     {
@@ -60,18 +56,13 @@
         _nuevaDescripcion = _recurso.Descripcion;
     }
 
-    protected override async Task OnInitializedAsync()
-    {
-        _usuarioLogeado = await LogicaSesion.ObtenerUsuario();
-    }
-
     private void Modificar()
     {
         try
         {
-            GestorRecursos.ModificarNombre(_usuarioLogeado, _recurso.Nombre, _nuevoNombre);
-            GestorRecursos.ModificarTipo(_usuarioLogeado,  _recurso.Nombre, _nuevoTipo);
-            GestorRecursos.ModificarDescripcion(_usuarioLogeado, _recurso.Nombre, _nuevaDescripcion);
+            GestorRecursos.ModificarNombre(GestorUsuarios.ObtenerUsuarioLoggeado(), _recurso.Nombre, _nuevoNombre);
+            GestorRecursos.ModificarTipo(GestorUsuarios.ObtenerUsuarioLoggeado(),  _recurso.Nombre, _nuevoTipo);
+            GestorRecursos.ModificarDescripcion(GestorUsuarios.ObtenerUsuarioLoggeado(), _recurso.Nombre, _nuevaDescripcion);
             _mensajeError = null;
             Navigation.NavigateTo("/recursos");
         }

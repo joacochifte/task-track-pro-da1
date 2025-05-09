@@ -1,13 +1,11 @@
 ﻿@page "/proyectos"
 @using Gestores.Interfaces
 @using Dominio
-@using InterfazUsuario.Data
 @rendermode InteractiveServer
 
 @inject IGestorProyectos GestorProyectos
 @inject IGestorUsuarios Gu;
 @inject NavigationManager NavigationManager
-@inject LogicaSesion LogicaSesion
 
 <PageTitle>Proyectos</PageTitle>
 
@@ -47,17 +45,13 @@
 
 @code {
 
-    private Usuario? _usuarioLogueado;
+    private Usuario _usuarioLogueado;
     private List<Proyecto> _proyectos = new();
     
     protected override void OnInitialized()
     {
+        _usuarioLogueado = Gu.ObtenerUsuarioLoggeado();
         _proyectos = GestorProyectos.ObtenerProyectosVisibles(_usuarioLogueado);
-    }
-
-    protected override async Task OnInitializedAsync()
-    {
-        _usuarioLogueado = await LogicaSesion.ObtenerUsuario();
     }
 
     public void VerProyecto(Proyecto proyecto)

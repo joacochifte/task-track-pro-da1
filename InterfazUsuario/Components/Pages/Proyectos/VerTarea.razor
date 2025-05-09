@@ -1,7 +1,6 @@
 ﻿@page "/tareas/{IdProyecto:int}/{IdTarea:int}"
 @using Gestores.Interfaces
 @using Dominio
-@using InterfazUsuario.Data
 
 @rendermode InteractiveServer
 
@@ -9,7 +8,6 @@
 @inject IGestorProyectos GestorProyectos
 @inject IGestorUsuarios Gu
 @inject IGestorRecursos GestorRecursos
-@inject LogicaSesion LogicaSesion
 
 <PageTitle>Tarea</PageTitle> @*  @_tarea.Titulo (@_tarea.Id) *@
 <p class="text-danger">@_mensajeError</p>
@@ -239,6 +237,10 @@ else
     
     protected override void OnInitialized()
     {
+        
+        _usuarioLogueado = Gu.ObtenerUsuarioLoggeado();
+
+
         _proyecto = GestorProyectos.ObtenerProyectoPorId(IdProyecto);
         _tarea = _proyecto.ObtenerTareaPorId(IdTarea);
         
@@ -258,12 +260,7 @@ else
         
         RefrescarVista();
     }
-
-    protected override async Task OnInitializedAsync()
-    {
-        _usuarioLogueado = await LogicaSesion.ObtenerUsuario();
-    }
-
+    
     private void RefrescarVista()
     {
         _miembros = _tarea.UsuariosAsignados.ToList();
