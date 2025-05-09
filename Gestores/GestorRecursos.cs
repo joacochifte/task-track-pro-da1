@@ -1,9 +1,10 @@
 using Dominio;
 using Dominio.Excepciones;
+using Gestores.Interfaces;
 
 namespace Gestores;
 
-public class GestorRecursos
+public class GestorRecursos : IGestorRecursos
 {
     public List<Recurso> Recursos { get; } = [];
 
