@@ -1,11 +1,11 @@
 ﻿using Dominio;
-using Microsoft.VisualBasic.CompilerServices;
+using Dominio.InterfacesRepositorios;
 
 namespace Gestores.Repositorios;
 
-public class RepositorioEnMemoria<T> where T : EntidadBase
+public class RepositorioEnMemoria<T> : IRepositorioUsuario<T> where T : EntidadBase
 {
-    private List<T> _entidades = [];
+    private readonly List<T> _entidades = [];
     
     public IEnumerable<T> ObtenerTodos()
     {
