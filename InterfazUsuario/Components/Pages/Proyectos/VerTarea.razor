@@ -335,6 +335,14 @@ else
         {
             _mensajeErrorAsignarRecurso = e.Message;
         }
+        catch (ArgumentNullException e)
+        {
+            _mensajeErrorAsignarRecurso = e.Message;
+        }
+        catch (ArgumentException e)
+        {
+            _mensajeErrorAsignarRecurso = e.Message;
+        }
     }
     
     private void DesasignarRecurso(int idRecurso)
