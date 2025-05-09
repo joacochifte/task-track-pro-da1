@@ -1,5 +1,8 @@
+using Dominio;
+using Dominio.InterfacesRepositorios;
 using Gestores;
 using Gestores.Interfaces;
+using Gestores.Repositorios;
 using InterfazUsuario.Components;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -8,10 +11,14 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
-builder.Services.AddSingleton<IGestorRecursos, GestorRecursos>();
+builder.Services.AddSingleton<IRepositorio<Usuario>, RepositorioEnMemoria<Usuario>>();
+builder.Services.AddSingleton<IRepositorio<Recurso>, RepositorioEnMemoria<Recurso>>();
+builder.Services.AddSingleton<IRepositorio<Proyecto>, RepositorioEnMemoria<Proyecto>>();
 
-builder.Services.AddSingleton<IGestorProyectos, GestorProyectos>();
-builder.Services.AddSingleton<IGestorUsuarios, GestorUsuarios>();
+builder.Services.AddScoped<IGestorRecursos, GestorRecursos>();
+builder.Services.AddScoped<IGestorProyectos, GestorProyectos>();
+builder.Services.AddScoped<IGestorUsuarios, GestorUsuarios>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
