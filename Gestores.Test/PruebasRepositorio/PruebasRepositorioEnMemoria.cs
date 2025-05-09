@@ -1,4 +1,5 @@
 ﻿using Dominio;
+using Gestores.Repositorios;
 
 namespace Gestores.Test.PruebasRepositorio;
 
