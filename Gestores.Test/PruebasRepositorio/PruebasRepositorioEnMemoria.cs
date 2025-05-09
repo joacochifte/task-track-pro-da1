@@ -20,4 +20,13 @@ public class PruebasRepositorioEnMemoria
         var repo = new RepositorioEnMemoria<Usuario>();
         CollectionAssert.AreEqual(new List<Usuario>(), repo.ObtenerTodos().ToList());
     }
+
+    [TestMethod]
+    public void InsertarElemento()
+    {
+        var repo = new RepositorioEnMemoria<Usuario>();
+        var usuario = new Usuario();
+        repo.Insertar(usuario);
+        CollectionAssert.Contains(repo.ObtenerTodos().ToList(), usuario);
+    }
 }
