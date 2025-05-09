@@ -99,7 +99,7 @@ else
     else
     {
 
-        @foreach (var recurso in _recursosAsignadosATarea.Select(par=>par.Key))     //Podría ser un método en recurso
+        @foreach (var recurso in _tarea.RecursosSinCantidades())
         {
             <li>
                 @recurso.Nombre <button @* @onclick="() => VerRecurso(@recurso.Id) "*@ class="btn btn-primary btn-sm">Ver</button>
@@ -280,7 +280,7 @@ else
         _idMiembroAAsignar = primerMiembro != null ? primerMiembro.Id : -1;
 
         _recursosAsignadosATarea = _tarea.Recursos.ToList();
-        _recursosDisponiblesParaAsignar = GestorRecursos.Recursos.Where(r => !_recursosAsignadosATarea.Any(par => par.Key.Equals(r))).ToList(); // Agregar métodod en GR
+        _recursosDisponiblesParaAsignar = GestorRecursos.RecursosNoAsignadosATarea(_tarea);
         var primerRecurso = _recursosDisponiblesParaAsignar.FirstOrDefault();
         _idRecursoAAsignar = primerRecurso != null ? primerRecurso.Id : -1;
     }
@@ -342,7 +342,7 @@ else
         try
         {
             var recursoAsignado = GestorRecursos.ObtenerRecursoPorId(idRecurso);
-            _tarea.EliminarAsignacionDeRecurso(recursoAsignado, _usuarioLogueado); //TODO
+            _proyecto.DesasignarRecursoDeTarea(_usuarioLogueado, _tarea, recursoAsignado);
             _mensajeErrorAsignarRecurso = null;
             RefrescarVista();
         }
