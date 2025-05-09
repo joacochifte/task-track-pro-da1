@@ -34,6 +34,10 @@ public class RepositorioEnMemoria<T> where T : EntidadBase
 
     public void Actualizar(T entidad)
     {
+        if (_entidades.All(x => x.Id != entidad.Id))
+        {
+            throw new InvalidOperationException("No se puede actualizar un registro que no existe");
+        }
         Borrar(entidad.Id);
         Insertar(entidad);
     }
