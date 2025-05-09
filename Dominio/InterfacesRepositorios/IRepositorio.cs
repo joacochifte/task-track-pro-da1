@@ -1,6 +1,6 @@
 ﻿namespace Dominio.InterfacesRepositorios;
 
-public interface IRepositorioUsuario<T>
+public interface IRepositorio<T>
 {
     IEnumerable<T> ObtenerTodos();
     T ObtenerPorId(int id);

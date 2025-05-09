@@ -3,7 +3,7 @@ using Dominio.InterfacesRepositorios;
 
 namespace Gestores.Repositorios;
 
-public class RepositorioEnMemoria<T> : IRepositorioUsuario<T> where T : EntidadBase
+public class RepositorioEnMemoria<T> : IRepositorio<T> where T : EntidadBase
 {
     private readonly List<T> _entidades = [];
     
