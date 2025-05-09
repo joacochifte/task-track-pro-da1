@@ -359,6 +359,10 @@ public class Proyecto
         {
             throw new UnauthorizedAccessException("Solo el administrador del sistema puede realizar esta acción");
         }
+        if (!Tareas.Contains(tarea))
+        {
+            throw new InvalidOperationException("La tarea no pertenece al proyecto.");
+        }
         tarea.DesasignarRecurso(recurso);
     }
     
