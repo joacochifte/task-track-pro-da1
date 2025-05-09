@@ -29,4 +29,13 @@ public class PruebasRepositorioEnMemoria
         repo.Insertar(usuario);
         CollectionAssert.Contains(repo.ObtenerTodos().ToList(), usuario);
     }
+    
+    [TestMethod]
+    public void BuscarPorId()
+    {
+        var repo = new RepositorioEnMemoria<Usuario>();
+        var usuario = new Usuario();
+        repo.Insertar(usuario);
+        Assert.AreEqual(usuario, repo.ObtenerPorId(usuario.Id));
+    }
 }
