@@ -20,4 +20,9 @@ public class RepositorioEnMemoria<T> where T : EntidadBase
     {
         return _entidades.FirstOrDefault(item => item.Id == id) ?? throw new ArgumentException($"No existe una entidad asociada con el id {id}");
     }
+
+    public void Borrar(int id)
+    {
+        _entidades.RemoveAll(t => t.Id == id);
+    }
 }
