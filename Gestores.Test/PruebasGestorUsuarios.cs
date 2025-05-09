@@ -355,4 +355,11 @@ public class PruebasGestorUsuarios
     {
         Assert.IsFalse(_gu.HayUsuarios());
     }
+
+    [TestMethod]
+    public void HayUsuariosEsTrueCuandoHayUsuarios()
+    {
+        _gu.AgregarAdministrador("Admin", "Admin", "admin@mail.com", _fechaEjemplo, "Pass_Admin1");
+        Assert.IsTrue(_gu.HayUsuarios());
+    }
 }
