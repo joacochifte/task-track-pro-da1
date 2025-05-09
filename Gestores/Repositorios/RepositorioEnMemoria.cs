@@ -41,4 +41,9 @@ public class RepositorioEnMemoria<T> where T : EntidadBase
         Borrar(entidad.Id);
         Insertar(entidad);
     }
+
+    public void Guardar()
+    {
+        throw new NotImplementedException();
+    }
 }
