@@ -132,4 +132,9 @@ public class GestorUsuarios : IGestorUsuarios
                       throw new ArgumentException($"No existe un usuario asociado con el email {antiguoEmail}");
         usuario.Email = nuevoEmail;
     }
+
+    public bool HayUsuarios()
+    {
+        return false;
+    }
 }
