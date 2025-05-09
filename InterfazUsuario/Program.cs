@@ -1,15 +1,19 @@
+using Blazored.LocalStorage;
 using Dominio;
 using Dominio.InterfacesRepositorios;
 using Gestores;
 using Gestores.Interfaces;
 using Gestores.Repositorios;
 using InterfazUsuario.Components;
+using InterfazUsuario.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
+
+builder.Services.AddBlazoredLocalStorage();
 
 builder.Services.AddSingleton<IRepositorio<Usuario>, RepositorioEnMemoria<Usuario>>();
 builder.Services.AddSingleton<IRepositorio<Recurso>, RepositorioEnMemoria<Recurso>>();
@@ -18,6 +22,8 @@ builder.Services.AddSingleton<IRepositorio<Proyecto>, RepositorioEnMemoria<Proye
 builder.Services.AddScoped<IGestorRecursos, GestorRecursos>();
 builder.Services.AddScoped<IGestorProyectos, GestorProyectos>();
 builder.Services.AddScoped<IGestorUsuarios, GestorUsuarios>();
+builder.Services.AddScoped<LogicaSesion>();
+
 
 var app = builder.Build();
 

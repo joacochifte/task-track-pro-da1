@@ -2,10 +2,12 @@
 @using Gestores.Interfaces
 @using Dominio
 @using Dominio.Excepciones
+@using InterfazUsuario.Data
 @inject IGestorRecursos GestorRecursos
 @inject IGestorProyectos GestorProyectos
 @inject IGestorUsuarios GestorUsuarios
 @inject NavigationManager Navigation
+@inject LogicaSesion LogicaSesion
 @rendermode InteractiveServer
 
 <h3>Recursos</h3>
@@ -30,14 +32,14 @@
             <td>@recurso.Id</td>
             <td>
                 <button class="btn btn-success" @onclick="IrAModificarRecurso(recurso.Id)" >Modificar</button>
-                <button class="btn btn-danger" @onclick="() => EliminarRecurso(GestorUsuarios.ObtenerUsuarioLoggeado(), recurso.Nombre)">Eliminar</button>
+                <button class="btn btn-danger" @onclick="() => EliminarRecurso(_usuarioLogeado, recurso.Nombre)">Eliminar</button>
             </td>
         </tr>
     }
     </tbody>
 </table>
 
-@if (GestorProyectos.EsAdminDeAlgunProyecto(GestorUsuarios.ObtenerUsuarioLoggeado()) || GestorUsuarios.ObtenerUsuarioLoggeado().EsAdminSistema)
+@if (GestorProyectos.EsAdminDeAlgunProyecto(_usuarioLogeado) || _usuarioLogeado.EsAdminSistema)
 {
     <button class="btn btn-primary" @onclick="IrAIngresarRecurso">Agregar Recurso</button>
 }
@@ -50,6 +52,8 @@
 
 @code {
     private string? _mensajeError;
+
+    private Usuario? _usuarioLogeado;
     
     List<Recurso> _listaRecursos = new List<Recurso>();
 
@@ -57,7 +61,12 @@
     {
         _listaRecursos = GestorRecursos.Recursos;
     }
-    
+
+    protected override async Task OnInitializedAsync()
+    {
+        _usuarioLogeado = await LogicaSesion.ObtenerUsuario();
+    }
+
     void IrAIngresarRecurso()
     {
         Navigation.NavigateTo("/IngresarRecurso");

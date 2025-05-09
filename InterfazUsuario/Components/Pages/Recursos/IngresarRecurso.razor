@@ -2,9 +2,11 @@
 @using Dominio
 @using Gestores.Interfaces
 @using Dominio.Excepciones
+@using InterfazUsuario.Data
 @inject IGestorRecursos GestorRecursos
 @inject IGestorUsuarios GestorUsuarios
 @inject NavigationManager Navigation
+@inject LogicaSesion LogicaSesion
 @rendermode InteractiveServer
 
 <h3>Ingresar Recurso</h3>
@@ -44,7 +46,14 @@
     private string nombre;
     private string tipo;
     private string descripcion;
-    
+
+    private Usuario? _usuarioLogeado;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _usuarioLogeado = await LogicaSesion.ObtenerUsuario();
+    }
+
     private void Guardar()
     {
         if (string.IsNullOrWhiteSpace(nombre) || string.IsNullOrWhiteSpace(tipo) || string.IsNullOrWhiteSpace(descripcion))
@@ -58,7 +67,7 @@
             {
                 Nombre = nombre, Tipo = tipo, Descripcion = descripcion
             };
-            GestorRecursos.AgregarRecurso(GestorUsuarios.ObtenerUsuarioLoggeado(), recursoAAgregar);
+            GestorRecursos.AgregarRecurso(_usuarioLogeado, recursoAAgregar);
             _mensajeError = null;
             Navigation.NavigateTo("/Recursos");
         }
