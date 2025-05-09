@@ -38,4 +38,12 @@ public class PruebasRepositorioEnMemoria
         repo.Insertar(usuario);
         Assert.AreEqual(usuario, repo.ObtenerPorId(usuario.Id));
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void BuscarPorIdTiraArgumentExceptionCuandoNoExisteEntidadConId()
+    {
+        var repo = new RepositorioEnMemoria<Usuario>();
+        repo.ObtenerPorId(0);
+    }
 }
