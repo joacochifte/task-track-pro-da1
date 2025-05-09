@@ -135,6 +135,6 @@ public class GestorUsuarios : IGestorUsuarios
 
     public bool HayUsuarios()
     {
-        return false;
+        return Usuarios.Count != 0;
     }
 }
