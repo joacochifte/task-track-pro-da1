@@ -176,6 +176,20 @@ public class Tarea
         }
 
     }
+    
+    public void DesasignarRecurso(Recurso recurso)
+    {
+        ValidarRecursoPerteneceAListaDeRecursos(recurso);
+        Recursos.Remove(recurso);
+    }
+
+    private void ValidarRecursoPerteneceAListaDeRecursos(Recurso recurso)
+    {
+        if (!Recursos.ContainsKey(recurso))
+        {
+            throw new InvalidOperationException("El recurso no se encuentra en la lista de recursos asignados");
+        }
+    }
 
     public void AgregarSucesor(Sucesor d)
     {
@@ -272,5 +286,10 @@ public class Tarea
     private bool ExisteRecurso(Recurso recurso)
     {
         return Recursos.ContainsKey(recurso);
+    }
+
+    public List<Recurso> RecursosSinCantidades()
+    {
+        return Recursos.Select(par => par.Key).ToList();
     }
 }

@@ -101,7 +101,7 @@ public class Proyecto
     {
         ValidarPermisosDeAdministradorProyecto(administrador);
         ValidarTareaSeAsignaAMiembroDeProyecto(miembroDeProyecto);
-        ValidarTareaQueSeAsignaPerteneceAlProyecto(tarea);
+        ValidarTareaPerteneceAlProyecto(tarea);
         
         tarea.UsuariosAsignados.Add(miembroDeProyecto);
         miembroDeProyecto.TareasAsignadas.Add(tarea);
@@ -146,11 +146,11 @@ public class Proyecto
         }
     }
     
-    private void ValidarTareaQueSeAsignaPerteneceAlProyecto(Tarea tarea)
+    private void ValidarTareaPerteneceAlProyecto(Tarea tarea)
     {
         if (!Tareas.Contains(tarea))
         {
-            throw new InvalidOperationException("No se puede asignarle al usuario una tarea que no es del proyecto");
+            throw new InvalidOperationException("La tarea no pertenece al proyecto.");
         }
     }
 
@@ -351,6 +351,13 @@ public class Proyecto
             recurso.IncrementarProyectos(this);
         }
         tarea.AgregarRecurso(recurso, cantidad);
+    }
+
+    public void DesasignarRecursoDeTarea(Usuario usuario, Tarea tarea, Recurso recurso)
+    {
+        ValidarPermisosDeAdministradores(usuario);
+        ValidarTareaPerteneceAlProyecto(tarea);
+        tarea.DesasignarRecurso(recurso);
     }
     
     /// <summary>
