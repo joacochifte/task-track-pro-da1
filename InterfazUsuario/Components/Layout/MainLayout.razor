@@ -1,8 +1,11 @@
-﻿@using Gestores.Interfaces
+﻿@using Dominio
+@using Gestores.Interfaces
 @using InterfazUsuario.Components.Pages.Usuarios
+@using InterfazUsuario.Data
 @inherits LayoutComponentBase
 @inject IGestorUsuarios Gu
 @inject NavigationManager Navigation
+@inject LogicaSesion LogicaSesion
 
 <div class="page">
     <div class="sidebar">
@@ -11,7 +14,7 @@
 
     <main>
         <div class="top-row px-4">
-            @if (Gu.ObtenerUsuarioLoggeado() != null)
+            @if (_usuarioLogeado != null)
             {
                 <BotonCerrarSesion />
             }
@@ -30,15 +33,18 @@
 </div>
 
 @code {
-    protected override void OnInitialized()
+    private Usuario? _usuarioLogeado;
+    
+    protected override async Task OnInitializedAsync()
     {
-
+        _usuarioLogeado = await LogicaSesion.ObtenerUsuario();
+        
         if (!YaSeEncuentraEnLoginOCrearAdmin())
         {
             if (!Gu.HayUsuarios())
             {
                 Navigation.NavigateTo("/usuarios/primer-admin");
-            } else if (Gu.ObtenerUsuarioLoggeado() == null)
+            } else if (_usuarioLogeado == null)
             {
                 Navigation.NavigateTo("/usuarios/login");
             }

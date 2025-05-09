@@ -1,6 +1,6 @@
 ﻿@using Dominio
-@using Gestores.Interfaces
-@inject IGestorUsuarios Gu
+@using InterfazUsuario.Data
+@inject LogicaSesion LogicaSesion
 
 <div class="top-row ps-3 navbar navbar-dark">
     <div class="container-fluid">
@@ -18,7 +18,7 @@
             </NavLink>
         </div>
 
-        @if (_usuario?.EsAdminSistema ?? false)
+        @if (_usuarioLogeado?.EsAdminSistema ?? false)
         {
             <div class="nav-item px-3">
                 <NavLink class="nav-link" href="Recursos">
@@ -30,7 +30,7 @@
         <div class="nav-item px-3">
             <NavLink class="nav-link" href="alertas">
                 <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> 
-                @if (_usuario?.Alertas.All(a => a.Vista) ?? true)
+                @if (_usuarioLogeado?.Alertas.All(a => a.Vista) ?? true)
                 {
                     <span>Alertas</span>
                 }
@@ -47,7 +47,7 @@
             </NavLink>
         </div>
 
-        @if (_usuario?.EsAdminSistema ?? false)
+        @if (_usuarioLogeado?.EsAdminSistema ?? false)
         {
             <div class="nav-item px-3">
                 <NavLink class="nav-link" href="usuarios">
@@ -60,11 +60,11 @@
 
 @code {
 
-    private Usuario? _usuario;
+    private Usuario? _usuarioLogeado;
     
-    protected override void OnInitialized()
+    protected override async Task OnInitializedAsync()
     {
-        _usuario = Gu.ObtenerUsuarioLoggeado();
+        _usuarioLogeado = await LogicaSesion.ObtenerUsuario();
     }
 
 }

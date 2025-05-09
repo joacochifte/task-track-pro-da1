@@ -7,30 +7,26 @@ public interface IGestorUsuarios
     public List<Usuario> Usuarios { get; }
     
     public void AgregarUsuario(string nombre, string apellido, string email, DateTime fechaNacimiento,
-        string contrasena);
+        string contrasena, Usuario usuarioQueRealizaOperacion);
 
     public void AgregarAdministrador(string nombre, string apellido, string email, DateTime fechaNacimiento,
-        string contrasena);
+        string contrasena, Usuario? usuarioQueRealizaOperacion);
 
-    public void IniciarSesion(string email, string contrasena);
+    public Usuario IniciarSesion(string email, string contrasena);
 
-    public void CerrarSesion();
+    public string ResetearContrasena(string email, Usuario usuarioQueRealizaOperacion);
 
-    public Usuario? ObtenerUsuarioLoggeado();
+    public void RestablecerContrasenaPorDefecto(string email, Usuario usuarioQueRealizaOperacion);
     
-    public string ResetearContrasena(string email);
-
-    public void RestablecerContrasenaPorDefecto(string email);
-    
-    public void EliminarUsuario(string email);
+    public void EliminarUsuario(string email, Usuario usuarioQueRealizaOperacion);
 
     public Usuario ObtenerUsuarioPorId(int id);
 
-    public void ModificarNombre(string email, string nuevoNombre);
+    public void ModificarNombre(string email, string nuevoNombre, Usuario usuarioQueRealizaOperacion);
 
-    public void ModificarApellido(string email, string nuevoApellido);
+    public void ModificarApellido(string email, string nuevoApellido, Usuario usuarioQueRealizaOperacion);
 
-    public void ModificarEmail(string antiguoEmail, string nuevoEmail);
+    public void ModificarEmail(string antiguoEmail, string nuevoEmail, Usuario usuarioQueRealizaOperacion);
 
     public bool HayUsuarios();
 }

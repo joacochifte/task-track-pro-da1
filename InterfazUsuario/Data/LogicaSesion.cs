@@ -19,9 +19,8 @@ public class LogicaSesion
 
     public async Task IniciarSesion(string email, string contrasena)
     {
-        _gu.IniciarSesion(email, contrasena);
-        var usuario = _gu.ObtenerUsuarioLoggeado();
-        if (usuario is not null) await _localStorage.SetItemAsync(UsuarioActual, usuario);
+        var usuario = _gu.IniciarSesion(email, contrasena);
+        await _localStorage.SetItemAsync(UsuarioActual, usuario);
     }
 
     public async Task<bool> UsuarioActivo()
