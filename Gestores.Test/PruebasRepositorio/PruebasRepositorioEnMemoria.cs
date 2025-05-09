@@ -79,4 +79,13 @@ public class PruebasRepositorioEnMemoria
         repo.Actualizar(usuario);
         Assert.AreEqual("Nombre", repo.ObtenerPorId(usuario.Id).Nombre);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void ActualizarElementoQueNoExisteTiraExcepcion()
+    {
+        var repo = new RepositorioEnMemoria<Usuario>();
+        var usuario1 = new Usuario();
+        repo.Actualizar(usuario1);
+    }
 }
