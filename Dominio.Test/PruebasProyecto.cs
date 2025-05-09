@@ -645,6 +645,75 @@ public class PruebasProyecto
     }
     
     [TestMethod]
+    public void DesasignarRecursoATareaConUsuarioAdministrador()
+    {
+        Proyecto proyecto = new Proyecto();
+        Usuario usuario = new Usuario();
+        Tarea tarea = new Tarea("T", "", 20);
+        Recurso recurso = new Recurso();
+        
+        tarea.Recursos.Add(recurso, 2);
+        proyecto.Tareas.Add(tarea);
+        proyecto.MiembrosDelProyecto.Add(usuario);
+        proyecto.Administrador = usuario;
+        
+        proyecto.DesasignarRecursoDeTarea(usuario, tarea, recurso);
+        
+        Assert.IsTrue(!tarea.Recursos.ContainsKey(recurso) && tarea.Recursos.Count == 0);
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(UnauthorizedAccessException))]
+    public void DesasignarRecursoATareaConUsuarioNoAdministrador()
+    {
+        Proyecto proyecto = new Proyecto();
+        var usuario = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var admin = new Usuario("Marcos", "González", "marcos@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        Tarea tarea = new Tarea("T", "", 20);
+        Recurso recurso = new Recurso();
+        
+        tarea.Recursos.Add(recurso, 2);
+        proyecto.Tareas.Add(tarea);
+        proyecto.MiembrosDelProyecto.Add(usuario);
+        proyecto.Administrador = admin;
+        
+        proyecto.DesasignarRecursoDeTarea(usuario, tarea, recurso);
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void DesasignarRecursoATareaQueNoPerteneceAlProyecto()
+    {
+        Proyecto proyecto = new Proyecto();
+        var admin = new Usuario("Marcos", "González", "marcos@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        Tarea tarea = new Tarea("T", "", 20);
+        Recurso recurso = new Recurso();
+        proyecto.Administrador = admin;
+        
+        tarea.Recursos.Add(recurso, 2);
+        proyecto.MiembrosDelProyecto.Add(admin);
+        
+        
+        proyecto.DesasignarRecursoDeTarea(admin, tarea, recurso);
+    }
+    
+    [TestMethod]
+    public void DesasignarRecursoATareaConUsuarioAdministradorSistema()
+    {
+        Proyecto proyecto = new Proyecto();
+        var admin = new Usuario("Marcos", "González", "marcos@mail.com", new DateTime(2000, 1, 1), "Abcd1234*") {EsAdminSistema = true};
+        Tarea tarea = new Tarea("T", "", 20);
+        Recurso recurso = new Recurso();
+        
+        tarea.Recursos.Add(recurso, 2);
+        proyecto.Tareas.Add(tarea);
+        
+        proyecto.DesasignarRecursoDeTarea(admin, tarea, recurso);
+        
+        Assert.IsTrue(!tarea.Recursos.ContainsKey(recurso) && tarea.Recursos.Count == 0);
+    }
+    
+    [TestMethod]
     public void CaminoCriticoConMasDeUnCaminoCriticoPosibleConTareasEnComun()
     {
         var a = new Tarea("A", "", 20);
@@ -836,4 +905,24 @@ public class PruebasProyecto
         
         Assert.AreEqual(10, p.DuracionEnHoras);
     }
+
+    [TestMethod]
+    public void ObtenerTareaPorIdDevuelveCorrecto()
+    {
+        var p = new Proyecto();
+        var t = new Tarea("Limpiar", "Cocina", 2);
+        int idTarea = t.Id;
+        
+        p.AgregarTarea(t, new Usuario("Admin123!") {EsAdminSistema = true});
+        Assert.AreEqual(p.ObtenerTareaPorId(idTarea), t);
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void ObtenerTareaPorIdLanzaExcepcionSiNoExiste()
+    {
+        var p = new Proyecto();
+        p.ObtenerTareaPorId(224);
+    }
+
 }

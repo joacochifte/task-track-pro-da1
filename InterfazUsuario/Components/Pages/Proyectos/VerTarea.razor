@@ -18,12 +18,27 @@
 
 <p><strong>Titulo:</strong> @_tarea.Titulo</p>
 <p><strong>Descripcion:</strong> @_tarea.Descripcion</p>
-<p><strong>Duracion</strong> @_tarea.Duracion</p>
+@if (_modificarDuracion)
+{
+    <td>
+        <input @bind="_nuevaDuracion" type="number"/>
+        <button @onclick="ModificarDuracion" class="btn btn-primary btn-sm">Confirmar</button>
+        <button @onclick="() => _modificarDuracion = false" class="btn btn-secondary btn-sm">Cancelar</button>
+    </td>
+}
+else
+{
+    <span><strong>Duracion</strong> @_tarea.Duracion</span>
+    <button @onclick="() => _modificarDuracion = true" class="btn btn-primary btn-sm">Modificar</button>
+}
 <p><strong>Holgura:</strong> @_tarea.Holgura</p>
 <p><strong>Comienzo más temprano:</strong> @(_tarea.ComienzoMasTemprano)</p>
 <p><strong>Fin más tardío:</strong> @(_tarea.FinMasTardio)</p>
 <p><strong>Fecha de inicio: </strong> @_tarea.FechaInicio.ToShortDateString()</p>
-<p><strong>¿Atrasada?</strong> @_tarea.Atrasada</p>
+<p>
+    <strong>¿Atrasada?</strong> @(_tarea.Atrasada ? "Sí" : "No")
+    <button class="btn-primary btn btn-sm" @onclick="() => _tarea.Atrasada = !_tarea.Atrasada">@(_tarea.Atrasada ? "Marcar como no atrasada" : "Marcar como atrasada")</button>
+</p>
 <p><strong>Estado</strong> @_tarea.Estado</p>
 <p><strong>Id: </strong> @_tarea.Id</p>
 
@@ -54,7 +69,7 @@
         @foreach (var miembro in _miembros)
         {
             <li>
-                @miembro.Nombre (@miembro.Email) (@miembro.Id) <button @* @onclick="() => VerUsuario(@miembro.Id) "*@ class="btn btn-primary btn-sm">Ver</button>
+                @miembro.Nombre (@miembro.Email) (@miembro.Id)
                 <button class="btn btn-secondary btn-sm ms-2" @onclick="() => DesignarMiembro(miembro.Id)">Desasignar</button>
             </li>
 
@@ -226,6 +241,10 @@
     private int _idRecursoAAsignar;
 
     private string? _mensajeError;
+
+    private bool _modificarDuracion;
+
+    private int _nuevaDuracion;
     
     protected override void OnInitialized()
     {
@@ -234,7 +253,7 @@
 
 
         _proyecto = GestorProyectos.ObtenerProyectoPorId(IdProyecto);
-        _tarea = _proyecto.Tareas.Find(t => t.Id == IdTarea); // HACER METODO PROYECTO
+        _tarea = _proyecto.ObtenerTareaPorId(IdTarea);
         
         _dependencias = new List<Tarea>();
 
@@ -248,13 +267,15 @@
         _miembrosDisponinlesParaAsignar = new List<Usuario>();
         _recursosDisponiblesParaAsignar = new List<Recurso>();
 
+        _nuevaDuracion = _tarea.Duracion;
+        
         RefrescarVista();
     }
     
     private void RefrescarVista()
     {
         _miembros = _tarea.UsuariosAsignados.ToList();
-        _miembrosDisponinlesParaAsignar = Gu.Usuarios.Where(u => !_miembros.Contains(u)).ToList(); // Agregar metodo en Gu
+        _miembrosDisponinlesParaAsignar = Gu.Usuarios.Where(u => !_miembros.Contains(u) && _proyecto.MiembrosDelProyecto.Contains(u)).ToList(); // Agregar metodo en Gu
         var primerMiembro = _miembrosDisponinlesParaAsignar.FirstOrDefault();
         _idMiembroAAsignar = primerMiembro != null ? primerMiembro.Id : -1;
 
@@ -275,6 +296,7 @@
         {
             var usuario = Gu.ObtenerUsuarioPorId(_idMiembroAAsignar);
             _proyecto.AsignarMiembroATarea(usuario, _tarea, _usuarioLogueado);
+            _mensajeError = null;
             RefrescarVista();
         }
         catch (Exception e)
@@ -290,6 +312,7 @@
         {
             var usuario = Gu.ObtenerUsuarioPorId(idMiembro);
             _proyecto.EliminarAsignacionDeTarea(usuario, _tarea, _usuarioLogueado);
+            _mensajeError = null;
             RefrescarVista();
         }
         catch (Exception e)
@@ -338,6 +361,7 @@
         try
         {
             _tarea.BloquearTarea();
+            _mensajeError = null;
             RefrescarVista();
         }
         catch (Exception e)
@@ -351,6 +375,7 @@
         try
         {
             _tarea.EstablecerTareaPendiente();
+            _mensajeError = null;
             RefrescarVista();
         }
         catch (Exception e)
@@ -364,6 +389,7 @@
         try
         {
             _tarea.CompletarTarea();
+            _mensajeError = null;
             RefrescarVista();
         }
         catch (Exception e)
@@ -377,7 +403,22 @@
         try
         {
             _proyecto.EliminarTarea(_tarea, _usuarioLogueado);
+            _mensajeError = null;
             Volver();
+        }
+        catch (Exception e)
+        {
+            _mensajeError = e.Message;
+        }
+    }
+
+    private void ModificarDuracion()
+    {
+        try
+        {
+            _tarea.Duracion = _nuevaDuracion;
+            _modificarDuracion = false;
+            _mensajeError = null;
         }
         catch (Exception e)
         {

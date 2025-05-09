@@ -55,8 +55,25 @@
     }
     <li class="list-group-item"><strong>Fecha de nacimiento: </strong>@_usuario.FechaNacimiento.ToString("dd/MM/yyyy")</li>
 </ul>
-<button @onclick="EliminarUsuario" class="btn btn-danger mt-2">Eliminar</button>
-<button @onclick="Volver" class="btn btn-secondary mt-2">Volver</button>
+
+<div class="card mt-3">
+    <div class="card-body">
+        <h5 class="card-title">Gestión de contraseña</h5>
+        <p class="card-text">Aquí puedes restablecer a la contraseña por defecto(Usuario123!)
+            o generar una contraseña nueva de forma aleatoria.</p>
+        <div class="btn-group" role="group">
+            <button class="btn btn-primary" @onclick="RestablecerContrasenaPorDefecto">Restablecer por defecto</button>
+            <button class="btn btn-primary" @onclick="GenerarNuevaContrasena">Generar contraseña nueva</button>
+        </div>
+        @if (_mensajeContrasena is not null)
+        {
+            <p class="mt-3">@_mensajeContrasena</p>
+        }
+    </div>
+</div>
+
+<button @onclick="EliminarUsuario" class="btn btn-danger mt-3">Eliminar</button>
+<button @onclick="Volver" class="btn btn-secondary mt-3">Volver</button>
 @if (!string.IsNullOrWhiteSpace(_mensajeError))
 {
     <p>@_mensajeError</p>
@@ -78,6 +95,7 @@
     private string _nuevoEmail;
 
     private string? _mensajeError;
+    private string? _mensajeContrasena;
 
     protected override void OnInitialized()
     {
@@ -147,5 +165,33 @@
         }
 
         _modificarEmail = false;
+    }
+
+    private void GenerarNuevaContrasena()
+    {
+        try
+        {
+            var contrasenaGenerada = Gu.ResetearContrasena(_usuario.Email);
+            _mensajeContrasena = $"La contraseña autogenerada para este usuario es {contrasenaGenerada}";
+            _mensajeError = null;
+        }
+        catch (Exception e)
+        {
+            _mensajeError = e.Message;
+        }
+    }
+
+    private void RestablecerContrasenaPorDefecto()
+    {
+        try
+        {
+            Gu.RestablecerContrasenaPorDefecto(_usuario.Email);
+            _mensajeContrasena = $"Se reestableció la contraseña del usuario a la contraseña por defecto: Usuario123!";
+            _mensajeError = null;
+        }
+        catch (Exception e)
+        {
+            _mensajeError = e.Message;
+        }
     }
 }

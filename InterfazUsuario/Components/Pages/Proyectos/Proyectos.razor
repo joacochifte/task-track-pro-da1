@@ -22,7 +22,7 @@
         </tr>
         </thead>
         <tbody>
-        @foreach (var proyecto in GestorProyectos.Proyectos)
+        @foreach (var proyecto in _proyectos)
         {
             <tr>
                 <td>@proyecto.Nombre</td>
@@ -51,7 +51,7 @@
     protected override void OnInitialized()
     {
         _usuarioLogueado = Gu.ObtenerUsuarioLoggeado();
-        _proyectos = GestorProyectos.Proyectos.ToList();
+        _proyectos = GestorProyectos.ObtenerProyectosVisibles(_usuarioLogueado);
     }
 
     public void VerProyecto(Proyecto proyecto)

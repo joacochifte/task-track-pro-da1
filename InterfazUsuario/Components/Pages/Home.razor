@@ -1,7 +1,12 @@
 ﻿@page "/"
 
-<PageTitle>Home</PageTitle>
+@using Gestores
+@inject GestorUsuarios Gu
 
-<h1>Hello, world!</h1>
+<PageTitle>Inicio</PageTitle>
 
-Welcome to your new app.
+<h1>¡Bienvenido @Gu.ObtenerUsuarioLoggeado().Nombre!</h1>
+
+Tu rol es de <strong>@(Gu.ObtenerUsuarioLoggeado().EsAdminSistema ? "Administrador de sistema" : "Usuario")</strong>.
+<br/>
+Bienvenido a TaskTrackPro.

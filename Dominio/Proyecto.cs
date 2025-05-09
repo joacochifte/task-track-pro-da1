@@ -101,7 +101,7 @@ public class Proyecto
     {
         ValidarPermisosDeAdministradorProyecto(administrador);
         ValidarTareaSeAsignaAMiembroDeProyecto(miembroDeProyecto);
-        ValidarTareaQueSeAsignaPerteneceAlProyecto(tarea);
+        ValidarTareaPerteneceAlProyecto(tarea);
         
         tarea.UsuariosAsignados.Add(miembroDeProyecto);
         miembroDeProyecto.TareasAsignadas.Add(tarea);
@@ -146,11 +146,11 @@ public class Proyecto
         }
     }
     
-    private void ValidarTareaQueSeAsignaPerteneceAlProyecto(Tarea tarea)
+    private void ValidarTareaPerteneceAlProyecto(Tarea tarea)
     {
         if (!Tareas.Contains(tarea))
         {
-            throw new InvalidOperationException("No se puede asignarle al usuario una tarea que no es del proyecto");
+            throw new InvalidOperationException("La tarea no pertenece al proyecto.");
         }
     }
 
@@ -352,6 +352,13 @@ public class Proyecto
         }
         tarea.AgregarRecurso(recurso, cantidad);
     }
+
+    public void DesasignarRecursoDeTarea(Usuario usuario, Tarea tarea, Recurso recurso)
+    {
+        ValidarPermisosDeAdministradores(usuario);
+        ValidarTareaPerteneceAlProyecto(tarea);
+        tarea.DesasignarRecurso(recurso);
+    }
     
     /// <summary>
     /// Devuelve la lista de todos los recursos usados por las tareas del proyecto
@@ -381,5 +388,15 @@ public class Proyecto
             tarea.FinMasTardio = int.MaxValue/2;
             tarea.ComienzoMasTemprano = -1;
         }
+    }
+
+    public Tarea ObtenerTareaPorId(int id)
+    {
+        var tarea = Tareas.SingleOrDefault(t => t.Id == id);
+        if (tarea == null)
+        {
+            throw new ArgumentException($"No existe una tarea con el id {id}.");
+        }
+        return tarea;
     }
 }
