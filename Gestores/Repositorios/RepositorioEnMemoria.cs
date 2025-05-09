@@ -31,4 +31,10 @@ public class RepositorioEnMemoria<T> where T : EntidadBase
     {
         _entidades.RemoveAll(t => t.Id == id);
     }
+
+    public void Actualizar(T entidad)
+    {
+        Borrar(entidad.Id);
+        Insertar(entidad);
+    }
 }
