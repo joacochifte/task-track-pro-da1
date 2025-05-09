@@ -68,4 +68,15 @@ public class PruebasRepositorioEnMemoria
         repo.Borrar(usuario.Id);
         CollectionAssert.AreEqual(new List<Usuario>(), repo.ObtenerTodos().ToList());
     }
+
+    [TestMethod]
+    public void ActualizarElemento()
+    {
+        var repo = new RepositorioEnMemoria<Usuario>();
+        var usuario = new Usuario();
+        repo.Insertar(usuario);
+        usuario.Nombre = "Nombre";
+        repo.Actualizar(usuario);
+        Assert.AreEqual("Nombre", repo.ObtenerPorId(usuario.Id).Nombre);
+    }
 }
