@@ -1,13 +1,26 @@
 using Dominio;
 using Dominio.Excepciones;
+using Dominio.InterfacesRepositorios;
 using Gestores.Interfaces;
+using Gestores.Repositorios;
 
 namespace Gestores;
 
 public class GestorUsuarios : IGestorUsuarios
 {
     private Usuario? _usuarioLoggeado;
-    public List<Usuario> Usuarios { get; } = [];
+    private IRepositorio<Usuario> _repositorio;
+    public List<Usuario> Usuarios => _repositorio.ObtenerTodos().ToList();
+
+    public GestorUsuarios()
+    {
+        _repositorio = new RepositorioEnMemoria<Usuario>();
+    }
+
+    public GestorUsuarios(IRepositorio<Usuario> repositorio)
+    {
+        _repositorio = repositorio;
+    }
 
     public void AgregarUsuario(string nombre, string apellido, string email, DateTime fechaNac, string contrasena)
     {
@@ -61,7 +74,7 @@ public class GestorUsuarios : IGestorUsuarios
             throw new MailYaExisteException(u.Email);
         }
         u.EsAdminSistema = esAdminSistema;
-        Usuarios.Add(u);
+        _repositorio.Insertar(u);
     }
 
     public string ResetearContrasena(string email)
@@ -78,7 +91,7 @@ public class GestorUsuarios : IGestorUsuarios
             throw new NoAutorizadoException("Solo los administradores pueden borrar usuarios");
         }
         var u = Usuarios.Find(u => u.Email == email) ?? throw new ArgumentException("No existe un usuario asociado con ese correo");
-        Usuarios.Remove(u);
+        _repositorio.Borrar(u.Id);
     }
 
     public void RestablecerContrasenaPorDefecto(string email)
@@ -94,7 +107,7 @@ public class GestorUsuarios : IGestorUsuarios
 
     public Usuario ObtenerUsuarioPorId(int id)
     {
-        return Usuarios.FirstOrDefault(u => u.Id == id) ?? throw new ArgumentException($"No existe un usuario asociado con el id {id}");
+        return _repositorio.ObtenerPorId(id);
     }
 
     public void ModificarNombre(string email, string nuevoNombre)
