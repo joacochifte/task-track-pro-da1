@@ -1,4 +1,5 @@
 ﻿using Dominio;
+using Microsoft.VisualBasic.CompilerServices;
 
 namespace Gestores.Repositorios;
 
@@ -13,6 +14,11 @@ public class RepositorioEnMemoria<T> where T : EntidadBase
 
     public void Insertar(T entidad)
     {
+        if (_entidades.Any(x => x.Id == entidad.Id))
+        {
+            throw new InvalidOperationException($"Ya existe un registro con el id {entidad.Id}");
+            
+        }
         _entidades.Add(entidad);
     }
 
