@@ -645,6 +645,24 @@ public class PruebasProyecto
     }
     
     [TestMethod]
+    public void DesasignarRecursoATareaConUsuarioAdministrador()
+    {
+        Proyecto proyecto = new Proyecto();
+        Usuario usuario = new Usuario();
+        Tarea tarea = new Tarea("T", "", 20);
+        Recurso recurso = new Recurso();
+        
+        tarea.Recursos.Add(recurso, 2);
+        proyecto.Tareas.Add(tarea);
+        proyecto.MiembrosDelProyecto.Add(usuario);
+        proyecto.Administrador = usuario;
+        
+        proyecto.DesasignarRecursoDeTarea(usuario, tarea, recurso);
+        
+        Assert.IsTrue(!tarea.Recursos.ContainsKey(recurso) && tarea.Recursos.Count == 0);
+    }
+    
+    [TestMethod]
     public void CaminoCriticoConMasDeUnCaminoCriticoPosibleConTareasEnComun()
     {
         var a = new Tarea("A", "", 20);
