@@ -52,7 +52,7 @@ public class Recurso
 
     public override int GetHashCode()
     {
-        return HashCode.Combine(Nombre, Tipo);
+        return HashCode.Combine(Nombre);
     }
 
     public bool EsExclusivo()
