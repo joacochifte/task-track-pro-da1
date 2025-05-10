@@ -399,4 +399,12 @@ public class Proyecto
         }
         return tarea;
     }
+
+    public List<Tarea> TareasDisponiblesParaAsignar(Tarea tarea)
+    {
+        return Tareas
+            .Where(t => !t.Equals(tarea))
+            .Where(t => !tarea.Dependencias.Select(d => d.Tarea).Contains(t))
+            .ToList();
+    }
 }
