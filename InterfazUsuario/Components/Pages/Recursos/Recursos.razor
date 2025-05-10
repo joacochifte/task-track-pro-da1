@@ -65,7 +65,7 @@
     
     private Action VerRecurso(int idRecurso, int cantidadRecurso)
     {
-        return () => { Navigation.NavigateTo($"/VerRecurso/{idRecurso}/{cantidadRecurso}"); };
+        return () => { Navigation.NavigateTo($"/VerRecurso/{idRecurso}/{cantidadRecurso}?origen=/Recursos"); };
     }
     
     void EliminarRecurso(Usuario usuario, String nombre)

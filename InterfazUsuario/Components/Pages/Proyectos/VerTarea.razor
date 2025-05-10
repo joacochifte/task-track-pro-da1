@@ -103,7 +103,7 @@ else
         @foreach (var recurso in _tarea.RecursosSinCantidades())
         {
             <li>
-                @recurso.Nombre <button @onclick="VerRecurso(recurso.Id, _tarea.Recursos[recurso])" class="btn btn-primary btn-sm">Ver</button>
+                @recurso.Nombre <button @onclick="() => VerRecurso(recurso.Id, _tarea.Recursos[recurso])" class="btn btn-primary btn-sm">Ver</button>
                 <button class="btn btn-secondary btn-sm ms-2" @onclick="() => DesasignarRecurso(recurso.Id)">Desasignar</button>
             </li>
 
@@ -320,9 +320,9 @@ else
         
     }
 
-    private Action VerRecurso(int idRecurso, int cantidadRecurso)
+    private void VerRecurso(int idRecurso, int cantidadRecurso)
     {
-        return () => { Navigation.NavigateTo($"/VerRecurso/{idRecurso}/{cantidadRecurso}"); };
+        Navigation.NavigateTo($"/VerRecurso/{idRecurso}/{cantidadRecurso}?origen=/tareas/{IdProyecto}/{IdTarea}");
     }
     
     private void AsignarRecurso()

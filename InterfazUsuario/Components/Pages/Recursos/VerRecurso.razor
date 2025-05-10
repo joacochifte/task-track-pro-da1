@@ -1,4 +1,5 @@
 ﻿@page "/VerRecurso/{RecursoId:int}/{CantidadRecurso:int}"
+@using Microsoft.AspNetCore.Components
 @using Dominio
 @using Gestores
 @inject GestorRecursos GestorRecursos
@@ -19,10 +20,12 @@
 }
 
 <button class="btn btn-success" @onclick="IrAModificar(RecursoId, CantidadRecurso)">Modificar</button>
+<button class="btn btn-success" @onclick="Volver">Volver</button>
 
 @code {
     [Parameter] public int RecursoId { get; set; }
     [Parameter] public int CantidadRecurso { get; set; }
+    [Parameter, SupplyParameterFromQuery] public string? Origen { get; set; }
 
     Recurso _recurso;
 
@@ -33,6 +36,11 @@
     
     private Action IrAModificar(int idRecurso, int cantidadRecurso)
     {
-        return () => { Navigation.NavigateTo($"/ModificarRecurso/{idRecurso}/{cantidadRecurso}"); };
+        return () => { Navigation.NavigateTo($"/ModificarRecurso/{idRecurso}/{cantidadRecurso}?origen={Origen}"); };
+    }
+
+    private void Volver()
+    {
+        Navigation.NavigateTo(Origen ?? "/");
     }
 }
