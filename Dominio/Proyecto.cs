@@ -364,6 +364,10 @@ public class Proyecto
     {
         ValidarPermisosDeAdministradores(usuario);
         ValidarTareaPerteneceAlProyecto(tarea);
+        if (!tarea.Recursos.ContainsKey(recurso))
+        {
+            throw new InvalidOperationException("El recurso no se encuentra en la lista de recursos asignados");
+        }
         tarea.Recursos[recurso] = nuevaCantidad;
     }
     
