@@ -362,7 +362,7 @@ public class Proyecto
 
     public void ModificarCantidadRecursoDeTarea(Usuario usuario, Tarea tarea, Recurso recurso, int nuevaCantidad)
     {
-        ValidarPermisosDeAdministradorProyecto(usuario);
+        ValidarPermisosDeAdministradores(usuario);
         tarea.Recursos[recurso] = nuevaCantidad;
     }
     
