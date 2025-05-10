@@ -402,6 +402,9 @@ public class Proyecto
 
     public List<Tarea> TareasDisponiblesParaAsignar(Tarea tarea)
     {
-        return Tareas.Where(t => !t.Equals(tarea)).ToList();
+        return Tareas
+            .Where(t => !t.Equals(tarea))
+            .Where(t => !tarea.Dependencias.Select(d => d.Tarea).Contains(t))
+            .ToList();
     }
 }
