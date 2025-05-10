@@ -1,11 +1,13 @@
 ﻿@page "/proyectos/agregar-proyecto"
-@using Gestores
+@using Gestores.Interfaces
 @using Dominio
+@using InterfazUsuario.Data
 @rendermode InteractiveServer
 
-@inject GestorProyectos GestorProyectos
-@inject GestorUsuarios Gu;
+@inject IGestorProyectos GestorProyectos
+@inject IGestorUsuarios Gu;
 @inject NavigationManager NavigationManager
+@inject LogicaSesion LogicaSesion
 
 <h3>Agregar Proyecto</h3>
 <div class="card p-4 mt-4 shadow">
@@ -49,12 +51,12 @@
     private string? _mensajeError;
 
     private List<Usuario> _usuariosDisponibles;
-    private Usuario _usuarioLogueado;
+    private Usuario? _usuarioLogueado;
 
     protected override void OnInitialized()
     {
-        _usuarioLogueado = Gu.ObtenerUsuarioLoggeado();
-        _usuariosDisponibles = Gu.Usuarios.ToList();
+        _usuarioLogueado = LogicaSesion.ObtenerUsuarioLogeado();
+        _usuariosDisponibles = Gu.Usuarios;
     }
 
     private void CrearProyecto(string _nuevoNombre, string _nuevaDescripcion, DateTime _nuevaFechaInicio, int _idDelAdministrador)

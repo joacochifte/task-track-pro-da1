@@ -4,7 +4,7 @@ using System.Text.RegularExpressions;
 
 namespace Dominio;
 
-public class Usuario
+public class Usuario : EntidadBase
 {
     private string _email = "default@mail.com";
     private byte[] _sal = [];
@@ -45,7 +45,6 @@ public class Usuario
 
         return false;
     }
-    public int Id { get; private set; }
     public string Nombre { get; set; } = "";
     public string Apellido { get; set; } = "";
 

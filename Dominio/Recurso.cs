@@ -1,6 +1,6 @@
 namespace Dominio;
 
-public class Recurso
+public class Recurso : EntidadBase
 {
     private int _proyectos = 0;
     private int _tareas = 0;
@@ -31,7 +31,6 @@ public class Recurso
     }
 
     public string Descripcion { get; set; } = "";
-    public int Id { get; private set; }
     public Recurso()
     {
         Id = _contadorIds++;

@@ -2,7 +2,7 @@
 
 namespace Dominio;
 
-public class Proyecto
+public class Proyecto : EntidadBase
 {
     public string Nombre { get; set; } = "";
     private static int _contadorIds = 1;
@@ -37,7 +37,6 @@ public class Proyecto
     
     public List<Tarea> Tareas { get; } = [];
     public Usuario Administrador { get; set; }
-    public int Id { get; private set; }
     public int DuracionEnHoras { get; private set; } = 0;
     public Proyecto()
     {

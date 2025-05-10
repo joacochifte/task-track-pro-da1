@@ -42,11 +42,11 @@ public class PruebasGestorProyectos
         var nombre = "Nombre";
         var descripcion = "Descripción";
         var fechaInicio = DateTime.Today;
-        Usuario admin = new Usuario();
+        Usuario admin = new Usuario { EsAdminSistema = true };
 
         GestorProyectos gestorProyecto = new GestorProyectos();
         Proyecto proyecto = new Proyecto(nombre, descripcion, fechaInicio, admin);
-        gestorProyecto.Proyectos.Add(proyecto);
+        gestorProyecto.AgregarProyecto(proyecto, admin);
 
 
         gestorProyecto.EliminarProyecto(proyecto, admin);
@@ -65,7 +65,8 @@ public class PruebasGestorProyectos
 
         GestorProyectos gestorProyecto = new GestorProyectos();
         Proyecto proyecto = new Proyecto(nombre, descripcion, fechaInicio);
-        gestorProyecto.Proyectos.Add(proyecto);
+        var adminSistema = new Usuario() { EsAdminSistema = true };
+        gestorProyecto.AgregarProyecto(proyecto, adminSistema);
 
 
         gestorProyecto.EliminarProyecto(proyecto, usuario);
@@ -112,9 +113,9 @@ public class PruebasGestorProyectos
         var fechaMañana = DateTime.Today.AddDays(1);
 
         GestorProyectos gestorProyecto = new GestorProyectos();
-        Usuario administrador = new Usuario();
+        Usuario administrador = new Usuario { EsAdminSistema = true };
         Proyecto proyecto = new Proyecto(nombre, descripcion, fechaInicio, administrador);
-        gestorProyecto.Proyectos.Add(proyecto);
+        gestorProyecto.AgregarProyecto(proyecto, administrador);
 
         gestorProyecto.ModificarFechaInicio(proyecto, fechaMañana, administrador);
 
@@ -161,9 +162,9 @@ public class PruebasGestorProyectos
         var nuevaDescripcion = "Descripción 2";
 
         GestorProyectos gestorProyecto = new GestorProyectos();
-        Usuario administrador = new Usuario();
+        Usuario administrador = new Usuario { EsAdminSistema = true };
         Proyecto proyecto = new Proyecto(nombre, descripcion, fechaInicio, administrador);
-        gestorProyecto.Proyectos.Add(proyecto);
+        gestorProyecto.AgregarProyecto(proyecto, administrador);
 
         gestorProyecto.ModificarDescripcion(proyecto, nuevaDescripcion, administrador);
 
@@ -371,7 +372,7 @@ public class PruebasGestorProyectos
         var proyecto = new Proyecto("Proyecto", "Descripción", DateTime.Today, administradorDeProyecto);
 
         administradorDeSistema.EsAdminSistema = true;
-        gestorProyectos.Proyectos.Add(proyecto);
+        gestorProyectos.AgregarProyecto(proyecto, administradorDeSistema);
         gestorProyectos.ModificarAdministradorDeProyecto(proyecto, nuevoAdministradorDeProyecto,
             administradorDeSistema);
 
@@ -389,7 +390,7 @@ public class PruebasGestorProyectos
         var administradorDeSistema = new Usuario("Camila", "Rodríguez", "camila@mail.com", _fechaEjemplo, "Abcd1234*");
         var proyecto = new Proyecto("Proyecto", "Descripción", DateTime.Today, administradorDeProyecto);
 
-        gestorProyectos.Proyectos.Add(proyecto);
+        gestorProyectos.AgregarProyecto(proyecto, administradorDeSistema);
         gestorProyectos.ModificarAdministradorDeProyecto(proyecto, nuevoAdministradorDeProyecto,
             administradorDeSistema);
     }
@@ -416,8 +417,9 @@ public class PruebasGestorProyectos
         var gestorProyectos = new GestorProyectos();
         var administradorDeProyecto = new Usuario("Juan", "Pérez", "juan@mail.com", _fechaEjemplo, "Abcd1234*");
         var proyecto = new Proyecto("Proyecto", "Descripción", DateTime.Today, administradorDeProyecto);
-        
-        gestorProyectos.Proyectos.Add(proyecto);
+
+        var adminSistema = new Usuario { EsAdminSistema = true };
+        gestorProyectos.AgregarProyecto(proyecto, adminSistema);
 
         Assert.IsTrue(gestorProyectos.EsAdminDeAlgunProyecto(administradorDeProyecto));
     }

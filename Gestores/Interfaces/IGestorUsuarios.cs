@@ -1,0 +1,32 @@
+﻿using Dominio;
+
+namespace Gestores.Interfaces;
+
+public interface IGestorUsuarios
+{
+    public List<Usuario> Usuarios { get; }
+    
+    public void AgregarUsuario(string nombre, string apellido, string email, DateTime fechaNacimiento,
+        string contrasena, Usuario usuarioQueRealizaOperacion);
+
+    public void AgregarAdministrador(string nombre, string apellido, string email, DateTime fechaNacimiento,
+        string contrasena, Usuario? usuarioQueRealizaOperacion);
+
+    public Usuario IniciarSesion(string email, string contrasena);
+
+    public string ResetearContrasena(string email, Usuario usuarioQueRealizaOperacion);
+
+    public void RestablecerContrasenaPorDefecto(string email, Usuario usuarioQueRealizaOperacion);
+    
+    public void EliminarUsuario(string email, Usuario usuarioQueRealizaOperacion);
+
+    public Usuario ObtenerUsuarioPorId(int id);
+
+    public void ModificarNombre(string email, string nuevoNombre, Usuario usuarioQueRealizaOperacion);
+
+    public void ModificarApellido(string email, string nuevoApellido, Usuario usuarioQueRealizaOperacion);
+
+    public void ModificarEmail(string antiguoEmail, string nuevoEmail, Usuario usuarioQueRealizaOperacion);
+
+    public bool HayUsuarios();
+}

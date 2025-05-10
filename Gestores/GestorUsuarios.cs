@@ -1,16 +1,29 @@
 using Dominio;
 using Dominio.Excepciones;
+using Dominio.InterfacesRepositorios;
+using Gestores.Interfaces;
+using Gestores.Repositorios;
 
 namespace Gestores;
 
-public class GestorUsuarios
+public class GestorUsuarios : IGestorUsuarios
 {
-    private Usuario? _usuarioLoggeado;
-    public List<Usuario> Usuarios { get; } = [];
+    private IRepositorio<Usuario> _repositorio;
+    public List<Usuario> Usuarios => _repositorio.ObtenerTodos().ToList();
 
-    public void AgregarUsuario(string nombre, string apellido, string email, DateTime fechaNac, string contrasena)
+    public GestorUsuarios()
     {
-        if (_usuarioLoggeado == null || !_usuarioLoggeado.EsAdminSistema)
+        _repositorio = new RepositorioEnMemoria<Usuario>();
+    }
+
+    public GestorUsuarios(IRepositorio<Usuario> repositorio)
+    {
+        _repositorio = repositorio;
+    }
+
+    public void AgregarUsuario(string nombre, string apellido, string email, DateTime fechaNac, string contrasena, Usuario usuarioQueRealizaOperacion)
+    {
+        if (!usuarioQueRealizaOperacion.EsAdminSistema)
         {
             throw new NoAutorizadoException("Solo los administradores de sistema pueden crear nuevos usuarios");
         }
@@ -18,34 +31,25 @@ public class GestorUsuarios
         AgregarUsuarioHelper(usuario, false);
     }
     
-    public void IniciarSesion(string email, string contrasena)
+    public Usuario IniciarSesion(string email, string contrasena)
     {
         if (Usuarios.All(u => u.Email != email))
         {
             throw new CredencialesInvalidasException();
         }
-        var usuario = Usuarios.Find(u => u.Email == email) ?? throw new NullReferenceException();
+
+        var usuario = Usuarios.Find(u => u.Email == email);
         if (!usuario.ComprobarContrasena(contrasena))
         {
             throw new CredencialesInvalidasException();
         }
 
-        _usuarioLoggeado = usuario;
+        return usuario;
     }
 
-    public void CerrarSesion()
+    public void AgregarAdministrador(string nombre, string apellido, string email, DateTime fechaNac, string contrasena, Usuario? usuarioQueRealizaOperacion)
     {
-        _usuarioLoggeado = null;
-    }
-
-    public Usuario? ObtenerUsuarioLoggeado()
-    {
-        return _usuarioLoggeado;
-    }
-
-    public void AgregarAdministrador(string nombre, string apellido, string email, DateTime fechaNac, string contrasena)
-    {
-        if (Usuarios.Exists(u => u.EsAdminSistema) && !(_usuarioLoggeado?.EsAdminSistema ?? false))
+        if (Usuarios.Exists(u => u.EsAdminSistema) && !(usuarioQueRealizaOperacion?.EsAdminSistema ?? false))
         {
             throw new NoAutorizadoException("Debe ser un administrador de sistema para agregar nuevos administradores");
         }
@@ -60,29 +64,29 @@ public class GestorUsuarios
             throw new MailYaExisteException(u.Email);
         }
         u.EsAdminSistema = esAdminSistema;
-        Usuarios.Add(u);
+        _repositorio.Insertar(u);
     }
 
-    public string ResetearContrasena(string email)
+    public string ResetearContrasena(string email, Usuario usuarioQueRealizaOperacion)
     {
         var u = Usuarios.Find(u => u.Email == email) ?? throw new ArgumentException("No existe un usuario asociado con ese correo");
         var nuevaContrasena = u.ResetearContrasena();
         return nuevaContrasena;
     }
 
-    public void EliminarUsuario(string email)
+    public void EliminarUsuario(string email, Usuario usuarioQueRealizaOperacion)
     {
-        if (_usuarioLoggeado == null || !_usuarioLoggeado.EsAdminSistema)
+        if (!usuarioQueRealizaOperacion.EsAdminSistema)
         {
             throw new NoAutorizadoException("Solo los administradores pueden borrar usuarios");
         }
         var u = Usuarios.Find(u => u.Email == email) ?? throw new ArgumentException("No existe un usuario asociado con ese correo");
-        Usuarios.Remove(u);
+        _repositorio.Borrar(u.Id);
     }
 
-    public void RestablecerContrasenaPorDefecto(string email)
+    public void RestablecerContrasenaPorDefecto(string email, Usuario usuarioQueRealizaOperacion)
     {
-        if (_usuarioLoggeado == null || !_usuarioLoggeado.EsAdminSistema)
+        if (!usuarioQueRealizaOperacion.EsAdminSistema)
         {
             throw new NoAutorizadoException("Solo los administradores pueden resetear la contraseña de usuarios");
         }
@@ -93,12 +97,12 @@ public class GestorUsuarios
 
     public Usuario ObtenerUsuarioPorId(int id)
     {
-        return Usuarios.FirstOrDefault(u => u.Id == id) ?? throw new ArgumentException($"No existe un usuario asociado con el id {id}");
+        return _repositorio.ObtenerPorId(id);
     }
 
-    public void ModificarNombre(string email, string nuevoNombre)
+    public void ModificarNombre(string email, string nuevoNombre, Usuario usuarioQueRealizaOperacion)
     {
-        if (_usuarioLoggeado == null || !_usuarioLoggeado.EsAdminSistema)
+        if (!usuarioQueRealizaOperacion.EsAdminSistema)
         {
             throw new NoAutorizadoException("Solo los administradores pueden modificar el nombre de un usuario");
         }
@@ -108,9 +112,9 @@ public class GestorUsuarios
         usuario.Nombre = nuevoNombre;
     }
 
-    public void ModificarApellido(string email, string nuevoApellido)
+    public void ModificarApellido(string email, string nuevoApellido, Usuario usuarioQueRealizaOperacion)
     {
-        if (_usuarioLoggeado == null || !_usuarioLoggeado.EsAdminSistema)
+        if (!usuarioQueRealizaOperacion.EsAdminSistema)
         {
             throw new NoAutorizadoException("Solo los administradores pueden modificar el nombre de un usuario");
         }
@@ -120,9 +124,9 @@ public class GestorUsuarios
         usuario.Apellido = nuevoApellido;
     }
 
-    public void ModificarEmail(string antiguoEmail, string nuevoEmail)
+    public void ModificarEmail(string antiguoEmail, string nuevoEmail, Usuario usuarioQueRealizaOperacion)
     {
-        if (_usuarioLoggeado == null || !_usuarioLoggeado.EsAdminSistema)
+        if (!usuarioQueRealizaOperacion.EsAdminSistema)
         {
             throw new NoAutorizadoException("Solo los administradores pueden modificar el nombre de un usuario");
         }
@@ -130,5 +134,10 @@ public class GestorUsuarios
         var usuario = Usuarios.FirstOrDefault(u => u.Email == antiguoEmail) ??
                       throw new ArgumentException($"No existe un usuario asociado con el email {antiguoEmail}");
         usuario.Email = nuevoEmail;
+    }
+
+    public bool HayUsuarios()
+    {
+        return Usuarios.Count != 0;
     }
 }

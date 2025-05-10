@@ -1,9 +1,10 @@
 ﻿@page "/ModificarRecurso/{RecursoId:int}/{CantidadRecurso:int}"
 @using Dominio
-@using Gestores
+@using Gestores.Interfaces
 @using Dominio.Excepciones
-@inject GestorRecursos GestorRecursos
-@inject GestorUsuarios GestorUsuarios
+@using InterfazUsuario.Data
+@inject IGestorRecursos GestorRecursos
+@inject LogicaSesion LogicaSesion
 @inject NavigationManager Navigation
 @rendermode InteractiveServer
 
@@ -67,8 +68,8 @@
     {
         try
         {
-            GestorRecursos.ModificarTipo(GestorUsuarios.ObtenerUsuarioLoggeado(),  _recurso.Nombre, _nuevoTipo);
-            GestorRecursos.ModificarDescripcion(GestorUsuarios.ObtenerUsuarioLoggeado(), _recurso.Nombre, _nuevaDescripcion);
+            GestorRecursos.ModificarTipo(LogicaSesion.ObtenerUsuarioLogeado(),  _recurso.Nombre, _nuevoTipo);
+            GestorRecursos.ModificarDescripcion(LogicaSesion.ObtenerUsuarioLogeado(), _recurso.Nombre, _nuevaDescripcion);
             _mensajeError = null;
             Navigation.NavigateTo($"/VerRecurso/{idRecurso}/{cantidadRecurso}?origen={Origen}");
         }

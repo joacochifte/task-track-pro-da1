@@ -1,9 +1,10 @@
 ﻿@page "/IngresarRecurso"
-@using Gestores
 @using Dominio
+@using Gestores.Interfaces
 @using Dominio.Excepciones
-@inject GestorRecursos GestorRecursos
-@inject GestorUsuarios GestorUsuarios
+@using InterfazUsuario.Data
+@inject IGestorRecursos GestorRecursos
+@inject LogicaSesion LogicaSesion
 @inject NavigationManager Navigation
 @rendermode InteractiveServer
 
@@ -58,7 +59,11 @@
         }
         try
         {
-            GestorRecursos.AgregarRecurso(GestorUsuarios.ObtenerUsuarioLoggeado(), nombre, tipo, descripcion);
+            var recursoAAgregar = new Recurso()
+            {
+                Nombre = nombre, Tipo = tipo, Descripcion = descripcion
+            };
+            GestorRecursos.AgregarRecurso(LogicaSesion.ObtenerUsuarioLogeado(), recursoAAgregar);
             _mensajeError = null;
             Navigation.NavigateTo(Origen ?? "/");
         }

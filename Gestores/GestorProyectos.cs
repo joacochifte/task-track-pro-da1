@@ -1,28 +1,42 @@
 ﻿using Dominio;
+using Dominio.InterfacesRepositorios;
+using Gestores.Interfaces;
+using Gestores.Repositorios;
 
 namespace Gestores;
 
-public class GestorProyectos
+public class GestorProyectos : IGestorProyectos
 {
-    public List<Proyecto> Proyectos { get; set; } = [];
+    private IRepositorio<Proyecto> _repositorio;
+    public List<Proyecto> Proyectos => _repositorio.ObtenerTodos().ToList();
+
+    public GestorProyectos()
+    {
+        _repositorio = new RepositorioEnMemoria<Proyecto>();
+    }
+    
+    public GestorProyectos(IRepositorio<Proyecto> repositorio)
+    {
+        _repositorio = repositorio;
+    }
     
     public void AgregarProyecto(string nombre, string descripcion, DateTime fechaInicio, Usuario usuarioQueIntentaAgregar)
     {   
         ValidarPermisosDeAgregarProyecto(usuarioQueIntentaAgregar);
         Proyecto p = new Proyecto(nombre, descripcion, fechaInicio);
-        Proyectos.Add(p);
+        _repositorio.Insertar(p);
     }
     public void AgregarProyecto(Proyecto p, Usuario usuarioQueIntentaAgregar)
     {
         ValidarPermisosDeAgregarProyecto(usuarioQueIntentaAgregar);
-        Proyectos.Add(p);
+        _repositorio.Insertar(p);
     }
     
     public void EliminarProyecto(Proyecto p, Usuario usuarioQueIntentaEliminar)
     {
         ValidarProyectoPerteneceAListaDeProyectos(p);
         ValidarPermisosDeEliminacionYAsignacion(usuarioQueIntentaEliminar, p);
-        Proyectos.Remove(p);
+        _repositorio.Borrar(p.Id);
     }
     public void ModificarFechaInicio(Proyecto p, DateTime nuevaFecha, Usuario usuarioQueIntentaModificar)
     {
@@ -128,7 +142,7 @@ public class GestorProyectos
 
     public Proyecto ObtenerProyectoPorId(int id)
     {
-        return Proyectos.FirstOrDefault(p => p.Id == id) ?? throw new ArgumentException($"No existe un proyecto asociado con el id {id}");
+        return _repositorio.ObtenerPorId(id);
     }
     
     public List<Proyecto> ObtenerProyectosVisibles(Usuario usuario)

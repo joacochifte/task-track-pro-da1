@@ -1,9 +1,12 @@
 @page "/usuarios/crear"
-@using Gestores
+@using Gestores.Interfaces
+@using Dominio
+@using InterfazUsuario.Data
 @rendermode InteractiveServer
 
-@inject GestorUsuarios Gu
+@inject IGestorUsuarios Gu
 @inject NavigationManager Navigation
+@inject LogicaSesion LogicaSesion
 
 <h3>Crear Usuario</h3>
 
@@ -50,18 +53,25 @@
     private bool _esAdministrador;
 
     private string? _codigoError;
-    
+
+    private Usuario? _usuarioLogeado;
+
+    protected override void OnInitialized()
+    {
+        _usuarioLogeado = LogicaSesion.ObtenerUsuarioLogeado();
+    }
+
     private void EnviarFormulario()
     {
         try
         {
             if (_esAdministrador)
             {
-                Gu.AgregarAdministrador(_nombre, _apellido, _email, _fechaNacimiento, _contrasena);    
+                Gu.AgregarAdministrador(_nombre, _apellido, _email, _fechaNacimiento, _contrasena, _usuarioLogeado);    
             }
             else
             {
-                Gu.AgregarUsuario(_nombre, _apellido, _email, _fechaNacimiento, _contrasena);
+                Gu.AgregarUsuario(_nombre, _apellido, _email, _fechaNacimiento, _contrasena, _usuarioLogeado);
             }
             Navigation.NavigateTo("/usuarios");
             _codigoError = null;

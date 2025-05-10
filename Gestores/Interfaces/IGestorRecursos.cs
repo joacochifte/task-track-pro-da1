@@ -1,0 +1,22 @@
+﻿using Dominio;
+
+namespace Gestores.Interfaces;
+
+public interface IGestorRecursos
+{
+    public List<Recurso> Recursos { get; }
+    
+    public void AgregarRecurso(Usuario usuario, Recurso recurso);
+
+    public void EliminarRecurso(Usuario usuario, string nombre);
+
+    public void ModificarNombre(Usuario usuario, string antiguoNombre, string nuevoNombre);
+
+    public void ModificarTipo(Usuario usuario, string nombre, string nuevoTipo);
+
+    public void ModificarDescripcion(Usuario usuario, string nombre, string nuevaDescripcion);
+
+    public Recurso ObtenerRecursoPorId(int id);
+
+    public List<Recurso> RecursosNoAsignadosATarea(Tarea tarea);
+}

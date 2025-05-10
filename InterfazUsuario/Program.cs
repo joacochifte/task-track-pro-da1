@@ -1,6 +1,11 @@
+using Dominio;
+using Dominio.InterfacesRepositorios;
 using Gestores;
+using Gestores.Interfaces;
+using Gestores.Repositorios;
 using ApexCharts;
 using InterfazUsuario.Components;
+using InterfazUsuario.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -8,10 +13,15 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
-builder.Services.AddSingleton<GestorRecursos>();
+builder.Services.AddSingleton<IRepositorio<Usuario>, RepositorioEnMemoria<Usuario>>();
+builder.Services.AddSingleton<IRepositorio<Recurso>, RepositorioEnMemoria<Recurso>>();
+builder.Services.AddSingleton<IRepositorio<Proyecto>, RepositorioEnMemoria<Proyecto>>();
 
-builder.Services.AddSingleton<GestorProyectos>();
-builder.Services.AddSingleton<GestorUsuarios>();
+builder.Services.AddScoped<IGestorRecursos, GestorRecursos>();
+builder.Services.AddScoped<IGestorProyectos, GestorProyectos>();
+builder.Services.AddSingleton<IGestorUsuarios, GestorUsuarios>();
+
+builder.Services.AddSingleton<LogicaSesion>();
 
 builder.Services.AddApexCharts();
 

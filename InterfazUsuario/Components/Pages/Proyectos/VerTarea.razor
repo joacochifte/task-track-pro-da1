@@ -1,15 +1,16 @@
 ﻿@page "/tareas/{IdProyecto:int}/{IdTarea:int}"
-@using System.Runtime.InteropServices.Marshalling
-@using Gestores
+@using Gestores.Interfaces
 @using Dominio
+@using InterfazUsuario.Data
 
 @rendermode InteractiveServer
 
 @inject NavigationManager Navigation
 @inject NavigationManager NavigationManager
-@inject GestorProyectos GestorProyectos
-@inject GestorUsuarios Gu
-@inject GestorRecursos GestorRecursos
+@inject IGestorProyectos GestorProyectos
+@inject IGestorUsuarios Gu
+@inject IGestorRecursos GestorRecursos
+@inject LogicaSesion LogicaSesion
 
 <PageTitle>Tarea</PageTitle> @*  @_tarea.Titulo (@_tarea.Id) *@
 <p class="text-danger">@_mensajeError</p>
@@ -103,16 +104,18 @@ else
         @foreach (var recurso in _tarea.RecursosSinCantidades())
         {
             <li>
-                @recurso.Nombre <button @onclick="() => VerRecurso(recurso.Id, _tarea.Recursos[recurso])" class="btn btn-primary btn-sm">Ver</button> @if (GestorProyectos.EsAdminDeAlgunProyecto(Gu.ObtenerUsuarioLoggeado()) || Gu.ObtenerUsuarioLoggeado().EsAdminSistema) 
-                                                                                                                                                      { 
-                                                                                                                                                          <button class="btn btn-secondary btn-sm ms-2" @onclick="() => DesasignarRecurso(recurso.Id)">Desasignar</button> 
-                                                                                                                                                      }
+                @recurso.Nombre
+                <button @onclick="() => VerRecurso(recurso.Id, _tarea.Recursos[recurso])" class="btn btn-primary btn-sm">Ver</button>
+                @if (GestorProyectos.EsAdminDeAlgunProyecto(LogicaSesion.ObtenerUsuarioLogeado()) || LogicaSesion.ObtenerUsuarioLogeado().EsAdminSistema) 
+                    { 
+                        <button class="btn btn-secondary btn-sm ms-2" @onclick="() => DesasignarRecurso(recurso.Id)">Desasignar</button> 
+                    }
             </li>
 
             <hr/>
         }
     }
-    @if (GestorProyectos.EsAdminDeAlgunProyecto(Gu.ObtenerUsuarioLoggeado()) || Gu.ObtenerUsuarioLoggeado().EsAdminSistema)
+    @if (GestorProyectos.EsAdminDeAlgunProyecto(LogicaSesion.ObtenerUsuarioLogeado()) || LogicaSesion.ObtenerUsuarioLogeado().EsAdminSistema)
     {
         <div class="d-flex align-items-center gap-2 mb-3">
             <label><strong>Recurso:</strong></label>
@@ -128,7 +131,7 @@ else
         </div>
     }
 
-    @if (GestorProyectos.EsAdminDeAlgunProyecto(Gu.ObtenerUsuarioLoggeado()) || Gu.ObtenerUsuarioLoggeado().EsAdminSistema)
+    @if (GestorProyectos.EsAdminDeAlgunProyecto(LogicaSesion.ObtenerUsuarioLogeado()) || LogicaSesion.ObtenerUsuarioLogeado().EsAdminSistema)
     {
         <button class="btn btn-primary" @onclick="IrAIngresarRecurso">Agregar Recurso</button>
     }
@@ -259,7 +262,7 @@ else
     protected override void OnInitialized()
     {
         
-        _usuarioLogueado = Gu.ObtenerUsuarioLoggeado();
+        _usuarioLogueado = LogicaSesion.ObtenerUsuarioLogeado();
 
 
         _proyecto = GestorProyectos.ObtenerProyectoPorId(IdProyecto);

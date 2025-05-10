@@ -1,11 +1,25 @@
 using Dominio;
 using Dominio.Excepciones;
+using Dominio.InterfacesRepositorios;
+using Gestores.Interfaces;
+using Gestores.Repositorios;
 
 namespace Gestores;
 
-public class GestorRecursos
+public class GestorRecursos : IGestorRecursos
 {
-    public List<Recurso> Recursos { get; } = [];
+    private IRepositorio<Recurso> _repositorio;
+    public List<Recurso> Recursos => _repositorio.ObtenerTodos().ToList();
+
+    public GestorRecursos()
+    {
+        _repositorio = new RepositorioEnMemoria<Recurso>();
+    }
+    
+    public GestorRecursos(IRepositorio<Recurso> repositorio)
+    {
+        _repositorio = repositorio;
+    }
 
     public void AgregarRecurso(Usuario usuario, Recurso recurso)
     {
@@ -14,7 +28,7 @@ public class GestorRecursos
         {
             throw new RecursoYaExisteException(recurso.Nombre);
         }
-        Recursos.Add(recurso);
+        _repositorio.Insertar(recurso);
     }
 
     public void AgregarRecurso(Usuario usuario, string nombre, string tipo, string? descripcion = null)
@@ -31,7 +45,7 @@ public class GestorRecursos
         {
             recurso.Descripcion = descripcion;
         }
-        Recursos.Add(recurso);
+        _repositorio.Insertar(recurso);
     }
 
     public void EliminarRecurso(Usuario usuario, string nombre)
@@ -42,7 +56,7 @@ public class GestorRecursos
 
         if (!estaAutorizado) throw new NoAutorizadoException("Solo los administradores pueden eliminar recursos");
         if (recurso.EnUso()) throw new RecursoEnUsoException();
-        Recursos.RemoveAll(r => r.Nombre == nombre);
+        _repositorio.Borrar(recurso.Id);
     }
 
     private static bool EstaAutorizado(Usuario usuario, Recurso recurso)
@@ -86,7 +100,7 @@ public class GestorRecursos
       
     public Recurso ObtenerRecursoPorId(int id)
     {
-        return Recursos.FirstOrDefault(r => r.Id == id) ?? throw new ArgumentException($"No existe un recurso asociado con el id {id}");
+        return _repositorio.ObtenerPorId(id);
     }
 
     public List<Recurso> RecursosNoAsignadosATarea(Tarea tarea)
