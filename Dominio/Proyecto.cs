@@ -399,4 +399,9 @@ public class Proyecto
         }
         return tarea;
     }
+
+    public List<Tarea> TareasDisponiblesParaAsignar(Tarea t)
+    {
+        return [];
+    }
 }
