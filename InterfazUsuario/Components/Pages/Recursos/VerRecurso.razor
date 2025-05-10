@@ -2,6 +2,8 @@
 @using Dominio
 @using Gestores
 @inject GestorRecursos GestorRecursos
+@inject NavigationManager Navigation
+@rendermode InteractiveServer
 
 <PageTitle>Recurso</PageTitle>
 
@@ -16,7 +18,7 @@
     <p><strong>Cantidad:</strong> @cantidadRecurso</p>
 }
 
-<button class="btn btn-success">Modificar</button>
+<button class="btn btn-success" @onclick="IrAModificar(RecursoId)">Modificar</button>
 
 @code {
     [Parameter] public int RecursoId { get; set; }
@@ -27,5 +29,10 @@
     protected override void OnInitialized()
     {
         _recurso = GestorRecursos.ObtenerRecursoPorId(RecursoId);
+    }
+    
+    private Action IrAModificar(int idRecurso)
+    {
+        return () => { Navigation.NavigateTo($"/ModificarRecurso/{idRecurso}"); };
     }
 }
