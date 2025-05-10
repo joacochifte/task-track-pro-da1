@@ -1,0 +1,85 @@
+﻿@page "/Recursos"
+@using Gestores
+@using Dominio
+@using Dominio.Excepciones
+@inject GestorRecursos GestorRecursos
+@inject GestorProyectos GestorProyectos
+@inject GestorUsuarios GestorUsuarios
+@inject NavigationManager Navigation
+@rendermode InteractiveServer
+
+<h3>Recursos</h3>
+
+<table class="table">
+    <thead>
+    <tr>
+        <th>Nombre</th>
+        <th>Tipo</th>
+        <th>Descripción</th>
+        <th>Id</th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var recurso in _listaRecursos)
+    {
+        <tr>
+            <td>@recurso.Nombre</td>
+            <td>@recurso.Tipo</td>
+            <td>@recurso.Descripcion</td>
+            <td>@recurso.Id</td>
+            <td>
+                <button class="btn btn-success" @onclick="IrAModificarRecurso(recurso.Id)" >Modificar</button>
+                <button class="btn btn-danger" @onclick="() => EliminarRecurso(GestorUsuarios.ObtenerUsuarioLoggeado(), recurso.Nombre)">Eliminar</button>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+@if (GestorProyectos.EsAdminDeAlgunProyecto(GestorUsuarios.ObtenerUsuarioLoggeado()) || GestorUsuarios.ObtenerUsuarioLoggeado().EsAdminSistema)
+{
+    <button class="btn btn-primary" @onclick="IrAIngresarRecurso">Agregar Recurso</button>
+}
+
+@if (!string.IsNullOrEmpty(_mensajeError))
+{
+    <div class="alert alert-danger">@_mensajeError</div>
+}
+
+
+@code {
+    private string? _mensajeError;
+    
+    List<Recurso> _listaRecursos = new List<Recurso>();
+
+    protected override void OnInitialized()
+    {
+        _listaRecursos = GestorRecursos.Recursos;
+    }
+    
+    void IrAIngresarRecurso()
+    {
+        Navigation.NavigateTo("/IngresarRecurso");
+    }
+    
+    private Action IrAModificarRecurso(int id)
+    {
+        return () => { Navigation.NavigateTo($"/ModificarRecurso/{id}"); };
+    }
+    
+    void EliminarRecurso(Usuario usuario, String nombre)
+    {
+        try
+        {
+            GestorRecursos.EliminarRecurso(usuario, nombre);
+            _listaRecursos = GestorRecursos.Recursos;
+            _mensajeError = null;
+
+        }
+        catch(NoAutorizadoException e)
+        {
+            _mensajeError = e.Message;
+        }
+    }
+}

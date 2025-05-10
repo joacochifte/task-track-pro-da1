@@ -1,3 +1,4 @@
+using System.Reflection;
 using Dominio;
 using Dominio.Excepciones;
 
@@ -317,5 +318,48 @@ public class PruebasGestorRecursos
     {
         var adminSistema = new Usuario() { EsAdminSistema = true };
         _gr.ModificarDescripcion(adminSistema, "nombre", "NuevaDescripcion");
+    }
+    
+    [TestMethod]
+    public void ObtenerRecursoPorId()
+    {
+        typeof(Recurso).GetField("_contadorIds", BindingFlags.NonPublic | BindingFlags.Static).SetValue(null, 1);
+        
+        _gr.AgregarRecurso(new Usuario() { EsAdminSistema = true }, new Recurso() { Nombre = "NombreRecurso", Tipo = "Tipo" });
+
+        var recurso = _gr.ObtenerRecursoPorId(1);
+        Assert.AreEqual(1, recurso.Id);
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void ObtenerRecursoPorIdNoExistenteTiraExcepcion()
+    {
+        var recurso = _gr.ObtenerRecursoPorId(0);
+    }
+    
+    [TestMethod]
+    public void RecursosNoAsignadosATarea()
+    {
+        var adminSistema = new Usuario() { EsAdminSistema = true };
+        var recurso1 = new Recurso() { Nombre = "NombreRecurso1", Tipo = "Tipo" };
+        var recurso2 = new Recurso() { Nombre = "NombreRecurso2", Tipo = "Tipo" };
+        var recurso3 = new Recurso() { Nombre = "NombreRecurso3", Tipo = "Tipo" };
+        var recurso4 = new Recurso() { Nombre = "NombreRecurso4", Tipo = "Tipo" };
+        _gr.AgregarRecurso(adminSistema, recurso1);
+        _gr.AgregarRecurso(adminSistema, recurso2);
+        _gr.AgregarRecurso(adminSistema, recurso3);
+        _gr.AgregarRecurso(adminSistema, recurso4);
+        var tarea = new Tarea();
+        tarea.AgregarRecurso(recurso1, 1);
+        tarea.AgregarRecurso(recurso3, 1);
+
+        List<Recurso> listaEsperada = new List<Recurso>();
+        listaEsperada.Add(recurso2);
+        listaEsperada.Add(recurso4);
+
+        List<Recurso> listaObtenida = _gr.RecursosNoAsignadosATarea(tarea);
+        
+        CollectionAssert.AreEquivalent(listaEsperada, listaObtenida);
     }
 }

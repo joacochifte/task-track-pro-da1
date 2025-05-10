@@ -130,4 +130,15 @@ public class GestorProyectos
     {
         return Proyectos.FirstOrDefault(p => p.Id == id) ?? throw new ArgumentException($"No existe un proyecto asociado con el id {id}");
     }
+    
+    public List<Proyecto> ObtenerProyectosVisibles(Usuario usuario)
+    {
+        if (usuario.EsAdminSistema)
+        {
+            return Proyectos;
+        }
+        var proyectos = usuario.ProyectosEnLosQueEsMiembro.ToList();
+        proyectos.AddRange(Proyectos.Where(p => p.Administrador != null && p.Administrador.Equals(usuario) && !proyectos.Contains(p)));
+        return proyectos;
+    }
 }

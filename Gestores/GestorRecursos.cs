@@ -83,4 +83,14 @@ public class GestorRecursos
             throw new NoAutorizadoException("Solo los administradores pueden modificar recursos");
         recurso.Descripcion = nuevaDescripcion;
     }
+      
+    public Recurso ObtenerRecursoPorId(int id)
+    {
+        return Recursos.FirstOrDefault(r => r.Id == id) ?? throw new ArgumentException($"No existe un recurso asociado con el id {id}");
+    }
+
+    public List<Recurso> RecursosNoAsignadosATarea(Tarea tarea)
+    {
+        return Recursos.Where(r => !tarea.Recursos.Any(par => par.Key.Equals(r))).ToList();
+    }
 }

@@ -12,7 +12,7 @@
 <PageTitle>@_proyecto.Nombre (@Id)</PageTitle>
 
 <h1>Detalle del proyecto: @_proyecto.Nombre (@_proyecto.Id)</h1>
-
+<p class="text-danger mt-2">@_mensajeError</p>
 <div class="card p-4 mt-4 shadow">
     <h4 class="mb-3">Detalles del Proyecto</h4>
     @if (_mostrarConfirmacionEliminarProyecto)
@@ -70,11 +70,6 @@
                 <button class="btn btn-success" @onclick="() => AplicarCambios()">Aplicar</button>
                 <button class="btn btn-secondary" @onclick="() => CancelarCambios()">Cancelar</button>
             </div>
-
-            @if (!string.IsNullOrWhiteSpace(_mensajeError))
-            {
-                <p class="text-danger mt-2">@_mensajeError</p>
-            }
         }
 
 
@@ -282,6 +277,7 @@
     {
         _editar = false;
         _mostrarConfirmacionEliminarProyecto = false;
+        _mensajeError = null;
         RefrescarVista();
     }
     

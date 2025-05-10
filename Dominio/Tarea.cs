@@ -65,6 +65,8 @@ public class Tarea
                     u.AgregarAlerta($"Cambio duración tarea {Titulo}", $"La nueva duración de la tarea {Titulo} es {value}");
                 }
             }
+
+            Proyecto?.CaminoCritico();
         }
     }
 
@@ -133,6 +135,8 @@ public class Tarea
             }
         }
     }
+    
+    public Proyecto? Proyecto { get; set; }
 
     public Tarea()
     {
@@ -172,6 +176,20 @@ public class Tarea
         }
 
     }
+    
+    public void DesasignarRecurso(Recurso recurso)
+    {
+        ValidarRecursoPerteneceAListaDeRecursos(recurso);
+        Recursos.Remove(recurso);
+    }
+
+    private void ValidarRecursoPerteneceAListaDeRecursos(Recurso recurso)
+    {
+        if (!Recursos.ContainsKey(recurso))
+        {
+            throw new InvalidOperationException("El recurso no se encuentra en la lista de recursos asignados");
+        }
+    }
 
     public void AgregarSucesor(Sucesor d)
     {
@@ -196,6 +214,7 @@ public class Tarea
         var sucesor = new Sucesor();
         sucesor.Tarea = this;
         d.Tarea.AgregarSucesor(sucesor);
+        Proyecto?.CaminoCritico();
     }
 
     public void BloquearTarea()
@@ -222,6 +241,7 @@ public class Tarea
         ValidarSePuedeCompletarTarea();
         Estado = EstadoTarea.Completado;
         FechaCompletada = DateTime.Today;
+        Proyecto?.CaminoCritico();
         foreach (var recurso in Recursos.Keys.Where(recurso => Recursos[recurso] > 0))
         {
             recurso.DecrementarTareas();
@@ -266,5 +286,10 @@ public class Tarea
     private bool ExisteRecurso(Recurso recurso)
     {
         return Recursos.ContainsKey(recurso);
+    }
+
+    public List<Recurso> RecursosSinCantidades()
+    {
+        return Recursos.Select(par => par.Key).ToList();
     }
 }
