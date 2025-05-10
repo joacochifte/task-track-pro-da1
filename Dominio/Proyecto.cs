@@ -400,8 +400,8 @@ public class Proyecto
         return tarea;
     }
 
-    public List<Tarea> TareasDisponiblesParaAsignar(Tarea t)
+    public List<Tarea> TareasDisponiblesParaAsignar(Tarea tarea)
     {
-        return [];
+        return Tareas.Where(t => !t.Equals(tarea)).ToList();
     }
 }
