@@ -5,6 +5,7 @@
 
 @rendermode InteractiveServer
 
+@inject NavigationManager Navigation
 @inject NavigationManager NavigationManager
 @inject GestorProyectos GestorProyectos
 @inject GestorUsuarios Gu
@@ -102,7 +103,7 @@ else
         @foreach (var recurso in _tarea.RecursosSinCantidades())
         {
             <li>
-                @recurso.Nombre <button @* @onclick="() => VerRecurso(@recurso.Id) "*@ class="btn btn-primary btn-sm">Ver</button>
+                @recurso.Nombre <button @onclick="VerRecurso(recurso.Id)" class="btn btn-primary btn-sm">Ver</button>
                 <button class="btn btn-secondary btn-sm ms-2" @onclick="() => DesasignarRecurso(recurso.Id)">Desasignar</button>
             </li>
 
@@ -320,6 +321,11 @@ else
             _mensajeError = e.Message;
         }
         
+    }
+
+    private Action VerRecurso(int idRecurso)
+    {
+        return () => { Navigation.NavigateTo($"/VerRecurso/{idRecurso}"); };
     }
     
     private void AsignarRecurso()
