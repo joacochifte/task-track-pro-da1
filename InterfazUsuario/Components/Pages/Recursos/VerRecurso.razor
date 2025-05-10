@@ -1,6 +1,28 @@
 ﻿@page "/VerRecurso/{RecursoId:int}/{cantidadRecurso:int}"
-<h3>VerRecurso</h3>
+@using Dominio
+@using Gestores
+@inject GestorRecursos GestorRecursos
 
-@code{
+<PageTitle>Recurso</PageTitle>
 
+<h1>Detalle del recurso: </h1>
+
+
+<p><strong>Titulo:</strong> @_recurso.Nombre</p>
+<p><strong>Descripcion:</strong> @_recurso.Tipo</p>
+<p><strong>Descripcion:</strong> @_recurso.Descripcion</p>
+<p><strong>Cantidad:</strong> @cantidadRecurso</p>
+
+<button class="btn btn-success">Modificar</button>
+
+@code {
+    [Parameter] public int RecursoId { get; set; }
+    [Parameter] public int cantidadRecurso { get; set; }
+
+    Recurso _recurso;
+
+    protected override void OnInitialized()
+    {
+        _recurso = GestorRecursos.ObtenerRecursoPorId(RecursoId);
+    }
 }
