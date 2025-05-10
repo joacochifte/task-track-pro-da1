@@ -12,25 +12,24 @@
 <div>
     <form>
         <div class="form group">
-            <label for="nombre" class="form-label">Nombre</label>
+            <label for="nombre" class="form-label"><strong>Nombre: </strong></label>
             <input id="nombre" class="form-control" @bind="_nuevoNombre"/>
         </div>
 
         <div class="form group">
-            <label for="tipo" class="form-label">Tipo</label>
+            <label for="tipo" class="form-label"><strong>Tipo: </strong></label>
             <input id="tipo" class="form-control" @bind="_nuevoTipo"/>
         </div>
 
         <div class="form group">
-            <label for="descripcion" class="form-label">Descripción</label>
+            <label for="descripcion" class="form-label"><strong>Descripción: </strong></label>
             <input id="descripcion" class="form-control" @bind="_nuevaDescripcion"/>
         </div>
         
         @if (CantidadRecurso > 0)
         {
             <div class="form group">
-                <label for="cantidad" class="form-label">Cantidad</label>
-                <input type="number" id="cantidad" class="form-control" @bind="_nuevaCantidad"/>
+                <p><strong>Cantidad: </strong>@CantidadRecurso</p>
             </div>
         }
 
