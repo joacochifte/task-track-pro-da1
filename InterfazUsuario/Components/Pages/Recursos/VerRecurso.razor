@@ -1,4 +1,4 @@
-﻿@page "/VerRecurso/{RecursoId:int}/{cantidadRecurso:int}"
+﻿@page "/VerRecurso/{RecursoId:int}/{CantidadRecurso:int}"
 @using Dominio
 @using Gestores
 @inject GestorRecursos GestorRecursos
@@ -13,16 +13,16 @@
 <p><strong>Titulo:</strong> @_recurso.Nombre</p>
 <p><strong>Descripcion:</strong> @_recurso.Tipo</p>
 <p><strong>Descripcion:</strong> @_recurso.Descripcion</p>
-@if (cantidadRecurso > 0)
+@if (CantidadRecurso > 0)
 {
-    <p><strong>Cantidad:</strong> @cantidadRecurso</p>
+    <p><strong>Cantidad:</strong> @CantidadRecurso</p>
 }
 
-<button class="btn btn-success" @onclick="IrAModificar(RecursoId)">Modificar</button>
+<button class="btn btn-success" @onclick="IrAModificar(RecursoId, CantidadRecurso)">Modificar</button>
 
 @code {
     [Parameter] public int RecursoId { get; set; }
-    [Parameter] public int cantidadRecurso { get; set; }
+    [Parameter] public int CantidadRecurso { get; set; }
 
     Recurso _recurso;
 
@@ -31,8 +31,8 @@
         _recurso = GestorRecursos.ObtenerRecursoPorId(RecursoId);
     }
     
-    private Action IrAModificar(int idRecurso)
+    private Action IrAModificar(int idRecurso, int cantidadRecurso)
     {
-        return () => { Navigation.NavigateTo($"/ModificarRecurso/{idRecurso}"); };
+        return () => { Navigation.NavigateTo($"/ModificarRecurso/{idRecurso}/{cantidadRecurso}"); };
     }
 }
