@@ -359,6 +359,11 @@ public class Proyecto
         ValidarTareaPerteneceAlProyecto(tarea);
         tarea.DesasignarRecurso(recurso);
     }
+
+    public void ModificarCantidadRecursoDeTarea(Usuario usuario, Tarea tarea, Recurso recurso, int nuevaCantidad)
+    {
+        tarea.Recursos[recurso] = nuevaCantidad;
+    }
     
     /// <summary>
     /// Devuelve la lista de todos los recursos usados por las tareas del proyecto
