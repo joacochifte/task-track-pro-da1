@@ -11,7 +11,10 @@
 <p><strong>Titulo:</strong> @_recurso.Nombre</p>
 <p><strong>Descripcion:</strong> @_recurso.Tipo</p>
 <p><strong>Descripcion:</strong> @_recurso.Descripcion</p>
-<p><strong>Cantidad:</strong> @cantidadRecurso</p>
+@if (cantidadRecurso > 0)
+{
+    <p><strong>Cantidad:</strong> @cantidadRecurso</p>
+}
 
 <button class="btn btn-success">Modificar</button>
 
