@@ -123,6 +123,8 @@ else
         <button class="btn btn-success mt-1" @onclick="() => AsignarRecurso()">Asignar</button>
     </div>
 
+    <button class="btn btn-primary" @onclick="IrAIngresarRecurso">Agregar Recurso</button>
+
     @if (!string.IsNullOrEmpty(_mensajeErrorAsignarRecurso))
     {
         <div class="alert alert-danger">@_mensajeErrorAsignarRecurso</div>
@@ -365,6 +367,11 @@ else
         {
             _mensajeErrorAsignarRecurso = e.Message;
         }
+    }
+    
+    void IrAIngresarRecurso()
+    {
+        Navigation.NavigateTo($"/IngresarRecurso?origen=/tareas/{IdProyecto}/{IdTarea}");
     }
     
     private void Bloquear()
