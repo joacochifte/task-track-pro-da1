@@ -299,5 +299,7 @@ public class Tarea
         {
             tarea.Sucesores.RemoveAll(s => s.Tarea.Equals(this));
         }
+        
+        Dependencias.RemoveAll(d => d.Tarea.Id == idTarea);
     }
 }
