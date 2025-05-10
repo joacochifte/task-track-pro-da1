@@ -34,8 +34,8 @@
             </div>
         }
 
-        <button type="button" class="btn btn-primary" @onclick="Modificar">Modificar</button>
-        <button type="button" class="btn btn-primary" @onclick="Cancelar">Cancelar</button>
+        <button type="button" class="btn btn-primary" @onclick="() => Modificar(RecursoId, CantidadRecurso)">Modificar</button>
+        <button type="button" class="btn btn-primary" @onclick="Cancelar(RecursoId, CantidadRecurso)">Cancelar</button>
     </form>
 </div>
 
@@ -68,7 +68,7 @@
         _nuevaCantidad = CantidadRecurso;
     }
 
-    private void Modificar()
+    private void Modificar(int idRecurso, int cantidadRecurso)
     {
         try
         {
@@ -76,7 +76,7 @@
             GestorRecursos.ModificarTipo(GestorUsuarios.ObtenerUsuarioLoggeado(),  _recurso.Nombre, _nuevoTipo);
             GestorRecursos.ModificarDescripcion(GestorUsuarios.ObtenerUsuarioLoggeado(), _recurso.Nombre, _nuevaDescripcion);
             _mensajeError = null;
-            Navigation.NavigateTo("/recursos");
+            Navigation.NavigateTo($"/VerRecurso/{idRecurso}/{cantidadRecurso}");
         }
         catch (ArgumentException e)
         {
@@ -88,8 +88,8 @@
         }
     }
     
-    private void Cancelar()
+    private Action Cancelar(int idRecurso, int cantidadRecurso)
     {
-        Navigation.NavigateTo("/recursos");
+        return () => { Navigation.NavigateTo($"/VerRecurso/{idRecurso}/{cantidadRecurso}"); };
     }
 }
