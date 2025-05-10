@@ -925,4 +925,15 @@ public class PruebasProyecto
         p.ObtenerTareaPorId(224);
     }
 
+    [TestMethod]
+    public void ObtenerDependenciasParaAsignarDeUnaTareaDevuelveListaVaciaSiNoHayTarea()
+    {
+        var p = new Proyecto();
+        var t = new Tarea("Limpiar", "Cocina", 2);
+        var admin = new Usuario { EsAdminSistema = true };
+        p.AgregarTarea(t, admin);
+        var res = p.TareasDisponiblesParaAsignar(t);
+        CollectionAssert.AreEqual(new List<Tarea>(), res);
+    }
+
 }
