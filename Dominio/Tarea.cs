@@ -292,4 +292,12 @@ public class Tarea
     {
         return Recursos.Select(par => par.Key).ToList();
     }
+
+    public void EliminarDependencia(int idTarea)
+    {
+        foreach (var tarea in Dependencias.Where(d => d.Tarea.Id == idTarea).Select(d => d.Tarea))
+        {
+            tarea.Sucesores.RemoveAll(s => s.Tarea.Equals(this));
+        }
+    }
 }
