@@ -273,9 +273,16 @@
     {
         try
         {
-            GestorProyectos.ModificarDescripcion(_proyecto, _nuevaDescripcion, _usuarioLogueado);
-            Usuario nuevoAdmin = Gu.ObtenerUsuarioPorId(_idNuevoAdmin);
-            GestorProyectos.ModificarAdministradorDeProyecto(_proyecto, nuevoAdmin, _usuarioLogueado);
+            if (_nuevaDescripcion != _proyecto.Descripcion)
+            {
+                GestorProyectos.ModificarDescripcion(_proyecto, _nuevaDescripcion, _usuarioLogueado);
+            }
+
+            if (_idNuevoAdmin != _proyecto.Administrador.Id)
+            {
+                Usuario nuevoAdmin = Gu.ObtenerUsuarioPorId(_idNuevoAdmin);
+                GestorProyectos.ModificarAdministradorDeProyecto(_proyecto, nuevoAdmin, _usuarioLogueado);
+            }
             _mensajeError = null;
             RefrescarVista();
         }
