@@ -936,4 +936,19 @@ public class PruebasProyecto
         CollectionAssert.AreEqual(new List<Tarea>(), res);
     }
 
+    [TestMethod]
+    public void ObtenerDependenciasParaAsignarDeUnaTareaDevuelveLasDemasTareasSiNoHayDependenciasAsignadas()
+    {
+        var p = new Proyecto();
+        var t1 = new Tarea("Limpiar", "Cocina", 2);
+        var t2 = new Tarea("Barrer", "Cocina", 2);
+        var admin = new Usuario { EsAdminSistema = true };
+        
+        p.AgregarTarea(t1, admin);
+        p.AgregarTarea(t2, admin);
+        
+        var res = p.TareasDisponiblesParaAsignar(t1);
+        
+        CollectionAssert.AreEqual(new List<Tarea> { t2 }, res);
+    }
 }
