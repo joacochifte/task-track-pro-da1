@@ -12,8 +12,7 @@
 <div>
     <form>
         <div class="form group">
-            <label for="nombre" class="form-label"><strong>Nombre: </strong></label>
-            <input id="nombre" class="form-control" @bind="_nuevoNombre"/>
+            <p><strong>Nombre: </strong>@_recurso.Nombre</p>
         </div>
 
         <div class="form group">
@@ -54,25 +53,20 @@
 
     Recurso _recurso;
     
-    private string _nuevoNombre;
     private string _nuevoTipo;
     private string _nuevaDescripcion;
-    private int _nuevaCantidad;
     
     protected override void OnInitialized()
     {
         _recurso = GestorRecursos.ObtenerRecursoPorId(RecursoId);
-        _nuevoNombre = _recurso.Nombre;
         _nuevoTipo = _recurso.Tipo;
         _nuevaDescripcion = _recurso.Descripcion;
-        _nuevaCantidad = CantidadRecurso;
     }
 
     private void Modificar(int idRecurso, int cantidadRecurso)
     {
         try
         {
-            GestorRecursos.ModificarNombre(GestorUsuarios.ObtenerUsuarioLoggeado(), _recurso.Nombre, _nuevoNombre);
             GestorRecursos.ModificarTipo(GestorUsuarios.ObtenerUsuarioLoggeado(),  _recurso.Nombre, _nuevoTipo);
             GestorRecursos.ModificarDescripcion(GestorUsuarios.ObtenerUsuarioLoggeado(), _recurso.Nombre, _nuevaDescripcion);
             _mensajeError = null;
