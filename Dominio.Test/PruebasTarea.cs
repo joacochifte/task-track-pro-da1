@@ -592,4 +592,20 @@ public class PruebasTarea
         
         CollectionAssert.AreEquivalent(listaEsperada, listaObtenida);
     }
+
+    [TestMethod]
+    public void EliminarDependencia()
+    {
+        var t1 = new Tarea();
+        var t2 = new Tarea();
+        var dep = new Dependencia()
+        {
+            Tarea = t1
+        };
+        t2.AgregarDependencia(dep);
+
+        t2.EliminarDependencia(t1.Id);
+        
+        CollectionAssert.DoesNotContain(t2.Dependencias, dep);
+    }
 }
