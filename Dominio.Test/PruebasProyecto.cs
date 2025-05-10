@@ -777,6 +777,22 @@ public class PruebasProyecto
         Tarea tarea = new Tarea("T", "", 20);
         Recurso recurso = new Recurso();
         
+        proyecto.Tareas.Add(tarea);
+
+        var nuevaCantidad = 5;
+        
+        proyecto.ModificarCantidadRecursoDeTarea(adminProyecto, tarea, recurso, nuevaCantidad);
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void ModificarCantidadRecursoDeTareaDeRecursoNoEnTarea()
+    {
+        var adminProyecto = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        Proyecto proyecto = new Proyecto("Proyecto", "Descripción", DateTime.Today, adminProyecto);
+        Tarea tarea = new Tarea("T", "", 20);
+        Recurso recurso = new Recurso();
+        
         tarea.Recursos.Add(recurso, 2);
 
         var nuevaCantidad = 5;
