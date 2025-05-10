@@ -292,4 +292,9 @@ public class Tarea
     {
         return Recursos.Select(par => par.Key).ToList();
     }
+
+    public void EliminarDependencia(int idTarea)
+    {
+        Dependencias.RemoveAll(dep => dep.Tarea.Id == idTarea);
+    }
 }
