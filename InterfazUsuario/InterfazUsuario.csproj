@@ -10,4 +10,8 @@
       <ProjectReference Include="..\Gestores\Gestores.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+      <PackageReference Include="Blazor-ApexCharts" Version="6.0.0" />
+    </ItemGroup>
+
 </Project>
