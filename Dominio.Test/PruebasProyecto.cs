@@ -714,6 +714,24 @@ public class PruebasProyecto
     }
     
     [TestMethod]
+    public void ModificarCantidadRecursoDeTareaConUsuarioAdministrador()
+    {
+        var admin = new Usuario("Marcos", "González", "marcos@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        Proyecto proyecto = new Proyecto("Proyecto", "Descripción", DateTime.Today, admin);
+        Tarea tarea = new Tarea("T", "", 20);
+        Recurso recurso = new Recurso();
+        
+        tarea.Recursos.Add(recurso, 2);
+        proyecto.Tareas.Add(tarea);
+
+        var nuevaCantidad = 5;
+        
+        proyecto.ModificarCantidadRecursoDeTarea(admin, tarea, recurso, nuevaCantidad);
+        
+        Assert.IsTrue(tarea.Recursos.ContainsValue(5));
+    }
+    
+    [TestMethod]
     public void CaminoCriticoConMasDeUnCaminoCriticoPosibleConTareasEnComun()
     {
         var a = new Tarea("A", "", 20);
