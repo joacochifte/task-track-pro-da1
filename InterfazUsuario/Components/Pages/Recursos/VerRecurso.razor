@@ -1,8 +1,7 @@
 ﻿@page "/VerRecurso/{RecursoId:int}/{CantidadRecurso:int}"
-@using Microsoft.AspNetCore.Components
 @using Dominio
-@using Gestores
-@inject GestorRecursos GestorRecursos
+@using Gestores.Interfaces
+@inject IGestorRecursos GestorRecursos
 @inject NavigationManager Navigation
 @rendermode InteractiveServer
 
