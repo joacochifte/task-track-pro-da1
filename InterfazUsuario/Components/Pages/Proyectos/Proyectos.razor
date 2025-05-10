@@ -1,10 +1,11 @@
 ﻿@page "/proyectos"
 @using Gestores.Interfaces
 @using Dominio
+@using InterfazUsuario.Data
 @rendermode InteractiveServer
 
 @inject IGestorProyectos GestorProyectos
-@inject IGestorUsuarios Gu;
+@inject LogicaSesion LogicaSesion
 @inject NavigationManager NavigationManager
 
 <PageTitle>Proyectos</PageTitle>
@@ -50,7 +51,7 @@
     
     protected override void OnInitialized()
     {
-        _usuarioLogueado = Gu.ObtenerUsuarioLoggeado();
+        _usuarioLogueado = LogicaSesion.ObtenerUsuarioLogeado();
         _proyectos = GestorProyectos.ObtenerProyectosVisibles(_usuarioLogueado);
     }
 

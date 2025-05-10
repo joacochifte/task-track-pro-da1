@@ -103,15 +103,11 @@
 
     protected override void OnInitialized()
     {
+        _usuarioLogeado = LogicaSesion.ObtenerUsuarioLogeado();
         _usuario = Gu.ObtenerUsuarioPorId(IdUsuario);
         _nuevoNombre = _usuario.Nombre;
         _nuevoApellido = _usuario.Apellido;
         _nuevoEmail = _usuario.Email;
-    }
-
-    protected override async Task OnInitializedAsync()
-    {
-        _usuarioLogeado = await LogicaSesion.ObtenerUsuario();
     }
 
     private void Volver()

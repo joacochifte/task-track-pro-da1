@@ -1,12 +1,12 @@
 ﻿@page "/"
 
-@using Gestores.Interfaces
-@inject IGestorUsuarios Gu
+@using InterfazUsuario.Data
+@inject LogicaSesion LogicaSesion
 
 <PageTitle>Inicio</PageTitle>
 
-<h1>¡Bienvenido @Gu.ObtenerUsuarioLoggeado().Nombre!</h1>
+<h1>¡Bienvenido @LogicaSesion.ObtenerUsuarioLogeado().Nombre!</h1>
 
-Tu rol es de <strong>@(Gu.ObtenerUsuarioLoggeado().EsAdminSistema ? "Administrador de sistema" : "Usuario")</strong>.
+Tu rol es de <strong>@(LogicaSesion.ObtenerUsuarioLogeado().EsAdminSistema ? "Administrador de sistema" : "Usuario")</strong>.
 <br/>
 Bienvenido a TaskTrackPro.

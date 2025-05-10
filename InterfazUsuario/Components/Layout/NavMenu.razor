@@ -62,9 +62,9 @@
 
     private Usuario? _usuarioLogeado;
     
-    protected override async Task OnInitializedAsync()
+    protected override void OnInitialized()
     {
-        _usuarioLogeado = await LogicaSesion.ObtenerUsuario();
+        _usuarioLogeado = LogicaSesion.ObtenerUsuarioLogeado();
     }
 
 }

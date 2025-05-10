@@ -2,8 +2,9 @@
 @using Dominio
 @using Gestores.Interfaces
 @using Dominio.Excepciones
+@using InterfazUsuario.Data
 @inject IGestorRecursos GestorRecursos
-@inject IGestorUsuarios GestorUsuarios
+@inject LogicaSesion LogicaSesion
 @inject NavigationManager Navigation
 @rendermode InteractiveServer
 
@@ -60,9 +61,9 @@
     {
         try
         {
-            GestorRecursos.ModificarNombre(GestorUsuarios.ObtenerUsuarioLoggeado(), _recurso.Nombre, _nuevoNombre);
-            GestorRecursos.ModificarTipo(GestorUsuarios.ObtenerUsuarioLoggeado(),  _recurso.Nombre, _nuevoTipo);
-            GestorRecursos.ModificarDescripcion(GestorUsuarios.ObtenerUsuarioLoggeado(), _recurso.Nombre, _nuevaDescripcion);
+            GestorRecursos.ModificarNombre(LogicaSesion.ObtenerUsuarioLogeado(), _recurso.Nombre, _nuevoNombre);
+            GestorRecursos.ModificarTipo(LogicaSesion.ObtenerUsuarioLogeado(),  _recurso.Nombre, _nuevoTipo);
+            GestorRecursos.ModificarDescripcion(LogicaSesion.ObtenerUsuarioLogeado(), _recurso.Nombre, _nuevaDescripcion);
             _mensajeError = null;
             Navigation.NavigateTo("/recursos");
         }

@@ -4,6 +4,7 @@ using Gestores;
 using Gestores.Interfaces;
 using Gestores.Repositorios;
 using InterfazUsuario.Components;
+using InterfazUsuario.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -17,7 +18,9 @@ builder.Services.AddSingleton<IRepositorio<Proyecto>, RepositorioEnMemoria<Proye
 
 builder.Services.AddScoped<IGestorRecursos, GestorRecursos>();
 builder.Services.AddScoped<IGestorProyectos, GestorProyectos>();
-builder.Services.AddScoped<IGestorUsuarios, GestorUsuarios>();
+builder.Services.AddSingleton<IGestorUsuarios, GestorUsuarios>();
+
+builder.Services.AddSingleton<LogicaSesion>();
 
 var app = builder.Build();
 

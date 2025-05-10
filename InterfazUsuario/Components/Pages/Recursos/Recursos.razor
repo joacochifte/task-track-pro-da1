@@ -2,9 +2,10 @@
 @using Gestores.Interfaces
 @using Dominio
 @using Dominio.Excepciones
+@using InterfazUsuario.Data
 @inject IGestorRecursos GestorRecursos
 @inject IGestorProyectos GestorProyectos
-@inject IGestorUsuarios GestorUsuarios
+@inject LogicaSesion LogicaSesion
 @inject NavigationManager Navigation
 @rendermode InteractiveServer
 
@@ -30,14 +31,14 @@
             <td>@recurso.Id</td>
             <td>
                 <button class="btn btn-success" @onclick="IrAModificarRecurso(recurso.Id)" >Modificar</button>
-                <button class="btn btn-danger" @onclick="() => EliminarRecurso(GestorUsuarios.ObtenerUsuarioLoggeado(), recurso.Nombre)">Eliminar</button>
+                <button class="btn btn-danger" @onclick="() => EliminarRecurso(LogicaSesion.ObtenerUsuarioLogeado(), recurso.Nombre)">Eliminar</button>
             </td>
         </tr>
     }
     </tbody>
 </table>
 
-@if (GestorProyectos.EsAdminDeAlgunProyecto(GestorUsuarios.ObtenerUsuarioLoggeado()) || GestorUsuarios.ObtenerUsuarioLoggeado().EsAdminSistema)
+@if (GestorProyectos.EsAdminDeAlgunProyecto(LogicaSesion.ObtenerUsuarioLogeado()) || LogicaSesion.ObtenerUsuarioLogeado().EsAdminSistema)
 {
     <button class="btn btn-primary" @onclick="IrAIngresarRecurso">Agregar Recurso</button>
 }

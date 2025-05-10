@@ -1,8 +1,8 @@
 @page "/alertas"
 @rendermode InteractiveServer
 @using Dominio
-@using Gestores.Interfaces
-@inject IGestorUsuarios Gu
+@using InterfazUsuario.Data
+@inject LogicaSesion LogicaSesion
 
 <h3>Alertas</h3>
 
@@ -31,7 +31,7 @@ else
 
     protected override void OnInitialized()
     {
-        _usuario = Gu.ObtenerUsuarioLoggeado();
+        _usuario = LogicaSesion.ObtenerUsuarioLogeado();
     }
 
 }

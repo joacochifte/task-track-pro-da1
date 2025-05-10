@@ -2,8 +2,9 @@
 @using Dominio
 @using Gestores.Interfaces
 @using Dominio.Excepciones
+@using InterfazUsuario.Data
 @inject IGestorRecursos GestorRecursos
-@inject IGestorUsuarios GestorUsuarios
+@inject LogicaSesion LogicaSesion
 @inject NavigationManager Navigation
 @rendermode InteractiveServer
 
@@ -58,7 +59,7 @@
             {
                 Nombre = nombre, Tipo = tipo, Descripcion = descripcion
             };
-            GestorRecursos.AgregarRecurso(GestorUsuarios.ObtenerUsuarioLoggeado(), recursoAAgregar);
+            GestorRecursos.AgregarRecurso(LogicaSesion.ObtenerUsuarioLogeado(), recursoAAgregar);
             _mensajeError = null;
             Navigation.NavigateTo("/Recursos");
         }

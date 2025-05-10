@@ -6,7 +6,7 @@
 
 @inject IGestorUsuarios Gu
 @inject NavigationManager Navigation
-@inject LogicaSesion LogicSesion
+@inject LogicaSesion LogicaSesion
 
 <h3>Crear Usuario</h3>
 
@@ -56,9 +56,9 @@
 
     private Usuario? _usuarioLogeado;
 
-    protected override async Task OnInitializedAsync()
+    protected override void OnInitialized()
     {
-        _usuarioLogeado = await LogicSesion.ObtenerUsuario();
+        _usuarioLogeado = LogicaSesion.ObtenerUsuarioLogeado();
     }
 
     private void EnviarFormulario()
