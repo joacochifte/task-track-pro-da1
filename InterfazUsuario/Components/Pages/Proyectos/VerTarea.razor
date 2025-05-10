@@ -5,6 +5,7 @@
 
 @rendermode InteractiveServer
 
+@inject NavigationManager Navigation
 @inject NavigationManager NavigationManager
 @inject GestorProyectos GestorProyectos
 @inject GestorUsuarios Gu
@@ -92,33 +93,50 @@ else
 
 <h2>Recursos:</h2>
 <ul>
-    @if (!_recursos.Any())
+    @if (!_recursosAsignadosATarea.Any())
     {
         <p>No hay recursos asignados a esta tarea.</p>
     }
     else
     {
 
-        @foreach (var recurso in _recursos)
+        @foreach (var recurso in _tarea.RecursosSinCantidades())
         {
             <li>
-                @recurso.Nombre <button @* @onclick="() => VerRecurso(@recurso.Id) "*@ class="btn btn-primary btn-sm">Ver</button>
-                <button class="btn btn-secondary btn-sm ms-2">Desasignar</button>
+                @recurso.Nombre <button @onclick="() => VerRecurso(recurso.Id, _tarea.Recursos[recurso])" class="btn btn-primary btn-sm">Ver</button> @if (GestorProyectos.EsAdminDeAlgunProyecto(Gu.ObtenerUsuarioLoggeado()) || Gu.ObtenerUsuarioLoggeado().EsAdminSistema) 
+                                                                                                                                                      { 
+                                                                                                                                                          <button class="btn btn-secondary btn-sm ms-2" @onclick="() => DesasignarRecurso(recurso.Id)">Desasignar</button> 
+                                                                                                                                                      }
             </li>
 
             <hr/>
         }
     }
-    <div class="d-flex align-items-center gap-2 mb-3">
-        <label><strong>Asignar recurso:</strong></label>
-        <select class="form-select w-50" @bind="_idRecursoAAsignar">
-            @foreach (var r in _recursosDisponiblesParaAsignar)
-            {
-                <option value="@r.Id">@r.Nombre</option>
-            }
-        </select>
-        <button class="btn btn-success mt-1">Asignar</button>
-    </div>
+    @if (GestorProyectos.EsAdminDeAlgunProyecto(Gu.ObtenerUsuarioLoggeado()) || Gu.ObtenerUsuarioLoggeado().EsAdminSistema)
+    {
+        <div class="d-flex align-items-center gap-2 mb-3">
+            <label><strong>Recurso:</strong></label>
+            <select class="form-select w-50" @bind="_idRecursoAAsignar">
+                @foreach (var r in _recursosDisponiblesParaAsignar)
+                {
+                    <option value="@r.Id">@r.Nombre</option>
+                }
+            </select>
+            <label><strong>Cantidad:</strong></label>
+            <input id="cantidadRecurso" class="form-control" type="number" @bind="_cantidadRecursos"/>
+            <button class="btn btn-success mt-1" @onclick="() => AsignarRecurso()">Asignar</button>
+        </div>
+    }
+
+    @if (GestorProyectos.EsAdminDeAlgunProyecto(Gu.ObtenerUsuarioLoggeado()) || Gu.ObtenerUsuarioLoggeado().EsAdminSistema)
+    {
+        <button class="btn btn-primary" @onclick="IrAIngresarRecurso">Agregar Recurso</button>
+    }
+
+    @if (!string.IsNullOrEmpty(_mensajeErrorAsignarRecurso))
+    {
+        <div class="alert alert-danger">@_mensajeErrorAsignarRecurso</div>
+    }
 </ul>
 
 <hr />
@@ -210,6 +228,8 @@ else
 
 <button class="btn btn-primary" @onclick="() => Volver()">Volver</button> 
 @code {
+    private string? _mensajeErrorAsignarRecurso;
+    
     [Parameter] public int IdProyecto { get; set; }
     [Parameter] public int IdTarea { get; set; }
     
@@ -222,7 +242,8 @@ else
     private List<Tarea> _sucersores;
     private List<Usuario> _miembros;
     private List<Usuario> _miembrosDisponinlesParaAsignar;
-    private List<Recurso> _recursos;
+    private List<KeyValuePair<Recurso, int>> _recursosAsignadosATarea;
+    private int _cantidadRecursos;
     private List<Recurso> _recursosDisponiblesParaAsignar;
 
     private int _idMiembroAAsignar;
@@ -248,7 +269,7 @@ else
         
         _miembros = new List<Usuario>();
 
-        _recursos = GestorRecursos.Recursos;
+        _recursosAsignadosATarea = new List<KeyValuePair<Recurso, int>>();
 
         _dependenciasDisponiblesParaAsignar = _proyecto.TareasDisponiblesParaAsignar(_tarea);
         _miembrosDisponinlesParaAsignar = new List<Usuario>();
@@ -266,7 +287,8 @@ else
         var primerMiembro = _miembrosDisponinlesParaAsignar.FirstOrDefault();
         _idMiembroAAsignar = primerMiembro != null ? primerMiembro.Id : -1;
 
-        _recursosDisponiblesParaAsignar = GestorRecursos.Recursos;
+        _recursosAsignadosATarea = _tarea.Recursos.ToList();
+        _recursosDisponiblesParaAsignar = GestorRecursos.RecursosNoAsignadosATarea(_tarea);
         var primerRecurso = _recursosDisponiblesParaAsignar.FirstOrDefault();
         _idRecursoAAsignar = primerRecurso != null ? primerRecurso.Id : -1;
     }
@@ -306,6 +328,58 @@ else
             _mensajeError = e.Message;
         }
         
+    }
+
+    private void VerRecurso(int idRecurso, int cantidadRecurso)
+    {
+        Navigation.NavigateTo($"/VerRecurso/{idRecurso}/{cantidadRecurso}?origen=/tareas/{IdProyecto}/{IdTarea}");
+    }
+    
+    private void AsignarRecurso()
+    {
+        try
+        {
+            var _recursosParaAsignar = GestorRecursos.ObtenerRecursoPorId(_idRecursoAAsignar);
+            _proyecto.AsignarRecursoATarea(_usuarioLogueado, _tarea, _recursosParaAsignar, _cantidadRecursos);
+            _mensajeErrorAsignarRecurso = null;
+            RefrescarVista();
+        }
+        catch (InvalidOperationException e)
+        {
+            _mensajeErrorAsignarRecurso = e.Message;
+        }
+        catch (ArgumentNullException e)
+        {
+            _mensajeErrorAsignarRecurso = e.Message;
+        }
+        catch (ArgumentException e)
+        {
+            _mensajeErrorAsignarRecurso = e.Message;
+        }
+    }
+    
+    private void DesasignarRecurso(int idRecurso)
+    {
+        try
+        {
+            var recursoAsignado = GestorRecursos.ObtenerRecursoPorId(idRecurso);
+            _proyecto.DesasignarRecursoDeTarea(_usuarioLogueado, _tarea, recursoAsignado);
+            _mensajeErrorAsignarRecurso = null;
+            RefrescarVista();
+        }
+        catch (UnauthorizedAccessException e)
+        {
+            _mensajeErrorAsignarRecurso = e.Message;
+        }
+        catch (InvalidOperationException e)
+        {
+            _mensajeErrorAsignarRecurso = e.Message;
+        }
+    }
+    
+    void IrAIngresarRecurso()
+    {
+        Navigation.NavigateTo($"/IngresarRecurso?origen=/tareas/{IdProyecto}/{IdTarea}");
     }
     
     private void Bloquear()

@@ -29,7 +29,7 @@
             <td>@recurso.Descripcion</td>
             <td>@recurso.Id</td>
             <td>
-                <button class="btn btn-success" @onclick="IrAModificarRecurso(recurso.Id)" >Modificar</button>
+                <button class="btn btn-primary btn-sm" @onclick="VerRecurso(recurso.Id, 0)" >Ver</button>
                 <button class="btn btn-danger" @onclick="() => EliminarRecurso(GestorUsuarios.ObtenerUsuarioLoggeado(), recurso.Nombre)">Eliminar</button>
             </td>
         </tr>
@@ -60,12 +60,12 @@
     
     void IrAIngresarRecurso()
     {
-        Navigation.NavigateTo("/IngresarRecurso");
+        Navigation.NavigateTo("/IngresarRecurso?origen=/Recursos");
     }
     
-    private Action IrAModificarRecurso(int id)
+    private Action VerRecurso(int idRecurso, int cantidadRecurso)
     {
-        return () => { Navigation.NavigateTo($"/ModificarRecurso/{id}"); };
+        return () => { Navigation.NavigateTo($"/VerRecurso/{idRecurso}/{cantidadRecurso}?origen=/Recursos"); };
     }
     
     void EliminarRecurso(Usuario usuario, String nombre)

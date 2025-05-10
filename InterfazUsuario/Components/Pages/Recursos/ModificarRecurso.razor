@@ -1,4 +1,4 @@
-﻿@page "/ModificarRecurso/{RecursoId:int}"
+﻿@page "/ModificarRecurso/{RecursoId:int}/{CantidadRecurso:int}"
 @using Dominio
 @using Gestores
 @using Dominio.Excepciones
@@ -12,22 +12,28 @@
 <div>
     <form>
         <div class="form group">
-            <label for="nombre" class="form-label">Nombre</label>
-            <input id="nombre" class="form-control" @bind="_nuevoNombre"/>
+            <p><strong>Nombre: </strong>@_recurso.Nombre</p>
         </div>
 
         <div class="form group">
-            <label for="tipo" class="form-label">Tipo</label>
+            <label for="tipo" class="form-label"><strong>Tipo: </strong></label>
             <input id="tipo" class="form-control" @bind="_nuevoTipo"/>
         </div>
 
         <div class="form group">
-            <label for="descripcion" class="form-label">Descripción</label>
+            <label for="descripcion" class="form-label"><strong>Descripción: </strong></label>
             <input id="descripcion" class="form-control" @bind="_nuevaDescripcion"/>
         </div>
+        
+        @if (CantidadRecurso > 0)
+        {
+            <div class="form group">
+                <p><strong>Cantidad: </strong>@CantidadRecurso</p>
+            </div>
+        }
 
-        <button type="button" class="btn btn-primary" @onclick="Modificar">Modificar</button>
-        <button type="button" class="btn btn-primary" @onclick="Cancelar">Cancelar</button>
+        <button type="button" class="btn btn-primary" @onclick="() => Modificar(RecursoId, CantidadRecurso)">Modificar</button>
+        <button type="button" class="btn btn-primary" @onclick="Cancelar(RecursoId, CantidadRecurso)">Cancelar</button>
     </form>
 </div>
 
@@ -41,30 +47,30 @@
     
     [Parameter]
     public int RecursoId { get; set; }
+    [Parameter]
+    public int CantidadRecurso { get; set; }
+    [Parameter, SupplyParameterFromQuery] public string? Origen { get; set; }
 
     Recurso _recurso;
     
-    private string _nuevoNombre;
     private string _nuevoTipo;
     private string _nuevaDescripcion;
     
     protected override void OnInitialized()
     {
         _recurso = GestorRecursos.ObtenerRecursoPorId(RecursoId);
-        _nuevoNombre = _recurso.Nombre;
         _nuevoTipo = _recurso.Tipo;
         _nuevaDescripcion = _recurso.Descripcion;
     }
 
-    private void Modificar()
+    private void Modificar(int idRecurso, int cantidadRecurso)
     {
         try
         {
-            GestorRecursos.ModificarNombre(GestorUsuarios.ObtenerUsuarioLoggeado(), _recurso.Nombre, _nuevoNombre);
             GestorRecursos.ModificarTipo(GestorUsuarios.ObtenerUsuarioLoggeado(),  _recurso.Nombre, _nuevoTipo);
             GestorRecursos.ModificarDescripcion(GestorUsuarios.ObtenerUsuarioLoggeado(), _recurso.Nombre, _nuevaDescripcion);
             _mensajeError = null;
-            Navigation.NavigateTo("/recursos");
+            Navigation.NavigateTo($"/VerRecurso/{idRecurso}/{cantidadRecurso}?origen={Origen}");
         }
         catch (ArgumentException e)
         {
@@ -76,8 +82,8 @@
         }
     }
     
-    private void Cancelar()
+    private Action Cancelar(int idRecurso, int cantidadRecurso)
     {
-        Navigation.NavigateTo("/recursos");
+        return () => { Navigation.NavigateTo($"/VerRecurso/{idRecurso}/{cantidadRecurso}?origen={Origen}"); };
     }
 }
