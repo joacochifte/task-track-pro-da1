@@ -337,4 +337,29 @@ public class PruebasGestorRecursos
     {
         var recurso = _gr.ObtenerRecursoPorId(0);
     }
+    
+    [TestMethod]
+    public void RecursosNoAsignadosATarea()
+    {
+        var adminSistema = new Usuario() { EsAdminSistema = true };
+        var recurso1 = new Recurso() { Nombre = "NombreRecurso1", Tipo = "Tipo" };
+        var recurso2 = new Recurso() { Nombre = "NombreRecurso2", Tipo = "Tipo" };
+        var recurso3 = new Recurso() { Nombre = "NombreRecurso3", Tipo = "Tipo" };
+        var recurso4 = new Recurso() { Nombre = "NombreRecurso4", Tipo = "Tipo" };
+        _gr.AgregarRecurso(adminSistema, recurso1);
+        _gr.AgregarRecurso(adminSistema, recurso2);
+        _gr.AgregarRecurso(adminSistema, recurso3);
+        _gr.AgregarRecurso(adminSistema, recurso4);
+        var tarea = new Tarea();
+        tarea.AgregarRecurso(recurso1, 1);
+        tarea.AgregarRecurso(recurso3, 1);
+
+        List<Recurso> listaEsperada = new List<Recurso>();
+        listaEsperada.Add(recurso2);
+        listaEsperada.Add(recurso4);
+
+        List<Recurso> listaObtenida = _gr.RecursosNoAsignadosATarea(tarea);
+        
+        CollectionAssert.AreEquivalent(listaEsperada, listaObtenida);
+    }
 }

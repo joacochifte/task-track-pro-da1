@@ -68,6 +68,33 @@ public class PruebasTarea
     }
     
     [TestMethod]
+    public void DesasignarRecurso()
+    {
+        Tarea tarea = new Tarea();
+        Recurso recurso1 = new Recurso() { Nombre = "NombreRecurso1", Tipo = "Tipo" };
+        Recurso recurso2 = new Recurso() { Nombre = "NombreRecurso2", Tipo = "Tipo" };
+        
+
+        tarea.Recursos.Add(recurso1, 2);
+        tarea.Recursos.Add(recurso2, 2);
+
+        tarea.DesasignarRecurso(recurso2);
+        
+        Assert.IsTrue(tarea.Recursos.ContainsKey(recurso1) && tarea.Recursos.Count == 1);
+
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void DesasignarRecursoTiraErrorSiRecursoNoEnLista()
+    {
+        Tarea tarea = new Tarea();
+        Recurso recurso1 = new Recurso() { Nombre = "NombreRecurso1", Tipo = "Tipo" };
+
+        tarea.DesasignarRecurso(recurso1);
+    }
+    
+    [TestMethod]
     public void AsignarSucesorTarea()
     {
         Tarea t = new Tarea();
@@ -540,5 +567,29 @@ public class PruebasTarea
         p.AgregarTarea(t, admin);
         t.CompletarTarea();
         Assert.AreEqual(0, p.DuracionEnHoras);
+    }
+
+    [TestMethod]
+    public void RecursosAsignadosATarea()
+    {
+        var tarea = new Tarea();
+        var recurso1 = new Recurso() { Nombre = "NombreRecurso1", Tipo = "Tipo" };
+        var recurso2 = new Recurso() { Nombre = "NombreRecurso2", Tipo = "Tipo" };
+        var recurso3 = new Recurso() { Nombre = "NombreRecurso3", Tipo = "Tipo" };
+        var recurso4 = new Recurso() { Nombre = "NombreRecurso4", Tipo = "Tipo" };
+        tarea.Recursos.Add(recurso1, 1);
+        tarea.Recursos.Add(recurso2, 1);
+        tarea.Recursos.Add(recurso3, 1);
+        tarea.Recursos.Add(recurso4, 1);
+        
+        List<Recurso> listaEsperada = new List<Recurso>();
+        listaEsperada.Add(recurso1);
+        listaEsperada.Add(recurso2);
+        listaEsperada.Add(recurso3);
+        listaEsperada.Add(recurso4);
+
+        List<Recurso> listaObtenida = tarea.RecursosSinCantidades();
+        
+        CollectionAssert.AreEquivalent(listaEsperada, listaObtenida);
     }
 }

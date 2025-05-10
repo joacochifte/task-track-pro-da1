@@ -102,4 +102,9 @@ public class GestorRecursos : IGestorRecursos
     {
         return _repositorio.ObtenerPorId(id);
     }
+
+    public List<Recurso> RecursosNoAsignadosATarea(Tarea tarea)
+    {
+        return Recursos.Where(r => !tarea.Recursos.Any(par => par.Key.Equals(r))).ToList();
+    }
 }
