@@ -72,10 +72,17 @@
             </div>
         }
 
-
         <hr/>
 
-        <DiagramaGantt Tareas="_tareas"/>
+        @if (_tareas.Count > 0)
+        {
+            <DiagramaGantt Tareas="_tareas"/>
+        }
+        else
+        {
+            <p>Agregue al menos una tarea para ver el diagrama de Gantt.</p>
+        }
+
         
         <hr/>
         
