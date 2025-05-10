@@ -17,4 +17,6 @@ public interface IGestorRecursos
     public void ModificarDescripcion(Usuario usuario, string nombre, string nuevaDescripcion);
 
     public Recurso ObtenerRecursoPorId(int id);
+
+    public List<Recurso> RecursosNoAsignadosATarea(Tarea tarea);
 }

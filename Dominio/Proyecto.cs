@@ -358,6 +358,22 @@ public class Proyecto : EntidadBase
         ValidarTareaPerteneceAlProyecto(tarea);
         tarea.DesasignarRecurso(recurso);
     }
+
+    public void ModificarCantidadRecursoDeTarea(Usuario usuario, Tarea tarea, Recurso recurso, int nuevaCantidad)
+    {
+        ValidarPermisosDeAdministradores(usuario);
+        ValidarTareaPerteneceAlProyecto(tarea);
+        ValidarRecursoPerteneceATarea(recurso, tarea);
+        tarea.Recursos[recurso] = nuevaCantidad;
+    }
+
+    private void ValidarRecursoPerteneceATarea(Recurso recurso, Tarea tarea)
+    {
+        if (!tarea.Recursos.ContainsKey(recurso))
+        {
+            throw new InvalidOperationException("El recurso no se encuentra en la lista de recursos asignados");
+        }
+    }
     
     /// <summary>
     /// Devuelve la lista de todos los recursos usados por las tareas del proyecto
@@ -397,5 +413,13 @@ public class Proyecto : EntidadBase
             throw new ArgumentException($"No existe una tarea con el id {id}.");
         }
         return tarea;
+    }
+
+    public List<Tarea> TareasDisponiblesParaAsignar(Tarea tarea)
+    {
+        return Tareas
+            .Where(t => !t.Equals(tarea))
+            .Where(t => !tarea.Dependencias.Select(d => d.Tarea).Contains(t))
+            .ToList();
     }
 }

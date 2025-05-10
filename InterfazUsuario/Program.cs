@@ -3,6 +3,7 @@ using Dominio.InterfacesRepositorios;
 using Gestores;
 using Gestores.Interfaces;
 using Gestores.Repositorios;
+using ApexCharts;
 using InterfazUsuario.Components;
 using InterfazUsuario.Data;
 
@@ -21,6 +22,8 @@ builder.Services.AddScoped<IGestorProyectos, GestorProyectos>();
 builder.Services.AddSingleton<IGestorUsuarios, GestorUsuarios>();
 
 builder.Services.AddSingleton<LogicaSesion>();
+
+builder.Services.AddApexCharts();
 
 var app = builder.Build();
 

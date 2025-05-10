@@ -714,6 +714,93 @@ public class PruebasProyecto
     }
     
     [TestMethod]
+    public void ModificarCantidadRecursoDeTareaConUsuarioAdministrador()
+    {
+        var admin = new Usuario("Marcos", "González", "marcos@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        Proyecto proyecto = new Proyecto("Proyecto", "Descripción", DateTime.Today, admin);
+        Tarea tarea = new Tarea("T", "", 20);
+        Recurso recurso = new Recurso();
+        
+        tarea.Recursos.Add(recurso, 2);
+        proyecto.Tareas.Add(tarea);
+
+        var nuevaCantidad = 5;
+        
+        proyecto.ModificarCantidadRecursoDeTarea(admin, tarea, recurso, nuevaCantidad);
+        
+        Assert.IsTrue(tarea.Recursos.ContainsValue(5));
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(UnauthorizedAccessException))]
+    public void ModificarCantidadRecursoDeTareaConUsuarioNoAdministrador()
+    {
+        var admin = new Usuario("Marcos", "González", "marcos@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var usuario = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        Proyecto proyecto = new Proyecto("Proyecto", "Descripción", DateTime.Today, admin);
+        Tarea tarea = new Tarea("T", "", 20);
+        Recurso recurso = new Recurso();
+        
+        tarea.Recursos.Add(recurso, 2);
+        proyecto.Tareas.Add(tarea);
+
+        var nuevaCantidad = 5;
+        
+        proyecto.ModificarCantidadRecursoDeTarea(usuario, tarea, recurso, nuevaCantidad);
+    }
+    
+    [TestMethod]
+    public void ModificarCantidadRecursoDeTareaConUsuarioAdministradorSistemas()
+    {
+        var adminSistemas = new Usuario("Marcos", "González", "marcos@mail.com", new DateTime(2000, 1, 1), "Abcd1234*") {EsAdminSistema = true};
+        var adminProyecto = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        Proyecto proyecto = new Proyecto("Proyecto", "Descripción", DateTime.Today, adminProyecto);
+        Tarea tarea = new Tarea("T", "", 20);
+        Recurso recurso = new Recurso();
+        
+        tarea.Recursos.Add(recurso, 2);
+        proyecto.Tareas.Add(tarea);
+
+        var nuevaCantidad = 5;
+        
+        proyecto.ModificarCantidadRecursoDeTarea(adminSistemas, tarea, recurso, nuevaCantidad);
+        
+        Assert.IsTrue(tarea.Recursos.ContainsValue(5));
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void ModificarCantidadRecursoDeTareaNoEnProyecto()
+    {
+        var adminProyecto = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        Proyecto proyecto = new Proyecto("Proyecto", "Descripción", DateTime.Today, adminProyecto);
+        Tarea tarea = new Tarea("T", "", 20);
+        Recurso recurso = new Recurso();
+        
+        proyecto.Tareas.Add(tarea);
+
+        var nuevaCantidad = 5;
+        
+        proyecto.ModificarCantidadRecursoDeTarea(adminProyecto, tarea, recurso, nuevaCantidad);
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void ModificarCantidadRecursoDeTareaDeRecursoNoEnTarea()
+    {
+        var adminProyecto = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        Proyecto proyecto = new Proyecto("Proyecto", "Descripción", DateTime.Today, adminProyecto);
+        Tarea tarea = new Tarea("T", "", 20);
+        Recurso recurso = new Recurso();
+        
+        tarea.Recursos.Add(recurso, 2);
+
+        var nuevaCantidad = 5;
+        
+        proyecto.ModificarCantidadRecursoDeTarea(adminProyecto, tarea, recurso, nuevaCantidad);
+    }
+    
+    [TestMethod]
     public void CaminoCriticoConMasDeUnCaminoCriticoPosibleConTareasEnComun()
     {
         var a = new Tarea("A", "", 20);
@@ -925,4 +1012,54 @@ public class PruebasProyecto
         p.ObtenerTareaPorId(224);
     }
 
+    [TestMethod]
+    public void ObtenerDependenciasParaAsignarDeUnaTareaDevuelveListaVaciaSiNoHayTarea()
+    {
+        var p = new Proyecto();
+        var t = new Tarea("Limpiar", "Cocina", 2);
+        var admin = new Usuario { EsAdminSistema = true };
+        p.AgregarTarea(t, admin);
+        var res = p.TareasDisponiblesParaAsignar(t);
+        CollectionAssert.AreEqual(new List<Tarea>(), res);
+    }
+
+    [TestMethod]
+    public void ObtenerDependenciasParaAsignarDeUnaTareaDevuelveLasDemasTareasSiNoHayDependenciasAsignadas()
+    {
+        var p = new Proyecto();
+        var t1 = new Tarea("Limpiar", "Cocina", 2);
+        var t2 = new Tarea("Barrer", "Cocina", 2);
+        var admin = new Usuario { EsAdminSistema = true };
+        
+        p.AgregarTarea(t1, admin);
+        p.AgregarTarea(t2, admin);
+        
+        var res = p.TareasDisponiblesParaAsignar(t1);
+        
+        CollectionAssert.AreEqual(new List<Tarea> { t2 }, res);
+    }
+
+    [TestMethod]
+    public void ObtenerDependenciasParaAsignarNoDevuelveDependenciasYaAsignadas()
+    {
+        var p = new Proyecto();
+        var t1 = new Tarea("Limpiar", "Cocina", 2);
+        var t2 = new Tarea("Barrer", "Cocina", 2);
+        var t3 = new Tarea("Cocinar", "Cocina", 2);
+        var admin = new Usuario { EsAdminSistema = true };
+        
+        p.AgregarTarea(t1, admin);
+        p.AgregarTarea(t2, admin);
+        p.AgregarTarea(t3, admin);
+
+        var dep = new Dependencia
+        {
+            Tarea = t2
+        };
+        t1.AgregarDependencia(dep);
+
+        var res = p.TareasDisponiblesParaAsignar(t1);
+        
+        CollectionAssert.AreEqual(new List<Tarea> { t3 }, res);
+    }
 }

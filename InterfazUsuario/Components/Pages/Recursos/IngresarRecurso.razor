@@ -40,6 +40,10 @@
 
 
 @code {
+    [Parameter]
+    [SupplyParameterFromQuery(Name = "origen")]
+    public string? Origen { get; set; }
+    
     private string? _mensajeError;
     
     private string nombre;
@@ -61,7 +65,7 @@
             };
             GestorRecursos.AgregarRecurso(LogicaSesion.ObtenerUsuarioLogeado(), recursoAAgregar);
             _mensajeError = null;
-            Navigation.NavigateTo("/Recursos");
+            Navigation.NavigateTo(Origen ?? "/");
         }
         catch (RecursoYaExisteException e)
         {
@@ -75,6 +79,6 @@
     
     private void Cancelar()
     {
-        Navigation.NavigateTo("/recursos");
+        Navigation.NavigateTo(Origen ?? "/");
     }
 }

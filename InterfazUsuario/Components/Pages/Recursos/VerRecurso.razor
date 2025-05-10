@@ -1,0 +1,46 @@
+﻿@page "/VerRecurso/{RecursoId:int}/{CantidadRecurso:int}"
+@using Microsoft.AspNetCore.Components
+@using Dominio
+@using Gestores
+@inject GestorRecursos GestorRecursos
+@inject NavigationManager Navigation
+@rendermode InteractiveServer
+
+<PageTitle>Recurso</PageTitle>
+
+<h1>Detalle del recurso: </h1>
+
+
+<p><strong>Titulo:</strong> @_recurso.Nombre</p>
+<p><strong>Descripcion:</strong> @_recurso.Tipo</p>
+<p><strong>Descripcion:</strong> @_recurso.Descripcion</p>
+@if (CantidadRecurso > 0)
+{
+    <p><strong>Cantidad:</strong> @CantidadRecurso</p>
+}
+
+<button class="btn btn-success" @onclick="IrAModificar(RecursoId, CantidadRecurso)">Modificar</button>
+<button class="btn btn-success" @onclick="Volver">Volver</button>
+
+@code {
+    [Parameter] public int RecursoId { get; set; }
+    [Parameter] public int CantidadRecurso { get; set; }
+    [Parameter, SupplyParameterFromQuery] public string? Origen { get; set; }
+
+    Recurso _recurso;
+
+    protected override void OnInitialized()
+    {
+        _recurso = GestorRecursos.ObtenerRecursoPorId(RecursoId);
+    }
+    
+    private Action IrAModificar(int idRecurso, int cantidadRecurso)
+    {
+        return () => { Navigation.NavigateTo($"/ModificarRecurso/{idRecurso}/{cantidadRecurso}?origen={Origen}"); };
+    }
+
+    private void Volver()
+    {
+        Navigation.NavigateTo(Origen ?? "/");
+    }
+}
