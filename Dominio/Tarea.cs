@@ -295,6 +295,9 @@ public class Tarea
 
     public void EliminarDependencia(int idTarea)
     {
-        Dependencias.RemoveAll(dep => dep.Tarea.Id == idTarea);
+        foreach (var tarea in Dependencias.Where(d => d.Tarea.Id == idTarea).Select(d => d.Tarea))
+        {
+            tarea.Sucesores.RemoveAll(s => s.Tarea.Equals(this));
+        }
     }
 }
