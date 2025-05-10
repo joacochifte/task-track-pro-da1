@@ -925,4 +925,54 @@ public class PruebasProyecto
         p.ObtenerTareaPorId(224);
     }
 
+    [TestMethod]
+    public void ObtenerDependenciasParaAsignarDeUnaTareaDevuelveListaVaciaSiNoHayTarea()
+    {
+        var p = new Proyecto();
+        var t = new Tarea("Limpiar", "Cocina", 2);
+        var admin = new Usuario { EsAdminSistema = true };
+        p.AgregarTarea(t, admin);
+        var res = p.TareasDisponiblesParaAsignar(t);
+        CollectionAssert.AreEqual(new List<Tarea>(), res);
+    }
+
+    [TestMethod]
+    public void ObtenerDependenciasParaAsignarDeUnaTareaDevuelveLasDemasTareasSiNoHayDependenciasAsignadas()
+    {
+        var p = new Proyecto();
+        var t1 = new Tarea("Limpiar", "Cocina", 2);
+        var t2 = new Tarea("Barrer", "Cocina", 2);
+        var admin = new Usuario { EsAdminSistema = true };
+        
+        p.AgregarTarea(t1, admin);
+        p.AgregarTarea(t2, admin);
+        
+        var res = p.TareasDisponiblesParaAsignar(t1);
+        
+        CollectionAssert.AreEqual(new List<Tarea> { t2 }, res);
+    }
+
+    [TestMethod]
+    public void ObtenerDependenciasParaAsignarNoDevuelveDependenciasYaAsignadas()
+    {
+        var p = new Proyecto();
+        var t1 = new Tarea("Limpiar", "Cocina", 2);
+        var t2 = new Tarea("Barrer", "Cocina", 2);
+        var t3 = new Tarea("Cocinar", "Cocina", 2);
+        var admin = new Usuario { EsAdminSistema = true };
+        
+        p.AgregarTarea(t1, admin);
+        p.AgregarTarea(t2, admin);
+        p.AgregarTarea(t3, admin);
+
+        var dep = new Dependencia
+        {
+            Tarea = t2
+        };
+        t1.AgregarDependencia(dep);
+
+        var res = p.TareasDisponiblesParaAsignar(t1);
+        
+        CollectionAssert.AreEqual(new List<Tarea> { t3 }, res);
+    }
 }

@@ -146,7 +146,7 @@ else
     </tr>
     </thead>
     <tbody>
-    @foreach (var tarea in _dependencias)
+    @foreach (var tarea in _tarea.Dependencias.Select(d => d.Tarea))
     {
         var textoAtrasada = "No";
         if (tarea.Atrasada) textoAtrasada = "Si";
@@ -159,8 +159,8 @@ else
             <td>@tarea.ComienzoMasTemprano</td>
             <td>@textoAtrasada</td>
             <td>
-                <button class="btn btn-primary">Ver</button> @*Agregar onclick a VerTarea*@
-                <button class="btn btn-secondary">Eliminar Dependencia</button> @*Agregar onclick a EliminarDependencia()*@
+                <button class="btn btn-primary" @onclick="RedirigirATarea(tarea.Id)">Ver</button>
+                <button class="btn btn-secondary" @onclick="() => EliminarDependencia(tarea.Id)">Eliminar Dependencia</button> @*Agregar onclick a EliminarDependencia()*@
             </td>
         </tr>
     }
@@ -174,7 +174,7 @@ else
             <option value="@d.Id">@d.Titulo</option>
         }
     </select>
-    <button class="btn btn-success mt-1">Asignar</button>
+    <button class="btn btn-success mt-1" @onclick="AsignarDependencia">Asignar</button>
 </div>
 
 <hr />
@@ -194,7 +194,7 @@ else
     </tr>
     </thead>
     <tbody>
-    @foreach (var tarea in _sucersores)
+    @foreach (var tarea in _tarea.Sucesores.Select(s => s.Tarea))
     {
         var textoAtrasada = "No";
         if (tarea.Atrasada) textoAtrasada = "Si";
@@ -207,7 +207,7 @@ else
             <td>@tarea.ComienzoMasTemprano</td>
             <td>@textoAtrasada</td>
             <td>
-                <button class="btn btn-primary">Ver</button> @*Agregar onclick a VerTarea*@
+                <button class="btn btn-primary" @onclick="RedirigirATarea(tarea.Id)">Ver</button>
             </td>
         </tr>
     }
@@ -228,7 +228,6 @@ else
     private Proyecto? _proyecto;
     private Tarea _tarea;
 
-    private List<Tarea> _dependencias;
     private List<Tarea> _dependenciasDisponiblesParaAsignar;
     private List<Tarea> _sucersores;
     private List<Usuario> _miembros;
@@ -256,15 +255,13 @@ else
         _proyecto = GestorProyectos.ObtenerProyectoPorId(IdProyecto);
         _tarea = _proyecto.ObtenerTareaPorId(IdTarea);
         
-        _dependencias = new List<Tarea>();
-
         _sucersores = new List<Tarea>();
         
         _miembros = new List<Usuario>();
 
         _recursosAsignadosATarea = new List<KeyValuePair<Recurso, int>>();
 
-        _dependenciasDisponiblesParaAsignar = new List<Tarea>();
+        _dependenciasDisponiblesParaAsignar = _proyecto.TareasDisponiblesParaAsignar(_tarea);
         _miembrosDisponinlesParaAsignar = new List<Usuario>();
         _recursosDisponiblesParaAsignar = new List<Recurso>();
 
@@ -438,5 +435,26 @@ else
         {
             _mensajeError = e.Message;
         }
+    }
+
+    private void AsignarDependencia()
+    {
+        var tareaDependendencia = _proyecto.ObtenerTareaPorId(_idDependenciaAAsignar);
+        var dep = new Dependencia()
+        {
+            Tarea = tareaDependendencia
+        };
+        
+        _tarea.AgregarDependencia(dep);
+    }
+
+    private Action RedirigirATarea(int idTarea)
+    {
+        return () => NavigationManager.NavigateTo($"/tareas/{IdProyecto}/{idTarea}");
+    }
+
+    private void EliminarDependencia(int idTarea)
+    {
+        _tarea.EliminarDependencia(idTarea);
     }
 }
