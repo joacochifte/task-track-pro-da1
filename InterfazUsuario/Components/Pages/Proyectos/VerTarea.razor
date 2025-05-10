@@ -103,27 +103,35 @@ else
         @foreach (var recurso in _tarea.RecursosSinCantidades())
         {
             <li>
-                @recurso.Nombre <button @onclick="() => VerRecurso(recurso.Id, _tarea.Recursos[recurso])" class="btn btn-primary btn-sm">Ver</button>
-                <button class="btn btn-secondary btn-sm ms-2" @onclick="() => DesasignarRecurso(recurso.Id)">Desasignar</button>
+                @recurso.Nombre <button @onclick="() => VerRecurso(recurso.Id, _tarea.Recursos[recurso])" class="btn btn-primary btn-sm">Ver</button> @if (GestorProyectos.EsAdminDeAlgunProyecto(Gu.ObtenerUsuarioLoggeado()) || Gu.ObtenerUsuarioLoggeado().EsAdminSistema) 
+                                                                                                                                                      { 
+                                                                                                                                                          <button class="btn btn-secondary btn-sm ms-2" @onclick="() => DesasignarRecurso(recurso.Id)">Desasignar</button> 
+                                                                                                                                                      }
             </li>
 
             <hr/>
         }
     }
-    <div class="d-flex align-items-center gap-2 mb-3">
-        <label><strong>Recurso:</strong></label>
-        <select class="form-select w-50" @bind="_idRecursoAAsignar">
-            @foreach (var r in _recursosDisponiblesParaAsignar)
-            {
-                <option value="@r.Id">@r.Nombre</option>
-            }
-        </select>
-        <label><strong>Cantidad:</strong></label>
-        <input id="cantidadRecurso" class="form-control" type="number" @bind="_cantidadRecursos"/>
-        <button class="btn btn-success mt-1" @onclick="() => AsignarRecurso()">Asignar</button>
-    </div>
+    @if (GestorProyectos.EsAdminDeAlgunProyecto(Gu.ObtenerUsuarioLoggeado()) || Gu.ObtenerUsuarioLoggeado().EsAdminSistema)
+    {
+        <div class="d-flex align-items-center gap-2 mb-3">
+            <label><strong>Recurso:</strong></label>
+            <select class="form-select w-50" @bind="_idRecursoAAsignar">
+                @foreach (var r in _recursosDisponiblesParaAsignar)
+                {
+                    <option value="@r.Id">@r.Nombre</option>
+                }
+            </select>
+            <label><strong>Cantidad:</strong></label>
+            <input id="cantidadRecurso" class="form-control" type="number" @bind="_cantidadRecursos"/>
+            <button class="btn btn-success mt-1" @onclick="() => AsignarRecurso()">Asignar</button>
+        </div>
+    }
 
-    <button class="btn btn-primary" @onclick="IrAIngresarRecurso">Agregar Recurso</button>
+    @if (GestorProyectos.EsAdminDeAlgunProyecto(Gu.ObtenerUsuarioLoggeado()) || Gu.ObtenerUsuarioLoggeado().EsAdminSistema)
+    {
+        <button class="btn btn-primary" @onclick="IrAIngresarRecurso">Agregar Recurso</button>
+    }
 
     @if (!string.IsNullOrEmpty(_mensajeErrorAsignarRecurso))
     {
