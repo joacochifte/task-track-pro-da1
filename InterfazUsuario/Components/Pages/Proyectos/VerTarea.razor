@@ -152,7 +152,7 @@ else
             <td>@textoAtrasada</td>
             <td>
                 <button class="btn btn-primary" @onclick="RedirigirATarea(tarea.Id)">Ver</button>
-                <button class="btn btn-secondary">Eliminar Dependencia</button> @*Agregar onclick a EliminarDependencia()*@
+                <button class="btn btn-secondary" @onclick="() => EliminarDependencia(tarea.Id)">Eliminar Dependencia</button> @*Agregar onclick a EliminarDependencia()*@
             </td>
         </tr>
     }
@@ -392,5 +392,10 @@ else
     private Action RedirigirATarea(int idTarea)
     {
         return () => NavigationManager.NavigateTo($"/tareas/{IdProyecto}/{idTarea}");
+    }
+
+    private void EliminarDependencia(int idTarea)
+    {
+        _tarea.EliminarDependencia(idTarea);
     }
 }
