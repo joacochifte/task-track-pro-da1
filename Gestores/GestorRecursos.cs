@@ -78,6 +78,10 @@ public class GestorRecursos : IGestorRecursos
                       throw new ArgumentException($"No existe un recurso con el nombre {nuevoNombre}");
         if (!EstaAutorizado(usuario, recurso))
             throw new NoAutorizadoException("Solo los administradores pueden modificar recursos");
+        if (Recursos.Any(r => r.Nombre == nuevoNombre))
+        {
+            throw new ArgumentException($"Ya existe un recurso con el nombre {nuevoNombre}");
+        }
         recurso.Nombre = nuevoNombre;
     }
 
