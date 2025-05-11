@@ -19,6 +19,14 @@ public class PruebasProyecto
         p.Nombre = "Nombre";
         Assert.AreEqual(p.Nombre, "Nombre");
     }
+     
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void NombreNoVacio()
+    {
+        var proyecto = new Proyecto();
+        proyecto.Nombre = "";
+    }
 
     [TestMethod]
     public void AsignarDescripcion()
