@@ -909,6 +909,29 @@ public class PruebasProyecto
     }
     
     [TestMethod]
+    public void CaminoCriticoConTareasCriticasSinSucesores()
+    {
+        var a = new Tarea("A", "", 1);
+        var b = new Tarea("B", "", 3);
+        var p = new Proyecto();
+        var admin = new Usuario { EsAdminSistema = true };
+        p.AgregarTarea(a, admin);
+        p.AgregarTarea(b, admin);
+
+        var a_b = new Dependencia()
+        {
+            Tarea = a,
+            Tipo = TipoDependencia.InicioAInicio,
+        };
+        b.AgregarDependencia(a_b);
+        
+        Console.WriteLine(a.ComienzoMasTemprano);
+        Console.WriteLine(b.FinMasTardio);
+        
+        CollectionAssert.AreEqual(new List<Tarea> { a, b }, p.CaminoCritico());
+    }
+    
+    [TestMethod]
     public void Tarea_IdsSonUnicos()
     {
         Proyecto proyecto = new Proyecto();
