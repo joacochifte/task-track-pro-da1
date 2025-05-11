@@ -36,16 +36,19 @@
         </select>
     </div>
     
-    <p>@_mensajeError</p>
+    @if (_mensajeError is not null)
+    {
+        <p class="text-danger">@_mensajeError</p>
+    }
 
     <div class="d-flex gap-2 mt-3">
-        <button class="btn btn-success" @onclick="() => CrearProyecto(_nuevoNombre, _nuevaDescripcion, _nuevaFechaInicio, _idDelAdministrador)">Aplicar</button>
+        <button class="btn btn-success" @onclick="() => CrearProyecto()">Aplicar</button>
         <button class="btn btn-secondary" @onclick="() => CancelarCambios()">Cancelar</button>
     </div>
 </div>
 @code {
-    private string _nuevoNombre;
-    private string _nuevaDescripcion;
+    private string _nuevoNombre = "";
+    private string _nuevaDescripcion = "";
     private DateTime _nuevaFechaInicio = DateTime.Today;
     private int _idDelAdministrador;
     private string? _mensajeError;
@@ -59,7 +62,7 @@
         _usuariosDisponibles = Gu.Usuarios;
     }
 
-    private void CrearProyecto(string _nuevoNombre, string _nuevaDescripcion, DateTime _nuevaFechaInicio, int _idDelAdministrador)
+    private void CrearProyecto()
     {
         try
         {
@@ -68,9 +71,9 @@
             GestorProyectos.AgregarProyecto(proyecto, _usuarioLogueado);
             NavigationManager.NavigateTo("/proyectos");
         }
-        catch (Exception e)
+        catch (ArgumentException e) when (e.Message.StartsWith("No existe una entidad asociada con el id"))
         {
-            _mensajeError = e.Message;
+            _mensajeError = "Debe seleccionar un usuario válido como administrador de proyecto";
         }
     }
 
