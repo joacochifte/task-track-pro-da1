@@ -203,6 +203,7 @@ public class Tarea
             Sucesores.Add(d);
             var dependencia = new Dependencia();
             dependencia.Tarea = this;
+            dependencia.Tipo = d.Tipo;
             d.Tarea?.AgregarDependencia(dependencia);
         }
     }
