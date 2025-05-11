@@ -4,7 +4,19 @@ namespace Dominio;
 
 public class Proyecto : EntidadBase
 {
-    public string Nombre { get; set; } = "";
+    private string _nombre = "";
+    public string Nombre
+    {
+        get => _nombre;
+        set
+        {
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                throw new ArgumentException("El nombre del proyecto no puede estar vacío ni ser solo espacios.");
+            }
+            _nombre = value;
+        }
+    }
     private static int _contadorIds = 1;
     private string _descripcion = "";
     public string Descripcion {
