@@ -1,4 +1,5 @@
 using Dominio;
+using Dominio.Enums;
 
 namespace Dominio.Test;
 
@@ -419,6 +420,36 @@ public class PruebasTarea
         t1.AgregarSucesor(s);
         
         Assert.IsTrue(t2.Dependencias.Any(d => d.Tarea == t1));
+    }
+
+    [TestMethod]
+    public void AgregarSucesoresInicioAInicioActualizanDependenciasInicioAInicio()
+    {
+        Tarea t1 = new Tarea();
+        Tarea t2 = new Tarea();
+        var s = new Sucesor()
+        {
+            Tarea = t2,
+            Tipo = TipoDependencia.InicioAInicio
+        };
+        t1.AgregarSucesor(s);
+        
+        Assert.IsTrue(t2.Dependencias.Any(d => d.Tarea == t1 && d.Tipo == TipoDependencia.InicioAInicio));
+    }
+
+    [TestMethod]
+    public void AgregarDependenciaInicioAInicioActualizanSucesoresInicioAInicio()
+    {
+        Tarea t1 = new Tarea();
+        Tarea t2 = new Tarea();
+        var d = new Dependencia()
+        {
+            Tarea = t2,
+            Tipo = TipoDependencia.InicioAInicio
+        };
+        
+        t1.AgregarDependencia(d);
+        Assert.IsTrue(t2.Sucesores.Any(s => s.Tarea == t1 && s.Tipo == TipoDependencia.InicioAInicio));
     }
 
     [TestMethod]
