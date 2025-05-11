@@ -302,6 +302,8 @@ else
         _idRecursoAAsignar = primerRecurso != null ? primerRecurso.Id : -1;
         
         _dependenciasDisponiblesParaAsignar = _proyecto.TareasDisponiblesParaAsignar(_tarea);
+        var primerDependencia = _dependenciasDisponiblesParaAsignar.FirstOrDefault();
+        _idDependenciaAAsignar = primerDependencia != null ? primerDependencia.Id : -1;
     }
 
     private void Volver()
