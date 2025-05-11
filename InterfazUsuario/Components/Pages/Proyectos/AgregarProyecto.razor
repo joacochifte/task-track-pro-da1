@@ -75,6 +75,10 @@
         {
             _mensajeError = "Debe seleccionar un usuario válido como administrador de proyecto";
         }
+        catch (ArgumentException e)
+        {
+            _mensajeError = e.Message;
+        }
     }
 
     private void CancelarCambios()
