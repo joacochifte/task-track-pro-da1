@@ -246,14 +246,30 @@ public class Proyecto : EntidadBase
             var tareaActual = pila.Pop();
             if (sucesoresPendientes[tareaActual].Count > 0)
             {
-                // El fin mas tardío de esta tarea debe ser el mínimo comienzo
-                // más tardío de los sucesores
-                var minComienzoTardioSucesores = sucesoresPendientes[tareaActual]
-                    .Where(d => d.Tipo == TipoDependencia.FinalAInicio)
-                    .Select(d => d.Tarea)
-                    .Select(s => s.ComienzoMasTardio)
-                    .Min();
-                tareaActual.FinMasTardio = int.Min(tareaActual.FinMasTardio, minComienzoTardioSucesores);
+                int finMasTardioCalculadorParaTareaActual = int.MaxValue;
+
+                foreach (var suc in sucesoresPendientes[tareaActual])
+                {
+                    var tareaSucesora = suc.Tarea;
+
+                    int valorLimite;
+
+                    // El límite es el final más tardío del sucesor
+                    if (suc.Tipo == TipoDependencia.FinalAInicio)
+                    {
+                        valorLimite = tareaSucesora.ComienzoMasTardio;
+                    }
+                    else
+                    {
+                        valorLimite = tareaSucesora.ComienzoMasTardio + tareaActual.Duracion;
+                    }
+
+                    if (valorLimite < finMasTardioCalculadorParaTareaActual)
+                    {
+                        finMasTardioCalculadorParaTareaActual = valorLimite;
+                    }
+                }
+                tareaActual.FinMasTardio = finMasTardioCalculadorParaTareaActual;
             }
         }
         
