@@ -214,6 +214,7 @@ public class Tarea
         Dependencias.Add(d);
         var sucesor = new Sucesor();
         sucesor.Tarea = this;
+        sucesor.Tipo = d.Tipo;
         d.Tarea.AgregarSucesor(sucesor);
         Proyecto?.CaminoCritico();
     }
