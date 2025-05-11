@@ -300,6 +300,8 @@ else
         _recursosDisponiblesParaAsignar = GestorRecursos.RecursosNoAsignadosATarea(_tarea);
         var primerRecurso = _recursosDisponiblesParaAsignar.FirstOrDefault();
         _idRecursoAAsignar = primerRecurso != null ? primerRecurso.Id : -1;
+        
+        _dependenciasDisponiblesParaAsignar = _proyecto.TareasDisponiblesParaAsignar(_tarea);
     }
 
     private void Volver()
@@ -471,6 +473,7 @@ else
         try
         {
             _tarea.AgregarDependencia(dep);
+            RefrescarVista();
         }
         catch (ArgumentNullException e)
         {
@@ -491,5 +494,6 @@ else
     private void EliminarDependencia(int idTarea)
     {
         _tarea.EliminarDependencia(idTarea);
+        RefrescarVista();
     }
 }
