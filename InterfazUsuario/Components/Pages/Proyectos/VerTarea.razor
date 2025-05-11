@@ -1,6 +1,7 @@
 ﻿@page "/tareas/{IdProyecto:int}/{IdTarea:int}"
 @using Gestores.Interfaces
 @using Dominio
+@using Dominio.Enums
 @using InterfazUsuario.Data
 
 @rendermode InteractiveServer
@@ -187,6 +188,10 @@ else
             <option value="@d.Id">@d.Titulo</option>
         }
     </select>
+    <select class="form-select w-50" @bind="_tipoDependencia">
+        <option value="fin_a_inicio">Fin a Inicio</option>
+        <option value="inicio_a_inicio">Inicio a Inicio</option>
+    </select>
     <button class="btn btn-success mt-1" @onclick="AsignarDependencia">Asignar</button>
 </div>
 
@@ -252,6 +257,7 @@ else
     private int _idMiembroAAsignar;
     private int _idDependenciaAAsignar;
     private int _idRecursoAAsignar;
+    private string _tipoDependencia = "fin_a_inicio";
 
     private string? _mensajeError;
 
@@ -458,9 +464,15 @@ else
     private void AsignarDependencia()
     {
         var tareaDependendencia = _proyecto.ObtenerTareaPorId(_idDependenciaAAsignar);
+        var tipoDependencia = TipoDependencia.FinalAInicio;
+        if (_tipoDependencia == "inicio_a_inicio")
+        {
+            tipoDependencia = TipoDependencia.InicioAInicio;
+        }
         var dep = new Dependencia()
         {
-            Tarea = tareaDependendencia
+            Tarea = tareaDependendencia,
+            Tipo = tipoDependencia
         };
         
         _tarea.AgregarDependencia(dep);
