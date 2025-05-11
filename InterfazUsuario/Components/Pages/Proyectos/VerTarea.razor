@@ -195,6 +195,11 @@ else
     <button class="btn btn-success mt-1" @onclick="AsignarDependencia">Asignar</button>
 </div>
 
+@if (!string.IsNullOrEmpty(_mensajeErrorDependencias))
+{
+    <div class="alert alert-danger">@_mensajeErrorDependencias</div>
+}
+
 <hr />
 
 <h2>Sucesores: </h2>
@@ -237,6 +242,7 @@ else
 <button class="btn btn-primary" @onclick="() => Volver()">Volver</button> 
 @code {
     private string? _mensajeErrorAsignarRecurso;
+    private string? _mensajeErrorDependencias;
     
     [Parameter] public int IdProyecto { get; set; }
     [Parameter] public int IdTarea { get; set; }
@@ -300,6 +306,10 @@ else
         _recursosDisponiblesParaAsignar = GestorRecursos.RecursosNoAsignadosATarea(_tarea);
         var primerRecurso = _recursosDisponiblesParaAsignar.FirstOrDefault();
         _idRecursoAAsignar = primerRecurso != null ? primerRecurso.Id : -1;
+        
+        _dependenciasDisponiblesParaAsignar = _proyecto.TareasDisponiblesParaAsignar(_tarea);
+        var primerDependencia = _dependenciasDisponiblesParaAsignar.FirstOrDefault();
+        _idDependenciaAAsignar = primerDependencia != null ? primerDependencia.Id : -1;
     }
 
     private void Volver()
@@ -474,8 +484,20 @@ else
             Tarea = tareaDependendencia,
             Tipo = tipoDependencia
         };
-        
-        _tarea.AgregarDependencia(dep);
+        try
+        {
+            _tarea.AgregarDependencia(dep);
+            RefrescarVista();
+        }
+        catch (ArgumentNullException e)
+        {
+            _mensajeErrorDependencias = e.Message;
+        }
+        catch (InvalidOperationException e)
+        {
+            _tarea.EliminarDependencia(tareaDependendencia.Id);
+            _mensajeErrorDependencias = e.Message;
+        }
     }
 
     private Action RedirigirATarea(int idTarea)
@@ -486,5 +508,6 @@ else
     private void EliminarDependencia(int idTarea)
     {
         _tarea.EliminarDependencia(idTarea);
+        RefrescarVista();
     }
 }
