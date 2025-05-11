@@ -203,6 +203,7 @@ public class Tarea
             Sucesores.Add(d);
             var dependencia = new Dependencia();
             dependencia.Tarea = this;
+            dependencia.Tipo = d.Tipo;
             d.Tarea?.AgregarDependencia(dependencia);
         }
     }
@@ -213,6 +214,7 @@ public class Tarea
         Dependencias.Add(d);
         var sucesor = new Sucesor();
         sucesor.Tarea = this;
+        sucesor.Tipo = d.Tipo;
         d.Tarea.AgregarSucesor(sucesor);
         Proyecto?.CaminoCritico();
     }
