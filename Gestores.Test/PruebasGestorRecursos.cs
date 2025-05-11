@@ -226,6 +226,20 @@ public class PruebasGestorRecursos
     }
     
     [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void ModificarNombreDeRecursoANombreYaUsadoTiraExcepcion()
+    {
+        var adminSistema = new Usuario() { EsAdminSistema = true };
+        var rec1 = new Recurso() { Nombre = "NombreRecurso1", Tipo = "Tipo" };
+        var rec2 = new Recurso() { Nombre = "NombreRecurso2", Tipo = "Tipo" };
+        
+        _gr.AgregarRecurso(adminSistema, rec1);
+        _gr.AgregarRecurso(adminSistema, rec2);
+        
+        _gr.ModificarNombre(adminSistema, "NombreRecurso1", "NombreRecurso2");
+    }
+    
+    [TestMethod]
     public void ModificarTipoRecurso()
     {
         var adminSistema = new Usuario() { EsAdminSistema = true };
