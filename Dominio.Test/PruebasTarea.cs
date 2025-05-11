@@ -438,6 +438,21 @@ public class PruebasTarea
     }
 
     [TestMethod]
+    public void AgregarDependenciaInicioAInicioActualizanSucesoresInicioAInicio()
+    {
+        Tarea t1 = new Tarea();
+        Tarea t2 = new Tarea();
+        var d = new Dependencia()
+        {
+            Tarea = t2,
+            Tipo = TipoDependencia.InicioAInicio
+        };
+        
+        t1.AgregarDependencia(d);
+        Assert.IsTrue(t2.Sucesores.Any(s => s.Tarea == t1 && s.Tipo == TipoDependencia.InicioAInicio));
+    }
+
+    [TestMethod]
     public void ObtenerAtrasadaPorDefecto()
     {
         var t = new Tarea();
