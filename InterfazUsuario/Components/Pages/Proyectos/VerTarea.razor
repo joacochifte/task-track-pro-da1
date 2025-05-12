@@ -374,7 +374,7 @@ else
         }
         catch (ArgumentException e)
         {
-            _mensajeErrorAsignarRecurso = e.Message;
+            _mensajeErrorAsignarRecurso = _idRecursoAAsignar < 0 ? "No hay recursos disponibles para asignar." : e.Message;
         }
     }
     
