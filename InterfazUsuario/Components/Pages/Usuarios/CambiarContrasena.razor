@@ -1,6 +1,27 @@
 ﻿@page "/CambiarContrasena"
 <h3>Cambiar Contraseña</h3>
 
+<div>
+    <form>
+        <div class="form group">
+            <label for="tipo" class="form-label"><strong>Contraseña actual: </strong></label>
+            <input id="tipo" class="form-control" @bind="_contrasenaActual"/>
+        </div>
+
+        <div class="form group">
+            <label for="descripcion" class="form-label"><strong>Nueva contraseña: </strong></label>
+            <input id="descripcion" class="form-control" @bind="_nuevaContrasena"/>
+        </div>
+        <button type="button" class="btn btn-primary" @onclick="() => ModificarContrasena()">Modificar Contraseña</button>
+    </form>
+</div>
+
 @code {
-    
+    private string _contrasenaActual;
+    private string _nuevaContrasena;
+
+    private void ModificarContrasena()
+    {
+        
+    }
 }
