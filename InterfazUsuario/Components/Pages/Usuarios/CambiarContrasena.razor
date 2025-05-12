@@ -1,4 +1,9 @@
 ﻿@page "/CambiarContrasena"
+@using Dominio
+@using InterfazUsuario.Data
+@inject LogicaSesion LogicaSesion
+@rendermode InteractiveServer
+
 <h3>Cambiar Contraseña</h3>
 
 <div>
@@ -19,9 +24,16 @@
 @code {
     private string _contrasenaActual;
     private string _nuevaContrasena;
+    
+    Usuario _usuario;
+    
+    protected override void OnInitialized()
+    {
+        _usuario = LogicaSesion.ObtenerUsuarioLogeado();
+    }
 
     private void ModificarContrasena()
     {
-        
+        _usuario.ModificarContrasena(_contrasenaActual, _nuevaContrasena);
     }
 }
