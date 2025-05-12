@@ -327,7 +327,7 @@
     }
     private void ActualizarUsuariosDisponibles()
     {
-        _usuariosDisponiblesParaAgregar = Gu.Usuarios.Where(u => !_proyecto.MiembrosDelProyecto.Contains(u)).ToList(); // METODO EN DOMINIO
+        _usuariosDisponiblesParaAgregar = Gu.MiembrosDisponiblesParaAgregarAProyecto(_proyecto);
 
         if (_usuariosDisponiblesParaAgregar.Any())
         {
