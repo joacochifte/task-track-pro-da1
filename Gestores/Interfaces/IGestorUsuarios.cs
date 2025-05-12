@@ -29,4 +29,6 @@ public interface IGestorUsuarios
     public void ModificarEmail(string antiguoEmail, string nuevoEmail, Usuario usuarioQueRealizaOperacion);
 
     public bool HayUsuarios();
+
+    public List<Usuario> MiembrosDisponiblesParaAgregarAProyecto(Proyecto proyecto);
 }
