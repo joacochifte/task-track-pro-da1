@@ -348,4 +348,32 @@ public class PruebasGestorUsuarios
         Assert.AreEqual(1, disponibles.Count);
         Assert.AreEqual(luis, disponibles.First());
     }
+    
+    [TestMethod]
+    public void ObtenerMiembrosDelProyectoNoAsignadosATareaFunciona()
+    {
+        var gu = new GestorUsuarios();
+        var admin = new Usuario { EsAdminSistema = true };
+        gu.AgregarUsuario("Joaco", "Chifte", "joaco@mail.com", DateTime.Today, "Test123!", admin);
+        gu.AgregarUsuario("Ana", "Liria", "ana@mail.com", DateTime.Today, "Test123!", admin);
+        gu.AgregarUsuario("Luis", "Solanque", "luis@mail.com", DateTime.Today, "Test123!", admin);
+
+        var joaco = gu.IniciarSesion("joaco@mail.com", "Test123!");
+        var ana = gu.IniciarSesion("ana@mail.com", "Test123!");
+        var luis = gu.IniciarSesion("luis@mail.com", "Test123!");
+
+        var proyecto = new Proyecto();
+        proyecto.AgregarMiembro(joaco);
+        proyecto.AgregarMiembro(ana);
+        proyecto.AgregarMiembro(luis);
+
+        var tarea = new Tarea("Limpiar", "Cocina", 3);
+        tarea.UsuariosAsignados.Add(joaco);
+        tarea.UsuariosAsignados.Add(ana);
+        
+        var disponibles = gu.ObtenerMiembrosDelProyectoNoAsignadosATarea(proyecto, tarea);
+        
+        Assert.AreEqual(1, disponibles.Count);
+        Assert.AreEqual(luis, disponibles.First());
+    }
 }
