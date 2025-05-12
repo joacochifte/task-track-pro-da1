@@ -6,25 +6,29 @@
 @inject IGestorUsuarios Gu
 @inject NavigationManager Navigation
 @inject LogicaSesion LogicaSesion
+@rendermode InteractiveServer
 
-<div class="page">
-    <div class="sidebar">
-        <NavMenu/>
-    </div>
-
-    <main>
-        <div class="top-row px-4">
-            @if (_usuarioLogeado != null)
-            {
-                <BotonCerrarSesion />
-            }
+@if (_puedenInicializarLosHijos)
+{
+    <div class="page">
+        <div class="sidebar">
+            <NavMenu/>
         </div>
 
-        <article class="content px-4">
-            @Body
-        </article>
-    </main>
-</div>
+        <main>
+            <div class="top-row px-4">
+                @if (_usuarioLogeado != null)
+                {
+                    <BotonCerrarSesion />
+                }
+            </div>
+
+            <article class="content px-4">
+                @Body
+            </article>
+        </main>
+    </div>
+}
 
 <div id="blazor-error-ui">
     Ha ocurrido un error inesperado.
@@ -34,20 +38,32 @@
 
 @code {
     private Usuario? _usuarioLogeado;
+
+    private bool _primerRender = true;
+
+    private bool _puedenInicializarLosHijos;
     
-    protected override void OnInitialized()
+    protected override async Task OnAfterRenderAsync(bool primerRender)
     {
-        _usuarioLogeado = LogicaSesion.ObtenerUsuarioLogeado();
-        
-        if (!YaSeEncuentraEnLoginOCrearAdmin())
+        if (primerRender && _primerRender)
         {
-            if (!Gu.HayUsuarios())
+            await LogicaSesion.CargarUsuarioDeLocalStorage();
+            _usuarioLogeado = LogicaSesion.ObtenerUsuarioLogeado();
+        
+            if (!YaSeEncuentraEnLoginOCrearAdmin())
             {
-                Navigation.NavigateTo("/usuarios/primer-admin");
-            } else if (_usuarioLogeado == null)
-            {
-                Navigation.NavigateTo("/usuarios/login");
+                if (!Gu.HayUsuarios())
+                {
+                    Navigation.NavigateTo("/usuarios/primer-admin");
+                } else if (_usuarioLogeado == null)
+                {
+                    Navigation.NavigateTo("/usuarios/login");
+                }
             }
+
+            _primerRender = false;
+            _puedenInicializarLosHijos = true;
+            StateHasChanged();
         }
     }
 
