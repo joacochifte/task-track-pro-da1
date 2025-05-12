@@ -371,7 +371,7 @@ public class PruebasGestorUsuarios
         tarea.UsuariosAsignados.Add(joaco);
         tarea.UsuariosAsignados.Add(ana);
         
-        var disponibles = gu.ObtenerMiembrosDelProyectoNoAsignadosATarea(proyecto, tarea);
+        var disponibles = gu.MiembrosDelProyectoNoAsignadosATarea(proyecto, tarea);
         
         Assert.AreEqual(1, disponibles.Count);
         Assert.AreEqual(luis, disponibles.First());
