@@ -145,4 +145,8 @@ public class GestorUsuarios : IGestorUsuarios
     {
         return Usuarios.Where(u => !proyecto.MiembrosDelProyecto.Contains(u)).ToList();
     }
+    public List<Usuario> ObtenerMiembrosDelProyectoNoAsignadosATarea(Proyecto proyecto, Tarea tarea)
+    {
+        return proyecto.MiembrosDelProyecto.Where(u => !tarea.UsuariosAsignados.Contains(u)).ToList();
+    }
 }
