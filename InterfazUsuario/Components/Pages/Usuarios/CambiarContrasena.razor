@@ -23,7 +23,14 @@
     </form>
 </div>
 
+@if (!string.IsNullOrEmpty(_mensajeError))
+{
+    <div class="alert alert-danger">@_mensajeError</div>
+}
+
 @code {
+    private string? _mensajeError;
+
     private string _contrasenaActual;
     private string _nuevaContrasena;
     
@@ -36,6 +43,18 @@
 
     private void ModificarContrasena()
     {
-        _usuario.ModificarContrasena(_contrasenaActual, _nuevaContrasena);
+        if (string.IsNullOrWhiteSpace(_contrasenaActual) || string.IsNullOrWhiteSpace(_nuevaContrasena))
+        {
+            _mensajeError = "Todos los campos son obligatorios.";
+            return;
+        }
+        try
+        {
+            _usuario.ModificarContrasena(_contrasenaActual, _nuevaContrasena);
+        }
+        catch (ArgumentException e)
+        {
+            _mensajeError = e.Message;
+        }
     }
 }
