@@ -32,6 +32,9 @@
 	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=7a3f2e51_002D5e35_002D45a4_002Daa78_002D0ba42b8322c2/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="All tests from Solution" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
   &lt;Solution /&gt;&#xD;
 &lt;/SessionState&gt;</s:String>
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=809cdda5_002D5293_002D4772_002Daf58_002Da55286e2db55/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="All tests from Solution" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
+  &lt;Solution /&gt;&#xD;
+&lt;/SessionState&gt;</s:String>
 	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=8695fcb4_002Dd386_002D4820_002D9510_002D63c3bcbc8933/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="PruebasGestorProyectos" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
   &lt;Or&gt;&#xD;
     &lt;Project Location="\Users\chifte\Desktop\290964_282840_282699\Gestores.Test" Presentation="&amp;lt;Gestores.Test&amp;gt;" /&gt;&#xD;
