@@ -27,9 +27,14 @@
 {
     <div class="alert alert-danger">@_mensajeError</div>
 }
+@if (!string.IsNullOrEmpty(_mensajeExito))
+{
+    <div>@_mensajeExito</div>
+}
 
 @code {
     private string? _mensajeError;
+    private string? _mensajeExito;
 
     private string _contrasenaActual;
     private string _nuevaContrasena;
@@ -46,16 +51,21 @@
         if (string.IsNullOrWhiteSpace(_contrasenaActual) || string.IsNullOrWhiteSpace(_nuevaContrasena))
         {
             _mensajeError = "Todos los campos son obligatorios.";
+            _mensajeExito = null;
             return;
         }
         try
         {
             _usuario.ModificarContrasena(_contrasenaActual, _nuevaContrasena);
             _mensajeError = null;
+            _contrasenaActual = "";
+            _nuevaContrasena = "";
+            _mensajeExito = "La contraseña fue cambiada exitosamente";
         }
         catch (ArgumentException e)
         {
             _mensajeError = e.Message;
+            _mensajeExito = null;
         }
     }
 }
