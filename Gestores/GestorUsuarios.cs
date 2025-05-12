@@ -140,4 +140,13 @@ public class GestorUsuarios : IGestorUsuarios
     {
         return Usuarios.Count != 0;
     }
+    
+    public List<Usuario> MiembrosDisponiblesParaAgregarAProyecto(Proyecto proyecto)
+    {
+        return Usuarios.Where(u => !proyecto.MiembrosDelProyecto.Contains(u)).ToList();
+    }
+    public List<Usuario> MiembrosDelProyectoNoAsignadosATarea(Proyecto proyecto, Tarea tarea)
+    {
+        return proyecto.MiembrosDelProyecto.Where(u => !tarea.UsuariosAsignados.Contains(u)).ToList();
+    }
 }

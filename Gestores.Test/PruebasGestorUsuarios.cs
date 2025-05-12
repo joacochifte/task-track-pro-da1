@@ -327,4 +327,53 @@ public class PruebasGestorUsuarios
         _gu.AgregarAdministrador("Admin", "Admin", "admin@mail.com", _fechaEjemplo, "Pass_Admin1", null);
         Assert.IsTrue(_gu.HayUsuarios());
     }
+    
+    [TestMethod]
+    public void MiembrosDisponiblesParaAgregarAProyectoFunciona()
+    {
+        var admin = new Usuario { EsAdminSistema = true };
+        _gu.AgregarUsuario("Joaco", "Chifte", "j@mail.com", _fechaEjemplo, "Test123!", admin);
+        _gu.AgregarUsuario("Ana", "Liria", "ana@mail.com", _fechaEjemplo, "Test123!", admin);
+        _gu.AgregarUsuario("Luis", "Solanque", "luis@mail.com", _fechaEjemplo, "Test123!", admin);
+    
+        var joaco = _gu.IniciarSesion("j@mail.com", "Test123!");
+        var ana = _gu.IniciarSesion("ana@mail.com", "Test123!");
+        var luis = _gu.IniciarSesion("luis@mail.com", "Test123!");
+
+        var proyecto = new Proyecto();
+        proyecto.AgregarMiembro(joaco);
+        proyecto.AgregarMiembro(ana);
+
+        var disponibles = _gu.MiembrosDisponiblesParaAgregarAProyecto(proyecto);
+        Assert.AreEqual(1, disponibles.Count);
+        Assert.AreEqual(luis, disponibles.First());
+    }
+    
+    [TestMethod]
+    public void ObtenerMiembrosDelProyectoNoAsignadosATareaFuncionaConUsuariosMayoresDeEdad()
+    {
+        var gu = new GestorUsuarios();
+        var admin = new Usuario { EsAdminSistema = true };
+        gu.AgregarUsuario("Joaco", "Chifte", "joaco@mail.com", _fechaEjemplo, "Test123!", admin);
+        gu.AgregarUsuario("Ana", "Liria", "ana@mail.com", _fechaEjemplo, "Test123!", admin);
+        gu.AgregarUsuario("Luis", "Solanque", "luis@mail.com", _fechaEjemplo, "Test123!", admin);
+
+        var joaco = gu.IniciarSesion("joaco@mail.com", "Test123!");
+        var ana = gu.IniciarSesion("ana@mail.com", "Test123!");
+        var luis = gu.IniciarSesion("luis@mail.com", "Test123!");
+
+        var proyecto = new Proyecto();
+        proyecto.AgregarMiembro(joaco);
+        proyecto.AgregarMiembro(ana);
+        proyecto.AgregarMiembro(luis);
+
+        var tarea = new Tarea("Limpiar", "Cocina", 3);
+        tarea.UsuariosAsignados.Add(joaco);
+        tarea.UsuariosAsignados.Add(ana);
+        
+        var disponibles = gu.MiembrosDelProyectoNoAsignadosATarea(proyecto, tarea);
+        
+        Assert.AreEqual(1, disponibles.Count);
+        Assert.AreEqual(luis, disponibles.First());
+    }
 }
