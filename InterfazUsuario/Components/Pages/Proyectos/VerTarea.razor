@@ -328,7 +328,7 @@ else
         }
         catch (Exception e)
         {
-            _mensajeError = e.Message;
+            _mensajeError = _idMiembroAAsignar < 0 ? "No hay usuarios disponibles para asignar a la tarea." : e.Message;
         }
         
     }

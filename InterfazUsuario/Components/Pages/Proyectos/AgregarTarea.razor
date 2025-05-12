@@ -94,7 +94,7 @@
 
     private void AgregarUsuariosATarea(List<int> usuarios, Tarea tarea)
     {
-        if (_idsUsuariosSeleccionados == null) return;
+        if (_idsUsuariosSeleccionados == null || !_idsUsuariosSeleccionados.Any()) return;
         foreach (int idUsuario in _idsUsuariosSeleccionados)
         {
             Usuario usuario = Gu.ObtenerUsuarioPorId(idUsuario);
