@@ -12,12 +12,12 @@
     <form>
         <div class="form group">
             <label for="contrasenaActual" class="form-label"><strong>Contraseña actual: </strong></label>
-            <input id="contrasenaActual" class="form-control" @bind="_contrasenaActual"/>
+            <input type="password" id="contrasenaActual" class="form-control" @bind="_contrasenaActual"/>
         </div>
 
         <div class="form group">
             <label for="nuevaContrasena" class="form-label"><strong>Nueva contraseña: </strong></label>
-            <input id="nuevaContrasena" class="form-control" @bind="_nuevaContrasena"/>
+            <input type="password" id="nuevaContrasena" class="form-control" @bind="_nuevaContrasena"/>
         </div>
         <button type="button" class="btn btn-primary" @onclick="() => ModificarContrasena()">Modificar Contraseña</button>
     </form>
