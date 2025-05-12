@@ -83,7 +83,7 @@ else
     <div class="d-flex align-items-center gap-2 mb-3">
         <label><strong>Asignar miembro:</strong></label>
         <select class="form-select w-50" @bind="_idMiembroAAsignar">
-            @foreach (var u in _miembrosDisponinlesParaAsignar)
+            @foreach (var u in _miembrosDisponiblesParaAsignar)
             {
                 <option value="@u.Id">@u.Nombre (@u.Email)</option>
             }
@@ -256,7 +256,7 @@ else
     private List<Tarea> _dependenciasDisponiblesParaAsignar;
     private List<Tarea> _sucersores;
     private List<Usuario> _miembros;
-    private List<Usuario> _miembrosDisponinlesParaAsignar;
+    private List<Usuario> _miembrosDisponiblesParaAsignar;
     private List<KeyValuePair<Recurso, int>> _recursosAsignadosATarea;
     private int _cantidadRecursos;
     private List<Recurso> _recursosDisponiblesParaAsignar;
@@ -288,7 +288,7 @@ else
         _recursosAsignadosATarea = new List<KeyValuePair<Recurso, int>>();
 
         _dependenciasDisponiblesParaAsignar = _proyecto.TareasDisponiblesParaAsignar(_tarea);
-        _miembrosDisponinlesParaAsignar = new List<Usuario>();
+        _miembrosDisponiblesParaAsignar = new List<Usuario>();
         _recursosDisponiblesParaAsignar = new List<Recurso>();
 
         _nuevaDuracion = _tarea.Duracion;
@@ -299,8 +299,8 @@ else
     private void RefrescarVista()
     {
         _miembros = _tarea.UsuariosAsignados.ToList();
-        _miembrosDisponinlesParaAsignar = Gu.Usuarios.Where(u => !_miembros.Contains(u) && _proyecto.MiembrosDelProyecto.Contains(u)).ToList(); // Agregar metodo en Gu
-        var primerMiembro = _miembrosDisponinlesParaAsignar.FirstOrDefault();
+        _miembrosDisponiblesParaAsignar = Gu.Usuarios.Where(u => !_miembros.Contains(u) && _proyecto.MiembrosDelProyecto.Contains(u)).ToList(); // Agregar metodo en Gu
+        var primerMiembro = _miembrosDisponiblesParaAsignar.FirstOrDefault();
         _idMiembroAAsignar = primerMiembro != null ? primerMiembro.Id : -1;
 
         _recursosAsignadosATarea = _tarea.Recursos.ToList();
