@@ -51,6 +51,7 @@
         try
         {
             _usuario.ModificarContrasena(_contrasenaActual, _nuevaContrasena);
+            _mensajeError = null;
         }
         catch (ArgumentException e)
         {
