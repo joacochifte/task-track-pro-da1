@@ -1102,4 +1102,25 @@ public class PruebasProyecto
         var res = proyecto.TareasNoCompletadas();
         CollectionAssert.AreEqual(new List<Tarea>(), res);
     }
+    
+    [TestMethod]
+    public void ObtenerTareasNoCompletadasDevuelveLasTareasNoCompletadas()
+    {
+        var proyecto = new Proyecto();
+        var tarea1 = new Tarea("Limpiar", "Cocina", 2);
+        var tarea2 = new Tarea("Barrer", "Cocina", 2);
+        var tarea3 = new Tarea("Cocinar", "Cocina", 2);
+        var usuario = new Usuario();
+        var admin = new Usuario() { EsAdminSistema = true};
+
+        proyecto.MiembrosDelProyecto.Add(usuario);
+        proyecto.Tareas.Add(tarea1);
+        proyecto.Tareas.Add(tarea2);
+        proyecto.Tareas.Add(tarea3);
+        tarea2.CompletarTarea();
+        
+        var res = proyecto.TareasNoCompletadas();
+        
+        CollectionAssert.AreEqual(new List<Tarea> { tarea1, tarea3 }, res);
+    }
 }
