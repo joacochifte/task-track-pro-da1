@@ -146,7 +146,7 @@ public class Proyecto : EntidadBase
     {
         if (!usuario.Equals(Administrador) && !usuario.EsAdminSistema)
         {
-            throw new UnauthorizedAccessException("Solo los administradores pueden realizar esta acción.");
+            throw new NoAutorizadoException("Solo los administradores pueden realizar esta acción.");
         }
     }
     
