@@ -361,14 +361,8 @@ public class Proyecto : EntidadBase
 
     public void AsignarRecursoATarea(Usuario usuario, Tarea tarea, Recurso recurso, int cantidad)
     {
-        if (!usuario.EsAdminSistema && !Equals(Administrador, usuario))
-        {
-            throw new NoAutorizadoException("El usuario no es el administrador del proyecto ni del sistema.");
-        } 
-        if (!Tareas.Contains(tarea))
-        {
-            throw new InvalidOperationException("La tarea no pertenece al proyecto.");
-        }
+        ValidarPermisosDeAdministradores(usuario);
+        ValidarTareaPerteneceAlProyecto(tarea);
         if (tarea.Estado.Equals(EstadoTarea.Completado))
         {
             throw new InvalidOperationException("No se puede asignar recursos a una tarea completada.");
