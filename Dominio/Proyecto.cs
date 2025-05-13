@@ -1,4 +1,5 @@
 ﻿using Dominio.Enums;
+using Dominio.Excepciones;
 
 namespace Dominio;
 
@@ -137,7 +138,7 @@ public class Proyecto : EntidadBase
     {
         if (!usuario.Equals(Administrador))
         {
-            throw new UnauthorizedAccessException("Solo los administradores de proyecto pueden realizar esta acción.");
+            throw new NoAutorizadoException("Solo los administradores de proyecto pueden realizar esta acción.");
         }
     }
     
