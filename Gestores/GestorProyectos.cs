@@ -137,7 +137,7 @@ public class GestorProyectos : IGestorProyectos
     {
         if (!usuario.EsAdminSistema)
         {
-            throw new UnauthorizedAccessException("Solo los administradores de sistema pueden realizar esta acción.");
+            throw new NoAutorizadoException("Solo los administradores de sistema pueden realizar esta acción.");
         }
     }
 
