@@ -1,4 +1,5 @@
 ﻿using Dominio;
+using Dominio.Excepciones;
 using Dominio.InterfacesRepositorios;
 using Gestores.Interfaces;
 using Gestores.Repositorios;
@@ -99,7 +100,7 @@ public class GestorProyectos : IGestorProyectos
     {
         if (!usuario.EsAdminSistema)
         {
-            throw new UnauthorizedAccessException("Solamente los administradores del sistema pueden agregar proyectos");
+            throw new NoAutorizadoException("Solamente los administradores del sistema pueden agregar proyectos");
         }
     }
     

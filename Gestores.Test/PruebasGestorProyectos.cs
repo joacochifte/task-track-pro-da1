@@ -1,4 +1,5 @@
 ﻿using Dominio;
+using Dominio.Excepciones;
 
 namespace Gestores.Test;
 
@@ -380,7 +381,7 @@ public class PruebasGestorProyectos
     }
 
     [TestMethod]
-    [ExpectedException(typeof(UnauthorizedAccessException))]
+    [ExpectedException(typeof(NoAutorizadoException))]
     public void NoAdminDeSistemaNoPuedeCambiarAdministradorDeProyecto()
     {
         var gestorProyectos = new GestorProyectos();
@@ -492,7 +493,7 @@ public class PruebasGestorProyectos
     }
     
     [TestMethod]
-    [ExpectedException(typeof(UnauthorizedAccessException))]
+    [ExpectedException(typeof(NoAutorizadoException))]
     public void AgregarProyectoConUsuarioNoAdministrador()
     {
         var nombre = "Nombre";
