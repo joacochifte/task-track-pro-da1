@@ -108,7 +108,7 @@ public class GestorProyectos : IGestorProyectos
     {
         if (!EsAdministradorDeProyecto(proyecto, usuario))
         {
-            throw new UnauthorizedAccessException("Solo el administrador del proyecto puede modificar un proyecto.");
+            throw new NoAutorizadoException("Solo el administrador del proyecto puede modificar un proyecto.");
         }
     }
     

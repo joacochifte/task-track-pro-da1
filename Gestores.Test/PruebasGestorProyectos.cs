@@ -91,7 +91,7 @@ public class PruebasGestorProyectos
     }
 
     [TestMethod]
-    [ExpectedException(typeof(UnauthorizedAccessException))]
+    [ExpectedException(typeof(NoAutorizadoException))]
     public void UsuarioNoAdministradorNoPuedeModificarFechaInicio()
     {
         var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", _fechaEjemplo, "Abcd1234*");
@@ -140,7 +140,7 @@ public class PruebasGestorProyectos
     }
 
     [TestMethod]
-    [ExpectedException(typeof(UnauthorizedAccessException))]
+    [ExpectedException(typeof(NoAutorizadoException))]
     public void UsuarioNoAdministradorNoPuedeModificarDescripcion()
     {
         var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", _fechaEjemplo, "Abcd1234*");
