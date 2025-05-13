@@ -303,5 +303,7 @@ public class Tarea
         }
         
         Dependencias.RemoveAll(d => d.Tarea.Id == idTarea);
+                        
+        Proyecto?.CaminoCritico();
     }
 }

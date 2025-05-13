@@ -656,4 +656,24 @@ public class PruebasTarea
         
         Assert.IsFalse(t1.Sucesores.Any(s => s.Tarea.Equals(t2)));
     }
+    
+    [TestMethod]
+    public void EliminarDependenciaEjecutaCaminoCritico()
+    {
+        var administrador = new Usuario() { EsAdminSistema = true };
+        var proyecto = new Proyecto();
+        var tarea1 = new Tarea("Tarea 1", "desc", 2) { Proyecto = proyecto, ComienzoMasTemprano = 1};
+        var tarea2 = new Tarea("Tarea 2", "desc", 7) { Proyecto = proyecto, ComienzoMasTemprano = 9};
+        proyecto.AgregarTarea(tarea1, administrador);
+        proyecto.AgregarTarea(tarea2, administrador);
+        
+        var dependencia = new Dependencia { Tarea = tarea2, Tipo = TipoDependencia.FinalAInicio };
+        tarea1.AgregarDependencia(dependencia);
+
+        var comienzoMasTempranoAntes = tarea1.ComienzoMasTemprano;
+        
+        tarea1.EliminarDependencia(tarea2.Id);
+        
+        Assert.AreNotEqual(comienzoMasTempranoAntes, tarea1.ComienzoMasTemprano);
+    }
 }
