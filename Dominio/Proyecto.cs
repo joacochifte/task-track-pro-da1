@@ -258,7 +258,7 @@ public class Proyecto : EntidadBase
             var tareaActual = pila.Pop();
             if (sucesoresPendientes[tareaActual].Count > 0)
             {
-                int finMasTardioCalculadorParaTareaActual = int.MaxValue;
+                int finMasTardioCalculadorParaTareaActual = finalTempranoMaximo;
 
                 foreach (var suc in sucesoresPendientes[tareaActual])
                 {
