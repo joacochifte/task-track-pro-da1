@@ -33,13 +33,13 @@
     private string _email = "";
     private string _contrasena = "";
     
-    private async Task ManejarLogin()
+    private void ManejarLogin()
     {
         try
         {
-            await LogicaSesion.IniciarSesion(_email, _contrasena);
+            LogicaSesion.IniciarSesion(_email, _contrasena);
             _mensajeError = null;
-            Navigation.NavigateTo("/", forceLoad: true);
+            Navigation.NavigateTo("/");
         }
         catch (CredencialesInvalidasException e)
         {
