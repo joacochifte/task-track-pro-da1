@@ -938,6 +938,28 @@ public class PruebasProyecto
         
         CollectionAssert.AreEqual(new List<Tarea> { a, b }, p.CaminoCritico());
     }
+
+    [TestMethod]
+    public void CaminoCriticoConDependenciasQueNoAfectanRutaCritica()
+    {
+        var t1 = new Tarea("A", "", 3);
+        var t2 = new Tarea("B", "", 1);
+
+        var p = new Proyecto();
+        var admin = new Usuario { EsAdminSistema = true};
+        p.AgregarTarea(t1, admin);
+        p.AgregarTarea(t2,admin);
+
+        var dep = new Dependencia
+        {
+            Tarea = t1,
+            Tipo = TipoDependencia.InicioAInicio
+        };
+        t2.AgregarDependencia(dep);
+
+        CollectionAssert.AreEqual(new List<Tarea> { t1 }, p.CaminoCritico());
+
+    }
     
     [TestMethod]
     public void Tarea_IdsSonUnicos()
