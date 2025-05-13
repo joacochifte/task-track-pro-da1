@@ -47,6 +47,11 @@
     &lt;TestId&gt;MSTest::E22FFCB5-A1D5-4A11-93AA-17D982089A6A::net8.0::Dominio.Test.PruebasProyecto.ModificarCantidadRecursoDeTareaConUsuarioAdministrador&lt;/TestId&gt;&#xD;
   &lt;/TestAncestor&gt;&#xD;
 &lt;/SessionState&gt;</s:String>
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=afd0efec_002Decfe_002D42db_002D9234_002D8d059203c097/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="EliminarDependencia_RecalculaCaminoCritico" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
+  &lt;TestAncestor&gt;&#xD;
+    &lt;TestId&gt;MSTest::E22FFCB5-A1D5-4A11-93AA-17D982089A6A::net8.0::Dominio.Test.PruebasTarea.EliminarDependencia_RecalculaHolgura&lt;/TestId&gt;&#xD;
+  &lt;/TestAncestor&gt;&#xD;
+&lt;/SessionState&gt;</s:String>
 	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=c31a654f_002D9e84_002D4416_002Da82e_002Da6840db1990f/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="DesasignarRecursoATareaConUsuarioAdministrador" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
   &lt;TestAncestor&gt;&#xD;
     &lt;TestId&gt;MSTest::E22FFCB5-A1D5-4A11-93AA-17D982089A6A::net8.0::Dominio.Test.PruebasProyecto.DesasignarRecursoATareaConUsuarioAdministrador&lt;/TestId&gt;&#xD;
