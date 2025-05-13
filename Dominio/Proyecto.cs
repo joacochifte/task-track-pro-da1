@@ -363,7 +363,7 @@ public class Proyecto : EntidadBase
     {
         if (!usuario.EsAdminSistema && !Equals(Administrador, usuario))
         {
-            throw new InvalidOperationException("El usuario no es el administrador del proyecto ni del sistema.");
+            throw new NoAutorizadoException("El usuario no es el administrador del proyecto ni del sistema.");
         } 
         if (!Tareas.Contains(tarea))
         {

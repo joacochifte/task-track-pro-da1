@@ -606,7 +606,7 @@ public class PruebasProyecto
     }
 
     [TestMethod]
-    [ExpectedException(typeof(InvalidOperationException))]
+    [ExpectedException(typeof(NoAutorizadoException))]
     public void AsignarRecursoATareaConUsuarioNoAdministrador()
     {
         Proyecto proyecto = new Proyecto();
