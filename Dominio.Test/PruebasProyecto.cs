@@ -1093,4 +1093,13 @@ public class PruebasProyecto
         
         CollectionAssert.AreEqual(new List<Tarea> { t3 }, res);
     }
+    
+    [TestMethod]
+    public void ObtenerTareasNoCompletadasDevuelveListaVaciaSiNoHayTarea()
+    {
+        var proyecto = new Proyecto();
+        
+        var res = proyecto.TareasNoCompletadas();
+        CollectionAssert.AreEqual(new List<Tarea>(), res);
+    }
 }
