@@ -56,7 +56,7 @@ public class PruebasGestorProyectos
     }
 
     [TestMethod]
-    [ExpectedException(typeof(UnauthorizedAccessException))]
+    [ExpectedException(typeof(NoAutorizadoException))]
     public void EliminarProyectoSinSerAdministrador()
     {
         var nombre = "Nombre";
@@ -189,7 +189,7 @@ public class PruebasGestorProyectos
     }
 
     [TestMethod]
-    [ExpectedException(typeof(UnauthorizedAccessException))]
+    [ExpectedException(typeof(NoAutorizadoException))]
     public void UsuarioNoAdministradorDeProyectoNoPuedeAsignarUsuarioAProyecto()
     {
         var gestorProyectos = new GestorProyectos();
@@ -302,7 +302,7 @@ public class PruebasGestorProyectos
     }
 
     [TestMethod]
-    [ExpectedException(typeof(UnauthorizedAccessException))]
+    [ExpectedException(typeof(NoAutorizadoException))]
     public void UsuarioNoAdministradorDeProyectoNoPuedeEliminarAUsuarioDeProyecto()
     {
         var gestorProyectos = new GestorProyectos();

@@ -124,7 +124,7 @@ public class GestorProyectos : IGestorProyectos
     {
         if (!EsAdministradorDeProyecto(proyecto, usuario) && !usuario.EsAdminSistema)
         {
-            throw new UnauthorizedAccessException("Solo los administradores pueden eliminar o asignar a un usuario a un proyecto.");
+            throw new NoAutorizadoException("Solo los administradores pueden eliminar o asignar a un usuario a un proyecto.");
         }
     }
     
