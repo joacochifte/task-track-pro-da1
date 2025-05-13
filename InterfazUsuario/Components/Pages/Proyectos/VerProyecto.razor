@@ -78,7 +78,7 @@
 
         @if (_tareas.Count > 0)
         {
-            <DiagramaGantt Tareas="_tareas"/>
+            <DiagramaGantt Tareas="_proyecto.TareasNoCompletadas()"/>
         }
         else
         {
