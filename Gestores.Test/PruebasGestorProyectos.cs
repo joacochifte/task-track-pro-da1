@@ -273,7 +273,7 @@ public class PruebasGestorProyectos
     }
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentException))]
+    [ExpectedException(typeof(InvalidOperationException))]
 
     public void EliminarAsignacionQueNoExisteDaError()
     {

@@ -116,7 +116,7 @@ public class GestorProyectos : IGestorProyectos
     {
         if (!proyecto.MiembrosDelProyecto.Contains(usuario))
         {
-            throw new ArgumentException("El usuario no es miembro del proyecto.");
+            throw new InvalidOperationException("El usuario no es miembro del proyecto.");
         }
     }
     
