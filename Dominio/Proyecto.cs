@@ -450,4 +450,9 @@ public class Proyecto : EntidadBase
             .Where(t => !tarea.Dependencias.Select(d => d.Tarea).Contains(t))
             .ToList();
     }
+     
+    public List<Tarea> TareasNoCompletadas()
+    {
+        return new List<Tarea>();
+    }
 }
