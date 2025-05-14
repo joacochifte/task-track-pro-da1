@@ -85,4 +85,10 @@ public class PruebasAlerta
         a2.Titulo = "Otro título";
         Assert.IsFalse(_a.Equals(a2));
     }
+
+    [TestMethod]
+    public void ObtenerHashCodeDeAlerta()
+    {
+        Assert.IsInstanceOfType<int>(_a.GetHashCode());
+    }
 }

@@ -1,6 +1,7 @@
 using System.Reflection;
 using Dominio;
 using Dominio.Excepciones;
+using Gestores.Repositorios;
 
 namespace Gestores.Test;
 
@@ -375,5 +376,19 @@ public class PruebasGestorRecursos
         List<Recurso> listaObtenida = _gr.RecursosNoAsignadosATarea(tarea);
         
         CollectionAssert.AreEquivalent(listaEsperada, listaObtenida);
+    }
+    
+    [TestMethod]
+    public void GestoresConMismoRepositorioCompartenLista()
+    {
+        var repo = new RepositorioEnMemoria<Recurso>();
+        var gestor1 =  new GestorRecursos(repo);
+        var gestor2 =  new GestorRecursos(repo);
+
+        var admin = new Usuario { EsAdminSistema = true };
+        var r = new Recurso();
+        gestor1.AgregarRecurso(admin, r);
+        
+        CollectionAssert.Contains(gestor2.Recursos, r);
     }
 }

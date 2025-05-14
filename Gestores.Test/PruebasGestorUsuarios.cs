@@ -1,6 +1,7 @@
 using System.Reflection;
 using Dominio;
 using Dominio.Excepciones;
+using Gestores.Repositorios;
 
 namespace Gestores.Test;
 
@@ -375,5 +376,18 @@ public class PruebasGestorUsuarios
         
         Assert.AreEqual(1, disponibles.Count);
         Assert.AreEqual(luis, disponibles.First());
+    }
+    
+    [TestMethod]
+    public void GestoresConMismoRepositorioCompartenLista()
+    {
+        var repo = new RepositorioEnMemoria<Usuario>();
+        var gestor1 =  new GestorUsuarios(repo);
+        var gestor2 =  new GestorUsuarios(repo);
+
+        gestor1.AgregarAdministrador("Nombre", "Apellido", "admin@mail.com", _fechaEjemplo, "Pass_Admin1", null);
+        var usuarioAgregado = gestor1.Usuarios.First();
+        
+        CollectionAssert.Contains(gestor2.Usuarios, usuarioAgregado);
     }
 }
