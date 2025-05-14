@@ -276,4 +276,11 @@ public class PruebasUsuario
     {
         _usuario.Nombre = "   ";
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void ApellidoUsuarioNoPuedeSerVacio()
+    {
+        _usuario.Apellido = "   ";
+    }
 }
