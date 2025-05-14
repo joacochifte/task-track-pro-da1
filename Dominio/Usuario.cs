@@ -6,6 +6,8 @@ namespace Dominio;
 
 public class Usuario : EntidadBase
 {
+    private string _nombre = "Sin nombre";
+    private string _apellido = "Sin apellido";
     private string _email = "default@mail.com";
     private byte[] _sal = [];
     private byte[] _hashContrasena = [];
@@ -45,8 +47,32 @@ public class Usuario : EntidadBase
 
         return false;
     }
-    public string Nombre { get; set; } = "";
-    public string Apellido { get; set; } = "";
+
+    public string Nombre
+    {
+        get => _nombre;
+        set
+        {
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                throw new ArgumentException("Nombre inválido");
+            }
+            _nombre = value;
+        }
+    }
+
+    public string Apellido
+    {
+        get => _apellido;
+        set
+        {
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                throw new ArgumentException("Apellido inválido");
+            }
+            _apellido = value;
+        }
+    }
 
     public DateTime FechaNacimiento
     {
