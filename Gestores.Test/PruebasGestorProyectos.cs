@@ -1,5 +1,6 @@
 ﻿using Dominio;
 using Dominio.Excepciones;
+using Gestores.Repositorios;
 
 namespace Gestores.Test;
 
@@ -543,5 +544,19 @@ public class PruebasGestorProyectos
         Assert.AreEqual(2, proyectos.Count);
         Assert.IsTrue(proyectos.Contains(p1));
         Assert.IsTrue(proyectos.Contains(p2));
+    }
+
+    [TestMethod]
+    public void GestoresConMismoRepositorioCompartenLista()
+    {
+        var repo = new RepositorioEnMemoria<Proyecto>();
+        var gestor1 =  new GestorProyectos(repo);
+        var gestor2 =  new GestorProyectos(repo);
+
+        var admin = new Usuario { EsAdminSistema = true };
+        var p = new Proyecto();
+        gestor1.AgregarProyecto(p, admin);
+        
+        CollectionAssert.Contains(gestor2.Proyectos, p);
     }
 }
