@@ -130,7 +130,7 @@ public class Tarea
             {
                 foreach (var u in UsuariosAsignados)
                 {
-                    u.AgregarAlerta($"Atraso tarea {Titulo}", "La tarea crítica {Titulo} a sufrido un atraso.");
+                    u.AgregarAlerta($"Atraso tarea {Titulo}", $"La tarea crítica {Titulo} a sufrido un atraso.");
                 }
             }
         }
