@@ -269,4 +269,11 @@ public class PruebasUsuario
     
         Assert.AreEqual(u1.Id + 1, u2.Id);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void NombreUsuarioNoPuedeSerVacio()
+    {
+        _usuario.Nombre = "   ";
+    }
 }
