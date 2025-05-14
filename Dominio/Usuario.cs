@@ -6,7 +6,7 @@ namespace Dominio;
 
 public class Usuario : EntidadBase
 {
-    private string _nombre = "";
+    private string _nombre = "Sin nombre";
     private string _apellido = "Sin apellido";
     private string _email = "default@mail.com";
     private byte[] _sal = [];
