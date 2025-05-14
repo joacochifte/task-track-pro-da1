@@ -142,7 +142,7 @@ public class PruebasGestorUsuarios
         
         _gu.AgregarUsuario("Nombre", "Apellido", "mail@prueba.com", _fechaEjemplo, "Contraseña_Prueba1", admin);
         _gu.EliminarUsuario("mail@prueba.com", admin);
-        CollectionAssert.DoesNotContain(_gu.Usuarios, new Usuario("", "", "mail@prueba.com", _fechaEjemplo, "Contraseña_Prueba1"));
+        CollectionAssert.DoesNotContain(_gu.Usuarios, new Usuario("Usuario", "", "mail@prueba.com", _fechaEjemplo, "Contraseña_Prueba1"));
     }
 
     [TestMethod]
