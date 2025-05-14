@@ -2,6 +2,7 @@
 @using Gestores.Interfaces
 @using Dominio
 @using Dominio.Enums
+@using Dominio.Excepciones
 @using InterfazUsuario.Data
 
 @rendermode InteractiveServer
@@ -364,6 +365,10 @@ else
             _mensajeErrorAsignarRecurso = null;
             RefrescarVista();
         }
+        catch (NoAutorizadoException e)
+        {
+            _mensajeErrorAsignarRecurso = e.Message;
+        }
         catch (InvalidOperationException e)
         {
             _mensajeErrorAsignarRecurso = e.Message;
@@ -387,7 +392,7 @@ else
             _mensajeErrorAsignarRecurso = null;
             RefrescarVista();
         }
-        catch (UnauthorizedAccessException e)
+        catch (NoAutorizadoException e)
         {
             _mensajeErrorAsignarRecurso = e.Message;
         }

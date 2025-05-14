@@ -1,4 +1,5 @@
 ﻿using Dominio.Enums;
+using Dominio.Excepciones;
 
 namespace Dominio.Test;
 
@@ -174,7 +175,7 @@ public class PruebasProyecto
     }
     
     [TestMethod]
-    [ExpectedException(typeof(UnauthorizedAccessException))]
+    [ExpectedException(typeof(NoAutorizadoException))]
     public void NoAdministradorDeProyectoNoAgregaTareas()
     {
         var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
@@ -226,7 +227,7 @@ public class PruebasProyecto
     }
     
     [TestMethod]
-    [ExpectedException(typeof(UnauthorizedAccessException))]
+    [ExpectedException(typeof(NoAutorizadoException))]
     public void NoAdministradorDeProyectoNoEliminaTareas()
     {
         var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
@@ -314,7 +315,7 @@ public class PruebasProyecto
     }
     
     [TestMethod]
-    [ExpectedException(typeof(UnauthorizedAccessException))]
+    [ExpectedException(typeof(NoAutorizadoException))]
     public void NoAdminDelProyectoNoPuedeAsignarMiembroATarea()
     {
         var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
@@ -396,7 +397,7 @@ public class PruebasProyecto
     }
     
     [TestMethod]
-    [ExpectedException(typeof(UnauthorizedAccessException))]
+    [ExpectedException(typeof(NoAutorizadoException))]
     public void NoAdminDelProyectoNoPuedeEliminarAsignacionMiembroATarea()
     {
         var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
@@ -605,7 +606,7 @@ public class PruebasProyecto
     }
 
     [TestMethod]
-    [ExpectedException(typeof(InvalidOperationException))]
+    [ExpectedException(typeof(NoAutorizadoException))]
     public void AsignarRecursoATareaConUsuarioNoAdministrador()
     {
         Proyecto proyecto = new Proyecto();
@@ -671,7 +672,7 @@ public class PruebasProyecto
     }
     
     [TestMethod]
-    [ExpectedException(typeof(UnauthorizedAccessException))]
+    [ExpectedException(typeof(NoAutorizadoException))]
     public void DesasignarRecursoATareaConUsuarioNoAdministrador()
     {
         Proyecto proyecto = new Proyecto();
@@ -740,7 +741,7 @@ public class PruebasProyecto
     }
     
     [TestMethod]
-    [ExpectedException(typeof(UnauthorizedAccessException))]
+    [ExpectedException(typeof(NoAutorizadoException))]
     public void ModificarCantidadRecursoDeTareaConUsuarioNoAdministrador()
     {
         var admin = new Usuario("Marcos", "González", "marcos@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");

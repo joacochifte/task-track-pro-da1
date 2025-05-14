@@ -1,4 +1,5 @@
 ﻿using Dominio;
+using Dominio.Excepciones;
 
 namespace Gestores.Test;
 
@@ -55,7 +56,7 @@ public class PruebasGestorProyectos
     }
 
     [TestMethod]
-    [ExpectedException(typeof(UnauthorizedAccessException))]
+    [ExpectedException(typeof(NoAutorizadoException))]
     public void EliminarProyectoSinSerAdministrador()
     {
         var nombre = "Nombre";
@@ -90,7 +91,7 @@ public class PruebasGestorProyectos
     }
 
     [TestMethod]
-    [ExpectedException(typeof(UnauthorizedAccessException))]
+    [ExpectedException(typeof(NoAutorizadoException))]
     public void UsuarioNoAdministradorNoPuedeModificarFechaInicio()
     {
         var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", _fechaEjemplo, "Abcd1234*");
@@ -139,7 +140,7 @@ public class PruebasGestorProyectos
     }
 
     [TestMethod]
-    [ExpectedException(typeof(UnauthorizedAccessException))]
+    [ExpectedException(typeof(NoAutorizadoException))]
     public void UsuarioNoAdministradorNoPuedeModificarDescripcion()
     {
         var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", _fechaEjemplo, "Abcd1234*");
@@ -188,7 +189,7 @@ public class PruebasGestorProyectos
     }
 
     [TestMethod]
-    [ExpectedException(typeof(UnauthorizedAccessException))]
+    [ExpectedException(typeof(NoAutorizadoException))]
     public void UsuarioNoAdministradorDeProyectoNoPuedeAsignarUsuarioAProyecto()
     {
         var gestorProyectos = new GestorProyectos();
@@ -272,7 +273,7 @@ public class PruebasGestorProyectos
     }
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentException))]
+    [ExpectedException(typeof(InvalidOperationException))]
 
     public void EliminarAsignacionQueNoExisteDaError()
     {
@@ -301,7 +302,7 @@ public class PruebasGestorProyectos
     }
 
     [TestMethod]
-    [ExpectedException(typeof(UnauthorizedAccessException))]
+    [ExpectedException(typeof(NoAutorizadoException))]
     public void UsuarioNoAdministradorDeProyectoNoPuedeEliminarAUsuarioDeProyecto()
     {
         var gestorProyectos = new GestorProyectos();
@@ -380,19 +381,18 @@ public class PruebasGestorProyectos
     }
 
     [TestMethod]
-    [ExpectedException(typeof(UnauthorizedAccessException))]
+    [ExpectedException(typeof(NoAutorizadoException))]
     public void NoAdminDeSistemaNoPuedeCambiarAdministradorDeProyecto()
     {
         var gestorProyectos = new GestorProyectos();
         var administradorDeProyecto = new Usuario("Juan", "Pérez", "juan@mail.com", _fechaEjemplo, "Abcd1234*");
-        var nuevoAdministradorDeProyecto =
-            new Usuario("Marcos", "González", "marcos@mail.com", _fechaEjemplo, "Abcd1234*");
-        var administradorDeSistema = new Usuario("Camila", "Rodríguez", "camila@mail.com", _fechaEjemplo, "Abcd1234*");
+        var nuevoAdministradorDeProyecto = new Usuario("Marcos", "González", "marcos@mail.com", _fechaEjemplo, "Abcd1234*");
+        var administradorDeSistema = new Usuario("Camila", "Rodríguez", "camila@mail.com", _fechaEjemplo, "Abcd1234*") {EsAdminSistema = true};
+        var falsoAdministradorDeSistema = new Usuario("Matias", "Rodríguez", "matias@mail.com", _fechaEjemplo, "Abcd1234*");
         var proyecto = new Proyecto("Proyecto", "Descripción", DateTime.Today, administradorDeProyecto);
 
         gestorProyectos.AgregarProyecto(proyecto, administradorDeSistema);
-        gestorProyectos.ModificarAdministradorDeProyecto(proyecto, nuevoAdministradorDeProyecto,
-            administradorDeSistema);
+        gestorProyectos.ModificarAdministradorDeProyecto(proyecto, nuevoAdministradorDeProyecto, falsoAdministradorDeSistema);
     }
 
     [TestMethod]
@@ -492,7 +492,7 @@ public class PruebasGestorProyectos
     }
     
     [TestMethod]
-    [ExpectedException(typeof(UnauthorizedAccessException))]
+    [ExpectedException(typeof(NoAutorizadoException))]
     public void AgregarProyectoConUsuarioNoAdministrador()
     {
         var nombre = "Nombre";
