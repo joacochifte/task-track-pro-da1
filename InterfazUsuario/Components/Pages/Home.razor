@@ -1,36 +1,12 @@
 ﻿@page "/"
 
-@using Dominio
 @using InterfazUsuario.Data
 @inject LogicaSesion LogicaSesion
 
 <PageTitle>Inicio</PageTitle>
 
-@if (_usuarioLogeado is null)
-{
-    <div class="d-flex align-items-center m-3">
-        <strong role="status">Cargando...</strong>
-        <div class="spinner-border ms-auto" aria-hidden="true"></div>
-    </div>
-}
-else
-{
-    <div>
-        <h1>¡Bienvenido @_usuarioLogeado.Nombre!</h1>
+<h1>¡Bienvenido @LogicaSesion.ObtenerUsuarioLogeado().Nombre!</h1>
 
-        Tu rol es de <strong>@(_usuarioLogeado.EsAdminSistema ? "Administrador de sistema" : "Usuario")</strong>.
-        <br/>
-        Bienvenido a TaskTrackPro.
-    </div>
-}
-
-@code {
-
-    private Usuario? _usuarioLogeado;
-    
-    protected override void OnInitialized()
-    {
-        _usuarioLogeado = LogicaSesion.ObtenerUsuarioLogeado();
-    }
-
-}
+Tu rol es de <strong>@(LogicaSesion.ObtenerUsuarioLogeado().EsAdminSistema ? "Administrador de sistema" : "Usuario")</strong>.
+<br/>
+Bienvenido a TaskTrackPro.

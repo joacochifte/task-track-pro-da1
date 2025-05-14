@@ -6,9 +6,9 @@
 <button @onclick="CerrarSesion" class="btn btn-primary">Cerrar Sesión</button>
 
 @code {
-    private async Task CerrarSesion()
+    private void CerrarSesion()
     {
-        await LogicaSesion.CerrarSesion();
-        Navigation.NavigateTo("/usuarios/login", forceLoad: true);
+        LogicaSesion.CerrarSesion();
+        Navigation.NavigateTo("/usuarios/login");
     }
 }
