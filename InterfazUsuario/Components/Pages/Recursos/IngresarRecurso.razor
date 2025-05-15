@@ -1,9 +1,12 @@
 ﻿@page "/IngresarRecurso"
+@page "/IngresarRecurso/{ProyectoId:int}"
 @using Dominio
 @using Gestores.Interfaces
 @using Dominio.Excepciones
+@using Gestores
 @using InterfazUsuario.Data
 @inject IGestorRecursos GestorRecursos
+@inject IGestorProyectos GestorProyectos
 @inject LogicaSesion LogicaSesion
 @inject NavigationManager Navigation
 @rendermode InteractiveServer
@@ -42,14 +45,24 @@
 
 @code {
     [Parameter]
+    public int? ProyectoId { get; set; }
     [SupplyParameterFromQuery(Name = "origen")]
     public string? Origen { get; set; }
     
     private string? _mensajeError;
-    
+
+    Proyecto? _proyecto;
     private string nombre;
     private string tipo;
     private string descripcion;
+    
+    protected override void OnInitialized()
+    {
+        if (ProyectoId.HasValue)
+        {
+            _proyecto = GestorProyectos.ObtenerProyectoPorId(ProyectoId.Value);
+        }
+    }
     
     private void Guardar()
     {
@@ -60,11 +73,7 @@
         }
         try
         {
-            var recursoAAgregar = new Recurso()
-            {
-                Nombre = nombre, Tipo = tipo, Descripcion = descripcion
-            };
-            GestorRecursos.AgregarRecurso(LogicaSesion.ObtenerUsuarioLogeado(), recursoAAgregar);
+            GestorRecursos.AgregarRecurso(LogicaSesion.ObtenerUsuarioLogeado(), nombre, tipo, descripcion, _proyecto);
             _mensajeError = null;
             Navigation.NavigateTo(Origen ?? "/");
         }

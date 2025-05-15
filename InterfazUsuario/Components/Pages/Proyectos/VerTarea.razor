@@ -378,7 +378,7 @@ else
     
     void IrAIngresarRecurso()
     {
-        Navigation.NavigateTo($"/IngresarRecurso?origen=/tareas/{IdProyecto}/{IdTarea}");
+        Navigation.NavigateTo($"/IngresarRecurso/{IdProyecto}?origen=/tareas/{IdProyecto}/{IdTarea}");
     }
     
     private void Bloquear()
