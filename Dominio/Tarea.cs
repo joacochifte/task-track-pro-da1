@@ -306,4 +306,9 @@ public class Tarea
                         
         Proyecto?.CaminoCritico();
     }
+
+    public void DesasignarUsuario(Usuario usuario)
+    {
+        UsuariosAsignados.RemoveAll(u => u.Id == usuario.Id);
+    }
 }

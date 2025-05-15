@@ -88,6 +88,10 @@ public class Proyecto : EntidadBase
 
     public void EliminarMiembro(Usuario usuario)
     {
+        foreach (var tarea in Tareas)
+        {
+            tarea.DesasignarUsuario(usuario);
+        }
         MiembrosDelProyecto.Remove(usuario);
     }
      
