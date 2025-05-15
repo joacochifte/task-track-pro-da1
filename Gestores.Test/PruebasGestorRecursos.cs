@@ -85,6 +85,18 @@ public class PruebasGestorRecursos
         var usuario = new Usuario();
         _gr.AgregarRecurso(usuario, "Nombre", "Tipo");
     }
+    
+    [TestMethod]
+    public void UsuarioAdminDeProyectoPuedeAgregarRecurso()
+    {
+        var usuario = new Usuario();
+        var proyecto = new Proyecto();
+        proyecto.Administrador = usuario;
+    
+        _gr.AgregarRecurso(usuario, "Nombre", "Tipo", null, proyecto);
+    
+        Assert.IsTrue(_gr.Recursos.Any(r => r.Nombre == "Nombre"));
+    }
 
     [TestMethod]
     public void EliminarRecurso()
