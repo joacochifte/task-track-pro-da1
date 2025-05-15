@@ -58,7 +58,7 @@
                 <p><strong>Administrador:</strong> @(_proyecto.Administrador?.Nombre)</p>
                 <div class="d-flex gap-2 mb-3">
                     <select class="form-select w-50" @bind="_idNuevoAdmin">
-                        @foreach (var usuario in _usuarios)
+                        @foreach (var usuario in Gu.Usuarios)
                         {
                             <option value="@usuario.Id">@usuario.Nombre (@usuario.Email)</option>
                         }
