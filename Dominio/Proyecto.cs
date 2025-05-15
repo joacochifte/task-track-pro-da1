@@ -85,6 +85,11 @@ public class Proyecto : EntidadBase
             MiembrosDelProyecto.Add(usuario); 
         }
     }
+
+    public void EliminarMiembro(Usuario usuario)
+    {
+        MiembrosDelProyecto.Remove(usuario);
+    }
      
     public void AgregarTarea(Tarea tarea, Usuario administrador)
     {

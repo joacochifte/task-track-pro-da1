@@ -81,6 +81,10 @@ public class GestorUsuarios : IGestorUsuarios
             throw new NoAutorizadoException("Solo los administradores pueden borrar usuarios");
         }
         var u = Usuarios.Find(u => u.Email == email) ?? throw new ArgumentException("No existe un usuario asociado con ese correo");
+        foreach (var proyecto in u.ProyectosEnLosQueEsMiembro)
+        {
+            proyecto.EliminarMiembro(u);
+        }
         _repositorio.Borrar(u.Id);
     }
 
