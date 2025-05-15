@@ -2,7 +2,9 @@
 @using Gestores.Interfaces
 @using Dominio
 @using Dominio.Enums
+@using Dominio.Excepciones
 @using InterfazUsuario.Data
+@using InterfazUsuario.Components.Auxiliares
 
 @rendermode InteractiveServer
 
@@ -15,7 +17,7 @@
 
 <PageTitle>Tarea: @_tarea.Titulo (@_tarea.Id)</PageTitle>
 
-<p class="text-danger">@_mensajeError</p>
+<ErrorModal @ref="_errorModal"/>
 
 <h1>Detalle de la Tarea: @_tarea.Titulo (@_tarea.Id)</h1>
 
@@ -138,10 +140,6 @@ else
         <button class="btn btn-primary" @onclick="IrAIngresarRecurso">Agregar Recurso</button>
     }
 
-    @if (!string.IsNullOrEmpty(_mensajeErrorAsignarRecurso))
-    {
-        <div class="alert alert-danger">@_mensajeErrorAsignarRecurso</div>
-    }
 </ul>
 
 <hr />
@@ -196,11 +194,6 @@ else
     <button class="btn btn-success mt-1" @onclick="AsignarDependencia">Asignar</button>
 </div>
 
-@if (!string.IsNullOrEmpty(_mensajeErrorDependencias))
-{
-    <div class="alert alert-danger">@_mensajeErrorDependencias</div>
-}
-
 <hr />
 
 <h2>Sucesores: </h2>
@@ -242,8 +235,6 @@ else
 
 <button class="btn btn-primary" @onclick="() => Volver()">Volver</button> 
 @code {
-    private string? _mensajeErrorAsignarRecurso;
-    private string? _mensajeErrorDependencias;
     
     [Parameter] public int IdProyecto { get; set; }
     [Parameter] public int IdTarea { get; set; }
@@ -266,7 +257,7 @@ else
     private int _idRecursoAAsignar;
     private string _tipoDependencia = "fin_a_inicio";
 
-    private string? _mensajeError;
+    private ErrorModal? _errorModal;
 
     private bool _modificarDuracion;
 
@@ -324,12 +315,11 @@ else
         {
             var usuario = Gu.ObtenerUsuarioPorId(_idMiembroAAsignar);
             _proyecto.AsignarMiembroATarea(usuario, _tarea, _usuarioLogueado);
-            _mensajeError = null;
             RefrescarVista();
         }
         catch (Exception e)
         {
-            _mensajeError = _idMiembroAAsignar < 0 ? "No hay usuarios disponibles para asignar a la tarea." : e.Message;
+            _errorModal?.Mostrar(_idMiembroAAsignar < 0 ? "No hay usuarios disponibles para asignar a la tarea." : e.Message);
         }
         
     }
@@ -340,12 +330,11 @@ else
         {
             var usuario = Gu.ObtenerUsuarioPorId(idMiembro);
             _proyecto.EliminarAsignacionDeTarea(usuario, _tarea, _usuarioLogueado);
-            _mensajeError = null;
             RefrescarVista();
         }
         catch (Exception e)
         {
-            _mensajeError = e.Message;
+            _errorModal?.Mostrar(e.Message);
         }
         
     }
@@ -361,20 +350,15 @@ else
         {
             var _recursosParaAsignar = GestorRecursos.ObtenerRecursoPorId(_idRecursoAAsignar);
             _proyecto.AsignarRecursoATarea(_usuarioLogueado, _tarea, _recursosParaAsignar, _cantidadRecursos);
-            _mensajeErrorAsignarRecurso = null;
             RefrescarVista();
-        }
-        catch (InvalidOperationException e)
-        {
-            _mensajeErrorAsignarRecurso = e.Message;
-        }
-        catch (ArgumentNullException e)
-        {
-            _mensajeErrorAsignarRecurso = e.Message;
         }
         catch (ArgumentException e)
         {
-            _mensajeErrorAsignarRecurso = _idRecursoAAsignar < 0 ? "No hay recursos disponibles para asignar." : e.Message;
+            _errorModal?.Mostrar(_idRecursoAAsignar < 0 ? "No hay recursos disponibles para asignar." : e.Message);
+        }
+        catch (Exception e)
+        {
+            _errorModal?.Mostrar(e.Message);
         }
     }
     
@@ -384,16 +368,11 @@ else
         {
             var recursoAsignado = GestorRecursos.ObtenerRecursoPorId(idRecurso);
             _proyecto.DesasignarRecursoDeTarea(_usuarioLogueado, _tarea, recursoAsignado);
-            _mensajeErrorAsignarRecurso = null;
             RefrescarVista();
         }
-        catch (UnauthorizedAccessException e)
+        catch (Exception e)
         {
-            _mensajeErrorAsignarRecurso = e.Message;
-        }
-        catch (InvalidOperationException e)
-        {
-            _mensajeErrorAsignarRecurso = e.Message;
+            _errorModal?.Mostrar(e.Message);
         }
     }
     
@@ -407,12 +386,11 @@ else
         try
         {
             _tarea.BloquearTarea();
-            _mensajeError = null;
             RefrescarVista();
         }
         catch (Exception e)
         {
-            _mensajeError = e.Message;
+            _errorModal?.Mostrar(e.Message);
         }
     }
     
@@ -421,12 +399,11 @@ else
         try
         {
             _tarea.EstablecerTareaPendiente();
-            _mensajeError = null;
             RefrescarVista();
         }
         catch (Exception e)
         {
-            _mensajeError = e.Message;
+            _errorModal?.Mostrar(e.Message);
         }
     }
     
@@ -435,12 +412,11 @@ else
         try
         {
             _tarea.CompletarTarea();
-            _mensajeError = null;
             RefrescarVista();
         }
         catch (Exception e)
         {
-            _mensajeError = e.Message;
+            _errorModal?.Mostrar(e.Message);
         }
     }
 
@@ -449,12 +425,11 @@ else
         try
         {
             _proyecto.EliminarTarea(_tarea, _usuarioLogueado);
-            _mensajeError = null;
             Volver();
         }
         catch (Exception e)
         {
-            _mensajeError = e.Message;
+            _errorModal?.Mostrar(e.Message);
         }
     }
 
@@ -464,40 +439,47 @@ else
         {
             _tarea.Duracion = _nuevaDuracion;
             _modificarDuracion = false;
-            _mensajeError = null;
         }
         catch (Exception e)
         {
-            _mensajeError = e.Message;
+            _errorModal?.Mostrar(e.Message);
         }
     }
 
     private void AsignarDependencia()
     {
-        var tareaDependendencia = _proyecto.ObtenerTareaPorId(_idDependenciaAAsignar);
-        var tipoDependencia = TipoDependencia.FinalAInicio;
-        if (_tipoDependencia == "inicio_a_inicio")
-        {
-            tipoDependencia = TipoDependencia.InicioAInicio;
-        }
-        var dep = new Dependencia()
-        {
-            Tarea = tareaDependendencia,
-            Tipo = tipoDependencia
-        };
         try
         {
-            _tarea.AgregarDependencia(dep);
-            RefrescarVista();
+            var tareaDependendencia = _proyecto.ObtenerTareaPorId(_idDependenciaAAsignar);
+            var tipoDependencia = TipoDependencia.FinalAInicio;
+            if (_tipoDependencia == "inicio_a_inicio")
+            {
+                tipoDependencia = TipoDependencia.InicioAInicio;
+            }
+
+            var dep = new Dependencia()
+            {
+                Tarea = tareaDependendencia,
+                Tipo = tipoDependencia
+            };
+            try
+            {
+                _tarea.AgregarDependencia(dep);
+                RefrescarVista();
+            }
+            catch (ArgumentNullException e)
+            {
+                _errorModal?.Mostrar(e.Message);
+            }
+            catch (InvalidOperationException e)
+            {
+                _tarea.EliminarDependencia(tareaDependendencia.Id);
+                _errorModal?.Mostrar(e.Message);
+            }
         }
-        catch (ArgumentNullException e)
+        catch (ArgumentException e) when (e.Message.StartsWith("No existe una tarea con el id"))
         {
-            _mensajeErrorDependencias = e.Message;
-        }
-        catch (InvalidOperationException e)
-        {
-            _tarea.EliminarDependencia(tareaDependendencia.Id);
-            _mensajeErrorDependencias = e.Message;
+            _errorModal?.Mostrar(e.Message);
         }
     }
 

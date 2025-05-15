@@ -1,4 +1,5 @@
 ﻿using Dominio;
+using Dominio.Excepciones;
 using Dominio.InterfacesRepositorios;
 using Gestores.Interfaces;
 using Gestores.Repositorios;
@@ -99,7 +100,7 @@ public class GestorProyectos : IGestorProyectos
     {
         if (!usuario.EsAdminSistema)
         {
-            throw new UnauthorizedAccessException("Solamente los administradores del sistema pueden agregar proyectos");
+            throw new NoAutorizadoException("Solamente los administradores del sistema pueden agregar proyectos");
         }
     }
     
@@ -107,7 +108,7 @@ public class GestorProyectos : IGestorProyectos
     {
         if (!EsAdministradorDeProyecto(proyecto, usuario))
         {
-            throw new UnauthorizedAccessException("Solo el administrador del proyecto puede modificar un proyecto.");
+            throw new NoAutorizadoException("Solo el administrador del proyecto puede modificar un proyecto.");
         }
     }
     
@@ -115,7 +116,7 @@ public class GestorProyectos : IGestorProyectos
     {
         if (!proyecto.MiembrosDelProyecto.Contains(usuario))
         {
-            throw new ArgumentException("El usuario no es miembro del proyecto.");
+            throw new InvalidOperationException("El usuario no es miembro del proyecto.");
         }
     }
     
@@ -123,7 +124,7 @@ public class GestorProyectos : IGestorProyectos
     {
         if (!EsAdministradorDeProyecto(proyecto, usuario) && !usuario.EsAdminSistema)
         {
-            throw new UnauthorizedAccessException("Solo los administradores pueden eliminar o asignar a un usuario a un proyecto.");
+            throw new NoAutorizadoException("Solo los administradores pueden eliminar o asignar a un usuario a un proyecto.");
         }
     }
     
@@ -136,7 +137,7 @@ public class GestorProyectos : IGestorProyectos
     {
         if (!usuario.EsAdminSistema)
         {
-            throw new UnauthorizedAccessException("Solo los administradores de sistema pueden realizar esta acción.");
+            throw new NoAutorizadoException("Solo los administradores de sistema pueden realizar esta acción.");
         }
     }
 

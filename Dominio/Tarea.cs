@@ -130,7 +130,7 @@ public class Tarea
             {
                 foreach (var u in UsuariosAsignados)
                 {
-                    u.AgregarAlerta($"Atraso tarea {Titulo}", "La tarea crítica {Titulo} a sufrido un atraso.");
+                    u.AgregarAlerta($"Atraso tarea {Titulo}", $"La tarea crítica {Titulo} a sufrido un atraso.");
                 }
             }
         }
@@ -305,5 +305,10 @@ public class Tarea
         Dependencias.RemoveAll(d => d.Tarea.Id == idTarea);
                         
         Proyecto?.CaminoCritico();
+    }
+
+    public void DesasignarUsuario(Usuario usuario)
+    {
+        UsuariosAsignados.RemoveAll(u => u.Id == usuario.Id);
     }
 }

@@ -1,6 +1,7 @@
 using System.Reflection;
 using Dominio;
 using Dominio.Excepciones;
+using Gestores.Repositorios;
 
 namespace Gestores.Test;
 
@@ -142,7 +143,7 @@ public class PruebasGestorUsuarios
         
         _gu.AgregarUsuario("Nombre", "Apellido", "mail@prueba.com", _fechaEjemplo, "Contraseña_Prueba1", admin);
         _gu.EliminarUsuario("mail@prueba.com", admin);
-        CollectionAssert.DoesNotContain(_gu.Usuarios, new Usuario("", "", "mail@prueba.com", _fechaEjemplo, "Contraseña_Prueba1"));
+        CollectionAssert.DoesNotContain(_gu.Usuarios, new Usuario("Usuario", "Apellido", "mail@prueba.com", _fechaEjemplo, "Contraseña_Prueba1"));
     }
 
     [TestMethod]
@@ -375,5 +376,50 @@ public class PruebasGestorUsuarios
         
         Assert.AreEqual(1, disponibles.Count);
         Assert.AreEqual(luis, disponibles.First());
+    }
+    
+    [TestMethod]
+    public void GestoresConMismoRepositorioCompartenLista()
+    {
+        var repo = new RepositorioEnMemoria<Usuario>();
+        var gestor1 =  new GestorUsuarios(repo);
+        var gestor2 =  new GestorUsuarios(repo);
+
+        gestor1.AgregarAdministrador("Nombre", "Apellido", "admin@mail.com", _fechaEjemplo, "Pass_Admin1", null);
+        var usuarioAgregado = gestor1.Usuarios.First();
+        
+        CollectionAssert.Contains(gestor2.Usuarios, usuarioAgregado);
+    }
+
+    [TestMethod]
+    public void EliminarUsuarioLoBorraDeProyecto()
+    {
+        _gu.AgregarAdministrador("Admin", "Admin", "admin@mail.com", _fechaEjemplo, "Pass_Admin1", null);
+        var usuario = _gu.Usuarios.First();
+        var proyecto = new Proyecto();
+        var gp = new GestorProyectos();
+        gp.AgregarProyecto(proyecto, usuario);
+        gp.AsignarUsuarioAProyecto(usuario, proyecto, usuario);
+        _gu.EliminarUsuario("admin@mail.com", usuario);
+        
+        CollectionAssert.DoesNotContain(proyecto.MiembrosDelProyecto, usuario);
+    }
+
+    [TestMethod]
+    public void EliminarUsuarioLoBorraDeTareasAsignadas()
+    {
+        _gu.AgregarAdministrador("Admin", "Admin", "admin@mail.com", _fechaEjemplo, "Pass_Admin1", null);
+        var usuario = _gu.Usuarios.First();
+        var proyecto = new Proyecto("Nombre", "Descripción", DateTime.Today, usuario);
+        var gp = new GestorProyectos();
+        gp.AgregarProyecto(proyecto, usuario);
+        gp.AsignarUsuarioAProyecto(usuario, proyecto, usuario);
+        var t = new Tarea();
+        proyecto.AgregarTarea(t, usuario);
+        proyecto.AsignarMiembroATarea(usuario, t, usuario);
+        
+        _gu.EliminarUsuario("admin@mail.com", usuario);
+        
+        CollectionAssert.DoesNotContain(t.UsuariosAsignados, usuario);
     }
 }
