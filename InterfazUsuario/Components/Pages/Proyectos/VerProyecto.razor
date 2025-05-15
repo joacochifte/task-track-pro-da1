@@ -35,9 +35,12 @@
             <p><strong>Administrador:</strong> @(_proyecto.Administrador?.Nombre)</p>
             <p><strong>Id:</strong> @(_proyecto.Id)</p>
 
-            <div class="d-flex justify-content-between mt-2">
-                <button class="btn-primary btn me-2"@onclick="() => EditarProyecto()">Editar</button>
-            </div>
+            @if (_proyecto.Administrador.Equals(LogicaSesion.ObtenerUsuarioLogeado()) || LogicaSesion.ObtenerUsuarioLogeado().EsAdminSistema)
+            {
+                <div class="d-flex justify-content-between mt-2">
+                    <button class="btn-primary btn me-2"@onclick="() => EditarProyecto()">Editar</button>
+                </div>
+            }
         }
         else
         {
@@ -53,7 +56,7 @@
             <div class="mb-3">
                 <p><strong>Fecha de Inicio:</strong> @_proyecto.FechaInicio.ToShortDateString()</p>
             </div>
-            
+
             <div class="mb-3">
                 <p><strong>Administrador:</strong> @(_proyecto.Administrador?.Nombre)</p>
                 <div class="d-flex gap-2 mb-3">
@@ -65,7 +68,7 @@
                     </select>
                 </div>
             </div>
-            
+
             <p><strong>Id:</strong> @_proyecto.Id</p>
 
             <div class="d-flex gap-2 mt-3">
@@ -85,9 +88,9 @@
             <p>Agregue al menos una tarea para ver el diagrama de Gantt.</p>
         }
 
-        
+
         <hr/>
-        
+
         <h5>Miembros del Proyecto</h5>
         @if (!_usuarios.Any())
         {
@@ -100,31 +103,37 @@
                 {
                     <li>
                         @miembro.Nombre (@miembro.Email) (@miembro.Id)
-                        <button class="btn btn-secondary btn-sm ms-2" @onclick="() => EliminarMiembro(miembro.Id, _proyecto, _usuarioLogueado)">Eliminar</button>
+                        @if (_proyecto.Administrador.Equals(LogicaSesion.ObtenerUsuarioLogeado()) || LogicaSesion.ObtenerUsuarioLogeado().EsAdminSistema)
+                        {
+                            <button class="btn btn-secondary btn-sm ms-2" @onclick="() => EliminarMiembro(miembro.Id, _proyecto, _usuarioLogueado)">Eliminar</button>
+                        }
                     </li>
-                        
+
                     <hr/>
                 }
             </ul>
         }
-        <h5>Agregar miembro</h5>
-        @if (!_usuariosDisponiblesParaAgregar.Any())
+        
+        @if (_proyecto.Administrador.Equals(LogicaSesion.ObtenerUsuarioLogeado()) || LogicaSesion.ObtenerUsuarioLogeado().EsAdminSistema)
         {
-            <p>No hay usuarios disponibles para agregar.</p>
+            <h5>Agregar miembro</h5>
+            @if (!_usuariosDisponiblesParaAgregar.Any())
+            {
+                <p>No hay usuarios disponibles para agregar.</p>
+            }
+            else
+            {
+                <div class="d-flex gap-2 mb-3">
+                    <select class="form-select w-50" @bind="_idUsuarioAAgregar">
+                        @foreach (var usuario in _usuariosDisponiblesParaAgregar)
+                        {
+                            <option value="@usuario.Id">@usuario.Nombre (@usuario.Email)</option>
+                        }
+                    </select>
+                    <button class="btn btn-success" @onclick="() => AgregarMiembro()">Agregar</button>
+                </div>
+            }    
         }
-        else
-        {
-            <div class="d-flex gap-2 mb-3">
-                <select class="form-select w-50" @bind="_idUsuarioAAgregar">
-                    @foreach (var usuario in _usuariosDisponiblesParaAgregar)
-                    {
-                        <option value="@usuario.Id">@usuario.Nombre (@usuario.Email)</option>
-                    }
-                </select>
-                <button class="btn btn-success" @onclick="() => AgregarMiembro()">Agregar</button>
-            </div>
-        }
-
 
         <hr/>
 
@@ -162,30 +171,36 @@
                         <td>@tarea.ComienzoMasTemprano</td>
                         <td>@textoAtrasada</td>
                         <td>
-                            <button class="btn btn-primary" @onclick="() => VerTarea(tarea.Id)">Ver</button> 
+                            <button class="btn btn-primary" @onclick="() => VerTarea(tarea.Id)">Ver</button>
                         </td>
                     </tr>
                 }
                 </tbody>
             </table>
         }
-        <div class="d-flex justify-content-between mt-4">
-            <button class="btn btn-primary" @onclick="() => AgregarTarea()">Agregar Tarea</button>
-        </div>
+        
+        @if (_proyecto.Administrador.Equals(LogicaSesion.ObtenerUsuarioLogeado()) || LogicaSesion.ObtenerUsuarioLogeado().EsAdminSistema)
+        {
+            <div class="d-flex justify-content-between mt-4">
+                <button class="btn btn-primary" @onclick="() => AgregarTarea()">Agregar Tarea</button>
+            </div>
+        }
         <hr/>
-        
-        
+
+
         <div class="d-flex justify-content-between mt-4">
             <button class="btn btn-primary" @onclick="() => Volver()">Volver</button>
-            <div>
-                <button class="btn btn-danger  btn"@onclick="() => MostrarConfirmacion()">Eliminar Proyecto</button>
-            </div>
+            @if (_proyecto.Administrador.Equals(LogicaSesion.ObtenerUsuarioLogeado()) || LogicaSesion.ObtenerUsuarioLogeado().EsAdminSistema)
+            {
+                <div>
+                    <button class="btn btn-danger  btn"@onclick="() => MostrarConfirmacion()">Eliminar Proyecto</button>
+                </div> 
+            }
         </div>
-        
     }
 </div>
 
-    @code {
+@code {
     [Parameter]
     public int Id { get; set; }
 
