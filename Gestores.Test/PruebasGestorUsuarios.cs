@@ -404,4 +404,22 @@ public class PruebasGestorUsuarios
         
         CollectionAssert.DoesNotContain(proyecto.MiembrosDelProyecto, usuario);
     }
+
+    [TestMethod]
+    public void EliminarUsuarioLoBorraDeTareasAsignadas()
+    {
+        _gu.AgregarAdministrador("Admin", "Admin", "admin@mail.com", _fechaEjemplo, "Pass_Admin1", null);
+        var usuario = _gu.Usuarios.First();
+        var proyecto = new Proyecto("Nombre", "Descripción", DateTime.Today, usuario);
+        var gp = new GestorProyectos();
+        gp.AgregarProyecto(proyecto, usuario);
+        gp.AsignarUsuarioAProyecto(usuario, proyecto, usuario);
+        var t = new Tarea();
+        proyecto.AgregarTarea(t, usuario);
+        proyecto.AsignarMiembroATarea(usuario, t, usuario);
+        
+        _gu.EliminarUsuario("admin@mail.com", usuario);
+        
+        CollectionAssert.DoesNotContain(t.UsuariosAsignados, usuario);
+    }
 }
