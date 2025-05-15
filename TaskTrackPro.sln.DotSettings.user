@@ -23,11 +23,7 @@
     &lt;TestId&gt;MSTest::E22FFCB5-A1D5-4A11-93AA-17D982089A6A::net8.0::Dominio.Test.PruebasProyecto.CaminoCriticoConTareasCriticasSinSucesores&lt;/TestId&gt;&#xD;
   &lt;/TestAncestor&gt;&#xD;
 &lt;/SessionState&gt;</s:String>
-	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=480dedac_002D69a1_002D4523_002Dbcda_002D9febef617c56/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="UsuarioAdminDeProyectoPuedeAgregarRecurso" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
-  &lt;TestAncestor&gt;&#xD;
-    &lt;TestId&gt;MSTest::592539E9-EB53-440A-98BB-7E284BE4BF09::net8.0::Gestores.Test.PruebasGestorRecursos.UsuarioAdminDeProyectoPuedeAgregarRecurso&lt;/TestId&gt;&#xD;
-  &lt;/TestAncestor&gt;&#xD;
-&lt;/SessionState&gt;</s:String>
+	
 	
 	
 	
@@ -66,6 +62,9 @@
   &lt;TestAncestor&gt;&#xD;
     &lt;TestId&gt;MSTest::E22FFCB5-A1D5-4A11-93AA-17D982089A6A::net8.0::Dominio.Test.PruebasProyecto.DesasignarRecursoATareaConUsuarioAdministrador&lt;/TestId&gt;&#xD;
   &lt;/TestAncestor&gt;&#xD;
+&lt;/SessionState&gt;</s:String>
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=d7b510a7_002D8ceb_002D46b9_002Da345_002D6752b2183ebf/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="All tests from Solution" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
+  &lt;Solution /&gt;&#xD;
 &lt;/SessionState&gt;</s:String>
 	
 	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=dc871d48_002D9026_002D4e41_002Dbde5_002D1eaa697ec8fe/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="All tests from &amp;lt;Gestores.Test&amp;gt; #2" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
