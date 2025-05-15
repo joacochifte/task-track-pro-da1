@@ -70,7 +70,7 @@
         _proyecto = GestorProyectos.ObtenerProyectoPorId(IdProyecto);
         _usuarioLogueado = LogicaSesion.ObtenerUsuarioLogeado();
     }
-    private void OnMiembrosSeleccionadosChanged(ChangeEventArgs e) // DOCUMENTAR
+    private void OnMiembrosSeleccionadosChanged(ChangeEventArgs e)
     {
         var selectedOptions = ((IEnumerable<string>)e.Value).Select(int.Parse).ToList();
         _idsUsuariosSeleccionados = selectedOptions;
@@ -87,7 +87,7 @@
         {
             Tarea tarea = new Tarea(_nuevoTitulo, _nuevaDescripcion, _nuevaFechaInicio, _nuevaDuracion);
             _proyecto.AgregarTarea(tarea, _usuarioLogueado);
-            AgregarUsuariosATarea(_idsUsuariosSeleccionados, tarea);
+            AgregarUsuariosATarea(tarea);
             Volver();
         }
         catch (Exception e)
@@ -96,7 +96,7 @@
         }
     }
 
-    private void AgregarUsuariosATarea(List<int> usuarios, Tarea tarea)
+    private void AgregarUsuariosATarea(Tarea tarea)
     {
         if (_idsUsuariosSeleccionados == null || !_idsUsuariosSeleccionados.Any()) return;
         foreach (int idUsuario in _idsUsuariosSeleccionados)
