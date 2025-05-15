@@ -8,6 +8,9 @@ public interface IGestorRecursos
     
     public void AgregarRecurso(Usuario usuario, Recurso recurso);
 
+    public void AgregarRecurso(Usuario usuario, string nombre, string tipo, string? descripcion = null,
+        Proyecto? proyecto = null);
+
     public void EliminarRecurso(Usuario usuario, string nombre);
 
     public void ModificarNombre(Usuario usuario, string antiguoNombre, string nuevoNombre);
