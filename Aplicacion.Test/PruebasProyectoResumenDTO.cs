@@ -27,4 +27,13 @@ public class PruebasProyectoResumenDTO
         proyectoResumen.Descripcion = "Descripcion";
         Assert.AreEqual(proyectoResumen.Descripcion, "Descripcion");
     }
+    
+    [TestMethod]
+    public void AsignarFechaInicio()
+    {
+        ProyectoResumenDTO proyectoResumen = new ProyectoResumenDTO();
+        var fechaActual = DateTime.Today;
+        proyectoResumen.FechaInicio = fechaActual;
+        Assert.AreEqual(proyectoResumen.FechaInicio, fechaActual);
+    }
 }
