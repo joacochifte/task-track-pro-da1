@@ -1,3 +1,5 @@
+using Aplicacion;
+
 namespace Aplicacion.Test;
 
 [TestClass]
