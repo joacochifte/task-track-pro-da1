@@ -149,4 +149,11 @@ public class PruebasRecurso
     
         Assert.AreEqual(r1.Id + 1, r2.Id);
     }
+
+    [TestMethod]
+    public void ObtenerCantidadDeRecursoPorDefectoEn1()
+    {
+        var r1 = new Recurso();
+        Assert.AreEqual(1, r1.CantidadDisponible);
+    }
 }
