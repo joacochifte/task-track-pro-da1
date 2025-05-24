@@ -30,7 +30,7 @@ public class Recurso : EntidadBase
         }
     }
 
-    public int CantidadDisponible { get; } = 1;
+    public int CantidadDisponible { get; set; } = 1;
     public string Descripcion { get; set; } = "";
     public Recurso()
     {
