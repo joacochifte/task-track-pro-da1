@@ -36,4 +36,13 @@ public class PruebasProyectoResumenDTO
         proyectoResumen.FechaInicio = fechaActual;
         Assert.AreEqual(proyectoResumen.FechaInicio, fechaActual);
     }
+    
+    [TestMethod]
+    public void AsignarId()
+    {
+        ProyectoResumenDTO proyectoResumen = new ProyectoResumenDTO();
+        var Id = 1;
+        proyectoResumen.Id = 1;
+        Assert.AreEqual(proyectoResumen.Id, 1);
+    }
 }
