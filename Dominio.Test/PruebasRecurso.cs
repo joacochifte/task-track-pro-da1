@@ -156,4 +156,13 @@ public class PruebasRecurso
         var r1 = new Recurso();
         Assert.AreEqual(1, r1.CantidadDisponible);
     }
+
+    [TestMethod]
+    public void EstablecerCantidadDeRecursos()
+    {
+        var r1 = new Recurso();
+        const int nuevoValor = 4;
+        r1.CantidadDisponible = nuevoValor;
+        Assert.AreEqual(nuevoValor, r1.CantidadDisponible);
+    }
 }
