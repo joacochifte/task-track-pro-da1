@@ -11,4 +11,12 @@ public class PruebasProyectoResumenDTO
         ProyectoResumenDTO proyectoResumen = new ProyectoResumenDTO();
         Assert.IsInstanceOfType<ProyectoResumenDTO>(proyectoResumen);
     }
+    
+    [TestMethod]
+    public void AsignarNombre()
+    {
+        ProyectoResumenDTO proyectoResumen = new ProyectoResumenDTO();
+        proyectoResumen.Nombre = "Nombre";
+        Assert.AreEqual(proyectoResumen.Nombre, "Nombre");
+    }
 }
