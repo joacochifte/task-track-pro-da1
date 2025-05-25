@@ -992,6 +992,48 @@ public class PruebasProyecto
         p.CaminoCritico();
         Assert.AreEqual(24, t2.ComienzoMasTemprano);
     }
+
+    [TestMethod]
+    public void CaminoCriticoConVariasTareasQueEmpiezanMasTarde()
+    {
+        var t1 = new Tarea("A", "", DateTime.Today.AddDays(1),3);
+        var t2 = new Tarea("B", "", DateTime.Today.AddDays(2), 5);
+        
+        var p = new Proyecto();
+        var admin = new Usuario { EsAdminSistema = true };
+        p.AgregarTarea(t1, admin);
+        p.AgregarTarea(t2, admin);
+
+        var dep = new Dependencia
+        {
+            Tarea = t1,
+        };
+        t2.AgregarDependencia(dep);
+        Assert.AreEqual(24, t1.ComienzoMasTemprano);
+        Assert.AreEqual(48, t2.ComienzoMasTemprano);
+    }
+
+    [TestMethod]
+    public void CaminoCriticoConTareaPredecesoraQueSeAtrasa()
+    {
+        var t1 = new Tarea("A", "", DateTime.Today.AddDays(1), 3);
+        var t2 = new Tarea("B", "", 5);
+        var p = new Proyecto();
+        var admin = new Usuario { EsAdminSistema = true };
+        p.AgregarTarea(t1, admin);
+        p.AgregarTarea(t2, admin);
+
+        var dep = new Dependencia
+        {
+            Tarea = t1,
+        };
+        t2.AgregarDependencia(dep);
+        p.CaminoCritico();
+        Assert.AreEqual(24, t1.ComienzoMasTemprano);
+        Assert.AreEqual(27, t2.ComienzoMasTemprano);
+        Assert.AreEqual(0, t1.Holgura);
+        Assert.AreEqual(0, t2.Holgura);
+    }
     
     [TestMethod]
     public void Tarea_IdsSonUnicos()
