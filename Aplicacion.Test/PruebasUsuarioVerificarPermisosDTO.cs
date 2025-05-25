@@ -9,4 +9,12 @@ public class PruebasUsuarioVerificarPermisosDTO
         UsuarioVerificarPermisosDTO usuarioPermisos = new UsuarioVerificarPermisosDTO();
         Assert.IsInstanceOfType<UsuarioVerificarPermisosDTO>(usuarioPermisos);
     }
+    
+    [TestMethod]
+    public void EsAdminDeSistema()
+    {
+        UsuarioVerificarPermisosDTO usuarioResumen = new UsuarioVerificarPermisosDTO();
+        usuarioResumen.EsAdminSistema = true;
+        Assert.AreEqual(usuarioResumen.EsAdminSistema, true);
+    }
 }
