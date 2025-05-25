@@ -17,4 +17,12 @@ public class PruebasUsuarioContrasenaDTO
         usuarioContrasena.ContrasenaAnterior = "Usuario123!";
         Assert.AreEqual(usuarioContrasena.ContrasenaAnterior, "Usuario123!");
     }
+    
+    [TestMethod]
+    public void AsignarContrasenaNueva()
+    {
+        UsuarioContrasenaDTO usuarioContrasena = new UsuarioContrasenaDTO();
+        usuarioContrasena.ContrasenaNueva = "Usuario124!";
+        Assert.AreEqual(usuarioContrasena.ContrasenaNueva, "Usuario124!");
+    }
 }
