@@ -312,4 +312,9 @@ public class Tarea
     {
         UsuariosAsignados.RemoveAll(u => u.Id == usuario.Id);
     }
+    
+    public int UsoTotalDeRecurso(Recurso recurso)
+    {
+        return Recursos.GetValueOrDefault(recurso, 0);
+    }
 }

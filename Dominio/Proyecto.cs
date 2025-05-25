@@ -459,4 +459,11 @@ public class Proyecto : EntidadBase
     {
         return Tareas.Where(tarea => !(tarea.Estado == EstadoTarea.Completado)).ToList();
     }
+
+    public int UsoTotalDeRecurso(Recurso recurso)
+    {
+        return Tareas
+            .Select(t => t.UsoTotalDeRecurso(recurso))
+            .Sum();
+    }
 }
