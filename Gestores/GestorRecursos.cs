@@ -31,7 +31,7 @@ public class GestorRecursos : IGestorRecursos
         _repositorio.Insertar(recurso);
     }
 
-    public void AgregarRecurso(Usuario usuario, string nombre, string tipo, string? descripcion = null, Proyecto? proyecto = null)
+    public void AgregarRecurso(Usuario usuario, string nombre, string tipo, int cantidad = 1, string? descripcion = null, Proyecto? proyecto = null)
     {
         if (!usuario.EsAdminSistema && (proyecto == null || !proyecto.Administrador.Equals(usuario))) throw new NoAutorizadoException("Solo administradores pueden agregar nuevos recursos");
         if (Recursos.Any(r => r.Nombre == nombre))
@@ -41,6 +41,7 @@ public class GestorRecursos : IGestorRecursos
         var recurso = new Recurso();
         recurso.Nombre = nombre;
         recurso.Tipo = tipo;
+        recurso.CantidadDisponible = cantidad;
         if (!string.IsNullOrEmpty(descripcion))
         {
             recurso.Descripcion = descripcion;

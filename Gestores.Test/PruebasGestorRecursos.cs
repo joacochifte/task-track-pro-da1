@@ -55,7 +55,7 @@ public class PruebasGestorRecursos
     {
         var usuario = new Usuario();
         usuario.EsAdminSistema = true;
-        _gr.AgregarRecurso(usuario, "Nombre", "Tipo", "");
+        _gr.AgregarRecurso(usuario, "Nombre", "Tipo");
         Assert.IsTrue(_gr.Recursos.Any(r => r.Nombre == "Nombre" && r.Tipo == "Tipo"));
     }
 
@@ -93,7 +93,7 @@ public class PruebasGestorRecursos
         var proyecto = new Proyecto();
         proyecto.Administrador = usuario;
     
-        _gr.AgregarRecurso(usuario, "Nombre", "Tipo", null, proyecto);
+        _gr.AgregarRecurso(usuario, "Nombre", "Tipo", proyecto: proyecto);
     
         Assert.IsTrue(_gr.Recursos.Any(r => r.Nombre == "Nombre"));
     }
