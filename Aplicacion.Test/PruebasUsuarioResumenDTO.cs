@@ -9,4 +9,12 @@ public class PruebasUsuarioResumenDTO
         UsuarioResumenDTO usuarioResumen = new UsuarioResumenDTO();
         Assert.IsInstanceOfType<UsuarioResumenDTO>(usuarioResumen);
     }
+    
+    [TestMethod]
+    public void AsignarNombre()
+    {
+        UsuarioResumenDTO usuarioResumen = new UsuarioResumenDTO();
+        usuarioResumen.Nombre = "Nombre";
+        Assert.AreEqual(usuarioResumen.Nombre, "Nombre");
+    }
 }
