@@ -415,4 +415,15 @@ public class PruebasGestorRecursos
         
         Assert.AreEqual(10, r.CantidadDisponible);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void NoSePuedeModificarCantidadDeRecursoConNombreInexistente()
+    {
+        var gr = new GestorRecursos();
+        var admin = new Usuario { EsAdminSistema = true };
+        var r = new Recurso();
+        gr.AgregarRecurso(admin, r);
+        gr.ModificarCantidad(admin, "Nombre inválido", 10);
+    }
 }
