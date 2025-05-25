@@ -118,9 +118,9 @@ public class Proyecto : EntidadBase
         Tareas.Remove(tarea);
     }
 
-    public void AsignarMiembroATarea(Usuario miembroDeProyecto, Tarea tarea, Usuario administrador)
+    public void AsignarMiembroATarea(Usuario miembroDeProyecto, Tarea tarea, Usuario usuarioQueIntentaAsignar)
     {
-        ValidarPermisosDeLideres(administrador);
+        ValidarPermisosDeLideres(usuarioQueIntentaAsignar);
         ValidarTareaSeAsignaAMiembroDeProyecto(miembroDeProyecto);
         ValidarTareaPerteneceAlProyecto(tarea);
         
