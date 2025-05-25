@@ -18,6 +18,7 @@
 <PageTitle>Tarea: @_tarea.Titulo (@_tarea.Id)</PageTitle>
 
 <ErrorModal @ref="_errorModal"/>
+<ModalAgregarRecurso @ref="_modalAgregarRecurso"/>
 
 <h1>Detalle de la Tarea: @_tarea.Titulo (@_tarea.Id)</h1>
 
@@ -258,6 +259,7 @@ else
     private string _tipoDependencia = "fin_a_inicio";
 
     private ErrorModal? _errorModal;
+    private ModalAgregarRecurso? _modalAgregarRecurso;
 
     private bool _modificarDuracion;
 
@@ -348,9 +350,28 @@ else
     {
         try
         {
-            var _recursosParaAsignar = GestorRecursos.ObtenerRecursoPorId(_idRecursoAAsignar);
-            _proyecto.AsignarRecursoATarea(_usuarioLogueado, _tarea, _recursosParaAsignar, _cantidadRecursos);
-            RefrescarVista();
+            var recursoAAsignar = GestorRecursos.ObtenerRecursoPorId(_idRecursoAAsignar);
+            if (GestorProyectos.ObtenerDisponibilidadRecurso(recursoAAsignar, _tarea.FechaInicio, _tarea.FechaFin))
+            {
+                _proyecto.AsignarRecursoATarea(_usuarioLogueado, _tarea, recursoAAsignar, _cantidadRecursos);
+                RefrescarVista();
+            }
+            else
+            {
+                var datos = new ModalAgregarRecurso.DatosModalAgregarRecurso()
+                {
+                    AccionAlForzar = () =>
+                    {
+                        _proyecto.AsignarRecursoATarea(_usuarioLogueado, _tarea, recursoAAsignar, _cantidadRecursos);
+                        Navigation.NavigateTo(Navigation.Uri, forceLoad: true);
+                    },
+                    Recurso = recursoAAsignar,
+                    CantidadNecesaria = _cantidadRecursos,
+                    DuracionTarea = _tarea.Duracion,
+                    FechaInicio = _tarea.FechaInicio,
+                };
+                _modalAgregarRecurso?.Mostrar(datos);
+            }
         }
         catch (ArgumentException e)
         {
