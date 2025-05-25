@@ -162,7 +162,7 @@ public class GestorProyectos : IGestorProyectos
         var usoTotalDelRecurso = 0;
         foreach (var proyecto in Proyectos)
         {
-            usoTotalDelRecurso += proyecto.UsoTotalDeRecurso(recurso);
+            usoTotalDelRecurso += proyecto.UsoTotalDeRecurso(recurso, fechaInicio, fechaFin);
         }
         return recurso.CantidadDisponible - usoTotalDelRecurso > 0;
     }

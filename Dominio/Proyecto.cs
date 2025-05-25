@@ -460,10 +460,31 @@ public class Proyecto : EntidadBase
         return Tareas.Where(tarea => !(tarea.Estado == EstadoTarea.Completado)).ToList();
     }
 
-    public int UsoTotalDeRecurso(Recurso recurso)
+    public int UsoTotalDeRecurso(Recurso recurso, DateTime fechaInicio, DateTime fechaFin)
     {
         return Tareas
+            .Where(t => HayOverlapDeFechas(t, fechaInicio, fechaFin))
             .Select(t => t.UsoTotalDeRecurso(recurso))
             .Sum();
+    }
+
+    private static bool HayOverlapDeFechas(Tarea t, DateTime fechaInicio, DateTime fechaFin)
+    {
+        if (t.FechaInicio > fechaInicio && t.FechaInicio < fechaFin)
+        {
+            return true;
+        }
+
+        if (t.FechaFin > fechaInicio && t.FechaFin < fechaFin)
+        {
+            return true;
+        }
+
+        if (t.FechaInicio < fechaInicio && t.FechaFin > fechaFin)
+        {
+            return true;
+        }
+
+        return false;
     }
 }
