@@ -49,6 +49,7 @@ public class Tarea
         }
     }
 
+    public DateTime FechaFin => FechaInicio.AddHours(Duracion);
 
     public int Duracion // Duración en horas
     {
