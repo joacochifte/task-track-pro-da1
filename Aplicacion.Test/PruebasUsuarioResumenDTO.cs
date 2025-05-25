@@ -33,4 +33,13 @@ public class PruebasUsuarioResumenDTO
         usuarioResumen.Email = "usuario@email.com";
         Assert.AreEqual(usuarioResumen.Email, "usuario@email.com");
     }
+    
+    [TestMethod]
+    public void AsignarFechaNacimiento()
+    {
+        UsuarioResumenDTO usuarioResumen = new UsuarioResumenDTO();
+        var fechaEjemplo = new DateTime(2000, 01, 01);
+        usuarioResumen.FechaNacimiento = fechaEjemplo;
+        Assert.AreEqual(usuarioResumen.FechaNacimiento, fechaEjemplo);
+    }
 }
