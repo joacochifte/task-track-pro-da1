@@ -17,4 +17,12 @@ public class PruebasUsuarioResumenDTO
         usuarioResumen.Nombre = "Nombre";
         Assert.AreEqual(usuarioResumen.Nombre, "Nombre");
     }
+    
+    [TestMethod]
+    public void AsignarApellido()
+    {
+        UsuarioResumenDTO usuarioResumen = new UsuarioResumenDTO();
+        usuarioResumen.Apellido = "Apellido";
+        Assert.AreEqual(usuarioResumen.Apellido, "Apellido");
+    }
 }
