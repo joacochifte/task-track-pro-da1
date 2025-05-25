@@ -1146,4 +1146,15 @@ public class PruebasProyecto
         
         CollectionAssert.AreEqual(new List<Tarea> { tarea1, tarea3 }, res);
     }
+    
+    [TestMethod]
+    public void ProyectoPuedeTenerLider()
+    {
+        var proyecto = new Proyecto();
+        var lider = new Usuario("Lider123!");
+        
+        proyecto.Lider = lider;
+
+        Assert.AreEqual(lider, proyecto.Lider);
+    }
 }
