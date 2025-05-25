@@ -130,7 +130,7 @@ public class Proyecto : EntidadBase
     
     public void EliminarAsignacionDeTarea(Usuario miembroDeProyecto, Tarea tarea, Usuario administrador)
     {
-        ValidarPermisosDeAdministradores(administrador);
+        ValidarPermisosDeLideres(administrador);
         ValidarQueExisteLaAsignacionTareaUsuario(tarea, miembroDeProyecto);
         
         tarea.UsuariosAsignados.Remove(miembroDeProyecto);
