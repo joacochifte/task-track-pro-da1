@@ -50,7 +50,7 @@ public class Proyecto : EntidadBase
     
     public List<Tarea> Tareas { get; } = [];
     public Usuario Administrador { get; set; }
-    public Usuario Lider { get; set; }
+    public Usuario? Lider { get; set; }
     public int DuracionEnHoras { get; private set; } = 0;
     public Proyecto()
     {

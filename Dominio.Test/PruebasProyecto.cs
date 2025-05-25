@@ -1157,4 +1157,12 @@ public class PruebasProyecto
 
         Assert.AreEqual(lider, proyecto.Lider);
     }
+    
+    [TestMethod]
+    public void ProyectoPuedeNoTenerLider()
+    {
+        var proyecto = new Proyecto();
+
+        Assert.IsNull(proyecto.Lider);
+    }
 }
