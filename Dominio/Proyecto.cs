@@ -120,7 +120,7 @@ public class Proyecto : EntidadBase
 
     public void AsignarMiembroATarea(Usuario miembroDeProyecto, Tarea tarea, Usuario administrador)
     {
-        ValidarPermisosDeAdministradorProyecto(administrador);
+        ValidarPermisosDeLideres(administrador);
         ValidarTareaSeAsignaAMiembroDeProyecto(miembroDeProyecto);
         ValidarTareaPerteneceAlProyecto(tarea);
         
