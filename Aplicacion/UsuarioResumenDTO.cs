@@ -6,4 +6,5 @@ public class UsuarioResumenDTO
     public string Apellido { get; set; }
     public string Email { get; set; }
     public DateTime FechaNacimiento { get; set; }
+    public int Id { get; set; }
 }
