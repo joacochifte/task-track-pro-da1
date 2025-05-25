@@ -101,6 +101,12 @@ public class GestorRecursos : IGestorRecursos
             throw new NoAutorizadoException("Solo los administradores pueden modificar recursos");
         recurso.Descripcion = nuevaDescripcion;
     }
+
+    public void ModificarCantidad(Usuario usuario, string nombre, int nuevaCantidad)
+    {
+        var recurso = Recursos.FirstOrDefault(r => r.Nombre == nombre);
+        recurso.CantidadDisponible = nuevaCantidad;
+    }
       
     public Recurso ObtenerRecursoPorId(int id)
     {
