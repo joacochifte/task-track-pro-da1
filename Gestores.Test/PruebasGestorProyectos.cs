@@ -559,4 +559,15 @@ public class PruebasGestorProyectos
         
         CollectionAssert.Contains(gestor2.Proyectos, p);
     }
+
+    [TestMethod]
+    public void ObtenerDisponibilidadRecursoEntreFechasSinTareas()
+    {
+        var gp = new GestorProyectos();
+        var recurso = new Recurso { CantidadDisponible = 3 };
+        
+        var fechaInicio = DateTime.Today;
+        var fechaFin = DateTime.Today.AddDays(1);
+        Assert.IsTrue(gp.ObtenerDisponibilidadRecurso(recurso, fechaInicio, fechaFin));
+    }
 }
