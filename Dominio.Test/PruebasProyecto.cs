@@ -255,6 +255,19 @@ public class PruebasProyecto
     }
     
     [TestMethod]
+    public void LiderDeProyectoAgregaTareas()
+    {
+        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var lider = new Usuario("Joaco", "Lopez", "joaco@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var proyecto = new Proyecto("Nombre", "Descripción", DateTime.Today, administrador);
+        Tarea tarea = new Tarea();
+
+        proyecto.AgregarTarea(tarea, lider);
+        
+        Assert.IsTrue(proyecto.Tareas.Contains(tarea));
+    }
+    
+    [TestMethod]
     public void EliminarTareaEliminaAsignacionesMiembrosATarea()
     {
         var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
