@@ -403,4 +403,16 @@ public class PruebasGestorRecursos
         
         CollectionAssert.Contains(gestor2.Recursos, r);
     }
+
+    [TestMethod]
+    public void AdminsSistemaPuedenModificarCantidad()
+    {
+        var gr = new GestorRecursos();
+        var admin = new Usuario { EsAdminSistema = true };
+        var r = new Recurso();
+        gr.AgregarRecurso(admin, r);
+        gr.ModificarCantidad(admin, r.Nombre, 10);
+        
+        Assert.AreEqual(10, r.CantidadDisponible);
+    }
 }
