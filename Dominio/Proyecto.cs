@@ -213,7 +213,16 @@ public class Proyecto : EntidadBase
             if (gradosEntrada[t] == 0)
             {
                 cola.Enqueue(t);
-                t.ComienzoMasTemprano = 0;
+                if (t.FechaInicio > DateTime.Today)
+                {
+                    var diferencia = t.FechaInicio - DateTime.Today;
+                    var horas = (int) diferencia.TotalHours;
+                    t.ComienzoMasTemprano = horas;
+                }
+                else
+                {
+                    t.ComienzoMasTemprano = 0;
+                }
             };
         }
         
