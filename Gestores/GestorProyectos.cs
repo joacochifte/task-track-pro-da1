@@ -156,4 +156,9 @@ public class GestorProyectos : IGestorProyectos
         proyectos.AddRange(Proyectos.Where(p => p.Administrador != null && p.Administrador.Equals(usuario) && !proyectos.Contains(p)));
         return proyectos;
     }
+
+    public bool ObtenerDisponibilidadRecurso(Recurso recurso, DateTime fechaInicio, DateTime fechaFin)
+    {
+        return recurso.CantidadDisponible > 0;
+    }
 }
