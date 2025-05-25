@@ -25,4 +25,12 @@ public class PruebasUsuarioResumenDTO
         usuarioResumen.Apellido = "Apellido";
         Assert.AreEqual(usuarioResumen.Apellido, "Apellido");
     }
+    
+    [TestMethod]
+    public void AsignarEmail()
+    {
+        UsuarioResumenDTO usuarioResumen = new UsuarioResumenDTO();
+        usuarioResumen.Email = "usuario@email.com";
+        Assert.AreEqual(usuarioResumen.Email, "usuario@email.com");
+    }
 }
