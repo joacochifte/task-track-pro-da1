@@ -433,7 +433,7 @@ public class PruebasProyecto
         var proyecto = new Proyecto("Nombre", "Descripción", DateTime.Today, administrador);
         var tarea = new Tarea();
 
-
+        proyecto.Lider = lider;
         proyecto.MiembrosDelProyecto.Add(miembroDeProyecto);
         proyecto.Tareas.Add(tarea);
         
