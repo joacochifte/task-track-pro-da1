@@ -426,4 +426,31 @@ public class PruebasGestorRecursos
         gr.AgregarRecurso(admin, r);
         gr.ModificarCantidad(admin, "Nombre inválido", 10);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(NoAutorizadoException))]
+    public void UsuarioNormalNoPuedeModificarCantidadDeRecurso()
+    {
+        var gr = new GestorRecursos();
+        var usuario = new Usuario();
+        var admin = new Usuario { EsAdminSistema = true };
+        var r = new Recurso();
+        gr.AgregarRecurso(admin, r);
+        gr.ModificarCantidad(usuario, r.Nombre, 10);
+    }
+
+    [TestMethod]
+    public void AdminProyectoPuedeModificarCantidadRecursoExclusivoDeProyecto()
+    {
+        var admin = new Usuario { EsAdminSistema = true };
+        var adminProy = new Usuario();
+        var r = new Recurso();
+        _gr.AgregarRecurso(admin, r);
+        var p = new Proyecto { Administrador = adminProy };
+        var t = new Tarea();
+        p.AgregarTarea(t, admin);
+        p.AsignarRecursoATarea(admin, t, r, 3);
+        _gr.ModificarCantidad(adminProy, r.Nombre, 10);
+        Assert.AreEqual(10, r.CantidadDisponible);
+    }
 }

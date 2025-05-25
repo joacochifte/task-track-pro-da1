@@ -104,7 +104,10 @@ public class GestorRecursos : IGestorRecursos
 
     public void ModificarCantidad(Usuario usuario, string nombre, int nuevaCantidad)
     {
-        var recurso = Recursos.FirstOrDefault(r => r.Nombre == nombre);
+        var recurso = Recursos.FirstOrDefault(r => r.Nombre == nombre) ??
+                      throw new ArgumentException($"No existe un recurso con el nombre {nombre}");
+        if (!EstaAutorizado(usuario, recurso))
+            throw new NoAutorizadoException("Solo los administradores pueden modificar recursos");
         recurso.CantidadDisponible = nuevaCantidad;
     }
       
