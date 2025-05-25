@@ -17,4 +17,11 @@ public class PruebasUsuarioVerificarPermisosDTO
         usuarioResumen.EsAdminSistema = true;
         Assert.AreEqual(usuarioResumen.EsAdminSistema, true);
     }
+    
+    [TestMethod]
+    public void ObtenerListaAsignaciones()
+    {
+        UsuarioVerificarPermisosDTO usuarioResumen = new UsuarioVerificarPermisosDTO();
+        CollectionAssert.AreEqual(new List<ProyectoResumenDTO>(), usuarioResumen.ProyectosEnLosQueEsMiembro);
+    }
 }
