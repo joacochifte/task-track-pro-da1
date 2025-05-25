@@ -604,4 +604,12 @@ public class PruebasGestorProyectos
         p.AsignarRecursoATarea(admin, t, recurso, 3);
         Assert.IsTrue(gp.ObtenerDisponibilidadRecurso(recurso, fechaInicio, fechaFin));
     }
+
+    [TestMethod]
+    public void EncontrarFechaDisponibilidadRecurso()
+    {
+        var gp = new GestorProyectos();
+        var recurso = new Recurso { CantidadDisponible = 3 };
+        Assert.AreEqual(DateTime.Today, gp.EncontrarFechaDisponible(recurso, 2));
+    }
 }
