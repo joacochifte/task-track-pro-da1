@@ -107,9 +107,9 @@ public class Proyecto : EntidadBase
         }
     }
 
-    public void EliminarTarea(Tarea tarea, Usuario administrador)
+    public void EliminarTarea(Tarea tarea, Usuario usuarioQueIntentaEliminar)
     {
-        ValidarPermisosDeLideres(administrador);
+        ValidarPermisosDeLideres(usuarioQueIntentaEliminar);
         foreach (var miembro in MiembrosDelProyecto)
         {
             miembro.TareasAsignadas.Remove(tarea);
