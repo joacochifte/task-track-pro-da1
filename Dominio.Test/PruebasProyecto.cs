@@ -961,6 +961,17 @@ public class PruebasProyecto
         CollectionAssert.AreEqual(new List<Tarea> { t1 }, p.CaminoCritico());
 
     }
+
+    [TestMethod]
+    public void CaminoCriticoConTareasQueEmpiezanMasTarde()
+    {
+        var t1 = new Tarea("A", "", DateTime.Today.AddDays(1), 3);
+        var p = new Proyecto();
+        var admin = new Usuario { EsAdminSistema = true };
+        p.AgregarTarea(t1, admin);
+        p.CaminoCritico();
+        Assert.AreEqual(24, t1.ComienzoMasTemprano);
+    }
     
     [TestMethod]
     public void Tarea_IdsSonUnicos()
