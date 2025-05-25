@@ -485,17 +485,17 @@ public class Proyecto : EntidadBase
 
     private static bool HayOverlapDeFechas(Tarea t, DateTime fechaInicio, DateTime fechaFin)
     {
-        if (t.FechaInicio > fechaInicio && t.FechaInicio < fechaFin)
+        if (t.FechaInicio >= fechaInicio && t.FechaInicio < fechaFin)
         {
             return true;
         }
 
-        if (t.FechaFin > fechaInicio && t.FechaFin < fechaFin)
+        if (t.FechaFin > fechaInicio && t.FechaFin <= fechaFin)
         {
             return true;
         }
 
-        if (t.FechaInicio < fechaInicio && t.FechaFin > fechaFin)
+        if (t.FechaInicio <= fechaInicio && t.FechaFin >= fechaFin)
         {
             return true;
         }

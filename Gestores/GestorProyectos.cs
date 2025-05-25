@@ -159,16 +159,36 @@ public class GestorProyectos : IGestorProyectos
 
     public bool ObtenerDisponibilidadRecurso(Recurso recurso, DateTime fechaInicio, DateTime fechaFin)
     {
+        return DisponibilidadTotalRecurso(recurso, fechaInicio, fechaFin) > 0;
+    }
+
+    private int DisponibilidadTotalRecurso(Recurso recurso, DateTime fechaInicio, DateTime fechaFin)
+    {
         var usoTotalDelRecurso = 0;
         foreach (var proyecto in Proyectos)
         {
             usoTotalDelRecurso += proyecto.UsoTotalDeRecurso(recurso, fechaInicio, fechaFin);
         }
-        return recurso.CantidadDisponible - usoTotalDelRecurso > 0;
+        return recurso.CantidadDisponible - usoTotalDelRecurso;
     }
 
-    public DateTime EncontrarFechaDisponible(Recurso recurso, int cantidad)
+    public DateTime EncontrarFechaDisponible(Recurso recurso, int cantidadNecesaria, int duracionEnHoras)
     {
-        return DateTime.Today;
+        bool seEncontroFecha = false;
+        DateTime fecha = DateTime.Today;
+        while (!seEncontroFecha)
+        {
+            var disponibilidadActual = DisponibilidadTotalRecurso(recurso, fecha, fecha.AddHours(duracionEnHoras));
+            if (disponibilidadActual >= cantidadNecesaria)
+            {
+                seEncontroFecha = true;
+            }
+            else
+            {
+                fecha = fecha.AddDays(1);
+            }
+        }
+
+        return fecha;
     }
 }

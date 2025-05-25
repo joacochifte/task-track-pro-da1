@@ -610,6 +610,20 @@ public class PruebasGestorProyectos
     {
         var gp = new GestorProyectos();
         var recurso = new Recurso { CantidadDisponible = 3 };
-        Assert.AreEqual(DateTime.Today, gp.EncontrarFechaDisponible(recurso, 2));
+        Assert.AreEqual(DateTime.Today, gp.EncontrarFechaDisponible(recurso, 2, 3));
+    }
+
+    [TestMethod]
+    public void EncontrarFechaDisponibilidadRecursoConTareas()
+    {
+        var gp = new GestorProyectos();
+        var recurso = new Recurso { CantidadDisponible = 3 };
+        var admin = new Usuario { EsAdminSistema = true };
+        var p = new Proyecto { Administrador = admin };
+        gp.AgregarProyecto(p, admin);
+        var t = new Tarea("A", "", DateTime.Today, 24);
+        p.AgregarTarea(t, admin);
+        p.AsignarRecursoATarea(admin, t, recurso, 3);
+        Assert.AreEqual(DateTime.Today.AddDays(1), gp.EncontrarFechaDisponible(recurso, 1, 3));
     }
 }
