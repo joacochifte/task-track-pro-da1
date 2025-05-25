@@ -166,4 +166,9 @@ public class GestorProyectos : IGestorProyectos
         }
         return recurso.CantidadDisponible - usoTotalDelRecurso > 0;
     }
+
+    public DateTime EncontrarFechaDisponible(Recurso recurso, int cantidad)
+    {
+        return DateTime.Today;
+    }
 }
