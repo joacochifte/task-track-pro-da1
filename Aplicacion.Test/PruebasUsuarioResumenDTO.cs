@@ -42,4 +42,12 @@ public class PruebasUsuarioResumenDTO
         usuarioResumen.FechaNacimiento = fechaEjemplo;
         Assert.AreEqual(usuarioResumen.FechaNacimiento, fechaEjemplo);
     }
+    
+    [TestMethod]
+    public void AsignarId()
+    {
+        UsuarioResumenDTO usuarioResumen = new UsuarioResumenDTO();
+        usuarioResumen.Id = 1;
+        Assert.AreEqual(usuarioResumen.Id, 1);
+    }
 }
