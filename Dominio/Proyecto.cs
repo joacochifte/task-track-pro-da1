@@ -247,6 +247,12 @@ public class Proyecto : EntidadBase
                 {
                     suc.ComienzoMasTemprano = int.Max(suc.ComienzoMasTemprano, tareaActual.ComienzoMasTemprano);
                 }
+                if (DateTime.Today.AddHours(suc.ComienzoMasTemprano) < suc.FechaInicio)
+                {
+                    var diferenciaTiempo = suc.FechaInicio - DateTime.Today;
+                    var horas = (int) diferenciaTiempo.TotalHours;
+                    suc.ComienzoMasTemprano = horas;
+                }
                 gradosEntrada[suc]--;
                 if (gradosEntrada[suc] == 0) cola.Enqueue(suc);
             }
