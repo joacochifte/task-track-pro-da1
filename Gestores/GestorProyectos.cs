@@ -159,6 +159,17 @@ public class GestorProyectos : IGestorProyectos
 
     public bool ObtenerDisponibilidadRecurso(Recurso recurso, DateTime fechaInicio, DateTime fechaFin)
     {
-        return recurso.CantidadDisponible > 0;
+        var usoTotalDelRecurso = 0;
+        foreach (var proyecto in Proyectos)
+        {
+            foreach (var tarea in proyecto.Tareas)
+            {
+                if (tarea.Recursos.ContainsKey(recurso))
+                {
+                    usoTotalDelRecurso += tarea.Recursos[recurso];
+                }
+            }
+        }
+        return recurso.CantidadDisponible - usoTotalDelRecurso > 0;
     }
 }
