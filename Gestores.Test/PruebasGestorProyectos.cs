@@ -587,4 +587,21 @@ public class PruebasGestorProyectos
         p.AsignarRecursoATarea(admin, t, recurso, 3);
         Assert.IsFalse(gp.ObtenerDisponibilidadRecurso(recurso, fechaInicio, fechaFin));
     }
+
+    [TestMethod]
+    public void TareasFueraDeFechaNoAfectanADisponibilidad()
+    {
+        var gp = new GestorProyectos();
+        var recurso = new Recurso { CantidadDisponible = 3 };
+        var admin = new Usuario { EsAdminSistema = true };
+        var p = new Proyecto { Administrador = admin };
+        gp.AgregarProyecto(p, admin);
+        var t = new Tarea("A", "", DateTime.Today.AddDays(5), 24);
+        
+        var fechaInicio = DateTime.Today;
+        var fechaFin = DateTime.Today.AddDays(3);
+        p.AgregarTarea(t, admin);
+        p.AsignarRecursoATarea(admin, t, recurso, 3);
+        Assert.IsTrue(gp.ObtenerDisponibilidadRecurso(recurso, fechaInicio, fechaFin));
+    }
 }
