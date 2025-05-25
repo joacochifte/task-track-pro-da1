@@ -98,7 +98,7 @@ public class Proyecto : EntidadBase
      
     public void AgregarTarea(Tarea tarea, Usuario administrador)
     {
-        ValidarPermisosDeAdministradores(administrador);
+        ValidarPermisosDeLideres(administrador);
         if (!Tareas.Contains(tarea))
         {
             Tareas.Add(tarea);
@@ -157,6 +157,14 @@ public class Proyecto : EntidadBase
         if (!usuario.Equals(Administrador) && !usuario.EsAdminSistema)
         {
             throw new NoAutorizadoException("Solo los administradores pueden realizar esta acción.");
+        }
+    }
+        
+    private void ValidarPermisosDeLideres(Usuario usuario)
+    {
+        if (!usuario.Equals(Lider) && !usuario.Equals(Administrador) && !usuario.EsAdminSistema)
+        {
+            throw new NoAutorizadoException("Solo los líderes o administradores pueden realizar esta acción.");
         }
     }
     
