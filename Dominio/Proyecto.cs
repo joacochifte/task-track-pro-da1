@@ -96,9 +96,9 @@ public class Proyecto : EntidadBase
         MiembrosDelProyecto.Remove(usuario);
     }
      
-    public void AgregarTarea(Tarea tarea, Usuario administrador)
+    public void AgregarTarea(Tarea tarea, Usuario usuarioQueIntentaAgregar)
     {
-        ValidarPermisosDeLideres(administrador);
+        ValidarPermisosDeLideres(usuarioQueIntentaAgregar);
         if (!Tareas.Contains(tarea))
         {
             Tareas.Add(tarea);
