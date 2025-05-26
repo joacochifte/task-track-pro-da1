@@ -1,4 +1,6 @@
-﻿namespace Aplicacion.Test;
+﻿using Dominio;
+
+namespace Aplicacion.Test;
 
 [TestClass]
 public class PruebasTareaResumenDTO
@@ -16,5 +18,13 @@ public class PruebasTareaResumenDTO
         TareaResumenDTO tareaResumen = new TareaResumenDTO();
         tareaResumen.Titulo = "Título";
         Assert.AreEqual(tareaResumen.Titulo, "Título");
+    }
+    
+    [TestMethod]
+    public void AsignarEstado()
+    {
+        TareaResumenDTO tareaResumen = new TareaResumenDTO();
+        tareaResumen.Estado = EstadoTarea.Pendiente;
+        Assert.AreEqual(tareaResumen.Estado, EstadoTarea.Pendiente);
     }
 }
