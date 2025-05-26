@@ -626,4 +626,13 @@ public class PruebasGestorProyectos
         p.AsignarRecursoATarea(admin, t, recurso, 3);
         Assert.AreEqual(DateTime.Today.AddDays(1), gp.EncontrarFechaDisponible(recurso, 1, 3));
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(RecursoIndisponibleException))]
+    public void EncontrarFechaDisponibleTiraExcepcionSiNoSePuedeEncontrarFecha()
+    {
+        var gp = new GestorProyectos();
+        var recurso = new Recurso { CantidadDisponible = 1 };
+        gp.EncontrarFechaDisponible(recurso, 2, 1);
+    }
 }
