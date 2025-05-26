@@ -2,5 +2,5 @@
 
 public class RecursoDTO
 {
-    
+    public string Nombre { get; set; }
 }
