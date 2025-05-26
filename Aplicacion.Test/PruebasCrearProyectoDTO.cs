@@ -34,4 +34,12 @@ public class PruebasCrearProyectoDTO
         proyecto.FechaInicio = fechaActual;
         Assert.AreEqual(proyecto.FechaInicio, fechaActual);
     }
+    
+    [TestMethod]
+    public void AsignarUsuarioAdminId()
+    {
+        CrearProyectoDTO proyecto = new CrearProyectoDTO();
+        proyecto.UsuarioAdminId = 1;
+        Assert.AreEqual(proyecto.UsuarioAdminId, 1);
+    }
 }
