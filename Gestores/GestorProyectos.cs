@@ -174,6 +174,11 @@ public class GestorProyectos : IGestorProyectos
 
     public DateTime EncontrarFechaDisponible(Recurso recurso, int cantidadNecesaria, int duracionEnHoras)
     {
+        if (recurso.CantidadDisponible < cantidadNecesaria)
+        {
+            throw new RecursoIndisponibleException(recurso.Nombre);
+        }
+        
         bool seEncontroFecha = false;
         DateTime fecha = DateTime.Today;
         while (!seEncontroFecha)
