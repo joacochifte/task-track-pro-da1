@@ -17,4 +17,12 @@ public class PruebasRecursoDTO
         recurso.Nombre = "Nombre";
         Assert.AreEqual(recurso.Nombre, "Nombre");
     }
+    
+    [TestMethod]
+    public void AsignarId()
+    {
+        RecursoDTO recurso = new RecursoDTO();
+        recurso.Id = 1;
+        Assert.AreEqual(recurso.Id, 1);
+    }
 }
