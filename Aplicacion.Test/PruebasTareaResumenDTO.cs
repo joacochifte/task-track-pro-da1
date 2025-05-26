@@ -43,4 +43,12 @@ public class PruebasTareaResumenDTO
         tareaResumen.Holgura = 2;
         Assert.AreEqual(tareaResumen.Holgura, 2);
     }
+    
+    [TestMethod]
+    public void AsignarComienzoMasTardio()
+    {
+        TareaResumenDTO tareaResumen = new TareaResumenDTO();
+        tareaResumen.ComienzoMasTardio = 2;
+        Assert.AreEqual(tareaResumen.ComienzoMasTardio, 2);
+    }
 }
