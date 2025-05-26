@@ -41,4 +41,13 @@ public class PruebasRecursoDTO
         recurso.Descripcion = "Descripcion";
         Assert.AreEqual(recurso.Descripcion, "Descripcion");
     }
+    
+    [TestMethod]
+    public void AsignarProyecto()
+    {
+        RecursoDTO recurso = new RecursoDTO();
+        ProyectoResumenDTO proyecto = new ProyectoResumenDTO();
+        recurso.Proyecto = proyecto;
+        Assert.AreEqual(recurso.Proyecto, proyecto);
+    }
 }
