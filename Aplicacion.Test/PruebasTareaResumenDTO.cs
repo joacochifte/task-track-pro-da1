@@ -27,4 +27,12 @@ public class PruebasTareaResumenDTO
         tareaResumen.Estado = EstadoTarea.Pendiente;
         Assert.AreEqual(tareaResumen.Estado, EstadoTarea.Pendiente);
     }
+    
+    [TestMethod]
+    public void AsignarDuracion()
+    {
+        TareaResumenDTO tareaResumen = new TareaResumenDTO();
+        tareaResumen.Duracion = 2;
+        Assert.AreEqual(tareaResumen.Duracion, 2);
+    }
 }
