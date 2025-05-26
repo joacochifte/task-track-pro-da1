@@ -8,4 +8,5 @@ public class TareaResumenDTO
     public EstadoTarea Estado { get; set; }
     public int Duracion { get; set; }
     public int Holgura { get; set; }
+    public int ComienzoMasTardio { get; set; }
 }
