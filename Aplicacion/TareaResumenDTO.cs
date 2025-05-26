@@ -10,4 +10,5 @@ public class TareaResumenDTO
     public int Holgura { get; set; }
     public int ComienzoMasTardio { get; set; }
     public int ComienzoMasTemprano { get; set; }
+    public bool Atrasada { get; set; }
 }
