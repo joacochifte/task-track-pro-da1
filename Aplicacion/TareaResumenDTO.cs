@@ -11,4 +11,5 @@ public class TareaResumenDTO
     public int ComienzoMasTardio { get; set; }
     public int ComienzoMasTemprano { get; set; }
     public bool Atrasada { get; set; }
+    public int Id { get; set; }
 }
