@@ -7,4 +7,5 @@ public class TareaResumenDTO
     public string Titulo { get; set; }
     public EstadoTarea Estado { get; set; }
     public int Duracion { get; set; }
+    public int Holgura { get; set; }
 }
