@@ -59,4 +59,12 @@ public class PruebasTareaResumenDTO
         tareaResumen.ComienzoMasTemprano = 1;
         Assert.AreEqual(tareaResumen.ComienzoMasTemprano, 1);
     }
+    
+    [TestMethod]
+    public void AsignarAtrasada()
+    {
+        TareaResumenDTO tareaResumen = new TareaResumenDTO();
+        tareaResumen.Atrasada = false;
+        Assert.AreEqual(tareaResumen.Atrasada, false);
+    }
 }
