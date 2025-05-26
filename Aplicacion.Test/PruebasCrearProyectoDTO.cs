@@ -17,4 +17,12 @@ public class PruebasCrearProyectoDTO
         proyecto.Nombre = "Nombre";
         Assert.AreEqual(proyecto.Nombre, "Nombre");
     }
+    
+    [TestMethod]
+    public void AsignarDescripcion()
+    {
+        CrearProyectoDTO proyecto = new CrearProyectoDTO();
+        proyecto.Descripcion = "Descripcion";
+        Assert.AreEqual(proyecto.Descripcion, "Descripcion");
+    }
 }
