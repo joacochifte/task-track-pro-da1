@@ -2,5 +2,5 @@
 
 public class CrearProyectoDTO
 {
-    
+    public string Nombre { get; set; }
 }
