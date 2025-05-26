@@ -9,4 +9,12 @@ public class PruebasRecursoDTO
         RecursoDTO recurso = new RecursoDTO();
         Assert.IsInstanceOfType<RecursoDTO>(recurso);
     }
+    
+    [TestMethod]
+    public void AsignarNombre()
+    {
+        RecursoDTO recurso = new RecursoDTO();
+        recurso.Nombre = "Nombre";
+        Assert.AreEqual(recurso.Nombre, "Nombre");
+    }
 }
