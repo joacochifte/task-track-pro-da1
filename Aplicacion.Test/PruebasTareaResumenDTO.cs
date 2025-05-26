@@ -35,4 +35,12 @@ public class PruebasTareaResumenDTO
         tareaResumen.Duracion = 2;
         Assert.AreEqual(tareaResumen.Duracion, 2);
     }
+    
+    [TestMethod]
+    public void AsignarHolgura()
+    {
+        TareaResumenDTO tareaResumen = new TareaResumenDTO();
+        tareaResumen.Holgura = 2;
+        Assert.AreEqual(tareaResumen.Holgura, 2);
+    }
 }
