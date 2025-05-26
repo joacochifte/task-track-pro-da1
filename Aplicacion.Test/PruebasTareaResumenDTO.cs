@@ -67,4 +67,12 @@ public class PruebasTareaResumenDTO
         tareaResumen.Atrasada = false;
         Assert.AreEqual(tareaResumen.Atrasada, false);
     }
+    
+    [TestMethod]
+    public void AsignarId()
+    {
+        TareaResumenDTO tareaResumen = new TareaResumenDTO();
+        tareaResumen.Id = 1;
+        Assert.AreEqual(tareaResumen.Id, 1);
+    }
 }
