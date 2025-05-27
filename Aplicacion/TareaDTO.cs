@@ -1,0 +1,25 @@
+﻿using Dominio;
+
+namespace Aplicacion;
+
+public class TareaDTO
+{
+    public int Id { get; set; }
+    public string Titulo { get; set; }
+    public string Descripcion { get; set; }
+    public int Duracion { get; set; }
+    public float Holgura { get; set; }
+    public int ComienzoMasTemprano { get; set; }
+    public int ComienzoMasTardio { get; set; }
+    public int FinMasTemprano { get; set; }
+    public int FinMasTardio { get; set; }
+    public DateTime FechaInicio { get; set; }
+    public DateTime FechaFin { get; set; }
+    public DateTime FechaCompletada { get; set; }
+    public bool Atrasada { get; set; }
+    public Dictionary<Recurso, int> Recursos { get; set; } = new();
+    public List<Sucesor> Sucesores { get; set; } = [];
+    public List<Dependencia> Dependencias { get; } = [];
+    public EstadoTarea Estado { get; set; } = EstadoTarea.Pendiente;
+    public List<UsuarioDTO> UsuariosAsignados { get; set; } = [];
+}

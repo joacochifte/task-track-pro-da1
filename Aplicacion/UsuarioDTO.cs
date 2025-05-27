@@ -1,0 +1,14 @@
+﻿namespace Aplicacion;
+
+public class UsuarioDTO
+{
+    public int Id { get; set; }
+    public string Nombre { get; set; }
+    public string Apellido { get; set; }
+    public string Email { get; set; }
+    public DateTime FechaNacimiento { get; set; }
+    public bool EsAdminSistema { get; set; } = false;
+    public List<ProyectoDTO> ProyectosEnLosQueEsMiembro { get; set; } = [];
+    public List<TareaDTO> TareasAsignadas { get; set; } = [];
+    public List<Alerta> Alertas { get; } = [];
+}
