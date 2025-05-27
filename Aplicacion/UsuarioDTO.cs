@@ -10,5 +10,5 @@ public class UsuarioDTO
     public bool EsAdminSistema { get; set; } = false;
     public List<ProyectoDTO> ProyectosEnLosQueEsMiembro { get; set; } = [];
     public List<TareaDTO> TareasAsignadas { get; set; } = [];
-    public List<Alerta> Alertas { get; } = [];
+    public List<AlertaDTO> Alertas { get; } = [];
 }

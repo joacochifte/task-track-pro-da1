@@ -46,7 +46,7 @@ public class PruebasRecursoDTO
     public void AsignarProyecto()
     {
         RecursoDTO recurso = new RecursoDTO();
-        ProyectoResumenDTO proyecto = new ProyectoResumenDTO();
+        ProyectoDTO proyecto = new ProyectoDTO();
         recurso.Proyecto = proyecto;
         Assert.AreEqual(recurso.Proyecto, proyecto);
     }

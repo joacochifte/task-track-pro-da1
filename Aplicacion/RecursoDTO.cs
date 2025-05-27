@@ -6,5 +6,5 @@ public class RecursoDTO
     public int Id { get; set; }
     public string Tipo { get; set; }
     public string Descripcion { get; set; }
-    public ProyectoResumenDTO Proyecto { get; set; }
+    public ProyectoDTO Proyecto { get; set; }
 }
