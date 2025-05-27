@@ -1,4 +1,5 @@
-﻿using Dominio.InterfacesExportadores;
+﻿using System.Text.Json;
+using Dominio.InterfacesExportadores;
 
 namespace Dominio;
 

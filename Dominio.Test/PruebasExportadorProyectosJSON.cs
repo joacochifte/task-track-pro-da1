@@ -21,17 +21,18 @@ public class PruebasExportadorProyectosJSON
         var exportador = new ExportadorProyectosJSON();
         var resultado = exportador.Exportar(new List<Proyecto> { proyecto });
 
-        string esperado = @$"
-        [
-          {{
-            ""Nombre"": ""Proyecto 1"",
-            ""FechaInicio"": ""01/03/2024"",
-            ""Tareas"": []
-          }}
-        ]
-        ".Replace("\r", "");
+        string esperado = @$"[
+  {{
+    ""Nombre"": ""Proyecto 1"",
+    ""FechaInicio"": ""{DateTime.Today:dd/MM/yyyy}"",
+    ""Tareas"": []
+  }}
+]".Replace("\r", "");
 
-        Assert.AreEqual(esperado, resultado);
+        Assert.AreEqual(
+                esperado.Replace("\r", "").Trim(),
+                resultado.Replace("\r", "").Trim()
+            );
     }
 
 }
