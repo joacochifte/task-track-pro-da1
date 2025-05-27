@@ -1,4 +1,5 @@
-﻿using Dominio.InterfacesExportadores;
+﻿using System.Text;
+using Dominio.InterfacesExportadores;
 
 namespace Dominio;
 
@@ -12,7 +13,7 @@ public class ExportadorProyectosCSV : IExportadorProyectos
         }
         else
         {
-            return "hay proyectos";
+            return "";
         }
     }
 }

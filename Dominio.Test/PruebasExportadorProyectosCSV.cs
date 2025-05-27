@@ -17,8 +17,8 @@ public class PruebasExportadorProyectosCSV
     [TestMethod]
     public void ExportarProyectosCSVConProyectosTareasYRecursos()
     {
-        var proyecto = new Proyecto("Proyecto 1", "Es un buen proyecto", new DateTime(2024, 3, 1));
-        var tarea = new Tarea("Tarea uno", "desc", new DateTime(2024, 3, 5), 3);
+        var proyecto = new Proyecto("Proyecto 1", "Es un buen proyecto", DateTime.Today);
+        var tarea = new Tarea("Tarea uno", "desc", DateTime.Today, 3);
         var recurso = new Recurso();
         var admin = new Usuario { EsAdminSistema = true };
     
@@ -33,8 +33,8 @@ public class PruebasExportadorProyectosCSV
         var resultado = exportador.Exportar(new List<Proyecto> { proyecto });
 
         string esperado = $"""
-                           Proyecto 1,01/03/2024
-                           Tarea uno,05/03/2024,S
+                           Proyecto 1,{DateTime.Today:dd/MM/yyyy}
+                           Tarea uno,{DateTime.Today:dd/MM/yyyy},S
                            1 Recurso 1
                            """.Replace("\r", ""); // Para compatibilidad con diferentes SO
 
