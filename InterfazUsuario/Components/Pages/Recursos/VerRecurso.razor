@@ -10,12 +10,18 @@
 <h1>Detalle del recurso: </h1>
 
 <p><strong>Titulo:</strong> @_recurso.Nombre</p>
-<p><strong>Descripcion:</strong> @_recurso.Tipo</p>
+<p><strong>Tipo:</strong> @_recurso.Tipo</p>
 <p><strong>Descripcion:</strong> @_recurso.Descripcion</p>
-@if (CantidadRecurso > 0)
-{
-    <p><strong>Cantidad:</strong> @CantidadRecurso</p>
-}
+<p>
+    <strong>Cantidad:</strong> @_recurso.CantidadDisponible
+    <span 
+        class="ms-1" 
+        data-bs-toggle="tooltip" 
+        data-bs-placement="top" 
+        title="Esta cantidad refiere a la cantidad del recurso en el sistema. NO se refiere a la asignada a una tarea.">
+        🛈
+    </span>
+</p>
 
 <button class="btn btn-success" @onclick="IrAModificar(RecursoId, CantidadRecurso)">Modificar</button>
 <button class="btn btn-success" @onclick="Volver">Volver</button>

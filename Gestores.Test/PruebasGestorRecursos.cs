@@ -55,7 +55,7 @@ public class PruebasGestorRecursos
     {
         var usuario = new Usuario();
         usuario.EsAdminSistema = true;
-        _gr.AgregarRecurso(usuario, "Nombre", "Tipo", "");
+        _gr.AgregarRecurso(usuario, "Nombre", "Tipo");
         Assert.IsTrue(_gr.Recursos.Any(r => r.Nombre == "Nombre" && r.Tipo == "Tipo"));
     }
 
@@ -93,7 +93,7 @@ public class PruebasGestorRecursos
         var proyecto = new Proyecto();
         proyecto.Administrador = usuario;
     
-        _gr.AgregarRecurso(usuario, "Nombre", "Tipo", null, proyecto);
+        _gr.AgregarRecurso(usuario, "Nombre", "Tipo", proyecto: proyecto);
     
         Assert.IsTrue(_gr.Recursos.Any(r => r.Nombre == "Nombre"));
     }
@@ -402,5 +402,55 @@ public class PruebasGestorRecursos
         gestor1.AgregarRecurso(admin, r);
         
         CollectionAssert.Contains(gestor2.Recursos, r);
+    }
+
+    [TestMethod]
+    public void AdminsSistemaPuedenModificarCantidad()
+    {
+        var gr = new GestorRecursos();
+        var admin = new Usuario { EsAdminSistema = true };
+        var r = new Recurso();
+        gr.AgregarRecurso(admin, r);
+        gr.ModificarCantidad(admin, r.Nombre, 10);
+        
+        Assert.AreEqual(10, r.CantidadDisponible);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void NoSePuedeModificarCantidadDeRecursoConNombreInexistente()
+    {
+        var gr = new GestorRecursos();
+        var admin = new Usuario { EsAdminSistema = true };
+        var r = new Recurso();
+        gr.AgregarRecurso(admin, r);
+        gr.ModificarCantidad(admin, "Nombre inválido", 10);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(NoAutorizadoException))]
+    public void UsuarioNormalNoPuedeModificarCantidadDeRecurso()
+    {
+        var gr = new GestorRecursos();
+        var usuario = new Usuario();
+        var admin = new Usuario { EsAdminSistema = true };
+        var r = new Recurso();
+        gr.AgregarRecurso(admin, r);
+        gr.ModificarCantidad(usuario, r.Nombre, 10);
+    }
+
+    [TestMethod]
+    public void AdminProyectoPuedeModificarCantidadRecursoExclusivoDeProyecto()
+    {
+        var admin = new Usuario { EsAdminSistema = true };
+        var adminProy = new Usuario();
+        var r = new Recurso();
+        _gr.AgregarRecurso(admin, r);
+        var p = new Proyecto { Administrador = adminProy };
+        var t = new Tarea();
+        p.AgregarTarea(t, admin);
+        p.AsignarRecursoATarea(admin, t, r, 3);
+        _gr.ModificarCantidad(adminProy, r.Nombre, 10);
+        Assert.AreEqual(10, r.CantidadDisponible);
     }
 }

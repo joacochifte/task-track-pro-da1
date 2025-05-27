@@ -28,12 +28,19 @@
             <input id="descripcion" class="form-control" @bind="_nuevaDescripcion"/>
         </div>
         
-        @if (CantidadRecurso > 0)
-        {
-            <div class="form group">
-                <p><strong>Cantidad: </strong>@CantidadRecurso</p>
-            </div>
-        }
+        <div class="form group">
+            <label for="descripcion" class="form-label">
+                <strong>Cantidad: </strong>
+                <span 
+                    class="ms-1" 
+                    data-bs-toggle="tooltip" 
+                    data-bs-placement="top" 
+                    title="Esta cantidad refiere a la cantidad del recurso en el sistema. NO se refiere a la asignada a una tarea.">
+                    🛈
+                </span>
+            </label>
+            <input id="cantidad" class="form-control" type="number" min="1" @bind="_nuevaCantidad"/>
+        </div>
 
         <button type="button" class="btn btn-primary" @onclick="() => Modificar(RecursoId, CantidadRecurso)">Modificar</button>
         <button type="button" class="btn btn-primary" @onclick="Cancelar(RecursoId, CantidadRecurso)">Cancelar</button>
@@ -58,6 +65,7 @@
     
     private string _nuevoTipo;
     private string _nuevaDescripcion;
+    private int _nuevaCantidad;
     
     protected override void OnInitialized()
     {
@@ -72,6 +80,7 @@
         {
             GestorRecursos.ModificarTipo(LogicaSesion.ObtenerUsuarioLogeado(),  _recurso.Nombre, _nuevoTipo);
             GestorRecursos.ModificarDescripcion(LogicaSesion.ObtenerUsuarioLogeado(), _recurso.Nombre, _nuevaDescripcion);
+            GestorRecursos.ModificarCantidad(LogicaSesion.ObtenerUsuarioLogeado(), _recurso.Nombre, _nuevaCantidad);
             _mensajeError = null;
             Navigation.NavigateTo($"/VerRecurso/{idRecurso}/{cantidadRecurso}?origen={Origen}");
         }

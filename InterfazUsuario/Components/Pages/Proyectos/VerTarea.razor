@@ -18,6 +18,7 @@
 <PageTitle>Tarea: @_tarea.Titulo (@_tarea.Id)</PageTitle>
 
 <ErrorModal @ref="_errorModal"/>
+<ModalAgregarRecurso @ref="_modalAgregarRecurso"/>
 
 <h1>Detalle de la Tarea: @_tarea.Titulo (@_tarea.Id)</h1>
 
@@ -40,7 +41,19 @@ else
 <p><strong>Holgura:</strong> @_tarea.Holgura</p>
 <p><strong>Comienzo más temprano:</strong> @(_tarea.ComienzoMasTemprano)</p>
 <p><strong>Fin más tardío:</strong> @(_tarea.FinMasTardio)</p>
-<p><strong>Fecha de inicio: </strong> @_tarea.FechaInicio.ToShortDateString()</p>
+@if (_modificarFechaInicio)
+{
+    <td>
+        <input @bind="_nuevaFechaInicio" type="date" />
+        <button @onclick="ModificarFechaInicio" class="btn btn-primary btn-sm">Confirmar</button>
+        <button @onclick="() => _modificarFechaInicio = false" class="btn btn-secondary btn-sm">Cancelar</button>
+    </td>   
+}
+else
+{
+    <span><strong>Fecha de inicio: </strong> @_tarea.FechaInicio.ToShortDateString()</span>
+    <button @onclick="() => { _modificarFechaInicio = true; _nuevaFechaInicio = _tarea.FechaInicio; }" class="btn btn-primary btn-sm">Modificar</button>
+}
 <p>
     <strong>¿Atrasada?</strong> @(_tarea.Atrasada ? "Sí" : "No")
     <button class="btn-primary btn btn-sm" @onclick="() => _tarea.Atrasada = !_tarea.Atrasada">@(_tarea.Atrasada ? "Marcar como no atrasada" : "Marcar como atrasada")</button>
@@ -258,10 +271,13 @@ else
     private string _tipoDependencia = "fin_a_inicio";
 
     private ErrorModal? _errorModal;
+    private ModalAgregarRecurso? _modalAgregarRecurso;
 
     private bool _modificarDuracion;
+    private bool _modificarFechaInicio;
 
     private int _nuevaDuracion;
+    private DateTime _nuevaFechaInicio;
     
     protected override void OnInitialized()
     {
@@ -348,9 +364,28 @@ else
     {
         try
         {
-            var _recursosParaAsignar = GestorRecursos.ObtenerRecursoPorId(_idRecursoAAsignar);
-            _proyecto.AsignarRecursoATarea(_usuarioLogueado, _tarea, _recursosParaAsignar, _cantidadRecursos);
-            RefrescarVista();
+            var recursoAAsignar = GestorRecursos.ObtenerRecursoPorId(_idRecursoAAsignar);
+            if (GestorProyectos.ObtenerDisponibilidadRecurso(recursoAAsignar, _tarea.FechaInicio, _tarea.FechaFin))
+            {
+                _proyecto.AsignarRecursoATarea(_usuarioLogueado, _tarea, recursoAAsignar, _cantidadRecursos);
+                RefrescarVista();
+            }
+            else
+            {
+                var datos = new ModalAgregarRecurso.DatosModalAgregarRecurso()
+                {
+                    AccionAlForzar = () =>
+                    {
+                        _proyecto.AsignarRecursoATarea(_usuarioLogueado, _tarea, recursoAAsignar, _cantidadRecursos);
+                        Navigation.NavigateTo(Navigation.Uri, forceLoad: true);
+                    },
+                    Recurso = recursoAAsignar,
+                    CantidadNecesaria = _cantidadRecursos,
+                    DuracionTarea = _tarea.Duracion,
+                    FechaInicio = _tarea.FechaInicio,
+                };
+                _modalAgregarRecurso?.Mostrar(datos);
+            }
         }
         catch (ArgumentException e)
         {
@@ -439,6 +474,19 @@ else
         {
             _tarea.Duracion = _nuevaDuracion;
             _modificarDuracion = false;
+        }
+        catch (Exception e)
+        {
+            _errorModal?.Mostrar(e.Message);
+        }
+    }
+
+    private void ModificarFechaInicio()
+    {
+        try
+        {
+            _tarea.FechaInicio = _nuevaFechaInicio;
+            _modificarFechaInicio = false;
         }
         catch (Exception e)
         {

@@ -19,17 +19,22 @@
     <form>
         <div class="form group">
             <label for="nombre" class="form-label">Nombre</label>
-            <input id="nombre" class="form-control" @bind="nombre"/>
+            <input id="nombre" class="form-control" @bind="_nombre"/>
         </div>
 
         <div class="form group">
             <label for="tipo" class="form-label">Tipo</label>
-            <input id="tipo" class="form-control" @bind="tipo"/>
+            <input id="tipo" class="form-control" @bind="_tipo"/>
         </div>
 
         <div class="form group">
             <label for="descripcion" class="form-label">Descripción</label>
-            <input id="descripcion" class="form-control" @bind="descripcion"/>
+            <input id="descripcion" class="form-control" @bind="_descripcion"/>
+        </div>
+        
+        <div class="form group">
+            <label for="cantidad" class="form-label">Cantidad</label>
+            <input id="cantidad" class="form-control" @bind="_cantidad" />
         </div>
 
         <button type="button" class="btn btn-primary" @onclick="Guardar">Guardar</button>
@@ -52,9 +57,10 @@
     private string? _mensajeError;
 
     Proyecto? _proyecto;
-    private string nombre;
-    private string tipo;
-    private string descripcion;
+    private string _nombre = "";
+    private string _tipo = "";
+    private string _descripcion = "";
+    private int _cantidad;
     
     protected override void OnInitialized()
     {
@@ -66,14 +72,14 @@
     
     private void Guardar()
     {
-        if (string.IsNullOrWhiteSpace(nombre) || string.IsNullOrWhiteSpace(tipo) || string.IsNullOrWhiteSpace(descripcion))
+        if (string.IsNullOrWhiteSpace(_nombre) || string.IsNullOrWhiteSpace(_tipo) || string.IsNullOrWhiteSpace(_descripcion))
         {
             _mensajeError = "Todos los campos son obligatorios.";
             return;
         }
         try
         {
-            GestorRecursos.AgregarRecurso(LogicaSesion.ObtenerUsuarioLogeado(), nombre, tipo, descripcion, _proyecto);
+            GestorRecursos.AgregarRecurso(LogicaSesion.ObtenerUsuarioLogeado(), _nombre, _tipo, _cantidad, _descripcion, _proyecto);
             _mensajeError = null;
             Navigation.NavigateTo(Origen ?? "/");
         }
