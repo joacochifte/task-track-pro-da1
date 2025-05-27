@@ -127,7 +127,7 @@ public class PruebasProyecto
         p1.Lider = usuarioLider;
         
         
-        Proyecto p2 = new Proyecto(nombre, descripcion, fechaInicio,  usuarioLider, usuarioAdmin);
+        Proyecto p2 = new Proyecto(nombre, descripcion, fechaInicio,  usuarioAdmin, usuarioLider);
         Assert.IsTrue(p1.Nombre == p2.Nombre && p1.Descripcion == p2.Descripcion && p1.FechaInicio == p2.FechaInicio && p1.Lider == p2.Lider && p1.Administrador == usuarioAdmin);
     }
     
