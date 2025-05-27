@@ -25,4 +25,8 @@ public interface IGestorProyectos
     public Proyecto ObtenerProyectoPorId(int id);
 
     public List<Proyecto> ObtenerProyectosVisibles(Usuario usuario);
+
+    public bool ObtenerDisponibilidadRecurso(Recurso recurso, DateTime fechaInicio, DateTime fechaFin);
+
+    public DateTime EncontrarFechaDisponible(Recurso recurso, int cantidadNecesaria, int duracionEnHoras);
 }

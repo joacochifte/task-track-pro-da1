@@ -221,7 +221,16 @@ public class Proyecto : EntidadBase
             if (gradosEntrada[t] == 0)
             {
                 cola.Enqueue(t);
-                t.ComienzoMasTemprano = 0;
+                if (t.FechaInicio > DateTime.Today)
+                {
+                    var diferencia = t.FechaInicio - DateTime.Today;
+                    var horas = (int) diferencia.TotalHours;
+                    t.ComienzoMasTemprano = horas;
+                }
+                else
+                {
+                    t.ComienzoMasTemprano = 0;
+                }
             };
         }
         
@@ -245,6 +254,12 @@ public class Proyecto : EntidadBase
                 else
                 {
                     suc.ComienzoMasTemprano = int.Max(suc.ComienzoMasTemprano, tareaActual.ComienzoMasTemprano);
+                }
+                if (DateTime.Today.AddHours(suc.ComienzoMasTemprano) < suc.FechaInicio)
+                {
+                    var diferenciaTiempo = suc.FechaInicio - DateTime.Today;
+                    var horas = (int) diferenciaTiempo.TotalHours;
+                    suc.ComienzoMasTemprano = horas;
                 }
                 gradosEntrada[suc]--;
                 if (gradosEntrada[suc] == 0) cola.Enqueue(suc);
@@ -466,5 +481,33 @@ public class Proyecto : EntidadBase
     public List<Tarea> TareasNoCompletadas()
     {
         return Tareas.Where(tarea => !(tarea.Estado == EstadoTarea.Completado)).ToList();
+    }
+
+    public int UsoTotalDeRecurso(Recurso recurso, DateTime fechaInicio, DateTime fechaFin)
+    {
+        return Tareas
+            .Where(t => HayOverlapDeFechas(t, fechaInicio, fechaFin))
+            .Select(t => t.UsoTotalDeRecurso(recurso))
+            .Sum();
+    }
+
+    private static bool HayOverlapDeFechas(Tarea t, DateTime fechaInicio, DateTime fechaFin)
+    {
+        if (t.FechaInicio >= fechaInicio && t.FechaInicio < fechaFin)
+        {
+            return true;
+        }
+
+        if (t.FechaFin > fechaInicio && t.FechaFin <= fechaFin)
+        {
+            return true;
+        }
+
+        if (t.FechaInicio <= fechaInicio && t.FechaFin >= fechaFin)
+        {
+            return true;
+        }
+
+        return false;
     }
 }
