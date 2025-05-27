@@ -128,9 +128,9 @@ public class Proyecto : EntidadBase
         miembroDeProyecto.TareasAsignadas.Add(tarea);
     }
     
-    public void EliminarAsignacionDeTarea(Usuario miembroDeProyecto, Tarea tarea, Usuario administrador)
+    public void EliminarAsignacionDeTarea(Usuario miembroDeProyecto, Tarea tarea, Usuario usuarioQueIntentaDesasignar)
     {
-        ValidarPermisosDeLideres(administrador);
+        ValidarPermisosDeLideres(usuarioQueIntentaDesasignar);
         ValidarQueExisteLaAsignacionTareaUsuario(tarea, miembroDeProyecto);
         
         tarea.UsuariosAsignados.Remove(miembroDeProyecto);
