@@ -1,6 +1,4 @@
-﻿using Dominio;
-
-namespace Gestores.Interfaces;
+﻿namespace Dominio.InterfacesExportadores;
 
 public interface IExportadorProyectos
 {
