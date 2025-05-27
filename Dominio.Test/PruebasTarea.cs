@@ -676,4 +676,11 @@ public class PruebasTarea
         
         Assert.AreNotEqual(comienzoMasTempranoAntes, tarea1.ComienzoMasTemprano);
     }
+
+    [TestMethod]
+    public void FechaFinTareaSeDeterminaSegunFechaInicioYDuracion()
+    {
+        var t = new Tarea { FechaInicio = DateTime.Today, Duracion = 24 };
+        Assert.AreEqual(DateTime.Today.AddDays(1), t.FechaFin);
+    }
 }

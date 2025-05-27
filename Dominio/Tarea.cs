@@ -49,6 +49,7 @@ public class Tarea
         }
     }
 
+    public DateTime FechaFin => FechaInicio.AddHours(Duracion);
 
     public int Duracion // Duración en horas
     {
@@ -310,5 +311,10 @@ public class Tarea
     public void DesasignarUsuario(Usuario usuario)
     {
         UsuariosAsignados.RemoveAll(u => u.Id == usuario.Id);
+    }
+    
+    public int UsoTotalDeRecurso(Recurso recurso)
+    {
+        return Recursos.GetValueOrDefault(recurso, 0);
     }
 }

@@ -559,4 +559,80 @@ public class PruebasGestorProyectos
         
         CollectionAssert.Contains(gestor2.Proyectos, p);
     }
+
+    [TestMethod]
+    public void ObtenerDisponibilidadRecursoEntreFechasSinTareas()
+    {
+        var gp = new GestorProyectos();
+        var recurso = new Recurso { CantidadDisponible = 3 };
+        
+        var fechaInicio = DateTime.Today;
+        var fechaFin = DateTime.Today.AddDays(1);
+        Assert.IsTrue(gp.ObtenerDisponibilidadRecurso(recurso, fechaInicio, fechaFin));
+    }
+    
+    [TestMethod]
+    public void ObtenerDisponibilidadRecursoEntreFechasConTareasQueAfectan()
+    {
+        var gp = new GestorProyectos();
+        var recurso = new Recurso { CantidadDisponible = 3 };
+        var admin = new Usuario { EsAdminSistema = true };
+        var p = new Proyecto { Administrador = admin };
+        gp.AgregarProyecto(p, admin);
+        var t = new Tarea("A", "", DateTime.Today.AddDays(1), 24);
+        
+        var fechaInicio = DateTime.Today;
+        var fechaFin = DateTime.Today.AddDays(3);
+        p.AgregarTarea(t, admin);
+        p.AsignarRecursoATarea(admin, t, recurso, 3);
+        Assert.IsFalse(gp.ObtenerDisponibilidadRecurso(recurso, fechaInicio, fechaFin));
+    }
+
+    [TestMethod]
+    public void TareasFueraDeFechaNoAfectanADisponibilidad()
+    {
+        var gp = new GestorProyectos();
+        var recurso = new Recurso { CantidadDisponible = 3 };
+        var admin = new Usuario { EsAdminSistema = true };
+        var p = new Proyecto { Administrador = admin };
+        gp.AgregarProyecto(p, admin);
+        var t = new Tarea("A", "", DateTime.Today.AddDays(5), 24);
+        
+        var fechaInicio = DateTime.Today;
+        var fechaFin = DateTime.Today.AddDays(3);
+        p.AgregarTarea(t, admin);
+        p.AsignarRecursoATarea(admin, t, recurso, 3);
+        Assert.IsTrue(gp.ObtenerDisponibilidadRecurso(recurso, fechaInicio, fechaFin));
+    }
+
+    [TestMethod]
+    public void EncontrarFechaDisponibilidadRecurso()
+    {
+        var gp = new GestorProyectos();
+        var recurso = new Recurso { CantidadDisponible = 3 };
+        Assert.AreEqual(DateTime.Today, gp.EncontrarFechaDisponible(recurso, 2, 3));
+    }
+
+    [TestMethod]
+    public void EncontrarFechaDisponibilidadRecursoConTareas()
+    {
+        var gp = new GestorProyectos();
+        var recurso = new Recurso { CantidadDisponible = 3 };
+        var admin = new Usuario { EsAdminSistema = true };
+        var p = new Proyecto { Administrador = admin };
+        gp.AgregarProyecto(p, admin);
+        var t = new Tarea("A", "", DateTime.Today, 24);
+        p.AgregarTarea(t, admin);
+        p.AsignarRecursoATarea(admin, t, recurso, 3);
+        Assert.AreEqual(DateTime.Today.AddDays(1), gp.EncontrarFechaDisponible(recurso, 1, 3));
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(RecursoIndisponibleException))]
+    public void EncontrarFechaDisponibleTiraExcepcionSiNoSePuedeEncontrarFecha()
+    {
+        var gp = new GestorProyectos();
+        var recurso = new Recurso { CantidadDisponible = 1 };
+        gp.EncontrarFechaDisponible(recurso, 2, 1);
+    }
 }
