@@ -111,6 +111,27 @@ public class PruebasProyecto
     }
     
     [TestMethod]
+    public void ConstructorCon5Parametros()
+    {
+        var nombre = "Nombre";
+        var descripcion = "descripción";
+        var fechaInicio = DateTime.Today;
+        var usuarioAdmin =  new Usuario();
+        var usuarioLider = new Usuario();
+        
+        Proyecto p1 = new Proyecto();
+        p1.Nombre = nombre;
+        p1.Descripcion = descripcion;
+        p1.FechaInicio = fechaInicio;
+        p1.Administrador = usuarioAdmin;
+        p1.Lider = usuarioLider;
+        
+        
+        Proyecto p2 = new Proyecto(nombre, descripcion, fechaInicio,  usuarioAdmin, usuarioLider);
+        Assert.IsTrue(p1.Nombre == p2.Nombre && p1.Descripcion == p2.Descripcion && p1.FechaInicio == p2.FechaInicio && p1.Lider == p2.Lider && p1.Administrador == usuarioAdmin);
+    }
+    
+    [TestMethod]
     public void ProyectosIguales()
     {
         var nombre = "Proyecto";
