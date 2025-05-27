@@ -508,11 +508,7 @@ public class Proyecto : EntidadBase
         var recursos = new List<Recurso>();
         foreach (var tarea in Tareas)
         {
-            foreach (var r in tarea.Recursos.Keys)
-            {
-                if (tarea.Recursos[r] > 0)
-                    recursos.Add(r);
-            }
+            recursos.AddRange(tarea.RecursosUsadosPorTarea());
         }
         
         return recursos;
