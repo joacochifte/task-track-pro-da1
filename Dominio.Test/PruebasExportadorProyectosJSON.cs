@@ -14,12 +14,24 @@ public class PruebasExportadorProyectosJSON
     }
     
     [TestMethod]
-    public void ExportarProyectosJSONListaVacia()
+    public void ExportarProyectosJSONConUnProyectoSinTareas()
     {
-        var exportador = new ExportadorProyectosJSON();
-        var resultado = exportador.Exportar(new List<Proyecto>());
+        var proyecto = new Proyecto("Proyecto 1", "desc", DateTime.Today);
 
-        string esperado = "[]";
+        var exportador = new ExportadorProyectosJSON();
+        var resultado = exportador.Exportar(new List<Proyecto> { proyecto });
+
+        string esperado = @$"
+        [
+          {{
+            ""Nombre"": ""Proyecto 1"",
+            ""FechaInicio"": ""01/03/2024"",
+            ""Tareas"": []
+          }}
+        ]
+        ".Replace("\r", "");
+
         Assert.AreEqual(esperado, resultado);
     }
+
 }
