@@ -24,4 +24,12 @@ public class PruebasUsuarioVerificarPermisosDTO
         UsuarioVerificarPermisosDTO usuarioResumen = new UsuarioVerificarPermisosDTO();
         CollectionAssert.AreEqual(new List<ProyectoResumenDTO>(), usuarioResumen.ProyectosEnLosQueEsMiembro);
     }
+    
+    [TestMethod]
+    public void AsignarNombre()
+    {
+        UsuarioVerificarPermisosDTO usuarioPermisos = new UsuarioVerificarPermisosDTO();
+        usuarioPermisos.Nombre = "Nombre";
+        Assert.AreEqual(usuarioPermisos.Nombre, "Nombre");
+    }
 }
