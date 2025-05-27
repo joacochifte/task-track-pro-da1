@@ -50,6 +50,7 @@ public class Proyecto : EntidadBase
     
     public List<Tarea> Tareas { get; } = [];
     public Usuario Administrador { get; set; }
+    public Usuario? Lider { get; set; }
     public int DuracionEnHoras { get; private set; } = 0;
     public Proyecto()
     {
@@ -95,9 +96,9 @@ public class Proyecto : EntidadBase
         MiembrosDelProyecto.Remove(usuario);
     }
      
-    public void AgregarTarea(Tarea tarea, Usuario administrador)
+    public void AgregarTarea(Tarea tarea, Usuario usuarioQueIntentaAgregar)
     {
-        ValidarPermisosDeAdministradores(administrador);
+        ValidarPermisosDeLideres(usuarioQueIntentaAgregar);
         if (!Tareas.Contains(tarea))
         {
             Tareas.Add(tarea);
@@ -106,10 +107,9 @@ public class Proyecto : EntidadBase
         }
     }
 
-    public void EliminarTarea(Tarea tarea, Usuario administrador)
+    public void EliminarTarea(Tarea tarea, Usuario usuarioQueIntentaEliminar)
     {
-        ValidarPermisosDeAdministradores(administrador);
-        
+        ValidarPermisosDeLideres(usuarioQueIntentaEliminar);
         foreach (var miembro in MiembrosDelProyecto)
         {
             miembro.TareasAsignadas.Remove(tarea);
@@ -118,9 +118,9 @@ public class Proyecto : EntidadBase
         Tareas.Remove(tarea);
     }
 
-    public void AsignarMiembroATarea(Usuario miembroDeProyecto, Tarea tarea, Usuario administrador)
+    public void AsignarMiembroATarea(Usuario miembroDeProyecto, Tarea tarea, Usuario usuarioQueIntentaAsignar)
     {
-        ValidarPermisosDeAdministradorProyecto(administrador);
+        ValidarPermisosDeLideres(usuarioQueIntentaAsignar);
         ValidarTareaSeAsignaAMiembroDeProyecto(miembroDeProyecto);
         ValidarTareaPerteneceAlProyecto(tarea);
         
@@ -128,9 +128,9 @@ public class Proyecto : EntidadBase
         miembroDeProyecto.TareasAsignadas.Add(tarea);
     }
     
-    public void EliminarAsignacionDeTarea(Usuario miembroDeProyecto, Tarea tarea, Usuario administrador)
+    public void EliminarAsignacionDeTarea(Usuario miembroDeProyecto, Tarea tarea, Usuario usuarioQueIntentaDesasignar)
     {
-        ValidarPermisosDeAdministradorProyecto(administrador);
+        ValidarPermisosDeLideres(usuarioQueIntentaDesasignar);
         ValidarQueExisteLaAsignacionTareaUsuario(tarea, miembroDeProyecto);
         
         tarea.UsuariosAsignados.Remove(miembroDeProyecto);
@@ -156,6 +156,14 @@ public class Proyecto : EntidadBase
         if (!usuario.Equals(Administrador) && !usuario.EsAdminSistema)
         {
             throw new NoAutorizadoException("Solo los administradores pueden realizar esta acción.");
+        }
+    }
+        
+    private void ValidarPermisosDeLideres(Usuario usuario)
+    {
+        if (!usuario.Equals(Lider) && !usuario.Equals(Administrador) && !usuario.EsAdminSistema)
+        {
+            throw new NoAutorizadoException("Solo los líderes o administradores pueden realizar esta acción.");
         }
     }
     
