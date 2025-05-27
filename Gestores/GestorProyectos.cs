@@ -1,4 +1,6 @@
-﻿using Dominio;
+﻿using AutoMapper;
+using Aplicacion;
+using Dominio;
 using Dominio.Excepciones;
 using Dominio.InterfacesRepositorios;
 using Gestores.Interfaces;
@@ -8,17 +10,19 @@ namespace Gestores;
 
 public class GestorProyectos : IGestorProyectos
 {
+    private readonly IMapper _mapper;
     private IRepositorio<Proyecto> _repositorio;
     public List<Proyecto> Proyectos => _repositorio.ObtenerTodos().ToList();
-
+    
     public GestorProyectos()
     {
         _repositorio = new RepositorioEnMemoria<Proyecto>();
     }
     
-    public GestorProyectos(IRepositorio<Proyecto> repositorio)
+    public GestorProyectos(IRepositorio<Proyecto> repositorio, IMapper mapper)
     {
         _repositorio = repositorio;
+        _mapper = mapper;
     }
     
     public void AgregarProyecto(string nombre, string descripcion, DateTime fechaInicio, Usuario usuarioQueIntentaAgregar)
@@ -81,6 +85,12 @@ public class GestorProyectos : IGestorProyectos
         ValidarProyectoPerteneceAListaDeProyectos(proyecto);
         ValidarPermisosModificacionDeAdministrador(administradorDeSistema);
         proyecto.Administrador = nuevoAdministradorDeProyecto;
+    }
+
+    public bool EsAdminDeAlgunProyecto(UsuarioVerificarPermisosDTO usuarioDTO)
+    {
+        Usuario _usuario = _mapper.Map<Usuario>(usuarioDTO);
+        return EsAdminDeAlgunProyecto(_usuario);
     }
 
     public bool EsAdminDeAlgunProyecto(Usuario usuario)

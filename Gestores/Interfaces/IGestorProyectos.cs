@@ -1,4 +1,5 @@
-﻿using Dominio;
+﻿using Aplicacion;
+using Dominio;
 
 namespace Gestores.Interfaces;
 
@@ -20,7 +21,7 @@ public interface IGestorProyectos
     public void ModificarAdministradorDeProyecto(Proyecto proyecto, Usuario nuevoAdministradorDeProyecto,
         Usuario administradorDeSistema);
 
-    public bool EsAdminDeAlgunProyecto(Usuario usuario);
+    public bool EsAdminDeAlgunProyecto(UsuarioVerificarPermisosDTO usuarioDTO);
 
     public Proyecto ObtenerProyectoPorId(int id);
 
