@@ -11,9 +11,24 @@ public class ExportadorProyectosCSV : IExportadorProyectos
         {
             return "";
         }
-        else
+        var constructor = new StringBuilder();
+
+        foreach (var proyecto in proyectos.OrderBy(p => p.FechaInicio))
         {
-            return "";
+            constructor.AppendLine($"{proyecto.Nombre},{proyecto.FechaInicio:dd/MM/yyyy}");
+
+            foreach (var tarea in proyecto.Tareas.OrderByDescending(t => t.Titulo))
+            {
+                var enCaminoCritico = proyecto.CaminoCritico().Contains(tarea) ? "S" : "N";
+                constructor.AppendLine($"{tarea.Titulo},{tarea.FechaInicio:dd/MM/yyyy},{enCaminoCritico}");
+
+                foreach (var recurso in tarea.RecursosSinCantidades())
+                {
+                    var cantidad = tarea.Recursos[recurso];
+                    constructor.AppendLine($"{cantidad} {recurso.Nombre}");
+                }
+            }
         }
+        return constructor.ToString().Replace("\r", "").TrimEnd();
     }
 }
