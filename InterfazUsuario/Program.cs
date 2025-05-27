@@ -25,6 +25,8 @@ builder.Services.AddSingleton<LogicaSesion>();
 
 builder.Services.AddApexCharts();
 
+builder.Services.AddAutoMapper(typeof(Mapper).Assembly);
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
