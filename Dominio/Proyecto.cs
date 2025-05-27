@@ -69,6 +69,11 @@ public class Proyecto : EntidadBase
         Administrador = administrador;
     }
     
+    public Proyecto(string nombre, string descripcion, DateTime fechaInicio, Usuario administrador, Usuario lider):this(nombre, descripcion, fechaInicio, administrador)
+    {
+        Lider = lider;
+    }
+    
     private bool descripcionMenorIgual400(string descripcion)
     {
         return descripcion.Length <= 400;
