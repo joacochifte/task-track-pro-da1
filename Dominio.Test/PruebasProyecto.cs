@@ -1219,4 +1219,24 @@ public class PruebasProyecto
         
         CollectionAssert.AreEqual(new List<Tarea> { tarea1, tarea3 }, res);
     }
+    
+    [TestMethod]
+    public void ObtenerRecursosUsadosPorProyectoSiNoHayRecursos()
+    {
+        var proyecto = new Proyecto();
+        CollectionAssert.AreEqual(new List<Recurso>(), proyecto.RecursosUsadosPorProyecto());
+    }
+
+    [TestMethod]
+    public void ObtenerRecursosUsadosPorProyectoSiHayRecursos()
+    {
+        var recurso = new Recurso();
+        var admin = new  Usuario { EsAdminSistema = true };
+        var proyecto = new Proyecto();
+        var t = new Tarea();
+        proyecto.AgregarTarea(t, admin);
+        proyecto.AsignarRecursoATarea(admin, t, recurso, 3);
+        
+        CollectionAssert.AreEqual(new List<Recurso> { recurso }, proyecto.RecursosUsadosPorProyecto());
+    }
 }

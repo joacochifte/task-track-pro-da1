@@ -502,4 +502,19 @@ public class Proyecto : EntidadBase
 
         return false;
     }
+    
+    public List<Recurso> RecursosUsadosPorProyecto()
+    {
+        var recursos = new List<Recurso>();
+        foreach (var tarea in Tareas)
+        {
+            foreach (var r in tarea.Recursos.Keys)
+            {
+                if (tarea.Recursos[r] > 0)
+                    recursos.Add(r);
+            }
+        }
+        
+        return recursos;
+    }
 }
