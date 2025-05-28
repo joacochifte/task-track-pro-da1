@@ -86,6 +86,15 @@ public class GestorProyectos : IGestorProyectos
         proyecto.MiembrosDelProyecto.Remove(usuarioAEliminar);
         usuarioAEliminar.ProyectosEnLosQueEsMiembro.Remove(proyecto);
     }
+
+    public void ModificarAdministradorDeProyecto(int proyectoId, UsuarioDTO nuevoAdministradorDeProyectoDTO,
+        UsuarioVerificarPermisosDTO administradorDeSistemaDTO)
+    {
+        Proyecto _proyecto = ObtenerProyectoPorId(proyectoId);
+        Usuario _nuevoAdministradorDeProyecto = _mapper.Map<Usuario>(nuevoAdministradorDeProyectoDTO);
+        Usuario _administradorDeSistema =  _mapper.Map<Usuario>(administradorDeSistemaDTO);
+        ModificarAdministradorDeProyecto(_proyecto, _nuevoAdministradorDeProyecto, _administradorDeSistema);
+    }
     
     public void ModificarAdministradorDeProyecto(Proyecto proyecto, Usuario nuevoAdministradorDeProyecto,
         Usuario administradorDeSistema)

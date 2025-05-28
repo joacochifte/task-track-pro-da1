@@ -18,8 +18,8 @@ public interface IGestorProyectos
     public void EliminarUsuarioDeProyecto(Usuario usuarioAEliminar, Proyecto proyecto,
         Usuario usuarioQueIntentaEliminar);
 
-    public void ModificarAdministradorDeProyecto(Proyecto proyecto, Usuario nuevoAdministradorDeProyecto,
-        Usuario administradorDeSistema);
+    public void ModificarAdministradorDeProyecto(int proyectoId, UsuarioDTO nuevoAdministradorDeProyectoDTO,
+        UsuarioVerificarPermisosDTO administradorDeSistemaDTO);
 
     public bool EsAdminDeAlgunProyecto(UsuarioVerificarPermisosDTO usuarioDTO);
 
