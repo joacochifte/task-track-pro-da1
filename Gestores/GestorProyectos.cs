@@ -57,6 +57,14 @@ public class GestorProyectos : IGestorProyectos
         p.Descripcion = nuevaDescripcion;
     }
 
+    public void AsignarUsuarioAProyecto(UsuarioDTO usuarioDTO, ProyectoDTO proyectoDTO, UsuarioVerificarPermisosDTO usuarioQueIntentaModificarDTO)
+    {
+        Usuario _usuario = _mapper.Map<Usuario>(usuarioDTO);
+        Proyecto _proyecto = _mapper.Map<Proyecto>(proyectoDTO);
+        Usuario _usuarioQueIntenta = _mapper.Map<Usuario>(usuarioQueIntentaModificarDTO);
+        AsignarUsuarioAProyecto(_usuario, _proyecto, _usuarioQueIntenta);
+    }
+
     public void AsignarUsuarioAProyecto(Usuario usuario, Proyecto proyecto, Usuario usuarioQueIntentaModificar)
     {
         ValidarPermisosDeEliminacionYAsignacion(usuarioQueIntentaModificar, proyecto);
