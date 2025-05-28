@@ -151,6 +151,12 @@ public class GestorProyectos : IGestorProyectos
         }
     }
 
+    public ProyectoDTO ObtenerProyectoDTOPorId(int id)
+    {
+        Proyecto proyeccto = _repositorio.ObtenerPorId(id);
+        return _mapper.Map<ProyectoDTO>(proyeccto);
+    }
+
     public Proyecto ObtenerProyectoPorId(int id)
     {
         return _repositorio.ObtenerPorId(id);

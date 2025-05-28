@@ -23,7 +23,7 @@ public interface IGestorProyectos
 
     public bool EsAdminDeAlgunProyecto(UsuarioVerificarPermisosDTO usuarioDTO);
 
-    public Proyecto ObtenerProyectoPorId(int id);
+    public ProyectoDTO ObtenerProyectoDTOPorId(int id);
 
     public List<Proyecto> ObtenerProyectosVisibles(Usuario usuario);
 
