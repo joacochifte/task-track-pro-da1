@@ -72,6 +72,15 @@ public class GestorProyectos : IGestorProyectos
         proyecto.AgregarMiembro(usuario);
     }
 
+    public void EliminarUsuarioDeProyecto(UsuarioDTO usuarioAEliminarDTO, int proyectoId,
+        UsuarioVerificarPermisosDTO usuarioQueIntentaEliminarDTO)
+    {
+        Usuario _usuarioAEliminar = _mapper.Map<Usuario>(usuarioAEliminarDTO);
+        Usuario _usuarioQueIntenta = _mapper.Map<Usuario>(usuarioQueIntentaEliminarDTO);
+        Proyecto _proyecto = ObtenerProyectoPorId(proyectoId);
+        EliminarUsuarioDeProyecto(_usuarioAEliminar, _proyecto, _usuarioQueIntenta);
+    }
+
     public void EliminarUsuarioDeProyecto(Usuario usuarioAEliminar, Proyecto proyecto,
         Usuario usuarioQueIntentaEliminar)
     {

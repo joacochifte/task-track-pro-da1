@@ -15,8 +15,8 @@ public interface IGestorProyectos
 
     public void AsignarUsuarioAProyecto(UsuarioDTO usuario, int proyectoId, UsuarioVerificarPermisosDTO usuarioQueIntentaModificar);
 
-    public void EliminarUsuarioDeProyecto(Usuario usuarioAEliminar, Proyecto proyecto,
-        Usuario usuarioQueIntentaEliminar);
+    public void EliminarUsuarioDeProyecto(UsuarioDTO usuarioAEliminarDTO, int proyectoId,
+        UsuarioVerificarPermisosDTO usuarioQueIntentaEliminarDTO);
 
     public void ModificarAdministradorDeProyecto(int proyectoId, UsuarioDTO nuevoAdministradorDeProyectoDTO,
         UsuarioVerificarPermisosDTO administradorDeSistemaDTO);
@@ -25,7 +25,7 @@ public interface IGestorProyectos
 
     public ProyectoDTO ObtenerProyectoDTOPorId(int id);
 
-    public List<ProyectoResumenDTO> ObtenerProyectosVisibles(UsuarioVerificarPermisosDTO usuario);
+    public List<ProyectoResumenDTO> ObtenerProyectosVisibles(UsuarioVerificarPermisosDTO usuarioDTO);
 
     public bool ObtenerDisponibilidadRecurso(Recurso recurso, DateTime fechaInicio, DateTime fechaFin);
 
