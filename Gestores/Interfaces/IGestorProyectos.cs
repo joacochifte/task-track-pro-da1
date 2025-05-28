@@ -25,7 +25,7 @@ public interface IGestorProyectos
 
     public ProyectoDTO ObtenerProyectoDTOPorId(int id);
 
-    public List<Proyecto> ObtenerProyectosVisibles(Usuario usuario);
+    public List<ProyectoResumenDTO> ObtenerProyectosVisibles(UsuarioVerificarPermisosDTO usuario);
 
     public bool ObtenerDisponibilidadRecurso(Recurso recurso, DateTime fechaInicio, DateTime fechaFin);
 

@@ -169,7 +169,13 @@ public class GestorProyectos : IGestorProyectos
     {
         return _repositorio.ObtenerPorId(id);
     }
-    
+
+    public List<ProyectoResumenDTO> ObtenerProyectosVisibles(UsuarioVerificarPermisosDTO usuarioDTO)
+    {
+        Usuario usuario = _mapper.Map<Usuario>(usuarioDTO);
+        List<Proyecto> _proyectos = ObtenerProyectosVisibles(usuario);
+        return _mapper.Map<List<ProyectoResumenDTO>>(_proyectos);
+    }
     public List<Proyecto> ObtenerProyectosVisibles(Usuario usuario)
     {
         if (usuario.EsAdminSistema)
