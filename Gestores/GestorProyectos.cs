@@ -57,10 +57,10 @@ public class GestorProyectos : IGestorProyectos
         p.Descripcion = nuevaDescripcion;
     }
 
-    public void AsignarUsuarioAProyecto(UsuarioDTO usuarioDTO, ProyectoDTO proyectoDTO, UsuarioVerificarPermisosDTO usuarioQueIntentaModificarDTO)
+    public void AsignarUsuarioAProyecto(UsuarioDTO usuarioDTO, int proyectoId, UsuarioVerificarPermisosDTO usuarioQueIntentaModificarDTO)
     {
         Usuario _usuario = _mapper.Map<Usuario>(usuarioDTO);
-        Proyecto _proyecto = _mapper.Map<Proyecto>(proyectoDTO);
+        Proyecto _proyecto = ObtenerProyectoPorId(proyectoId);
         Usuario _usuarioQueIntenta = _mapper.Map<Usuario>(usuarioQueIntentaModificarDTO);
         AsignarUsuarioAProyecto(_usuario, _proyecto, _usuarioQueIntenta);
     }

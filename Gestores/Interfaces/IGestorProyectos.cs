@@ -13,7 +13,7 @@ public interface IGestorProyectos
 
     public void ModificarDescripcion(Proyecto p, string nuevaDescripcion, Usuario usuarioQueIntentaModificar);
 
-    public void AsignarUsuarioAProyecto(UsuarioDTO usuario, ProyectoDTO proyecto, UsuarioVerificarPermisosDTO usuarioQueIntentaModificar);
+    public void AsignarUsuarioAProyecto(UsuarioDTO usuario, int proyectoId, UsuarioVerificarPermisosDTO usuarioQueIntentaModificar);
 
     public void EliminarUsuarioDeProyecto(Usuario usuarioAEliminar, Proyecto proyecto,
         Usuario usuarioQueIntentaEliminar);
