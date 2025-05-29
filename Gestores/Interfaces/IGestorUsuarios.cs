@@ -25,7 +25,7 @@ public interface IGestorUsuarios
 
     public void ModificarNombre(string email, string nuevoNombre, Usuario usuarioQueRealizaOperacion);
 
-    public void ModificarApellido(string email, string nuevoApellido, Usuario usuarioQueRealizaOperacion);
+    public void ModificarApellido(string email, string nuevoApellido, UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDTO);
 
     public void ModificarEmail(string antiguoEmail, string nuevoEmail, UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDTO);
 

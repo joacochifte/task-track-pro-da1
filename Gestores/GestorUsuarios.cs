@@ -125,6 +125,13 @@ public class GestorUsuarios : IGestorUsuarios
         usuario.Nombre = nuevoNombre;
     }
 
+    public void ModificarApellido(string email, string nuevoApellido,
+        UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDTO)
+    {
+        Usuario _usuario = _mapper.Map<Usuario>(usuarioQueRealizaOperacionDTO);
+        ModificarApellido(email, nuevoApellido, _usuario);
+    }
+
     public void ModificarApellido(string email, string nuevoApellido, Usuario usuarioQueRealizaOperacion)
     {
         if (!usuarioQueRealizaOperacion.EsAdminSistema)
