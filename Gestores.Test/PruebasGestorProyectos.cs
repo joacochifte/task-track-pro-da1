@@ -650,4 +650,13 @@ public class PruebasGestorProyectos
         };
         CollectionAssert.AreEquivalent(fechas, dic.Keys);
     }
+
+    [TestMethod]
+    public void ObtenerDisponibilidadDeRecursoPorFechaPorDefectoEsCantiadDeRecurso()
+    {
+        var gp = new GestorProyectos();
+        var recurso = new Recurso { CantidadDisponible = 3 };
+        var dic = gp.DisponibilidadRecursoPorFechas(recurso, DateTime.Today, DateTime.Today.AddDays(3));
+        Assert.IsTrue(dic.All(t => t.Value == 3));
+    }
 }
