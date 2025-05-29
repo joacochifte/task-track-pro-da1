@@ -1,25 +1,32 @@
 ﻿@using Dominio
 @using Gestores.Interfaces
 @using ApexCharts
-@inject IGestorRecursos Gr
 @inject IGestorProyectos Gp
-<ApexChart TItem="DatoPunto" Title="Disponibilidad de recursos por fecha"
-           XAxisType="XAxisType.Datetime"
-           Options="options"
->
+@if (Proyecto.RecursosUsadosPorProyecto().Count == 0)
+{
+    <p>Este proyecto no utiliza ningún recurso.</p>
+}
+else
+{
+    <ApexChart TItem="DatoPunto" Title="Disponibilidad de recursos por fecha"
+               XAxisType="XAxisType.Datetime"
+               Options="options"
+    >
 
-    @foreach (var recurso in Proyecto.RecursosUsadosPorProyecto())
-    {
-        <ApexPointSeries TItem="DatoPunto"
-                         Items="Gp.DisponibilidadRecursoPorFechas(recurso)"
-                         Name="@recurso.Nombre"
-                         SeriesType="SeriesType.Line"
-                         XValue="@(e => e.Key)"
-                         YValue="@(e => e.Value)"
-                         OrderBy="e=>e.X"
-                         />
-    }
-</ApexChart>
+        @foreach (var recurso in Proyecto.RecursosUsadosPorProyecto())
+        {
+            <ApexPointSeries TItem="DatoPunto"
+                             Items="ObtenerInformacionDatoPunto(recurso)"
+                             Name="@recurso.Nombre"
+                             SeriesType="SeriesType.Line"
+                             XValue="@(e => e.X)"
+                             YValue="@(e => e.Y)"
+                             OrderBy="e=>e.X"
+            />
+        }
+    </ApexChart>
+}
+
 
 @code {
     [Parameter]
@@ -33,15 +40,7 @@
     protected override void OnInitialized()
     {
 
-        options.Debug = true;
-        options.ForecastDataPoints = new ForecastDataPoints
-            {
-                Count = 3,
-                DashArray = 4,
-                FillOpacity = 0.5,
-            };
         options.Tooltip = new Tooltip { X = new TooltipX { Format = @"MMMM \ yyyy" } };
-        options.Subtitle = new Subtitle { OffsetY = 15, Text = "DateTime sample with options" };
         options.Tooltip = new Tooltip
             {
                 Y = new TooltipY
@@ -52,34 +51,36 @@
             };
         options.Xaxis = new XAxis
             {
+                Type = XAxisType.Datetime,
                 Title = new AxisTitle
                 {
                     OffsetY = 5,
-                    Text = "Month",
+                    Text = "Fecha",
                     Style = new AxisTitleStyle { FontSize = "14px", Color = "lightgrey" }
                 },
                 AxisBorder = new AxisBorder
                 {
                     Height = 2
-                }
+                },
+                Labels = new XAxisLabels
+                {
+                    Format = "dd MMM"
+                },
+                StepSize = 86400000,
             };
         options.Yaxis = new List<YAxis>();
         options.Yaxis.Add(new YAxis
             {
                 DecimalsInFloat = 0,
                 Labels = new YAxisLabels { Rotate = -45, Style = new AxisLabelStyle { FontSize = "10px" } },
-                Title = new AxisTitle { Text = "Value", Style = new AxisTitleStyle { FontSize = "14px", Color = "lightgrey" } }
+                Title = new AxisTitle { Text = "Disponibilidad", Style = new AxisTitleStyle { FontSize = "14px", Color = "lightgrey" } }
             });
-
-        options.Annotations = new Annotations { Yaxis = new List<AnnotationsYAxis>() };
-        options.Annotations.Yaxis.Add(new AnnotationsYAxis
-            {
-                Y = 50000,
-                BorderWidth = 2,
-                StrokeDashArray = 5,
-                BorderColor = "red",
-                Label = new Label { Text = "Monthly Target" }
-            });
+        options.Stroke = new Stroke
+        {
+            Curve = [Curve.Stepline],
+            Width = 2,
+            DashArray = 0
+        };
     }
 
     private class DatoPunto

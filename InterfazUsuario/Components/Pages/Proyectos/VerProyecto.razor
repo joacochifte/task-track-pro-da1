@@ -187,7 +187,31 @@
         }
         <hr/>
 
-
+        <div class="d-flex flex-column justify-content-start ms-0 ps-0 mt-4 container">
+            <h5>Buscar disponibilidad de recursos de este proyecto en el tiempo</h5>
+            <form class="row g-3" @onsubmit="BuscarGraficoRecursos" @onsubmit:preventDefault>
+                <div class="col-md-4">
+                    <label for="startDate" class="form-label">Fecha Inicio</label>
+                    <input type="date" class="form-control" id="startDate" name="startDate" @bind="_fechaInicioBusquedaRecurso" required>
+                </div>
+                <div class="col-md-4">
+                    <label for="finishDate" class="form-label">Fecha Fin</label>
+                    <input type="date" class="form-control" id="finishDate" name="finishDate" @bind="_fechaFinBusquedaRecurso" required>
+                </div>
+                <div class="col-md-4 d-flex align-items-end">
+                    <button type="submit" class="btn btn-primary w-100">Buscar</button>
+                </div>
+            </form>
+            @if (_seBusco)
+            {
+                <GraficoUsoRecurso
+                    Proyecto="_proyecto"
+                    FechaInicio="_fechaInicioBusquedaRecurso"
+                    FechaFin="_fechaFinBusquedaRecurso"/>
+            }
+        </div>
+        <hr/>
+        
         <div class="d-flex justify-content-between mt-4">
             <button class="btn btn-primary" @onclick="() => Volver()">Volver</button>
             @if (_proyecto.Administrador.Equals(LogicaSesion.ObtenerUsuarioLogeado()) || LogicaSesion.ObtenerUsuarioLogeado().EsAdminSistema)
@@ -219,6 +243,10 @@
     
     private bool _editar;
     private bool _mostrarConfirmacionEliminarProyecto;
+
+    private bool _seBusco;
+    private DateTime _fechaInicioBusquedaRecurso = DateTime.Today;
+    private DateTime _fechaFinBusquedaRecurso = DateTime.Today;
     
     protected override void OnInitialized()
     {
@@ -373,5 +401,10 @@
     private void AgregarTarea()
     {
         NavigationManager.NavigateTo($"/tareas/agregar-tarea/{Id}");
+    }
+
+    private void BuscarGraficoRecursos()
+    {
+        _seBusco = true;
     }
 }
