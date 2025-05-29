@@ -153,6 +153,13 @@ public class GestorUsuarios : IGestorUsuarios
     {
         return Usuarios.Count != 0;
     }
+
+    public List<UsuarioResumenDTO> MiembrosDisponiblesParaAgregarAProyecto(ProyectoParticipantesDTO proyectoDTO)
+    {
+        Proyecto _proyecto = _mapper.Map<Proyecto>(proyectoDTO);
+        List<Usuario> _usuarios = MiembrosDisponiblesParaAgregarAProyecto(_proyecto);
+        return _mapper.Map<List<UsuarioResumenDTO>>(_usuarios);
+    }
     
     public List<Usuario> MiembrosDisponiblesParaAgregarAProyecto(Proyecto proyecto)
     {

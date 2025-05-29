@@ -31,7 +31,7 @@ public interface IGestorUsuarios
 
     public bool HayUsuarios();
 
-    public List<Usuario> MiembrosDisponiblesParaAgregarAProyecto(Proyecto proyecto);
+    public List<UsuarioResumenDTO> MiembrosDisponiblesParaAgregarAProyecto(ProyectoParticipantesDTO proyectoDTO);
 
     public List<UsuarioResumenDTO> MiembrosDelProyectoNoAsignadosATarea(ProyectoParticipantesDTO proyectoDTO, TareaAsignadosDTO tareaDTO);
 }
