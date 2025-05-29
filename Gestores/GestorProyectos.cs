@@ -238,6 +238,13 @@ public class GestorProyectos : IGestorProyectos
         return proyectos;
     }
 
+    public bool ObtenerDisponibilidadRecurso(RecursoCantidadDisponibleDTO recursoDTO, DateTime fechaInicio,
+        DateTime fechaFin)
+    {
+        Recurso _recurso = _mapper.Map<Recurso>(recursoDTO);
+        return ObtenerDisponibilidadRecurso(_recurso, fechaInicio, fechaFin);
+    }
+
     public bool ObtenerDisponibilidadRecurso(Recurso recurso, DateTime fechaInicio, DateTime fechaFin)
     {
         return DisponibilidadTotalRecurso(recurso, fechaInicio, fechaFin) > 0;
