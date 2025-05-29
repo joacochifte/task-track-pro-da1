@@ -49,7 +49,7 @@ public class GestorRecursos : IGestorRecursos
 
     public void AgregarRecurso(UsuarioVerificarPermisosDTO usuarioDTO, string nombre, string tipo, int cantidad = 1,
         string? descripcion = null,
-        ProyectoAdministradorDTO? proyectoDTO = null)
+        ProyectoParticipantesDTO? proyectoDTO = null)
     {
         Usuario _usuarioQueIntenta = _mapper.Map<Usuario>(usuarioDTO);
         Proyecto _proyecto = null;
@@ -182,7 +182,7 @@ public class GestorRecursos : IGestorRecursos
         return _repositorio.ObtenerPorId(id);
     }
 
-    public List<RecursoResumenDTO> RecursosNoAsignadosATarea(TareaRecursosDTO tareaDTO)
+    public List<RecursoResumenDTO> RecursosNoAsignadosATarea(TareaAsignadosDTO tareaDTO)
     {
         Tarea _tarea = _mapper.Map<Tarea>(tareaDTO);
         List<Recurso> _recursos = RecursosNoAsignadosATarea(_tarea);

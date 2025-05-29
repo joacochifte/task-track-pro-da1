@@ -10,7 +10,7 @@ public interface IGestorRecursos
     public void AgregarRecurso(UsuarioVerificarPermisosDTO usuarioDTO, RecursoDTO recursoDTO);
 
     public void AgregarRecurso(UsuarioVerificarPermisosDTO usuarioDTO, string nombre, string tipo, int cantidad = 1, string? descripcion = null,
-        ProyectoAdministradorDTO? proyectoDTO = null);
+        ProyectoParticipantesDTO? proyectoDTO = null);
 
     public void EliminarRecurso(UsuarioVerificarPermisosDTO usuarioDTO, string nombre);
 
@@ -24,6 +24,6 @@ public interface IGestorRecursos
 
     public RecursoDTO ObtenerRecursoDTOPorId(int id);
 
-    public List<RecursoResumenDTO> RecursosNoAsignadosATarea(TareaRecursosDTO tareaDTO);
+    public List<RecursoResumenDTO> RecursosNoAsignadosATarea(TareaAsignadosDTO tareaDTO);
     
 }

@@ -1,4 +1,5 @@
-﻿using Dominio;
+﻿using Aplicacion;
+using Dominio;
 
 namespace Gestores.Interfaces;
 
@@ -32,5 +33,5 @@ public interface IGestorUsuarios
 
     public List<Usuario> MiembrosDisponiblesParaAgregarAProyecto(Proyecto proyecto);
 
-    public List<Usuario> MiembrosDelProyectoNoAsignadosATarea(Proyecto proyecto, Tarea tarea);
+    public List<UsuarioResumenDTO> MiembrosDelProyectoNoAsignadosATarea(ProyectoParticipantesDTO proyectoDTO, TareaAsignadosDTO tareaDTO);
 }

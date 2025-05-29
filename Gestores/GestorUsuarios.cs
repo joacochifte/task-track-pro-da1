@@ -1,3 +1,5 @@
+using AutoMapper;
+using Aplicacion;
 using Dominio;
 using Dominio.Excepciones;
 using Dominio.InterfacesRepositorios;
@@ -8,6 +10,7 @@ namespace Gestores;
 
 public class GestorUsuarios : IGestorUsuarios
 {
+    private readonly IMapper _mapper;
     private IRepositorio<Usuario> _repositorio;
     public List<Usuario> Usuarios => _repositorio.ObtenerTodos().ToList();
 
@@ -19,6 +22,12 @@ public class GestorUsuarios : IGestorUsuarios
     public GestorUsuarios(IRepositorio<Usuario> repositorio)
     {
         _repositorio = repositorio;
+    }
+    
+    public GestorUsuarios(IRepositorio<Usuario> repositorio, IMapper mapper)
+    {
+        _repositorio = repositorio;
+        _mapper = mapper;
     }
 
     public void AgregarUsuario(string nombre, string apellido, string email, DateTime fechaNac, string contrasena, Usuario usuarioQueRealizaOperacion)
@@ -148,6 +157,15 @@ public class GestorUsuarios : IGestorUsuarios
     public List<Usuario> MiembrosDisponiblesParaAgregarAProyecto(Proyecto proyecto)
     {
         return Usuarios.Where(u => !proyecto.MiembrosDelProyecto.Contains(u)).ToList();
+    }
+
+    public List<UsuarioResumenDTO> MiembrosDelProyectoNoAsignadosATarea(ProyectoParticipantesDTO proyectoDTO,
+        TareaAsignadosDTO tareaDTO)
+    {
+        Proyecto _proyecto = _mapper.Map<Proyecto>(proyectoDTO);
+        Tarea _tarea = _mapper.Map<Tarea>(tareaDTO);
+        List<Usuario> _usuarios = MiembrosDelProyectoNoAsignadosATarea(_proyecto, _tarea);
+        return _mapper.Map<List<UsuarioResumenDTO>>(_usuarios);
     }
     public List<Usuario> MiembrosDelProyectoNoAsignadosATarea(Proyecto proyecto, Tarea tarea)
     {
