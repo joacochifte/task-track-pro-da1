@@ -8,7 +8,7 @@
            Options="options"
 >
 
-    @foreach (var recurso in Gr.RecursosUsadosPorProyecto(Proyecto))
+    @foreach (var recurso in Proyecto.RecursosUsadosPorProyecto())
     {
         <ApexPointSeries TItem="DatoPunto"
                          Items="Gp.DisponibilidadRecursoPorFechas(recurso)"
@@ -96,7 +96,7 @@
 
     private List<DatoPunto> ObtenerInformacionDatoPunto(Recurso recurso)
     {
-        Dictionary<DateTime, int> diccionario = DisponibilidadRecursoPorFechas(recurso, FechaInicio, FechaFin);
+        Dictionary<DateTime, int> diccionario = Gp.DisponibilidadRecursoPorFechas(recurso, FechaInicio, FechaFin);
         var datos = diccionario.Select(kv => new DatoPunto(kv.Key, kv.Value));
         return datos.ToList();
     }

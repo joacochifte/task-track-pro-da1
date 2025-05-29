@@ -635,4 +635,19 @@ public class PruebasGestorProyectos
         var recurso = new Recurso { CantidadDisponible = 1 };
         gp.EncontrarFechaDisponible(recurso, 2, 1);
     }
+
+    [TestMethod]
+    public void ObtenerDisponibilidadDeRecursoPorFechaHayClavePorCadaFecha()
+    {
+        var gp = new GestorProyectos();
+        var r = new Recurso();
+        var dic = gp.DisponibilidadRecursoPorFechas(r, DateTime.Today, DateTime.Today.AddDays(2));
+        var fechas = new List<DateTime>
+        {
+            DateTime.Today,
+            DateTime.Today.AddDays(1),
+            DateTime.Today.AddDays(2),
+        };
+        CollectionAssert.AreEquivalent(fechas, dic.Keys);
+    }
 }
