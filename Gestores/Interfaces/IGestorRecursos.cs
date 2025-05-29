@@ -12,7 +12,7 @@ public interface IGestorRecursos
     public void AgregarRecurso(Usuario usuario, string nombre, string tipo, int cantidad = 1, string? descripcion = null,
         Proyecto? proyecto = null);
 
-    public void EliminarRecurso(Usuario usuario, string nombre);
+    public void EliminarRecurso(UsuarioVerificarPermisosDTO usuarioDTO, string nombre);
 
     public void ModificarNombre(UsuarioVerificarPermisosDTO usuarioDTO, string antiguoNombre, string nuevoNombre);
 

@@ -58,6 +58,12 @@ public class GestorRecursos : IGestorRecursos
         _repositorio.Insertar(recurso);
     }
 
+    public void EliminarRecurso(UsuarioVerificarPermisosDTO usuarioDTO, string nombre)
+    {
+        Usuario _usuarioQueIntenta = _mapper.Map<Usuario>(usuarioDTO);
+        EliminarRecurso(_usuarioQueIntenta, nombre);
+    }
+
     public void EliminarRecurso(Usuario usuario, string nombre)
     {
         var recurso = Recursos.FirstOrDefault(r => r.Nombre == nombre) ??
