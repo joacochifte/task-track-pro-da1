@@ -83,6 +83,12 @@ public class GestorUsuarios : IGestorUsuarios
         return nuevaContrasena;
     }
 
+    public void EliminarUsuario(string email, UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDTO)
+    {
+        Usuario _usuario = _mapper.Map<Usuario>(usuarioQueRealizaOperacionDTO);
+        EliminarUsuario(email, _usuario);
+    }
+
     public void EliminarUsuario(string email, Usuario usuarioQueRealizaOperacion)
     {
         if (!usuarioQueRealizaOperacion.EsAdminSistema)
