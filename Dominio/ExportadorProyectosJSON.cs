@@ -8,6 +8,14 @@ public class ExportadorProyectosJSON : IExportadorProyectos
     public string Exportar(List<Proyecto> proyectos)
     {
         if (proyectos.Count == 0) return "[]";
-        return "";
+        var exportables = proyectos
+            .Select(p => new
+            {
+                Nombre = p.Nombre,
+                FechaInicio = p.FechaInicio.ToString("dd/MM/yyyy"),
+                Tareas = Array.Empty<object>()
+            });
+        var opciones = new JsonSerializerOptions { WriteIndented = true };
+        return JsonSerializer.Serialize(exportables, opciones);
     }
 }
