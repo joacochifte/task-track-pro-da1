@@ -1,4 +1,6 @@
-﻿namespace Dominio.Test;
+﻿using System.Text.Json;
+
+namespace Dominio.Test;
 
 [TestClass]
 public class PruebasExportadorProyectosJSON 
@@ -17,22 +19,24 @@ public class PruebasExportadorProyectosJSON
     public void ExportarProyectosJSONConUnProyectoSinTareas()
     {
         var proyecto = new Proyecto("Proyecto 1", "desc", DateTime.Today);
-
         var exportador = new ExportadorProyectosJSON();
+        
         var resultado = exportador.Exportar(new List<Proyecto> { proyecto });
 
-        string esperado = @$"[
-  {{
-    ""Nombre"": ""Proyecto 1"",
-    ""FechaInicio"": ""{DateTime.Today:dd/MM/yyyy}"",
-    ""Tareas"": []
-  }}
-]".Replace("\r", "");
+        var esperado = JsonSerializer.Serialize(new[]
+        {
+            new
+            {
+                Nombre = "Proyecto 1",
+                FechaInicio = DateTime.Today.ToString("dd/MM/yyyy"),
+                Tareas = Array.Empty<object>()
+            }
+        }, new JsonSerializerOptions { WriteIndented = true });
 
         Assert.AreEqual(
-                esperado.Replace("\r", "").Trim(),
-                resultado.Replace("\r", "").Trim()
-            );
+            esperado.Replace("\r", "").Trim(),
+            resultado.Replace("\r", "").Trim()
+        );
     }
 
 }
