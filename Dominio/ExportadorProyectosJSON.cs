@@ -10,12 +10,28 @@ public class ExportadorProyectosJSON : IExportadorProyectos
         if (proyectos.Count == 0) return "[]";
         var exportables = proyectos
             .OrderBy(p => p.FechaInicio) 
-            .Select(p => new
+            .Select(p => 
             {
-                Nombre = p.Nombre,
-                FechaInicio = p.FechaInicio.ToString("dd/MM/yyyy"),
-                Tareas = Array.Empty<object>()
-            });
+                var caminoCritico = p.CaminoCritico();
+                return new
+                {
+                    Nombre = p.Nombre,
+                    FechaInicio = p.FechaInicio.ToString("dd/MM/yyyy"),
+                    Tareas = p.Tareas
+                        .OrderByDescending(t => t.Titulo)
+                        .Select(t => new
+                        {
+                            Titulo = t.Titulo,
+                            FechaInicio = t.FechaInicio.ToString("dd/MM/yyyy"),
+                            Duracion = t.Duracion,
+                            EnCaminoCritico = caminoCritico.Contains(t) ? "S" : "N",
+                            Recursos = Array.Empty<object>()
+                        })
+                        .ToList()
+                };
+            })
+            .ToList();
+        
         var opciones = new JsonSerializerOptions { WriteIndented = true };
         return JsonSerializer.Serialize(exportables, opciones);
     }

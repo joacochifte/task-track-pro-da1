@@ -15,9 +15,7 @@
 	<s:String x:Key="/Default/Environment/Highlighting/HighlightingSourceSnapshotLocation/@EntryValue">C:\Users\USUARIO\AppData\Local\JetBrains\Rider2025.1\resharper-host\temp\Rider\vAny\CoverageData\_TaskTrackPro.1393888143\Snapshot\snapshot.utdcvr</s:String>
 	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=0a801450_002Dbcdd_002D44ed_002D92b2_002De8a9fcc423d9/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="ExportarProyectosJSONConUnProyectoSinTareas" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
   &lt;TestAncestor&gt;&#xD;
-    &lt;TestId&gt;MSTest::E22FFCB5-A1D5-4A11-93AA-17D982089A6A::net8.0::Dominio.Test.PruebasExportadorProyectosJSON.ExportarProyectosJSONConUnProyectoSinTareas&lt;/TestId&gt;&#xD;
-    &lt;TestId&gt;MSTest::E22FFCB5-A1D5-4A11-93AA-17D982089A6A::net8.0::Dominio.Test.PruebasExportadorProyectosJSON.ExportarProyectosJSON_DosProyectosSinTareas_OrdenadosPorFecha&lt;/TestId&gt;&#xD;
-    &lt;TestId&gt;MSTest::E22FFCB5-A1D5-4A11-93AA-17D982089A6A::net8.0::Dominio.Test.PruebasExportadorProyectosJSON.ExportarProyectosJSON_ProyectoConTareasSinRecursos&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;MSTest::E22FFCB5-A1D5-4A11-93AA-17D982089A6A::net8.0::Dominio.Test.PruebasExportadorProyectosJSON&lt;/TestId&gt;&#xD;
   &lt;/TestAncestor&gt;&#xD;
 &lt;/SessionState&gt;</s:String>
 	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=1eb1a464_002D3eaa_002D404d_002D92e5_002D45043cc3590a/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="All tests from Solution" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
