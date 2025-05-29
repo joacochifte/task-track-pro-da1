@@ -5,7 +5,7 @@ namespace Gestores.Interfaces;
 
 public interface IGestorProyectos
 {
-    public void AgregarProyecto(Proyecto p, Usuario usuarioQueIntentaAgregar);
+    public void AgregarProyecto(int proyectoId, UsuarioVerificarPermisosDTO usuarioQueIntentaAgregarDTO);
     
     public void EliminarProyecto(int proyectoId, UsuarioVerificarPermisosDTO usuarioQueIntentaEliminarDTO);
 

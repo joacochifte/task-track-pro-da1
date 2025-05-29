@@ -31,6 +31,14 @@ public class GestorProyectos : IGestorProyectos
         Proyecto p = new Proyecto(nombre, descripcion, fechaInicio);
         _repositorio.Insertar(p);
     }
+
+    public void AgregarProyecto(int proyectoId, UsuarioVerificarPermisosDTO usuarioQueIntentaAgregarDTO)
+    {
+        Proyecto _proyecto = _repositorio.ObtenerPorId(proyectoId);
+        Usuario _usuarioQueIntenta = _mapper.Map<Usuario>(usuarioQueIntentaAgregarDTO);
+        AgregarProyecto(_proyecto, _usuarioQueIntenta);
+    }
+    
     public void AgregarProyecto(Proyecto p, Usuario usuarioQueIntentaAgregar)
     {
         ValidarPermisosDeAgregarProyecto(usuarioQueIntentaAgregar);
