@@ -7,7 +7,7 @@ public interface IGestorRecursos
 {
     public List<Recurso> Recursos { get; }
     
-    public void AgregarRecurso(Usuario usuario, Recurso recurso);
+    public void AgregarRecurso(UsuarioVerificarPermisosDTO usuarioDTO, RecursoDTO recursoDTO);
 
     public void AgregarRecurso(UsuarioVerificarPermisosDTO usuarioDTO, string nombre, string tipo, int cantidad = 1, string? descripcion = null,
         ProyectoAdministradorDTO? proyectoDTO = null);

@@ -30,6 +30,13 @@ public class GestorRecursos : IGestorRecursos
         _mapper = mapper;
     }
 
+    public void AgregarRecurso(UsuarioVerificarPermisosDTO usuarioDTO, RecursoDTO recursoDTO)
+    {
+        Usuario _usuarioQueIntenta = _mapper.Map<Usuario>(usuarioDTO);
+        Recurso _recurso = _mapper.Map<Recurso>(recursoDTO);
+        AgregarRecurso(_usuarioQueIntenta, _recurso);
+    }
+
     public void AgregarRecurso(Usuario usuario, Recurso recurso)
     {
         if (!usuario.EsAdminSistema) throw new NoAutorizadoException("Solo administradores pueden agregar nuevos recursos");
