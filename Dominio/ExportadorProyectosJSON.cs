@@ -25,7 +25,13 @@ public class ExportadorProyectosJSON : IExportadorProyectos
                             FechaInicio = t.FechaInicio.ToString("dd/MM/yyyy"),
                             Duracion = t.Duracion,
                             EnCaminoCritico = caminoCritico.Contains(t) ? "S" : "N",
-                            Recursos = Array.Empty<object>()
+                            Recursos = t.Recursos
+                                .Select(r => new
+                                {
+                                    Nombre = r.Key.Nombre,
+                                    Cantidad = r.Value
+                                })
+                                .ToList()
                         })
                         .ToList()
                 };
