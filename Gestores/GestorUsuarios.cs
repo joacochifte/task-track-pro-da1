@@ -39,6 +39,12 @@ public class GestorUsuarios : IGestorUsuarios
         var usuario = new Usuario(nombre, apellido, email, fechaNac, contrasena);
         AgregarUsuarioHelper(usuario, false);
     }
+
+    public UsuarioDTO IniciarSesionDTO(string email, string contrasena)
+    {
+        Usuario _usuario = IniciarSesion(email, contrasena);
+        return _mapper.Map<UsuarioDTO>(_usuario);
+    }
     
     public Usuario IniciarSesion(string email, string contrasena)
     {
