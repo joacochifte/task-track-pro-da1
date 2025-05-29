@@ -17,6 +17,7 @@
   &lt;TestAncestor&gt;&#xD;
     &lt;TestId&gt;MSTest::592539E9-EB53-440A-98BB-7E284BE4BF09::net8.0::Gestores.Test.PruebasGestorProyectos.ObtenerDisponibilidadDeRecursoPorFechaHayClavePorCadaFecha&lt;/TestId&gt;&#xD;
     &lt;TestId&gt;MSTest::592539E9-EB53-440A-98BB-7E284BE4BF09::net8.0::Gestores.Test.PruebasGestorProyectos.ObtenerDisponibilidadDeRecursoPorFechaPorDefectoEsCantiadDeRecurso&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;MSTest::592539E9-EB53-440A-98BB-7E284BE4BF09::net8.0::Gestores.Test.PruebasGestorProyectos.ObtenerDisponibilidadDeRecursoPorFechasCuandoElRecursoEsUtilizado&lt;/TestId&gt;&#xD;
   &lt;/TestAncestor&gt;&#xD;
 &lt;/SessionState&gt;</s:String>
 	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=272ce2a4_002Dc0fc_002D42d0_002D9f4e_002D931394a10a6c/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="PruebasTareaResumenDTO" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
