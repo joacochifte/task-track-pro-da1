@@ -1,4 +1,5 @@
-﻿using Dominio;
+﻿using Aplicacion;
+using Dominio;
 
 namespace Gestores.Interfaces;
 
@@ -23,6 +24,6 @@ public interface IGestorRecursos
 
     public Recurso ObtenerRecursoPorId(int id);
 
-    public List<Recurso> RecursosNoAsignadosATarea(Tarea tarea);
+    public List<RecursoResumenDTO> RecursosNoAsignadosATarea(TareaRecursosDTO tareaDTO);
     
 }

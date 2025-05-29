@@ -1,3 +1,5 @@
+using AutoMapper;
+using Aplicacion;
 using Dominio;
 using Dominio.Excepciones;
 using Dominio.InterfacesRepositorios;
@@ -8,6 +10,7 @@ namespace Gestores;
 
 public class GestorRecursos : IGestorRecursos
 {
+    private readonly IMapper _mapper;
     private IRepositorio<Recurso> _repositorio;
     public List<Recurso> Recursos => _repositorio.ObtenerTodos().ToList();
 
@@ -19,6 +22,12 @@ public class GestorRecursos : IGestorRecursos
     public GestorRecursos(IRepositorio<Recurso> repositorio)
     {
         _repositorio = repositorio;
+    }
+    
+    public GestorRecursos(IRepositorio<Recurso> repositorio, IMapper mapper)
+    {
+        _repositorio = repositorio;
+        _mapper = mapper;
     }
 
     public void AgregarRecurso(Usuario usuario, Recurso recurso)
@@ -115,6 +124,14 @@ public class GestorRecursos : IGestorRecursos
     public Recurso ObtenerRecursoPorId(int id)
     {
         return _repositorio.ObtenerPorId(id);
+    }
+
+    public List<RecursoResumenDTO> RecursosNoAsignadosATarea(TareaRecursosDTO tareaDTO)
+    {
+        Tarea _tarea = _mapper.Map<Tarea>(tareaDTO);
+        List<Recurso> _recursos = RecursosNoAsignadosATarea(_tarea);
+        List<RecursoResumenDTO> _recursosDTO = _mapper.Map<List<RecursoResumenDTO>>(_recursos);
+        return  _recursosDTO;
     }
 
     public List<Recurso> RecursosNoAsignadosATarea(Tarea tarea)
