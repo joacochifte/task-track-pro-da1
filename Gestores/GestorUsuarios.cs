@@ -30,6 +30,13 @@ public class GestorUsuarios : IGestorUsuarios
         _mapper = mapper;
     }
 
+    public void AgregarUsuario(string nombre, string apellido, string email, DateTime fechaNacimiento,
+        string contrasena, UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDTO)
+    {
+        Usuario _usuarioQueIntenta = _mapper.Map<Usuario>(usuarioQueRealizaOperacionDTO);
+        AgregarUsuario(nombre, apellido, email, fechaNacimiento, contrasena, _usuarioQueIntenta);
+    }
+
     public void AgregarUsuario(string nombre, string apellido, string email, DateTime fechaNac, string contrasena, Usuario usuarioQueRealizaOperacion)
     {
         if (!usuarioQueRealizaOperacion.EsAdminSistema)
