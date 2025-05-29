@@ -112,6 +112,12 @@ public class GestorRecursos : IGestorRecursos
         recurso.Descripcion = nuevaDescripcion;
     }
 
+    public void ModificarCantidad(UsuarioVerificarPermisosDTO usuarioDTO, string nombre, int nuevaCantidad)
+    {
+        Usuario _usuarioQueIntenta = _mapper.Map<Usuario>(usuarioDTO);
+        ModificarCantidad(_usuarioQueIntenta,  nombre, nuevaCantidad);
+    }
+
     public void ModificarCantidad(Usuario usuario, string nombre, int nuevaCantidad)
     {
         var recurso = Recursos.FirstOrDefault(r => r.Nombre == nombre) ??

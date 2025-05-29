@@ -20,7 +20,7 @@ public interface IGestorRecursos
 
     public void ModificarDescripcion(Usuario usuario, string nombre, string nuevaDescripcion);
 
-    public void ModificarCantidad(Usuario usuario, string nombre, int nuevaCantidad);
+    public void ModificarCantidad(UsuarioVerificarPermisosDTO usuarioDTO, string nombre, int nuevaCantidad);
 
     public RecursoDTO ObtenerRecursoDTOPorId(int id);
 
