@@ -18,7 +18,7 @@ public interface IGestorRecursos
 
     public void ModificarTipo(Usuario usuario, string nombre, string nuevoTipo);
 
-    public void ModificarDescripcion(Usuario usuario, string nombre, string nuevaDescripcion);
+    public void ModificarDescripcion(UsuarioVerificarPermisosDTO usuarioDTO, string nombre, string nuevaDescripcion);
 
     public void ModificarCantidad(UsuarioVerificarPermisosDTO usuarioDTO, string nombre, int nuevaCantidad);
 
