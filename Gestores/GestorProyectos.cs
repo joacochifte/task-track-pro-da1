@@ -49,6 +49,14 @@ public class GestorProyectos : IGestorProyectos
         ValidarProyectoPerteneceAListaDeProyectos(p);
         p.FechaInicio = nuevaFecha;
     }
+
+    public void ModificarDescripcion(int proyectoId, string nuevaDescripcion,
+        UsuarioVerificarPermisosDTO usuarioQueIntentaModificarDTO)
+    {
+        Proyecto _proyecto = _repositorio.ObtenerPorId(proyectoId);
+        Usuario _usuarioQueIntenta = _mapper.Map<Usuario>(usuarioQueIntentaModificarDTO);
+        ModificarDescripcion(_proyecto, nuevaDescripcion, _usuarioQueIntenta);
+    }
     
     public void ModificarDescripcion(Proyecto p, String nuevaDescripcion, Usuario usuarioQueIntentaModificar)
     {

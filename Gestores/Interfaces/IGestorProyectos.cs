@@ -11,7 +11,7 @@ public interface IGestorProyectos
 
     public void ModificarFechaInicio(Proyecto p, DateTime nuevaFecha, Usuario usuarioQueIntentaModificar);
 
-    public void ModificarDescripcion(Proyecto p, string nuevaDescripcion, Usuario usuarioQueIntentaModificar);
+    public void ModificarDescripcion(int proyectoId, string nuevaDescripcion, UsuarioVerificarPermisosDTO usuarioQueIntentaModificarDTO);
 
     public void AsignarUsuarioAProyecto(UsuarioDTO usuario, int proyectoId, UsuarioVerificarPermisosDTO usuarioQueIntentaModificar);
 
