@@ -203,7 +203,7 @@ public class GestorProyectos : IGestorProyectos
         var dic = new  Dictionary<DateTime, int>();
         for (DateTime fechaActual = fechaInicio; fechaActual <= fechaFin; fechaActual = fechaActual.AddDays(1))
         {
-            dic.TryAdd(fechaActual, 0);
+            dic.TryAdd(fechaActual, recurso.CantidadDisponible);
         }
 
         return dic;
