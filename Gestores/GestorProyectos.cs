@@ -43,6 +43,16 @@ public class GestorProyectos : IGestorProyectos
         ValidarPermisosDeEliminacionYAsignacion(usuarioQueIntentaEliminar, p);
         _repositorio.Borrar(p.Id);
     }
+
+    public void ModificarFechaInicio(int proyectoId, DateTime nuevaFecha,
+        UsuarioVerificarPermisosDTO usuarioQueIntentaModificarDTO)
+    {
+        Proyecto _proyecto = _repositorio.ObtenerPorId(proyectoId);
+        Usuario _usuarioQueIntenta = _mapper.Map<Usuario>(usuarioQueIntentaModificarDTO);
+        ModificarFechaInicio(_proyecto, nuevaFecha,
+            _usuarioQueIntenta);
+    }
+    
     public void ModificarFechaInicio(Proyecto p, DateTime nuevaFecha, Usuario usuarioQueIntentaModificar)
     {
         ValidarPermisosDeModificacionDeProyecto(usuarioQueIntentaModificar, p);

@@ -9,7 +9,7 @@ public interface IGestorProyectos
     
     public void EliminarProyecto(Proyecto p, Usuario usuarioQueIntentaAgregar);
 
-    public void ModificarFechaInicio(Proyecto p, DateTime nuevaFecha, Usuario usuarioQueIntentaModificar);
+    public void ModificarFechaInicio(int proyectoId, DateTime nuevaFecha, UsuarioVerificarPermisosDTO usuarioQueIntentaModificarDTO);
 
     public void ModificarDescripcion(int proyectoId, string nuevaDescripcion, UsuarioVerificarPermisosDTO usuarioQueIntentaModificarDTO);
 
