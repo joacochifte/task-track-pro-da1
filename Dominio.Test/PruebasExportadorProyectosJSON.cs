@@ -176,4 +176,82 @@ public class PruebasExportadorProyectosJSON
 
         Assert.AreEqual(esperado.Replace("\r", "").Trim(), resultado.Replace("\r", "").Trim());
     }
+    
+    [TestMethod]
+    public void ExportarProyectosJSON_DosProyectosConTareasYRecursos()
+    {
+        var hoy = DateTime.Today;
+        var mañana = hoy.AddDays(1);
+        
+        // Proyecto viejo
+        var proyecto1 = new Proyecto("Proyecto A", "desc", hoy);
+        var tarea1 = new Tarea("Tarea Uno", "desc", hoy, 2);
+        var recurso1 = new Recurso();
+        recurso1.Nombre = "Recurso 1";
+        recurso1.Tipo = "Programador";
+        recurso1.CantidadDisponible = 3;
+        tarea1.AgregarRecurso(recurso1, 1);
+        proyecto1.AgregarTarea(tarea1, new Usuario() { EsAdminSistema = true });
+
+        // Proyecto nuevo
+        var proyecto2 = new Proyecto("Proyecto B", "desc", mañana);
+        var tarea2 = new Tarea("Tarea Dos", "desc", mañana, 3);
+        var recurso2 = new Recurso();
+        recurso2.Nombre = "Recurso 2";
+        recurso2.Tipo = "Abogado";
+        recurso2.CantidadDisponible = 2;
+        tarea2.AgregarRecurso(recurso2, 2);
+        proyecto2.AgregarTarea(tarea2, new Usuario() { EsAdminSistema = true });
+
+        var exportador = new ExportadorProyectosJSON();
+        var resultado = exportador.Exportar(new List<Proyecto> { proyecto2, proyecto1 });
+
+        var camino1 = proyecto1.CaminoCritico();
+        var camino2 = proyecto2.CaminoCritico();
+
+        var esperado = JsonSerializer.Serialize(new[]
+        {
+            new
+            {
+                Nombre = "Proyecto A",
+                FechaInicio = hoy.ToString("dd/MM/yyyy"),
+                Tareas = new[]
+                {
+                    new
+                    {
+                        Titulo = "Tarea Uno",
+                        FechaInicio = hoy.ToString("dd/MM/yyyy"),
+                        Duracion = 2,
+                        EnCaminoCritico = proyecto1.CaminoCritico().Contains(tarea1) ? "S" : "N",
+                        Recursos = new[]
+                        {
+                            new { Nombre = "Recurso 1", Cantidad = 1 }
+                        }
+                    }
+                }
+            },
+            new
+            {
+                Nombre = "Proyecto B",
+                FechaInicio = mañana.ToString("dd/MM/yyyy"),
+                Tareas = new[]
+                {
+                    new
+                    {
+                        Titulo = "Tarea Dos",
+                        FechaInicio = mañana.ToString("dd/MM/yyyy"),
+                        Duracion = 3,
+                        EnCaminoCritico = proyecto2.CaminoCritico().Contains(tarea2) ? "S" : "N",
+                        Recursos = new[]
+                        {
+                            new { Nombre = "Recurso 2", Cantidad = 2 }
+                        }
+                    }
+                }
+            }
+        }, new JsonSerializerOptions { WriteIndented = true });
+        
+        Assert.AreEqual(esperado.Replace("\r", "").Trim(), resultado.Replace("\r", "").Trim());
+    }
+
 }
