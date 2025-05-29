@@ -260,6 +260,13 @@ public class GestorProyectos : IGestorProyectos
         return recurso.CantidadDisponible - usoTotalDelRecurso;
     }
 
+    public DateTime EncontrarFechaDisponible(RecursoCantidadDisponibleDTO recursoDTO, int cantidadNecesaria,
+        int duracionEnHoras)
+    {
+        Recurso _recurso = _mapper.Map<Recurso>(recursoDTO);
+        return EncontrarFechaDisponible(_recurso, cantidadNecesaria, duracionEnHoras);
+    }
+
     public DateTime EncontrarFechaDisponible(Recurso recurso, int cantidadNecesaria, int duracionEnHoras)
     {
         if (recurso.CantidadDisponible < cantidadNecesaria)
