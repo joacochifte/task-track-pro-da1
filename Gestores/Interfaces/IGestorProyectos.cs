@@ -7,7 +7,7 @@ public interface IGestorProyectos
 {
     public void AgregarProyecto(Proyecto p, Usuario usuarioQueIntentaAgregar);
     
-    public void EliminarProyecto(Proyecto p, Usuario usuarioQueIntentaAgregar);
+    public void EliminarProyecto(int proyectoId, UsuarioVerificarPermisosDTO usuarioQueIntentaEliminarDTO);
 
     public void ModificarFechaInicio(int proyectoId, DateTime nuevaFecha, UsuarioVerificarPermisosDTO usuarioQueIntentaModificarDTO);
 

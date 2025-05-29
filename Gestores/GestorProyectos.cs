@@ -36,6 +36,13 @@ public class GestorProyectos : IGestorProyectos
         ValidarPermisosDeAgregarProyecto(usuarioQueIntentaAgregar);
         _repositorio.Insertar(p);
     }
+
+    public void EliminarProyecto(int proyectoId, UsuarioVerificarPermisosDTO usuarioQueIntentaEliminarDTO)
+    {
+        Proyecto _proyecto = _repositorio.ObtenerPorId(proyectoId);
+        Usuario _usuarioQueIntenta = _mapper.Map<Usuario>(usuarioQueIntentaEliminarDTO);
+        EliminarProyecto(_proyecto, _usuarioQueIntenta);
+    }
     
     public void EliminarProyecto(Proyecto p, Usuario usuarioQueIntentaEliminar)
     {
