@@ -82,6 +82,12 @@ public class GestorRecursos : IGestorRecursos
         return false;
     }
 
+    public void ModificarNombre(UsuarioVerificarPermisosDTO usuarioDTO, string antiguoNombre, string nuevoNombre)
+    {
+        Usuario _usuarioQueIntenta = _mapper.Map<Usuario>(usuarioDTO);
+        ModificarNombre(_usuarioQueIntenta, antiguoNombre, nuevoNombre);
+    }
+
     public void ModificarNombre(Usuario usuario, string antiguoNombre, string nuevoNombre)
     {
         var recurso = Recursos.FirstOrDefault(r => r.Nombre == antiguoNombre) ??
