@@ -18,7 +18,12 @@ public class GestorProyectos : IGestorProyectos
     {
         _repositorio = new RepositorioEnMemoria<Proyecto>();
     }
-    
+
+    public GestorProyectos(IRepositorio<Proyecto> repositorio)
+    {
+        _repositorio = repositorio;
+    }
+
     public GestorProyectos(IRepositorio<Proyecto> repositorio, IMapper mapper)
     {
         _repositorio = repositorio;
