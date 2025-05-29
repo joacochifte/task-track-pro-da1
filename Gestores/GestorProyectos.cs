@@ -196,4 +196,16 @@ public class GestorProyectos : IGestorProyectos
 
         return fecha;
     }
+
+    public Dictionary<DateTime, int> DisponibilidadRecursoPorFechas(Recurso recurso, DateTime fechaInicio,
+        DateTime fechaFin)
+    {
+        var dic = new  Dictionary<DateTime, int>();
+        for (DateTime fechaActual = fechaInicio; fechaActual <= fechaFin; fechaActual = fechaActual.AddDays(1))
+        {
+            dic.TryAdd(fechaActual, 0);
+        }
+
+        return dic;
+    }
 }
