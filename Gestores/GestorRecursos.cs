@@ -40,6 +40,19 @@ public class GestorRecursos : IGestorRecursos
         _repositorio.Insertar(recurso);
     }
 
+    public void AgregarRecurso(UsuarioVerificarPermisosDTO usuarioDTO, string nombre, string tipo, int cantidad = 1,
+        string? descripcion = null,
+        ProyectoAdministradorDTO? proyectoDTO = null)
+    {
+        Usuario _usuarioQueIntenta = _mapper.Map<Usuario>(usuarioDTO);
+        Proyecto _proyecto = null;
+        if (proyectoDTO != null)
+        {
+            _proyecto = _mapper.Map<Proyecto>(proyectoDTO);
+        }
+        AgregarRecurso(_usuarioQueIntenta, nombre, tipo, cantidad, descripcion, _proyecto);
+    }
+
     public void AgregarRecurso(Usuario usuario, string nombre, string tipo, int cantidad = 1, string? descripcion = null, Proyecto? proyecto = null)
     {
         if (!usuario.EsAdminSistema && (proyecto == null || !proyecto.Administrador.Equals(usuario))) throw new NoAutorizadoException("Solo administradores pueden agregar nuevos recursos");
