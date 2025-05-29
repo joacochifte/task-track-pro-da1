@@ -9,6 +9,7 @@ public class ExportadorProyectosJSON : IExportadorProyectos
     {
         if (proyectos.Count == 0) return "[]";
         var exportables = proyectos
+            .OrderBy(p => p.FechaInicio) 
             .Select(p => new
             {
                 Nombre = p.Nombre,
