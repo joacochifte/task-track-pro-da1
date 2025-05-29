@@ -108,6 +108,12 @@ public class GestorUsuarios : IGestorUsuarios
         u.RestablecerContrasenaPorDefecto();
     }
 
+    public UsuarioDTO ObtenerUsuarioDTOPorId(int id)
+    {
+        Usuario _usuario = ObtenerUsuarioPorId(id);
+        return _mapper.Map<UsuarioDTO>(_usuario);
+    }
+
     public Usuario ObtenerUsuarioPorId(int id)
     {
         return _repositorio.ObtenerPorId(id);

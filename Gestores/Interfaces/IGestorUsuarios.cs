@@ -21,7 +21,7 @@ public interface IGestorUsuarios
     
     public void EliminarUsuario(string email, Usuario usuarioQueRealizaOperacion);
 
-    public Usuario ObtenerUsuarioPorId(int id);
+    public UsuarioDTO ObtenerUsuarioDTOPorId(int id);
 
     public void ModificarNombre(string email, string nuevoNombre, UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDTO);
 
