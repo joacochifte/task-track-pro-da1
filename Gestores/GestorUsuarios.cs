@@ -103,6 +103,12 @@ public class GestorUsuarios : IGestorUsuarios
         _repositorio.Borrar(u.Id);
     }
 
+    public void RestablecerContrasenaPorDefecto(string email, UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDTO)
+    {
+        Usuario _usuario = _mapper.Map<Usuario>(usuarioQueRealizaOperacionDTO);
+        RestablecerContrasenaPorDefecto(email, _usuario);
+    }
+
     public void RestablecerContrasenaPorDefecto(string email, Usuario usuarioQueRealizaOperacion)
     {
         if (!usuarioQueRealizaOperacion.EsAdminSistema)

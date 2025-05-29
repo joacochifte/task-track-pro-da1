@@ -17,7 +17,7 @@ public interface IGestorUsuarios
 
     public string ResetearContrasena(string email, Usuario usuarioQueRealizaOperacion);
 
-    public void RestablecerContrasenaPorDefecto(string email, Usuario usuarioQueRealizaOperacion);
+    public void RestablecerContrasenaPorDefecto(string email, UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDTO);
     
     public void EliminarUsuario(string email, UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDTO);
 
