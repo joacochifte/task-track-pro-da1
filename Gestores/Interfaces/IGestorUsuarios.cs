@@ -11,7 +11,7 @@ public interface IGestorUsuarios
         string contrasena, Usuario usuarioQueRealizaOperacion);
 
     public void AgregarAdministrador(string nombre, string apellido, string email, DateTime fechaNacimiento,
-        string contrasena, Usuario? usuarioQueRealizaOperacion);
+        string contrasena, UsuarioVerificarPermisosDTO? usuarioQueRealizaOperacionDTO);
 
     public UsuarioDTO IniciarSesionDTO(string email, string contrasena);
 
