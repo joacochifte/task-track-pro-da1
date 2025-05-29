@@ -76,6 +76,12 @@ public class GestorUsuarios : IGestorUsuarios
         _repositorio.Insertar(u);
     }
 
+    public string ResetearContrasena(string email, UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDTO)
+    {
+        Usuario _usuarioQueIntenta = _mapper.Map<Usuario>(usuarioQueRealizaOperacionDTO);
+        return ResetearContrasena(email, _usuarioQueIntenta);
+    }
+
     public string ResetearContrasena(string email, Usuario usuarioQueRealizaOperacion)
     {
         var u = Usuarios.Find(u => u.Email == email) ?? throw new ArgumentException("No existe un usuario asociado con ese correo");
@@ -85,8 +91,8 @@ public class GestorUsuarios : IGestorUsuarios
 
     public void EliminarUsuario(string email, UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDTO)
     {
-        Usuario _usuario = _mapper.Map<Usuario>(usuarioQueRealizaOperacionDTO);
-        EliminarUsuario(email, _usuario);
+        Usuario _usuarioQueIntenta = _mapper.Map<Usuario>(usuarioQueRealizaOperacionDTO);
+        EliminarUsuario(email, _usuarioQueIntenta);
     }
 
     public void EliminarUsuario(string email, Usuario usuarioQueRealizaOperacion)
@@ -105,8 +111,8 @@ public class GestorUsuarios : IGestorUsuarios
 
     public void RestablecerContrasenaPorDefecto(string email, UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDTO)
     {
-        Usuario _usuario = _mapper.Map<Usuario>(usuarioQueRealizaOperacionDTO);
-        RestablecerContrasenaPorDefecto(email, _usuario);
+        Usuario _usuarioQueIntenta = _mapper.Map<Usuario>(usuarioQueRealizaOperacionDTO);
+        RestablecerContrasenaPorDefecto(email, _usuarioQueIntenta);
     }
 
     public void RestablecerContrasenaPorDefecto(string email, Usuario usuarioQueRealizaOperacion)
@@ -134,8 +140,8 @@ public class GestorUsuarios : IGestorUsuarios
     public void ModificarNombre(string email, string nuevoNombre,
         UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDTO)
     {
-        Usuario _usuario = _mapper.Map<Usuario>(usuarioQueRealizaOperacionDTO);
-        ModificarNombre(email, nuevoNombre, _usuario);
+        Usuario _usuarioQueIntenta = _mapper.Map<Usuario>(usuarioQueRealizaOperacionDTO);
+        ModificarNombre(email, nuevoNombre, _usuarioQueIntenta);
     }
 
     public void ModificarNombre(string email, string nuevoNombre, Usuario usuarioQueRealizaOperacion)
@@ -153,8 +159,8 @@ public class GestorUsuarios : IGestorUsuarios
     public void ModificarApellido(string email, string nuevoApellido,
         UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDTO)
     {
-        Usuario _usuario = _mapper.Map<Usuario>(usuarioQueRealizaOperacionDTO);
-        ModificarApellido(email, nuevoApellido, _usuario);
+        Usuario _usuarioQueIntenta = _mapper.Map<Usuario>(usuarioQueRealizaOperacionDTO);
+        ModificarApellido(email, nuevoApellido, _usuarioQueIntenta);
     }
 
     public void ModificarApellido(string email, string nuevoApellido, Usuario usuarioQueRealizaOperacion)
@@ -172,8 +178,8 @@ public class GestorUsuarios : IGestorUsuarios
     public void ModificarEmail(string antiguoEmail, string nuevoEmail,
         UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDTO)
     {
-        Usuario _usuario = _mapper.Map<Usuario>(usuarioQueRealizaOperacionDTO);
-        ModificarEmail(antiguoEmail, nuevoEmail, _usuario);
+        Usuario _usuarioQueIntenta = _mapper.Map<Usuario>(usuarioQueRealizaOperacionDTO);
+        ModificarEmail(antiguoEmail, nuevoEmail, _usuarioQueIntenta);
     }
 
     public void ModificarEmail(string antiguoEmail, string nuevoEmail, Usuario usuarioQueRealizaOperacion)

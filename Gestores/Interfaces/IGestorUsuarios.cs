@@ -15,7 +15,7 @@ public interface IGestorUsuarios
 
     public Usuario IniciarSesion(string email, string contrasena);
 
-    public string ResetearContrasena(string email, Usuario usuarioQueRealizaOperacion);
+    public string ResetearContrasena(string email, UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDTO);
 
     public void RestablecerContrasenaPorDefecto(string email, UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDTO);
     
