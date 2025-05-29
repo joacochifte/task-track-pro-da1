@@ -95,6 +95,12 @@ public class GestorRecursos : IGestorRecursos
         recurso.Nombre = nuevoNombre;
     }
 
+    public void ModificarTipo(UsuarioVerificarPermisosDTO usuarioDTO, string nombre, string nuevoTipo)
+    {
+        Usuario _usuarioQueIntenta = _mapper.Map<Usuario>(usuarioDTO);
+        ModificarTipo(_usuarioQueIntenta, nombre, nuevoTipo);
+    }
+
     public void ModificarTipo(Usuario usuario, string nombre, string nuevoTipo)
     {
         var recurso = Recursos.FirstOrDefault(r => r.Nombre == nombre) ?? throw new ArgumentException(
