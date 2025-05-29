@@ -120,6 +120,12 @@ public class GestorRecursos : IGestorRecursos
             throw new NoAutorizadoException("Solo los administradores pueden modificar recursos");
         recurso.CantidadDisponible = nuevaCantidad;
     }
+
+    public RecursoDTO ObtenerRecursoDTOPorId(int id)
+    {
+        Recurso _recurso = ObtenerRecursoPorId(id);
+        return _mapper.Map<RecursoDTO>(_recurso);
+    }
       
     public Recurso ObtenerRecursoPorId(int id)
     {

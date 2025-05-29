@@ -22,7 +22,7 @@ public interface IGestorRecursos
 
     public void ModificarCantidad(Usuario usuario, string nombre, int nuevaCantidad);
 
-    public Recurso ObtenerRecursoPorId(int id);
+    public RecursoDTO ObtenerRecursoDTOPorId(int id);
 
     public List<RecursoResumenDTO> RecursosNoAsignadosATarea(TareaRecursosDTO tareaDTO);
     
