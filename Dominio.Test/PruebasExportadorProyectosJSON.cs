@@ -69,5 +69,58 @@ public class PruebasExportadorProyectosJSON
 
         Assert.AreEqual(esperado.Replace("\r", "").Trim(), resultado.Replace("\r", "").Trim());
     }
+    
+    [TestMethod]
+    public void ExportarProyectosJSON_ProyectoConTareasSinRecursos()
+    {
+        var hoy = DateTime.Today;
+        var proyecto = new Proyecto("Proyecto Tareas", "desc", hoy);
+        
+        var tarea1 = new Tarea("Tarea B", "sdsd", DateTime.Today, 2);
+        tarea1.FechaInicio = hoy;
+        
+        var tarea2 = new Tarea("Tarea A", "sdsd", DateTime.Today, 3);
+        tarea1.FechaInicio = hoy;;
+
+        proyecto.AgregarTarea(tarea1, new Usuario() {EsAdminSistema = true});
+        proyecto.AgregarTarea(tarea2, new Usuario() {EsAdminSistema = true});
+
+        var exportador = new ExportadorProyectosJSON();
+
+        var resultado = exportador.Exportar(new List<Proyecto> { proyecto });
+
+        var caminoCritico = proyecto.CaminoCritico();
+
+        var esperado = JsonSerializer.Serialize(new[]
+        {
+            new
+            {
+                Nombre = "Proyecto Tareas",
+                FechaInicio = hoy.ToString("dd/MM/yyyy"),
+                Tareas = new[]
+                {
+                    new
+                    {
+                        Titulo = "Tarea B",
+                        FechaInicio = hoy.ToString("dd/MM/yyyy"),
+                        Duracion = 2,
+                        EnCaminoCritico = caminoCritico.Contains(tarea1) ? "S" : "N",
+                        Recursos = Array.Empty<object>()
+                    },
+                    new
+                    {
+                        Titulo = "Tarea A",
+                        FechaInicio = hoy.ToString("dd/MM/yyyy"),
+                        Duracion = 3,
+                        EnCaminoCritico = caminoCritico.Contains(tarea2) ? "S" : "N",
+                        Recursos = Array.Empty<object>()
+                    }
+                }
+            }
+        }, new JsonSerializerOptions { WriteIndented = true });
+
+        Assert.AreEqual(esperado.Replace("\r", "").Trim(), resultado.Replace("\r", "").Trim());
+    }
+
 
 }
