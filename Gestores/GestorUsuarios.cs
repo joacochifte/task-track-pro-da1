@@ -113,6 +113,13 @@ public class GestorUsuarios : IGestorUsuarios
         return _repositorio.ObtenerPorId(id);
     }
 
+    public void ModificarNombre(string email, string nuevoNombre,
+        UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDTO)
+    {
+        Usuario _usuario = _mapper.Map<Usuario>(usuarioQueRealizaOperacionDTO);
+        ModificarNombre(email, nuevoNombre, _usuario);
+    }
+
     public void ModificarNombre(string email, string nuevoNombre, Usuario usuarioQueRealizaOperacion)
     {
         if (!usuarioQueRealizaOperacion.EsAdminSistema)
