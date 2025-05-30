@@ -54,6 +54,14 @@
             <button class="btn btn-outline-info btn-sm" @onclick="ExportarCSV">Exportar CSV</button>
         </div>
     }
+    @if (!string.IsNullOrEmpty(_textoExportado))
+    {
+        <div class="mt-3">
+            <h6>Contenido exportado (@_tipoExportacion):</h6>
+            <textarea class="form-control" style="height: 300px;" readonly>@_textoExportado</textarea>
+        </div>
+    }
+
 
 </div>
 
@@ -62,6 +70,8 @@
     private Usuario _usuarioLogueado;
     private List<Proyecto> _proyectos = new();
     private bool mostrarOpcionesExportar = false;
+    private string _textoExportado = "";
+    private string _tipoExportacion = "";
 
     protected override void OnInitialized()
     {
@@ -87,13 +97,15 @@
     private void ExportarJSON()
     {
         var exportador = new ExportadorProyectosJSON();
-        var datos = GestorProyectos.ExportarProyectosLideradosPor(_usuarioLogueado, exportador);
+        _textoExportado = GestorProyectos.ExportarProyectosLideradosPor(_usuarioLogueado, exportador);
+        _tipoExportacion = "JSON";
     }
 
     private void ExportarCSV()
     {
         var exportador = new ExportadorProyectosCSV();
-        var datos = GestorProyectos.ExportarProyectosLideradosPor(_usuarioLogueado, exportador);
+        _textoExportado = GestorProyectos.ExportarProyectosLideradosPor(_usuarioLogueado, exportador);
+        _tipoExportacion = "CSV";
     }
-
+    
 }
