@@ -658,5 +658,26 @@ public class PruebasGestorProyectos
         Assert.IsTrue(resultado.Contains("Nombre"));
         Assert.IsFalse(resultado.Contains("Proyecto B"));
     }
+    
+    [TestMethod]
+    public void ProyectosLideradosPorDevuelveSoloProyectosDelUsuario()
+    {
+        var hoy = DateTime.Today;
+        var usuarioLider = new Usuario { Email = "lider@example.com" };
+        var otroUsuario = new Usuario { Email = "otro@example.com" };
+
+        var proyecto1 = new Proyecto("P1", "desc", hoy) { Lider = usuarioLider };
+        var proyecto2 = new Proyecto("P2", "desc", hoy) { Lider = otroUsuario };
+
+
+        var gestor = new GestorProyectos();
+        gestor.AgregarProyecto(proyecto1, new Usuario { EsAdminSistema = true });
+        gestor.AgregarProyecto(proyecto2, new Usuario { EsAdminSistema = true });
+
+        var resultado = gestor.ProyectosLideradosPor(usuarioLider);
+
+        Assert.AreEqual(2, resultado.Count);
+        Assert.AreSame(proyecto1, resultado[0])
+    }
 
 }
