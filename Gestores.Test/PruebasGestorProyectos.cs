@@ -686,13 +686,14 @@ public class PruebasGestorProyectos
         var hoy = DateTime.Today;
         var antiguoLider = new Usuario { Email = "lider@example.com" };
         var nuevoLider = new Usuario { Email = "otro@example.com" };
+        var admin = new Usuario { EsAdminSistema = true };
 
-        var proyecto1 = new Proyecto("P1", "desc", hoy) { Lider = antiguoLider };
+        var proyecto1 = new Proyecto("P1", "desc", hoy, admin, antiguoLider);
         
         var gestor = new GestorProyectos();
-        gestor.AgregarProyecto(proyecto1, new Usuario { EsAdminSistema = true });
+        gestor.AgregarProyecto(proyecto1, admin);
 
-        gestor.ModificarLiderDeProyecto(proyecto1, nuevoLider, new Usuario { EsAdminSistema = true });
+        gestor.ModificarLiderDeProyecto(proyecto1, nuevoLider, admin);
 
         Assert.AreEqual(nuevoLider, proyecto1.Lider);
     }
