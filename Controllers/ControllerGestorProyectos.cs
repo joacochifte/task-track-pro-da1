@@ -10,4 +10,9 @@ public class ControllerGestorProyectos
     {
         _gestorProyectos = gestorProyectos;
     }
+    
+    public void AgregarProyecto(int proyectoId, UsuarioVerificarPermisosDTO usuarioQueIntentaAgregarDTO)
+    {
+        _gestorProyectos.AgregarProyecto(proyectoId, usuarioQueIntentaAgregarDTO);
+    }
 }
