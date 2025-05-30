@@ -42,4 +42,9 @@ public class ControllerGestorProyectos
     {
         _gestorProyectos.EliminarUsuarioDeProyecto(usuarioAEliminar,  proyectoId, usuarioQueIntentaEliminar);
     }
+    
+    public void ModificarAdministradorDeProyecto(int proyectoId, UsuarioDTO nuevoAdministradorDeProyecto, UsuarioVerificarPermisosDTO administradorDeSistema)
+    {
+        _gestorProyectos.ModificarAdministradorDeProyecto(proyectoId,  nuevoAdministradorDeProyecto, administradorDeSistema);
+    }
 }
