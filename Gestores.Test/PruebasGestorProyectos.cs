@@ -701,4 +701,21 @@ public class PruebasGestorProyectos
 
         Assert.AreEqual(nuevoLider, proyecto1.Lider);
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(NoAutorizadoException))]
+    public void ModificarLiderDeProyectoConUsuarioNoAdmin()
+    {
+        var hoy = DateTime.Today;
+        var antiguoLider = new Usuario { Email = "lider@example.com" };
+        var nuevoLider = new Usuario { Email = "otro@example.com" };
+        var admin = new Usuario { EsAdminSistema = true };
+
+        var proyecto1 = new Proyecto("P1", "desc", hoy, admin, antiguoLider);
+        
+        var gestor = new GestorProyectos();
+        gestor.AgregarProyecto(proyecto1, admin);
+
+        gestor.ModificarLiderDeProyecto(proyecto1, nuevoLider, antiguoLider);
+    }
 }
