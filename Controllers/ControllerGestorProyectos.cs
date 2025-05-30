@@ -37,4 +37,9 @@ public class ControllerGestorProyectos
     {
         _gestorProyectos.AsignarUsuarioAProyecto(usuarioAAsignar,  proyectoId, usuarioQueIntentaAsignar);
     }
+        
+    public void EliminarUsuarioDeProyecto(UsuarioDTO usuarioAEliminar, int proyectoId, UsuarioVerificarPermisosDTO usuarioQueIntentaEliminar)
+    {
+        _gestorProyectos.EliminarUsuarioDeProyecto(usuarioAEliminar,  proyectoId, usuarioQueIntentaEliminar);
+    }
 }
