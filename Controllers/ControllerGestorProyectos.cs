@@ -52,4 +52,9 @@ public class ControllerGestorProyectos
     {
         _gestorProyectos.EsAdminDeAlgunProyecto(usuario);
     }
+    
+    public void ObtenerProyectoDTOPorId(int id)
+    {
+        _gestorProyectos.ObtenerProyectoDTOPorId(id);
+    }
 }
