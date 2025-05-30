@@ -15,4 +15,9 @@ public class ControllerGestorProyectos
     {
         _gestorProyectos.AgregarProyecto(proyectoId, usuarioQueIntentaAgregarDTO);
     }
+    
+    public void EliminarProyecto(int proyectoId, UsuarioVerificarPermisosDTO usuarioQueIntentaAgregarDTO)
+    {
+        _gestorProyectos.EliminarProyecto(proyectoId, usuarioQueIntentaAgregarDTO);
+    }
 }
