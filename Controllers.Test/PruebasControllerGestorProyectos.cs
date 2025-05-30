@@ -59,4 +59,19 @@ public class PruebasControllerGestorProyectos
         
         mockGestor.Verify(g => g.ModificarFechaInicio(proyecto.Id, nuevaFecha, usuario), Times.Once);
     }
+    
+    [TestMethod]
+    public void ModificarDescripcionDelegaEnElGestorCorrectamente()
+    {
+        var mockGestor = new Mock<IGestorProyectos>();
+        ControllerGestorProyectos gestorProyectoContoller = new ControllerGestorProyectos(mockGestor.Object);
+        
+        var proyecto = new Proyecto("nombre", "desc", DateTime.Today);
+        var usuario = new UsuarioVerificarPermisosDTO();
+        var nuevaDescripcion = "desc2";
+        
+        gestorProyectoContoller.ModificarDescripcion(proyecto.Id, nuevaDescripcion, usuario);
+        
+        mockGestor.Verify(g => g.ModificarDescripcion(proyecto.Id, nuevaDescripcion, usuario), Times.Once);
+    }
 }
