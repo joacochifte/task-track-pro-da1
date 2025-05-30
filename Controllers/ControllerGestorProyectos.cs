@@ -62,4 +62,9 @@ public class ControllerGestorProyectos
     {
         _gestorProyectos.ObtenerProyectosVisibles(usuario);
     }
+        
+    public void ObtenerDisponibilidadRecurso(RecursoCantidadDisponibleDTO recurso, DateTime fechaInicio, DateTime fechaFin)
+    {
+        _gestorProyectos.ObtenerDisponibilidadRecurso(recurso,  fechaInicio, fechaFin);
+    }
 }
