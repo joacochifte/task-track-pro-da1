@@ -641,8 +641,8 @@ public class PruebasGestorProyectos
     public void ExportarProyectosLideradosPorDevuelveSoloProyectosDondeElUsuarioEsLider()
     {
         var hoy = DateTime.Today;
-        var usuarioLider = new Usuario();
-        var otroUsuario = new Usuario();
+        var usuarioLider = new Usuario { Email = "lider@example.com" };
+        var otroUsuario = new Usuario { Email = "otro@example.com" };
 
         var proyectoLiderado = new Proyecto("Proyecto A", "desc", hoy) { Lider = usuarioLider };
         var proyectoNoLiderado = new Proyecto("Proyecto B", "desc", hoy) { Lider = otroUsuario };

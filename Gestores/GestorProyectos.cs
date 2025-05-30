@@ -1,6 +1,7 @@
 ﻿using Dominio;
 using Dominio.Excepciones;
 using Dominio.InterfacesRepositorios;
+using Dominio.InterfacesExportadores;
 using Gestores.Interfaces;
 using Gestores.Repositorios;
 
