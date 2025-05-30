@@ -154,7 +154,7 @@ public class GestorProyectos : IGestorProyectos
             return Proyectos;
         }
         var proyectos = usuario.ProyectosEnLosQueEsMiembro.ToList();
-        proyectos.AddRange(Proyectos.Where(p => p.Administrador != null && p.Administrador.Equals(usuario) && !proyectos.Contains(p)));
+        proyectos.AddRange(Proyectos.Where(p => (p.Administrador != null && p.Administrador.Equals(usuario) && !proyectos.Contains(p)) || (p.Lider != null && p.Lider.Equals(usuario) && !proyectos.Contains(p))));
         return proyectos;
     }
 
