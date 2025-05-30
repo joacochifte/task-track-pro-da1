@@ -1,6 +1,5 @@
 ﻿using Dominio.Enums;
 using Dominio.Excepciones;
-using Microsoft.VisualBasic;
 
 namespace Dominio.Test;
 
@@ -109,6 +108,27 @@ public class PruebasProyecto
         
         Proyecto p2 = new Proyecto(nombre, descripcion, fechaInicio,  usuarioAdmin);
         Assert.IsTrue(p1.Nombre == p2.Nombre && p1.Descripcion == p2.Descripcion && p1.FechaInicio == p2.FechaInicio && p1.Administrador == usuarioAdmin);
+    }
+    
+    [TestMethod]
+    public void ConstructorCon5Parametros()
+    {
+        var nombre = "Nombre";
+        var descripcion = "descripción";
+        var fechaInicio = DateTime.Today;
+        var usuarioAdmin =  new Usuario();
+        var usuarioLider = new Usuario();
+        
+        Proyecto p1 = new Proyecto();
+        p1.Nombre = nombre;
+        p1.Descripcion = descripcion;
+        p1.FechaInicio = fechaInicio;
+        p1.Administrador = usuarioAdmin;
+        p1.Lider = usuarioLider;
+        
+        
+        Proyecto p2 = new Proyecto(nombre, descripcion, fechaInicio,  usuarioAdmin, usuarioLider);
+        Assert.IsTrue(p1.Nombre == p2.Nombre && p1.Descripcion == p2.Descripcion && p1.FechaInicio == p2.FechaInicio && p1.Lider == p2.Lider && p1.Administrador == usuarioAdmin);
     }
     
     [TestMethod]
@@ -256,6 +276,35 @@ public class PruebasProyecto
     }
     
     [TestMethod]
+    public void LiderDeProyectoAgregaTareas()
+    {
+        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var lider = new Usuario("Joaco", "Lopez", "joaco@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var proyecto = new Proyecto("Nombre", "Descripción", DateTime.Today, administrador);
+        Tarea tarea = new Tarea();
+        
+        proyecto.Lider = lider;
+        proyecto.AgregarTarea(tarea, lider);
+        
+        Assert.IsTrue(proyecto.Tareas.Contains(tarea));
+    }
+    
+    [TestMethod]
+    public void LiderDeProyectoEliminaTareas()
+    {
+        var admin = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var lider = new Usuario("Joaco", "Lopez", "joaco@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var proyecto = new Proyecto("Nombre", "Descripción", DateTime.Today, admin);
+        Tarea tarea = new Tarea();
+
+        proyecto.Lider = lider;
+        proyecto.Tareas.Add(tarea);
+        proyecto.EliminarTarea(tarea, lider);
+        
+        Assert.IsFalse(proyecto.Tareas.Contains(tarea));
+    }
+    
+    [TestMethod]
     public void EliminarTareaEliminaAsignacionesMiembrosATarea()
     {
         var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
@@ -313,6 +362,24 @@ public class PruebasProyecto
         proyecto.AsignarMiembroATarea(miembroDeProyecto, tarea, administrador);
 
         Assert.IsTrue(miembroDeProyecto.TareasAsignadas.Contains(tarea));
+    }
+    
+    [TestMethod]
+    public void LiderDeProyectoPuedeAsignarMiembroATarea()
+    {
+        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var lider = new Usuario("Joaco", "Lopez", "joaco@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var miembroDeProyecto = new Usuario("Ana", "López", "ana@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var proyecto = new Proyecto("Nombre", "Descripción", DateTime.Today, administrador);
+        var tarea = new Tarea();
+
+        proyecto.Lider = lider;
+        proyecto.Tareas.Add(tarea);
+        proyecto.MiembrosDelProyecto.Add(miembroDeProyecto);
+        proyecto.AsignarMiembroATarea(miembroDeProyecto, tarea, lider);
+
+        Assert.IsTrue(miembroDeProyecto.TareasAsignadas.Contains(tarea));
+        Assert.IsTrue(tarea.UsuariosAsignados.Contains(miembroDeProyecto));
     }
     
     [TestMethod]
@@ -376,6 +443,28 @@ public class PruebasProyecto
         proyecto.EliminarAsignacionDeTarea(miembroDeProyecto, tarea, administrador);
 
         Assert.IsFalse(tarea.UsuariosAsignados.Contains(miembroDeProyecto));
+    }
+    
+    [TestMethod]
+    public void LiderPuedeEliminarAsignacionDeTarea()
+    {
+        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var lider = new Usuario("Joaco", "Lopez", "joaco@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var miembroDeProyecto = new Usuario("Ana", "López", "ana@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var proyecto = new Proyecto("Nombre", "Descripción", DateTime.Today, administrador);
+        var tarea = new Tarea();
+
+        proyecto.Lider = lider;
+        proyecto.MiembrosDelProyecto.Add(miembroDeProyecto);
+        proyecto.Tareas.Add(tarea);
+        
+        tarea.UsuariosAsignados.Add(miembroDeProyecto);
+        miembroDeProyecto.TareasAsignadas.Add(tarea);
+
+        proyecto.EliminarAsignacionDeTarea(miembroDeProyecto, tarea, lider);
+
+        Assert.IsFalse(tarea.UsuariosAsignados.Contains(miembroDeProyecto));
+        Assert.IsFalse(miembroDeProyecto.TareasAsignadas.Contains(tarea));
     }
     
     [TestMethod]
@@ -1239,5 +1328,24 @@ public class PruebasProyecto
         proyecto.AsignarRecursoATarea(admin, t, recurso, 3);
         
         Assert.IsTrue(proyecto.RecursosUsadosPorProyecto().Contains(recurso));
+    }
+    
+    [TestMethod]
+    public void ProyectoPuedeTenerLider()
+    {
+        var proyecto = new Proyecto();
+        var lider = new Usuario("Lider123!");
+        
+        proyecto.Lider = lider;
+
+        Assert.AreEqual(lider, proyecto.Lider);
+    }
+    
+    [TestMethod]
+    public void ProyectoPuedeNoTenerLider()
+    {
+        var proyecto = new Proyecto();
+
+        Assert.IsNull(proyecto.Lider);
     }
 }
