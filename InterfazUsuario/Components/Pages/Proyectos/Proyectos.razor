@@ -43,12 +43,25 @@
             <button class="btn btn-primary btn-sm"@onclick="()=>AgregarProyecto()">Agregar Proyecto</button>
         </div>
     }
+    <div class="d-flex justify-content-end mt-2">
+        <button class="btn btn-secondary btn-sm" @onclick="OpcionesExportar">Exportar</button>
+    </div>
+
+    @if (mostrarOpcionesExportar)
+    {
+        <div class="d-flex justify-content-end mt-2 gap-2">
+            <button class="btn btn-outline-success btn-sm" @onclick="ExportarJSON">Exportar JSON</button>
+            <button class="btn btn-outline-info btn-sm" @onclick="ExportarCSV">Exportar CSV</button>
+        </div>
+    }
+
 </div>
 
 @code {
 
     private Usuario _usuarioLogueado;
     private List<Proyecto> _proyectos = new();
+    private bool mostrarOpcionesExportar = false;
 
     protected override void OnInitialized()
     {
@@ -65,4 +78,22 @@
     {
         NavigationManager.NavigateTo($"/proyectos/agregar-proyecto");
     }
+    
+    private void OpcionesExportar()
+    {
+        mostrarOpcionesExportar = !mostrarOpcionesExportar;
+    }
+
+    private void ExportarJSON()
+    {
+        var exportador = new ExportadorProyectosJSON();
+        var datos = GestorProyectos.ExportarProyectosLideradosPor(_usuarioLogueado, exportador);
+    }
+
+    private void ExportarCSV()
+    {
+        var exportador = new ExportadorProyectosCSV();
+        var datos = GestorProyectos.ExportarProyectosLideradosPor(_usuarioLogueado, exportador);
+    }
+
 }
