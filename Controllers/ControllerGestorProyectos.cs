@@ -48,28 +48,28 @@ public class ControllerGestorProyectos
         _gestorProyectos.ModificarAdministradorDeProyecto(proyectoId,  nuevoAdministradorDeProyecto, administradorDeSistema);
     }
     
-    public void EsAdminDeAlgunProyecto(UsuarioVerificarPermisosDTO usuario)
+    public bool EsAdminDeAlgunProyecto(UsuarioVerificarPermisosDTO usuario)
     {
-        _gestorProyectos.EsAdminDeAlgunProyecto(usuario);
+        return _gestorProyectos.EsAdminDeAlgunProyecto(usuario);
     }
     
-    public void ObtenerProyectoDTOPorId(int id)
+    public ProyectoDTO ObtenerProyectoDTOPorId(int id)
     {
-        _gestorProyectos.ObtenerProyectoDTOPorId(id);
+        return _gestorProyectos.ObtenerProyectoDTOPorId(id);
     }
     
-    public void ObtenerProyectosVisibles(UsuarioVerificarPermisosDTO usuario)
+    public List<ProyectoResumenDTO> ObtenerProyectosVisibles(UsuarioVerificarPermisosDTO usuario)
     {
-        _gestorProyectos.ObtenerProyectosVisibles(usuario);
+        return _gestorProyectos.ObtenerProyectosVisibles(usuario);
     }
         
-    public void ObtenerDisponibilidadRecurso(RecursoCantidadDisponibleDTO recurso, DateTime fechaInicio, DateTime fechaFin)
+    public bool ObtenerDisponibilidadRecurso(RecursoCantidadDisponibleDTO recurso, DateTime fechaInicio, DateTime fechaFin)
     {
-        _gestorProyectos.ObtenerDisponibilidadRecurso(recurso,  fechaInicio, fechaFin);
+        return _gestorProyectos.ObtenerDisponibilidadRecurso(recurso,  fechaInicio, fechaFin);
     }
     
-    public void EncontrarFechaDisponible(RecursoCantidadDisponibleDTO recurso, int cantidadNecesaria, int duracionEnHoras)
+    public DateTime EncontrarFechaDisponible(RecursoCantidadDisponibleDTO recurso, int cantidadNecesaria, int duracionEnHoras)
     {
-        _gestorProyectos.EncontrarFechaDisponible(recurso,  cantidadNecesaria, duracionEnHoras);
+        return _gestorProyectos.EncontrarFechaDisponible(recurso,  cantidadNecesaria, duracionEnHoras);
     }
 }
