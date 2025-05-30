@@ -316,7 +316,7 @@
             if (_idNuevoLider != _proyecto.Lider.Id)
             {
                 Usuario nuevoLider = Gu.ObtenerUsuarioPorId(_idNuevoLider);
-                // GestorProyectos.ModificarLiderDeProyecto(_proyecto, nuevoLider, _usuarioLogueado);
+                GestorProyectos.ModificarLiderDeProyecto(_proyecto, nuevoLider, _usuarioLogueado);
             }
             _mensajeError = null;
             RefrescarVista();
