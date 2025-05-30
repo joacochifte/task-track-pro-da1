@@ -11,6 +11,7 @@
 <PageTitle>Proyectos</PageTitle>
 
 <h3>Proyectos</h3>
+<p class="text-danger mt-2">@_mensajeError</p>
 <div class="container mt-4">
     @if (!mostrarOpcionesExportar)
     {
@@ -32,7 +33,12 @@
         <div class="mt-3">
             <h6>Contenido exportado (@_tipoExportacion):</h6>
             <textarea class="form-control" style="height: 300px;" readonly>@_textoExportado</textarea>
+            _mensajeError = "";
         </div>
+    }
+    else
+    {
+        _mensajeError = "No existen proyectos en los cuales eres lider.";
     }
     <table class="table">
         <thead>
@@ -75,6 +81,7 @@
     private bool mostrarOpcionesExportar = false;
     private string _textoExportado = "";
     private string _tipoExportacion = "";
+    private string? _mensajeError;
 
     protected override void OnInitialized()
     {
@@ -96,6 +103,7 @@
     private void OpcionesExportar()
     {
         mostrarOpcionesExportar = !mostrarOpcionesExportar;
+        _mensajeError = "";
     }
 
     private void ExportarJSON()
