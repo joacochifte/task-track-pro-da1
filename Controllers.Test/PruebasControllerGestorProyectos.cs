@@ -145,4 +145,17 @@ public class PruebasControllerGestorProyectos
         
         mockGestor.Verify(g => g.ObtenerProyectoDTOPorId(proyecto.Id), Times.Once);
     }
+    
+    [TestMethod]
+    public void ObtenerProyectosVisiblesDelegaEnElGestorCorrectamente()
+    {
+        var mockGestor = new Mock<IGestorProyectos>();
+        ControllerGestorProyectos gestorProyectoContoller = new ControllerGestorProyectos(mockGestor.Object);
+        
+        var usuario = new UsuarioVerificarPermisosDTO();
+        
+        gestorProyectoContoller.ObtenerProyectosVisibles(usuario);
+        
+        mockGestor.Verify(g => g.ObtenerProyectosVisibles(usuario), Times.Once);
+    }
 }
