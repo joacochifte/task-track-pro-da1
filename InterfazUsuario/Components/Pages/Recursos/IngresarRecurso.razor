@@ -34,7 +34,7 @@
         
         <div class="form group">
             <label for="cantidad" class="form-label">Cantidad</label>
-            <input id="cantidad" class="form-control" @bind="_cantidad" />
+            <input id="cantidad" class="form-control" type="number" min="0" @bind="_cantidad" />
         </div>
 
         <button type="button" class="btn btn-primary" @onclick="Guardar">Guardar</button>

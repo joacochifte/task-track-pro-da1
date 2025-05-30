@@ -317,4 +317,12 @@ public class Tarea
     {
         return Recursos.GetValueOrDefault(recurso, 0);
     }
+
+    public List<Recurso> RecursosUsadosPorTarea()
+    {
+        return Recursos
+            .Where(par => par.Value != 0)
+            .Select(par => par.Key)
+            .ToList();
+    }
 }
