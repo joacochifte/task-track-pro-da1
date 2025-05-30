@@ -692,7 +692,7 @@ public class PruebasGestorProyectos
         var gestor = new GestorProyectos();
         gestor.AgregarProyecto(proyecto1, new Usuario { EsAdminSistema = true });
 
-        gestor.ModificarLiderDeProyecto(proyecto1, nuevoLider, admin);
+        gestor.ModificarLiderDeProyecto(proyecto1, nuevoLider, new Usuario { EsAdminSistema = true });
 
         Assert.AreEqual(nuevoLider, proyecto1.Lider);
     }
