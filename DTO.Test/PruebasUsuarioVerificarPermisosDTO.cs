@@ -1,4 +1,4 @@
-﻿namespace Aplicacion.Test;
+﻿namespace DTO.Test;
 
 [TestClass]
 public class PruebasUsuarioVerificarPermisosDTO

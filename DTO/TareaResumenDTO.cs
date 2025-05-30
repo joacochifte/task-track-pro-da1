@@ -1,6 +1,6 @@
 ﻿using Dominio;
 
-namespace Aplicacion;
+namespace DTO;
 
 public class TareaResumenDTO
 {

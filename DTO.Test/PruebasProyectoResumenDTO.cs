@@ -1,6 +1,6 @@
-using Aplicacion;
+using DTO;
 
-namespace Aplicacion.Test;
+namespace DTO.Test;
 
 [TestClass]
 public class PruebasProyectoResumenDTO

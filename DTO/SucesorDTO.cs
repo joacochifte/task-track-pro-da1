@@ -1,6 +1,6 @@
 ﻿using Dominio.Enums;
 
-namespace Aplicacion;
+namespace DTO;
 
 public class SucesorDTO
 {

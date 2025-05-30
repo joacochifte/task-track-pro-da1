@@ -1,4 +1,4 @@
-﻿namespace Aplicacion;
+﻿namespace DTO;
 
 public class RecursoCantidadDisponibleDTO
 {

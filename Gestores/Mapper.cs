@@ -1,6 +1,6 @@
 ﻿using AutoMapper;
 using Dominio;
-using Aplicacion;
+using DTO;
 
 namespace Gestores;
 
