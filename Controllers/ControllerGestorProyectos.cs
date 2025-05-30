@@ -57,4 +57,9 @@ public class ControllerGestorProyectos
     {
         _gestorProyectos.ObtenerProyectoDTOPorId(id);
     }
+    
+    public void ObtenerProyectosVisibles(UsuarioVerificarPermisosDTO usuario)
+    {
+        _gestorProyectos.ObtenerProyectosVisibles(usuario);
+    }
 }
