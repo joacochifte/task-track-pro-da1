@@ -193,7 +193,7 @@ public class GestorProyectos : IGestorProyectos
                 fecha = fecha.AddDays(1);
             }
         }
-
+        
         return fecha;
     }
 }

@@ -1,4 +1,5 @@
-﻿using Dominio;
+﻿using System.Text.Json;
+using Dominio;
 using Dominio.Excepciones;
 using Gestores.Repositorios;
 
@@ -635,4 +636,27 @@ public class PruebasGestorProyectos
         var recurso = new Recurso { CantidadDisponible = 1 };
         gp.EncontrarFechaDisponible(recurso, 2, 1);
     }
+    
+    [TestMethod]
+    public void ExportarProyectosLideradosPorDevuelveSoloProyectosDondeElUsuarioEsLider()
+    {
+        var hoy = DateTime.Today;
+        var usuarioLider = new Usuario();
+        var otroUsuario = new Usuario();
+
+        var proyectoLiderado = new Proyecto("Proyecto A", "desc", hoy) { Lider = usuarioLider };
+        var proyectoNoLiderado = new Proyecto("Proyecto B", "desc", hoy) { Lider = otroUsuario };
+        
+        var gestor = new GestorProyectos();
+        gestor.AgregarProyecto(proyectoLiderado, new Usuario() {EsAdminSistema = true});
+        gestor.AgregarProyecto(proyectoNoLiderado, new Usuario() {EsAdminSistema = true});
+        var exportador = new ExportadorProyectosJSON();
+
+        var resultado = gestor.ExportarProyectosLideradosPor(usuarioLider, exportador);
+
+        Assert.IsTrue(resultado.Contains("Proyecto A"));
+        Assert.IsTrue(resultado.Contains("Nombre"));
+        Assert.IsFalse(resultado.Contains("Proyecto B"));
+    }
+
 }
