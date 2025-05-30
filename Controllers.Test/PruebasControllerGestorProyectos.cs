@@ -158,4 +158,19 @@ public class PruebasControllerGestorProyectos
         
         mockGestor.Verify(g => g.ObtenerProyectosVisibles(usuario), Times.Once);
     }
+    
+    [TestMethod]
+    public void ObtenerDisponibilidadRecursoDelegaEnElGestorCorrectamente()
+    {
+        var mockGestor = new Mock<IGestorProyectos>();
+        ControllerGestorProyectos gestorProyectoContoller = new ControllerGestorProyectos(mockGestor.Object);
+        
+        var recurso = new RecursoCantidadDisponibleDTO();
+        var fechaInicio = DateTime.Today;
+        var fechaFin = DateTime.Today.AddDays(1);
+        
+        gestorProyectoContoller.ObtenerDisponibilidadRecurso(recurso, fechaInicio, fechaFin);
+        
+        mockGestor.Verify(g => g.ObtenerDisponibilidadRecurso(recurso, fechaInicio, fechaFin), Times.Once);
+    }
 }
