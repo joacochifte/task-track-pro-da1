@@ -313,7 +313,7 @@
                 Usuario nuevoAdmin = Gu.ObtenerUsuarioPorId(_idNuevoAdmin);
                 GestorProyectos.ModificarAdministradorDeProyecto(_proyecto, nuevoAdmin, _usuarioLogueado);
             }
-            if (_idNuevoLider != _proyecto.Lider.Id)
+            if (_proyecto.Lider != null && _idNuevoLider != _proyecto.Lider.Id)
             {
                 Usuario nuevoLider = Gu.ObtenerUsuarioPorId(_idNuevoLider);
                 GestorProyectos.ModificarLiderDeProyecto(_proyecto, nuevoLider, _usuarioLogueado);
