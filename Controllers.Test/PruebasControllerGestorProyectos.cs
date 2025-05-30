@@ -104,4 +104,19 @@ public class PruebasControllerGestorProyectos
         
         mockGestor.Verify(g => g.EliminarUsuarioDeProyecto(usuarioAEliminar, proyecto.Id, usuarioQueIntentaEliminar), Times.Once);
     }
+    
+    [TestMethod]
+    public void ModificarAdministradorDeProyectoDelegaEnElGestorCorrectamente()
+    {
+        var mockGestor = new Mock<IGestorProyectos>();
+        ControllerGestorProyectos gestorProyectoContoller = new ControllerGestorProyectos(mockGestor.Object);
+        
+        var proyecto = new Proyecto("nombre", "desc", DateTime.Today);
+        var administradorDeSistema = new UsuarioVerificarPermisosDTO();
+        var nuevoAdministradorDeProyecto = new UsuarioDTO();
+        
+        gestorProyectoContoller.ModificarAdministradorDeProyecto(proyecto.Id, nuevoAdministradorDeProyecto, administradorDeSistema);
+        
+        mockGestor.Verify(g => g.ModificarAdministradorDeProyecto(proyecto.Id, nuevoAdministradorDeProyecto, administradorDeSistema), Times.Once);
+    }
 }
