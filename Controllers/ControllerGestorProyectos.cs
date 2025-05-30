@@ -20,4 +20,10 @@ public class ControllerGestorProyectos
     {
         _gestorProyectos.EliminarProyecto(proyectoId, usuarioQueIntentaAgregarDTO);
     }
+
+    public void ModificarFechaInicio(int proyectoId, DateTime nuevaFecha,
+        UsuarioVerificarPermisosDTO usuarioQueIntentaModificarDTO)
+    {
+        _gestorProyectos.ModificarFechaInicio(proyectoId, nuevaFecha, usuarioQueIntentaModificarDTO);
+    }
 }
