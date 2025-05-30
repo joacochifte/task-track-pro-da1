@@ -26,4 +26,10 @@ public class ControllerGestorProyectos
     {
         _gestorProyectos.ModificarFechaInicio(proyectoId, nuevaFecha, usuarioQueIntentaModificarDTO);
     }
+    
+    public void ModificarDescripcion(int proyectoId, string nuevaDescripcion,
+        UsuarioVerificarPermisosDTO usuarioQueIntentaModificarDTO)
+    {
+        _gestorProyectos.ModificarDescripcion(proyectoId, nuevaDescripcion, usuarioQueIntentaModificarDTO);
+    }
 }
