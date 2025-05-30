@@ -119,4 +119,17 @@ public class PruebasControllerGestorProyectos
         
         mockGestor.Verify(g => g.ModificarAdministradorDeProyecto(proyecto.Id, nuevoAdministradorDeProyecto, administradorDeSistema), Times.Once);
     }
+    
+    [TestMethod]
+    public void EsAdminDeAlgunProyectoDelegaEnElGestorCorrectamente()
+    {
+        var mockGestor = new Mock<IGestorProyectos>();
+        ControllerGestorProyectos gestorProyectoContoller = new ControllerGestorProyectos(mockGestor.Object);
+
+        var usuario = new UsuarioVerificarPermisosDTO();
+        
+        gestorProyectoContoller.EsAdminDeAlgunProyecto(usuario);
+        
+        mockGestor.Verify(g => g.EsAdminDeAlgunProyecto(usuario), Times.Once);
+    }
 }
