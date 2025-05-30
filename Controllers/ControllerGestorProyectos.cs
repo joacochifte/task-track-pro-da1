@@ -1,4 +1,5 @@
-﻿using Gestores.Interfaces;
+﻿using DTO;
+using Gestores.Interfaces;
 namespace Controllers;
 
 public class ControllerGestorProyectos

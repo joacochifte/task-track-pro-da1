@@ -1,6 +1,9 @@
 ﻿using Moq;
 using Gestores.Interfaces;
 using Controllers;
+using Dominio;
+using DTO;
+
 namespace Aplicacion.Test;
 
 [TestClass]
@@ -9,8 +12,22 @@ public class PruebasControllerGestorProyectos
     [TestMethod]
     public void CrearGestorProyectos()
     {
-        var _mockGestor = new Mock<IGestorProyectos>();
-        ControllerGestorProyectos gestorProyectoContoller = new ControllerGestorProyectos(_mockGestor.Object);
+        var mockGestor = new Mock<IGestorProyectos>();
+        ControllerGestorProyectos gestorProyectoContoller = new ControllerGestorProyectos(mockGestor.Object);
         Assert.IsInstanceOfType<ControllerGestorProyectos>(gestorProyectoContoller);
+    }
+    
+    [TestMethod]
+    public void AgregarProyectoDelegaEnElGestorCorrectamente()
+    {
+        var mockGestor = new Mock<IGestorProyectos>();
+        ControllerGestorProyectos gestorProyectoContoller = new ControllerGestorProyectos(mockGestor.Object);
+        
+        var proyecto = new Proyecto("nombre", "desc", DateTime.Today);
+        var usuario = new UsuarioVerificarPermisosDTO();
+        
+        gestorProyectoContoller.AgregarProyecto(proyecto.Id, usuario);
+        
+        mockGestor.Verify(g => g.AgregarProyecto(proyecto.Id, usuario), Times.Once);
     }
 }
