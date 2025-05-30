@@ -676,8 +676,8 @@ public class PruebasGestorProyectos
 
         var resultado = gestor.ProyectosLideradosPor(usuarioLider);
 
-        Assert.AreEqual(2, resultado.Count);
-        Assert.AreSame(proyecto1, resultado[0])
+        Assert.AreEqual(1, resultado.Count);
+        Assert.AreSame(proyecto1, resultado[0]);
     }
 
 }
