@@ -47,4 +47,9 @@ public class ControllerGestorProyectos
     {
         _gestorProyectos.ModificarAdministradorDeProyecto(proyectoId,  nuevoAdministradorDeProyecto, administradorDeSistema);
     }
+    
+    public void EsAdminDeAlgunProyecto(UsuarioVerificarPermisosDTO usuario)
+    {
+        _gestorProyectos.EsAdminDeAlgunProyecto(usuario);
+    }
 }
