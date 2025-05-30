@@ -679,5 +679,21 @@ public class PruebasGestorProyectos
         Assert.AreEqual(1, resultado.Count);
         Assert.AreSame(proyecto1, resultado[0]);
     }
+    
+    [TestMethod]
+    public void ModificarLiderDeProyectoConUsuarioAdmin()
+    {
+        var hoy = DateTime.Today;
+        var antiguoLider = new Usuario { Email = "lider@example.com" };
+        var nuevoLider = new Usuario { Email = "otro@example.com" };
 
+        var proyecto1 = new Proyecto("P1", "desc", hoy) { Lider = antiguoLider };
+        
+        var gestor = new GestorProyectos();
+        gestor.AgregarProyecto(proyecto1, new Usuario { EsAdminSistema = true });
+
+        gestor.ModificarLiderDeProyecto(proyecto1, nuevoLider, admin);
+
+        Assert.AreEqual(nuevoLider, proyecto1.Lider);
+    }
 }
