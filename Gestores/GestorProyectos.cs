@@ -197,4 +197,13 @@ public class GestorProyectos : IGestorProyectos
         
         return fecha;
     }
+        
+    public string ExportarProyectosLideradosPor(Usuario usuario, IExportadorProyectos exportador)
+    {
+        var proyectosDelLider = Proyectos
+            .Where(p => p.Lider != null && p.Lider.Equals(usuario))
+            .ToList();
+        
+        return exportador.Exportar(proyectosDelLider);
+    }
 }
