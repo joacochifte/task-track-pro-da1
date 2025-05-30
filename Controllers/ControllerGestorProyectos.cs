@@ -32,4 +32,9 @@ public class ControllerGestorProyectos
     {
         _gestorProyectos.ModificarDescripcion(proyectoId, nuevaDescripcion, usuarioQueIntentaModificarDTO);
     }
+    
+    public void AsignarUsuarioAProyecto(UsuarioDTO usuarioAAsignar, int proyectoId, UsuarioVerificarPermisosDTO usuarioQueIntentaAsignar)
+    {
+        _gestorProyectos.AsignarUsuarioAProyecto(usuarioAAsignar,  proyectoId, usuarioQueIntentaAsignar);
+    }
 }
