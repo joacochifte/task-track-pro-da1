@@ -213,4 +213,11 @@ public class GestorProyectos : IGestorProyectos
             .Where(p => p.Lider != null && p.Lider.Equals(usuario))
             .ToList();
     }
+    
+    public void ModificarLiderDeProyecto(Proyecto proyecto, Usuario nuevoLider, Usuario usuarioQueIntentaModificar)
+    {
+        ValidarPermisosDeModificacionDeProyecto(usuarioQueIntentaModificar, proyecto);
+        ValidarProyectoPerteneceAListaDeProyectos(proyecto);
+        proyecto.Lider = nuevoLider;
+    }
 }
