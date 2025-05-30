@@ -568,7 +568,7 @@ public class PruebasGestorProyectos
         
         var fechaInicio = DateTime.Today;
         var fechaFin = DateTime.Today.AddDays(1);
-        Assert.IsTrue(gp.ObtenerDisponibilidadRecurso(recurso, fechaInicio, fechaFin));
+        Assert.IsTrue(gp.ObtenerDisponibilidadRecurso(recurso, fechaInicio, fechaFin, 3));
     }
     
     [TestMethod]
@@ -585,7 +585,7 @@ public class PruebasGestorProyectos
         var fechaFin = DateTime.Today.AddDays(3);
         p.AgregarTarea(t, admin);
         p.AsignarRecursoATarea(admin, t, recurso, 3);
-        Assert.IsFalse(gp.ObtenerDisponibilidadRecurso(recurso, fechaInicio, fechaFin));
+        Assert.IsFalse(gp.ObtenerDisponibilidadRecurso(recurso, fechaInicio, fechaFin, 1));
     }
 
     [TestMethod]
@@ -602,7 +602,7 @@ public class PruebasGestorProyectos
         var fechaFin = DateTime.Today.AddDays(3);
         p.AgregarTarea(t, admin);
         p.AsignarRecursoATarea(admin, t, recurso, 3);
-        Assert.IsTrue(gp.ObtenerDisponibilidadRecurso(recurso, fechaInicio, fechaFin));
+        Assert.IsTrue(gp.ObtenerDisponibilidadRecurso(recurso, fechaInicio, fechaFin, 3));
     }
 
     [TestMethod]

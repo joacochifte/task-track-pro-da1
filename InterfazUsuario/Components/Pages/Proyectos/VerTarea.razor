@@ -365,7 +365,7 @@ else
         try
         {
             var recursoAAsignar = GestorRecursos.ObtenerRecursoPorId(_idRecursoAAsignar);
-            if (GestorProyectos.ObtenerDisponibilidadRecurso(recursoAAsignar, _tarea.FechaInicio, _tarea.FechaFin))
+            if (GestorProyectos.ObtenerDisponibilidadRecurso(recursoAAsignar, _tarea.FechaInicio, _tarea.FechaFin, _cantidadRecursos))
             {
                 _proyecto.AsignarRecursoATarea(_usuarioLogueado, _tarea, recursoAAsignar, _cantidadRecursos);
                 RefrescarVista();

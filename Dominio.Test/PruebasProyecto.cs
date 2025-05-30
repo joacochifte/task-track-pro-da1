@@ -1,5 +1,6 @@
 ﻿using Dominio.Enums;
 using Dominio.Excepciones;
+using Microsoft.VisualBasic;
 
 namespace Dominio.Test;
 
@@ -1224,7 +1225,7 @@ public class PruebasProyecto
     public void ObtenerRecursosUsadosPorProyectoSiNoHayRecursos()
     {
         var proyecto = new Proyecto();
-        CollectionAssert.AreEqual(new List<Recurso>(), proyecto.RecursosUsadosPorProyecto());
+        Assert.AreEqual(0, proyecto.RecursosUsadosPorProyecto().Count);
     }
 
     [TestMethod]
@@ -1237,6 +1238,6 @@ public class PruebasProyecto
         proyecto.AgregarTarea(t, admin);
         proyecto.AsignarRecursoATarea(admin, t, recurso, 3);
         
-        CollectionAssert.AreEqual(new List<Recurso> { recurso }, proyecto.RecursosUsadosPorProyecto());
+        Assert.IsTrue(proyecto.RecursosUsadosPorProyecto().Contains(recurso));
     }
 }

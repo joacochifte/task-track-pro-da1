@@ -503,12 +503,12 @@ public class Proyecto : EntidadBase
         return false;
     }
     
-    public List<Recurso> RecursosUsadosPorProyecto()
+    public HashSet<Recurso> RecursosUsadosPorProyecto()
     {
-        var recursos = new List<Recurso>();
+        var recursos = new HashSet<Recurso>();
         foreach (var tarea in Tareas)
         {
-            recursos.AddRange(tarea.RecursosUsadosPorTarea());
+            tarea.RecursosUsadosPorTarea().ForEach(recurso => recursos.Add(recurso));
         }
         
         return recursos;

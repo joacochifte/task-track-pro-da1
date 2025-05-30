@@ -157,9 +157,9 @@ public class GestorProyectos : IGestorProyectos
         return proyectos;
     }
 
-    public bool ObtenerDisponibilidadRecurso(Recurso recurso, DateTime fechaInicio, DateTime fechaFin)
+    public bool ObtenerDisponibilidadRecurso(Recurso recurso, DateTime fechaInicio, DateTime fechaFin, int cantidad)
     {
-        return DisponibilidadTotalRecurso(recurso, fechaInicio, fechaFin) > 0;
+        return DisponibilidadTotalRecurso(recurso, fechaInicio, fechaFin) >= cantidad;
     }
 
     private int DisponibilidadTotalRecurso(Recurso recurso, DateTime fechaInicio, DateTime fechaFin)

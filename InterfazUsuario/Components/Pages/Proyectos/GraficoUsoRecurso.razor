@@ -11,6 +11,7 @@ else
     <ApexChart TItem="DatoPunto" Title="Disponibilidad de recursos por fecha"
                XAxisType="XAxisType.Datetime"
                Options="options"
+               @ref="_grafico"
     >
 
         @foreach (var recurso in Proyecto.RecursosUsadosPorProyecto())
@@ -35,18 +36,25 @@ else
     public DateTime FechaFin { get; set; }
     [Parameter]
     public Proyecto Proyecto { get; set; }
+
+    private ApexChart<DatoPunto>? _grafico;
     
     private ApexChartOptions<DatoPunto> options = new();
     protected override void OnInitialized()
     {
-
+        options.Chart = new Chart
+        {
+            Zoom = new Zoom
+            {
+                AllowMouseWheelZoom = false,
+            }
+        };
         options.Tooltip = new Tooltip { X = new TooltipX { Format = @"MMMM \ yyyy" } };
         options.Tooltip = new Tooltip
             {
                 Y = new TooltipY
                 {
                     Title = new TooltipYTitle { Formatter = @"function(name) { return name + ':' }" },
-                    Formatter = @"function(value, { series, seriesIndex, dataPointIndex, w }) { return '$' + value }"
                 },
             };
         options.Xaxis = new XAxis
@@ -71,8 +79,13 @@ else
         options.Yaxis = new List<YAxis>();
         options.Yaxis.Add(new YAxis
             {
+                StepSize = 1,
                 DecimalsInFloat = 0,
-                Labels = new YAxisLabels { Rotate = -45, Style = new AxisLabelStyle { FontSize = "10px" } },
+                Labels = new YAxisLabels
+                {
+                    // Rotate = -45,
+                    Style = new AxisLabelStyle { FontSize = "10px" },
+                },
                 Title = new AxisTitle { Text = "Disponibilidad", Style = new AxisTitleStyle { FontSize = "14px", Color = "lightgrey" } }
             });
         options.Stroke = new Stroke
@@ -100,5 +113,13 @@ else
         Dictionary<DateTime, int> diccionario = Gp.DisponibilidadRecursoPorFechas(recurso, FechaInicio, FechaFin);
         var datos = diccionario.Select(kv => new DatoPunto(kv.Key, kv.Value));
         return datos.ToList();
+    }
+
+    public async Task RecargarGrafico()
+    {
+        if (_grafico is not null)
+        {
+            await _grafico.UpdateSeriesAsync();
+        }
     }
 }

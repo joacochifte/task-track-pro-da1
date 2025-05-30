@@ -207,7 +207,8 @@
                 <GraficoUsoRecurso
                     Proyecto="_proyecto"
                     FechaInicio="_fechaInicioBusquedaRecurso"
-                    FechaFin="_fechaFinBusquedaRecurso"/>
+                    FechaFin="_fechaFinBusquedaRecurso"
+                    @ref="_graficoUsoRecurso"/>
             }
         </div>
         <hr/>
@@ -245,8 +246,9 @@
     private bool _mostrarConfirmacionEliminarProyecto;
 
     private bool _seBusco;
-    private DateTime _fechaInicioBusquedaRecurso = DateTime.Today;
-    private DateTime _fechaFinBusquedaRecurso = DateTime.Today;
+    private DateTime _fechaInicioBusquedaRecurso = DateTime.Today.AddDays(-1);
+    private DateTime _fechaFinBusquedaRecurso = DateTime.Today.AddDays(7);
+    private GraficoUsoRecurso? _graficoUsoRecurso;
     
     protected override void OnInitialized()
     {
@@ -403,8 +405,12 @@
         NavigationManager.NavigateTo($"/tareas/agregar-tarea/{Id}");
     }
 
-    private void BuscarGraficoRecursos()
+    private async Task BuscarGraficoRecursos()
     {
+        if (_graficoUsoRecurso is not null)
+        {
+            await _graficoUsoRecurso.RecargarGrafico();
+        }
         _seBusco = true;
     }
 }
