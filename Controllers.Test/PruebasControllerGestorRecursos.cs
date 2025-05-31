@@ -33,5 +33,20 @@ public class PruebasControllerGestorRecursos
         
         mockGestor.Verify(g => g.AgregarRecurso(usuarioDTO, recursoDTO), Times.Once);
     }
+    
+    [TestMethod]
+    public void EliminarRecursoDelegaEnElGestorCorrectamente()
+    {
+        var mockGestor = new Mock<IGestorRecursos>();
+        var controlador = new ControllerGestorRecursos(mockGestor.Object);
+
+        var usuarioDTO = new UsuarioVerificarPermisosDTO { Email = "admin@dominio.com" };
+        var nombreRecurso = "Servidor Principal";
+        
+        controlador.EliminarRecurso(usuarioDTO, nombreRecurso);
+
+        mockGestor.Verify(g => g.EliminarRecurso(usuarioDTO, nombreRecurso), Times.Once);
+    }
+
 
 }
