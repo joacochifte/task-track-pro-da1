@@ -35,6 +35,27 @@ public class PruebasControllerGestorRecursos
     }
     
     [TestMethod]
+    public void AgregarRecursoConParametrosIndividualesDelegaEnElGestorCorrectamente()
+    {
+        var mockGestor = new Mock<IGestorRecursos>();
+        var controlador = new ControllerGestorRecursos(mockGestor.Object);
+
+        var usuario = new UsuarioVerificarPermisosDTO();
+        string nombre = "Teclado";
+        string tipo = "Hardware";
+        int cantidad = 3;
+        string descripcion = "Mouse bueno";
+        var proyecto = new ProyectoParticipantesDTO();
+
+        controlador.AgregarRecurso(usuario, nombre, tipo, cantidad, descripcion, proyecto);
+
+        mockGestor.Verify(g =>
+                g.AgregarRecurso(usuario, nombre, tipo, cantidad, descripcion, proyecto),
+            Times.Once);
+    }
+
+    
+    [TestMethod]
     public void EliminarRecursoDelegaEnElGestorCorrectamente()
     {
         var mockGestor = new Mock<IGestorRecursos>();
