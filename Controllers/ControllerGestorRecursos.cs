@@ -31,4 +31,10 @@ public class ControllerGestorRecursos
     {
         _gestorRecursos.ModificarTipo(usuarioDTO, nombre, nuevoTipo);
     }
+    
+    public void ModificarDescripcion(UsuarioVerificarPermisosDTO usuarioDTO, string nombre, string nuevaDescripcion)
+    {
+        _gestorRecursos.ModificarDescripcion(usuarioDTO, nombre, nuevaDescripcion);
+    }
+
 }
