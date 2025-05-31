@@ -92,5 +92,20 @@ public class PruebasControllerGestorRecursos
 
         mockGestorRecursos.Verify(g => g.ModificarDescripcion(usuarioDTO, nombre, nuevaDescripcion), Times.Once);
     }
+    
+    [TestMethod]
+    public void ModificarCantidadDelegaEnElGestorCorrectamente()
+    {
+        var mockGestorRecursos = new Mock<IGestorRecursos>();
+        var controlador = new ControllerGestorRecursos(mockGestorRecursos.Object);
+
+        var usuarioDTO = new UsuarioVerificarPermisosDTO { Email = "admin@mail.com" };
+        string nombre = "Servidor";
+        int nuevaCantidad = 5;
+
+        controlador.ModificarCantidad(usuarioDTO, nombre, nuevaCantidad);
+
+        mockGestorRecursos.Verify(g => g.ModificarCantidad(usuarioDTO, nombre, nuevaCantidad), Times.Once);
+    }
 
 }
