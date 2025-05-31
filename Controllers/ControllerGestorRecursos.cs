@@ -42,4 +42,9 @@ public class ControllerGestorRecursos
         _gestorRecursos.ModificarCantidad(usuarioDTO, nombre, nuevaCantidad);
     }
     
+    public List<RecursoResumenDTO> RecursosNoAsignadosATarea(TareaAsignadosDTO tareaDTO)
+    {
+        return _gestorRecursos.RecursosNoAsignadosATarea(tareaDTO);
+    }
+
 }
