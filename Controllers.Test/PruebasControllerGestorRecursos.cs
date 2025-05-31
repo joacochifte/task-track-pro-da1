@@ -48,5 +48,20 @@ public class PruebasControllerGestorRecursos
         mockGestor.Verify(g => g.EliminarRecurso(usuarioDTO, nombreRecurso), Times.Once);
     }
 
+    [TestMethod]
+    public void ModificarNombreDelegaEnElGestorCorrectamente()
+    {
+        var mockGestor = new Mock<IGestorRecursos>();
+        var controlador = new ControllerGestorRecursos(mockGestor.Object);
+
+        var usuarioDTO = new UsuarioVerificarPermisosDTO { Email = "admin@correo.com" };
+        string antiguoNombre = "recurso viejo";
+        string nuevoNombre = "recurso nuevo";
+        
+        controlador.ModificarNombre(usuarioDTO, antiguoNombre, nuevoNombre);
+        
+        mockGestor.Verify(g => g.ModificarNombre(usuarioDTO, antiguoNombre, nuevoNombre), Times.Once);
+    }
+
 
 }
