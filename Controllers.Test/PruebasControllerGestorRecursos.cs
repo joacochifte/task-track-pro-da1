@@ -120,5 +120,18 @@ public class PruebasControllerGestorRecursos
 
         mockGestorRecursos.Verify(g => g.RecursosNoAsignadosATarea(tareaDTO), Times.Once);
     }
+    
+    [TestMethod]
+    public void ObtenerRecursoDTOPorIdDelegaEnElGestorCorrectamente()
+    {
+        var mockGestorRecursos = new Mock<IGestorRecursos>();
+        var controlador = new ControllerGestorRecursos(mockGestorRecursos.Object);
+
+        int id = 1;
+
+        controlador.ObtenerRecursoDTOPorId(id);
+
+        mockGestorRecursos.Verify(g => g.ObtenerRecursoDTOPorId(id), Times.Once);
+    }
 
 }
