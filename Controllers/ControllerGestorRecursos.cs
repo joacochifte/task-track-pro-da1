@@ -11,4 +11,10 @@ public class ControllerGestorRecursos
     {
         _gestorRecursos = gestor;
     }
+    
+    public void AgregarRecurso(UsuarioVerificarPermisosDTO usuarioDTO, RecursoDTO recursoDTO)
+    {
+        _gestorRecursos.AgregarRecurso(usuarioDTO, recursoDTO);
+    }
+    
 }
