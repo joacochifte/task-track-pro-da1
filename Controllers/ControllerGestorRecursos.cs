@@ -36,5 +36,10 @@ public class ControllerGestorRecursos
     {
         _gestorRecursos.ModificarDescripcion(usuarioDTO, nombre, nuevaDescripcion);
     }
+    
+    public void ModificarCantidad(UsuarioVerificarPermisosDTO usuarioDTO, string nombre, int nuevaCantidad)
+    {
+        _gestorRecursos.ModificarCantidad(usuarioDTO, nombre, nuevaCantidad);
+    }
 
 }
