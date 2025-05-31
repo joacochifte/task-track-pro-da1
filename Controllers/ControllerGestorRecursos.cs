@@ -26,7 +26,9 @@ public class ControllerGestorRecursos
     {
         _gestorRecursos.ModificarNombre(usuarioDTO, antiguoNombre, nuevoNombre);
     }
-
-
     
+    public void ModificarTipo(UsuarioVerificarPermisosDTO usuarioDTO, string nombre, string nuevoTipo)
+    {
+        _gestorRecursos.ModificarTipo(usuarioDTO, nombre, nuevoTipo);
+    }
 }
