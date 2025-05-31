@@ -41,5 +41,5 @@ public class ControllerGestorRecursos
     {
         _gestorRecursos.ModificarCantidad(usuarioDTO, nombre, nuevaCantidad);
     }
-
+    
 }

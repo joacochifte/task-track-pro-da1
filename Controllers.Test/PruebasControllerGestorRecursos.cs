@@ -107,5 +107,18 @@ public class PruebasControllerGestorRecursos
 
         mockGestorRecursos.Verify(g => g.ModificarCantidad(usuarioDTO, nombre, nuevaCantidad), Times.Once);
     }
+    
+    [TestMethod]
+    public void RecursosNoAsignadosATareaDelegaEnElGestorCorrectamente()
+    {
+        var mockGestorRecursos = new Mock<IGestorRecursos>();
+        var controlador = new ControllerGestorRecursos(mockGestorRecursos.Object);
+
+        var tareaDTO = new TareaAsignadosDTO();
+
+        controlador.RecursosNoAsignadosATarea(tareaDTO);
+
+        mockGestorRecursos.Verify(g => g.RecursosNoAsignadosATarea(tareaDTO), Times.Once);
+    }
 
 }
