@@ -21,6 +21,12 @@ public class ControllerGestorRecursos
     {
         _gestorRecursos.EliminarRecurso(usuarioDTO, nombre);
     }
+    
+    public void ModificarNombre(UsuarioVerificarPermisosDTO usuarioDTO, string antiguoNombre, string nuevoNombre)
+    {
+        _gestorRecursos.ModificarNombre(usuarioDTO, antiguoNombre, nuevoNombre);
+    }
+
 
     
 }
