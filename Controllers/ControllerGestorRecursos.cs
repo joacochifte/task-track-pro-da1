@@ -17,4 +17,10 @@ public class ControllerGestorRecursos
         _gestorRecursos.AgregarRecurso(usuarioDTO, recursoDTO);
     }
     
+    public void EliminarRecurso(UsuarioVerificarPermisosDTO usuarioDTO, string nombre)
+    {
+        _gestorRecursos.EliminarRecurso(usuarioDTO, nombre);
+    }
+
+    
 }
