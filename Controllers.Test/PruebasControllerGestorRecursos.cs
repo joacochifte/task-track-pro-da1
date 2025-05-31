@@ -77,4 +77,5 @@ public class PruebasControllerGestorRecursos
 
         mockGestor.Verify(g => g.ModificarTipo(usuarioDTO, nombre, nuevoTipo), Times.Once);
     }
+    
 }
