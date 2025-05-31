@@ -51,4 +51,10 @@ public class ControllerGestorRecursos
     {
         return _gestorRecursos.ObtenerRecursoDTOPorId(id);
     }
+    
+    public void AgregarRecurso(UsuarioVerificarPermisosDTO usuarioDTO, string nombre, string tipo, int cantidad = 1, string? descripcion = null, ProyectoParticipantesDTO? proyectoDTO = null)
+    {
+        _gestorRecursos.AgregarRecurso(usuarioDTO, nombre, tipo, cantidad, descripcion, proyectoDTO);
+    }
+
 }
