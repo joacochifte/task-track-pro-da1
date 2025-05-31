@@ -45,6 +45,10 @@ public class ControllerGestorRecursos
     public List<RecursoResumenDTO> RecursosNoAsignadosATarea(TareaAsignadosDTO tareaDTO)
     {
         return _gestorRecursos.RecursosNoAsignadosATarea(tareaDTO);
+    }  
+    
+    public RecursoDTO ObtenerRecursoDTOPorId(int id)
+    {
+        return _gestorRecursos.ObtenerRecursoDTOPorId(id);
     }
-
 }
