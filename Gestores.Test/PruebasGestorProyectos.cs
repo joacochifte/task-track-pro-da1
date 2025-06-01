@@ -656,4 +656,25 @@ public class PruebasGestorProyectos
         
         var res = gp.TareasNoCompletadas(proyecto);
     }
+    
+    [TestMethod]
+    public void ObtenerTareasNoCompletadasDevuelveLasTareasNoCompletadas()
+    {
+        var gp = new GestorProyectos();
+        var proyecto = new Proyecto();
+        var tarea1 = new Tarea("Limpiar", "Cocina", 2);
+        var tarea2 = new Tarea("Barrer", "Cocina", 2);
+        var tarea3 = new Tarea("Cocinar", "Cocina", 2);
+        var admin = new Usuario() { EsAdminSistema = true };
+        
+        proyecto.Tareas.Add(tarea1);
+        proyecto.Tareas.Add(tarea2);
+        proyecto.Tareas.Add(tarea3);
+        tarea2.CompletarTarea();
+        gp.AgregarProyecto(proyecto, admin);
+        
+        var res = gp.TareasNoCompletadas(proyecto);
+        
+        CollectionAssert.AreEqual(new List<Tarea> { tarea1, tarea3 }, res);
+    }
 }
