@@ -18,8 +18,16 @@ public class RepositorioProyectoDb : IRepositorio<Proyecto>
     }
 
     public Proyecto ObtenerPorId(int id) => throw new NotImplementedException();
-    public void Insertar(Proyecto entidad) => throw new NotImplementedException();
+    public void Insertar(Proyecto entidad)
+    {
+        _sql.Proyectos.Add(entidad);
+    }
+    
     public void Borrar(int id) => throw new NotImplementedException();
     public void Actualizar(Proyecto entidad) => throw new NotImplementedException();
-    public void Guardar() => throw new NotImplementedException();
+    public void Guardar()
+    {
+        _sql.SaveChanges();
+    }
+
 }
