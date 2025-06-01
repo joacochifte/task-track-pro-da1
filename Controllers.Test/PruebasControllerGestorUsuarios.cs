@@ -32,6 +32,17 @@ public class PruebasControllerGestorUsuarios
     }
     
     [TestMethod]
+    public void HayUsuariosDelegaEnElGestorCorrectamente()
+    {
+        var mockGestor = new Mock<IGestorUsuarios>();
+        ControllerGestorUsuarios gestorUsuariosContoller = new ControllerGestorUsuarios(mockGestor.Object);
+        
+        gestorUsuariosContoller.HayUsuarios();
+        
+        mockGestor.Verify(g => g.HayUsuarios(), Times.Once);
+    }
+    
+    [TestMethod]
     public void MiembrosDisponiblesParaAgregarAProyectoDelegaEnElGestorCorrectamente()
     {
         var mockGestor = new Mock<IGestorUsuarios>();
