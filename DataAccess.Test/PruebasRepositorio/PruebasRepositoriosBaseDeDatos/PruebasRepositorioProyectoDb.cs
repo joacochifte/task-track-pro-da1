@@ -69,5 +69,18 @@ public class PruebasRepositorioProyectoDb
         Assert.AreEqual(nuevoNombre, actualizado.Nombre);
         Assert.AreEqual(nuevaDesc, actualizado.Descripcion);
     }
+    
+    [TestMethod]
+    public void BorrarProyecto()
+    {
+        var proyecto = new Proyecto("P1", "desc", DateTime.Today);
+        _repositorio.Insertar(proyecto);
+        _repositorio.Guardar();
+
+        _repositorio.Borrar(proyecto.Id);
+        _repositorio.Guardar();
+
+        Assert.IsFalse(_repositorio.ObtenerTodos().Contains(proyecto));
+    }
 
 }
