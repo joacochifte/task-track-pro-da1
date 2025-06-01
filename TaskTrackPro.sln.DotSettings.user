@@ -66,6 +66,11 @@
     &lt;TestId&gt;MSTest::ECF0AE92-FD7C-4155-8D13-3EB56E109657::net8.0::Aplicacion.Test.PruebasProyectoResumenDTO.CrearProyectoResumenDTO&lt;/TestId&gt;&#xD;
   &lt;/TestAncestor&gt;&#xD;
 &lt;/SessionState&gt;</s:String>
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=a5d35eed_002D789b_002D4af1_002D965e_002D9dc5edb10279/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="PruebasRepositorioUsuarioDb" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
+  &lt;TestAncestor&gt;&#xD;
+    &lt;TestId&gt;MSTest::872B9835-4693-4BCF-8D52-EA59F03477B8::net8.0::DataAccess.Test.PruebasRepositorio.PruebasRepositoriosBaseDeDatos.PruebasRepositorioUsuarioDb&lt;/TestId&gt;&#xD;
+  &lt;/TestAncestor&gt;&#xD;
+&lt;/SessionState&gt;</s:String>
 	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=cf63d92f_002D3cf6_002D4328_002D9df9_002D7664cd887ffe/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="All tests from Solution" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
   &lt;Solution /&gt;&#xD;
 &lt;/SessionState&gt;</s:String>
@@ -75,9 +80,11 @@
 
   &lt;/TestAncestor&gt;&#xD;
 &lt;/SessionState&gt;</s:String>
-	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=e69bfba8_002Da831_002D4340_002D952e_002D14f87b1980b5/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="PruebasRepositorioProyectoDb" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=e69bfba8_002Da831_002D4340_002D952e_002D14f87b1980b5/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="PruebasRepositorioProyectoDb" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
   &lt;TestAncestor&gt;&#xD;
     &lt;TestId&gt;MSTest::872B9835-4693-4BCF-8D52-EA59F03477B8::net8.0::DataAccess.Test.PruebasRepositorio.PruebasRepositoriosBaseDeDatos.PruebasRepositorioProyectoDb&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;MSTest::872B9835-4693-4BCF-8D52-EA59F03477B8::net8.0::DataAccess.Test.PruebasRepositorio.PruebasRepositoriosBaseDeDatos.PruebasRepositorioUsuarioDb.InstanciarRepositorioUsuarioDbEnMemoria&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;MSTest::872B9835-4693-4BCF-8D52-EA59F03477B8::net8.0::DataAccess.Test.PruebasRepositorio.PruebasRepositoriosBaseDeDatos.PruebasRepositorioUsuarioDb&lt;/TestId&gt;&#xD;
   &lt;/TestAncestor&gt;&#xD;
 &lt;/SessionState&gt;</s:String>
 	
