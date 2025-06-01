@@ -22,13 +22,7 @@ public class SqlContext : DbContext
     {
         base.OnModelCreating(modelBuilder);
         
-        modelBuilder.Entity<Usuario>()
-            .HasMany(u => u.ProyectosEnLosQueEsMiembro)
-            .WithMany(p => p.MiembrosDelProyecto);
-
-        modelBuilder.Entity<Usuario>()
-            .HasMany(u => u.TareasAsignadas)
-            .WithMany(t => t.UsuariosAsignados);
+        ConfigurarUsuario(modelBuilder);
     }
 
     private void ConfigurarUsuario(ModelBuilder modelBuilder)
@@ -40,5 +34,44 @@ public class SqlContext : DbContext
         modelBuilder.Entity<Usuario>()
             .HasMany(u => u.TareasAsignadas)
             .WithMany(t => t.UsuariosAsignados);
+    }
+
+    private void ConfigurarProyecto(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<Proyecto>()
+            .HasOne(p => p.Administrador)
+            .WithMany()
+            .HasForeignKey("AdminId");
+        
+        modelBuilder.Entity<Proyecto>()
+            .HasOne(p => p.Lider)
+            .WithMany()
+            .HasForeignKey("LiderId")
+            .IsRequired(false);
+    }
+
+    private void ConfigurarTarea(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<Tarea>()
+            .HasOne(t => t.Proyecto)
+            .WithMany(p => p.Tareas);
+
+        modelBuilder.Entity<Tarea>()
+            .HasMany(t => t.UsuariosAsignados)
+            .WithMany(u => u.TareasAsignadas);
+    }
+
+    private void ConfigurarSucesor(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<Sucesor>()
+            .HasOne(s => s.Tarea)
+            .WithMany(t => t.Sucesores);
+    }
+
+    private void ConfigurarDependencia(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<Dependencia>()
+            .HasOne(d => d.Tarea)
+            .WithMany(t => t.Dependencias);
     }
 }
