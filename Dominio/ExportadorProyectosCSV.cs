@@ -24,7 +24,7 @@ public class ExportadorProyectosCSV : IExportadorProyectos
 
                 foreach (var recurso in tarea.RecursosSinCantidades())
                 {
-                    var cantidad = tarea.Recursos[recurso];
+                    var cantidad = tarea.UsoTotalDeRecurso(recurso);
                     constructor.AppendLine($"{cantidad} {recurso.Nombre}");
                 }
             }

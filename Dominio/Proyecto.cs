@@ -424,12 +424,12 @@ public class Proyecto : EntidadBase
         ValidarPermisosDeAdministradores(usuario);
         ValidarTareaPerteneceAlProyecto(tarea);
         ValidarRecursoPerteneceATarea(recurso, tarea);
-        tarea.Recursos[recurso] = nuevaCantidad;
+        tarea.ModificarCantidadRecurso(recurso, nuevaCantidad);
     }
 
     private void ValidarRecursoPerteneceATarea(Recurso recurso, Tarea tarea)
     {
-        if (!tarea.Recursos.ContainsKey(recurso))
+        if (!tarea.RecursoPerteneceATarea(recurso))
         {
             throw new InvalidOperationException("El recurso no se encuentra en la lista de recursos asignados");
         }
@@ -444,9 +444,9 @@ public class Proyecto : EntidadBase
         var recursos = new List<Recurso>();
         foreach (var tarea in Tareas)
         {
-            foreach (var recurso in tarea.Recursos.Keys)
+            foreach (var recurso in tarea.RecursosUsadosPorTarea())
             {
-                if (tarea.Recursos[recurso] > 0) recursos.Add(recurso);
+                recursos.Add(recurso);
             }
         }
         

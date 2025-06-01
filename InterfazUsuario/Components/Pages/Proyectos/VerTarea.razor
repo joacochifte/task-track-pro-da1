@@ -111,7 +111,7 @@ else
 
 <h2>Recursos:</h2>
 <ul>
-    @if (!_recursosAsignadosATarea.Any())
+    @if (!_tarea.RecursosUsadosPorTarea().Any())
     {
         <p>No hay recursos asignados a esta tarea.</p>
     }
@@ -122,7 +122,7 @@ else
         {
             <li>
                 @recurso.Nombre
-                <button @onclick="() => VerRecurso(recurso.Id, _tarea.Recursos[recurso])" class="btn btn-primary btn-sm">Ver</button>
+                <button @onclick="() => VerRecurso(recurso.Id, _tarea.UsoTotalDeRecurso(recurso)" class="btn btn-primary btn-sm">Ver</button>
                 @if (GestorProyectos.EsAdminDeAlgunProyecto(LogicaSesion.ObtenerUsuarioLogeado()) || LogicaSesion.ObtenerUsuarioLogeado().EsAdminSistema) 
                     { 
                         <button class="btn btn-secondary btn-sm ms-2" @onclick="() => DesasignarRecurso(recurso.Id)">Desasignar</button> 
@@ -261,7 +261,6 @@ else
     private List<Tarea> _sucersores;
     private List<Usuario> _miembros;
     private List<Usuario> _miembrosDisponiblesParaAsignar;
-    private List<KeyValuePair<Recurso, int>> _recursosAsignadosATarea;
     private int _cantidadRecursos;
     private List<Recurso> _recursosDisponiblesParaAsignar;
 
@@ -292,8 +291,6 @@ else
         
         _miembros = new List<Usuario>();
 
-        _recursosAsignadosATarea = new List<KeyValuePair<Recurso, int>>();
-
         _dependenciasDisponiblesParaAsignar = _proyecto.TareasDisponiblesParaAsignar(_tarea);
         _miembrosDisponiblesParaAsignar = new List<Usuario>();
         _recursosDisponiblesParaAsignar = new List<Recurso>();
@@ -310,7 +307,6 @@ else
         var primerMiembro = _miembrosDisponiblesParaAsignar.FirstOrDefault();
         _idMiembroAAsignar = primerMiembro != null ? primerMiembro.Id : -1;
 
-        _recursosAsignadosATarea = _tarea.Recursos.ToList();
         _recursosDisponiblesParaAsignar = GestorRecursos.RecursosNoAsignadosATarea(_tarea);
         var primerRecurso = _recursosDisponiblesParaAsignar.FirstOrDefault();
         _idRecursoAAsignar = primerRecurso != null ? primerRecurso.Id : -1;

@@ -26,10 +26,10 @@ public class ExportadorProyectosJSON : IExportadorProyectos
                             Duracion = t.Duracion,
                             EnCaminoCritico = caminoCritico.Contains(t) ? "S" : "N",
                             Recursos = t.Recursos
-                                .Select(r => new
+                                .Select(rt => new
                                 {
-                                    Nombre = r.Key.Nombre,
-                                    Cantidad = r.Value
+                                    Nombre = rt.Recurso.Nombre,
+                                    Cantidad = rt.Cantidad
                                 })
                                 .ToList()
                         })

@@ -119,6 +119,6 @@ public class GestorRecursos : IGestorRecursos
 
     public List<Recurso> RecursosNoAsignadosATarea(Tarea tarea)
     {
-        return Recursos.Where(r => !tarea.Recursos.Any(par => par.Key.Equals(r))).ToList();
+        return Recursos.Where(r => tarea.UsoTotalDeRecurso(r) == 0).ToList();
     }
 }
