@@ -29,7 +29,11 @@ public class RepositorioProyectoDb : IRepositorio<Proyecto>
     }
     
     public void Borrar(int id) => throw new NotImplementedException();
-    public void Actualizar(Proyecto entidad) => throw new NotImplementedException();
+    public void Actualizar(Proyecto entidad)
+    {
+        _sql.Proyectos.Update(entidad);
+    }
+
     public void Guardar()
     {
         _sql.SaveChanges();
