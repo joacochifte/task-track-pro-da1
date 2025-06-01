@@ -333,6 +333,6 @@ public class GestorProyectos : IGestorProyectos
     public Tarea ObtenerTareaPorId(int tareaId, Proyecto proyecto)
     {
         ValidarProyectoPerteneceAListaDeProyectos(proyecto);
-        return new Tarea();
+        return proyecto.ObtenerTareaPorId(tareaId);
     }
 }
