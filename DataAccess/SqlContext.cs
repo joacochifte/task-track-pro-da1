@@ -13,6 +13,7 @@ public class SqlContext : DbContext
     public DbSet<Sucesor> Sucesor { get; set; }
     public DbSet<Tarea> Tareas { get; set; }
     public DbSet<Usuario> Usuarios { get; set; }
+    public DbSet<RecursoTarea> RecursoTareas { get; set; }
     
     public SqlContext(DbContextOptions<SqlContext> options) : base(options)
     {
@@ -73,5 +74,18 @@ public class SqlContext : DbContext
         modelBuilder.Entity<Dependencia>()
             .HasOne(d => d.Tarea)
             .WithMany(t => t.Dependencias);
+    }
+
+    private void ConfigurarRecursoTareas(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<RecursoTarea>()
+            .HasOne(rt => rt.Tarea)
+            .WithMany(t => t.Recursos)
+            .HasForeignKey("TareaId");
+        
+        modelBuilder.Entity<RecursoTarea>()
+            .HasOne(rt => rt.Recurso)
+            .WithMany()
+            .HasForeignKey("RecursoId");
     }
 }
