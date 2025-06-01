@@ -37,5 +37,17 @@ public class PruebasRepositorioProyectoDb
 
         Assert.IsTrue(_repositorio.ObtenerTodos().Contains(proyecto));
     }
+    
+    [TestMethod]
+    public void ObtenerProyectoPorId()
+    {
+        var proyecto = new Proyecto("Proyecto 1", "Desc", DateTime.Today);
+        _repositorio.Insertar(proyecto);
+        _repositorio.Guardar();
+
+        var proyectoObtenido = _repositorio.ObtenerPorId(proyecto.Id);
+
+        Assert.AreEqual(proyecto, proyectoObtenido);
+    }
 
 }
