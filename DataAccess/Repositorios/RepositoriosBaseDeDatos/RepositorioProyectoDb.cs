@@ -28,7 +28,12 @@ public class RepositorioProyectoDb : IRepositorio<Proyecto>
         _sql.Proyectos.Add(entidad);
     }
     
-    public void Borrar(int id) => throw new NotImplementedException();
+    public void Borrar(int id)
+    {
+        var proyecto = ObtenerPorId(id);
+        _sql.Proyectos.Remove(proyecto);
+    }
+
     public void Actualizar(Proyecto entidad)
     {
         _sql.Proyectos.Update(entidad);
