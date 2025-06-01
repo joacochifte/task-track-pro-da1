@@ -646,4 +646,14 @@ public class PruebasGestorProyectos
         var res = gp.TareasNoCompletadas(proyecto);
         CollectionAssert.AreEqual(new List<Tarea>(), res);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void ObtenerTareasNoCompletadasDevuelveErrorSiProyectoNoPertenece()
+    {
+        var gp = new GestorProyectos();
+        var proyecto = new Proyecto();
+        
+        var res = gp.TareasNoCompletadas(proyecto);
+    }
 }
