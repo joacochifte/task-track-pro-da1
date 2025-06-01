@@ -17,7 +17,12 @@ public class RepositorioProyectoDb : IRepositorio<Proyecto>
         return _sql.Proyectos.ToList();
     }
 
-    public Proyecto ObtenerPorId(int id) => throw new NotImplementedException();
+    public Proyecto ObtenerPorId(int id)
+    {
+        return _sql.Proyectos.FirstOrDefault(p => p.Id == id)
+               ?? throw new ArgumentException($"No existe proyecto con id {id}");
+    }
+
     public void Insertar(Proyecto entidad)
     {
         _sql.Proyectos.Add(entidad);
