@@ -188,4 +188,17 @@ public class PruebasControllerGestorProyectos
         
         mockGestor.Verify(g => g.EncontrarFechaDisponible(recurso, cantidadNecesaria, duracionEnHoras), Times.Once);
     }
+    
+    [TestMethod]
+    public void TareasNoCompletadasDelegaEnElGestorCorrectamente()
+    {
+        var mockGestor = new Mock<IGestorProyectos>();
+        ControllerGestorProyectos gestorProyectoContoller = new ControllerGestorProyectos(mockGestor.Object);
+
+        var proyecto = new ProyectoDTO();
+        
+        gestorProyectoContoller.TareasNoCompletadas(proyecto);
+        
+        mockGestor.Verify(g => g.TareasNoCompletadas(proyecto), Times.Once);
+    }
 }
