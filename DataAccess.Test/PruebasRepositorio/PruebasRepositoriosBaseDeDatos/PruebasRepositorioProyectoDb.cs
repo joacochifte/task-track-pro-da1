@@ -18,4 +18,11 @@ public class PruebasRepositorioProyectoDb
     {
         Assert.IsInstanceOfType(_repositorio, typeof(RepositorioProyectoDb));
     }
+    
+    [TestMethod]
+    public void ObtenerTodosPorDefectoEsVacia()
+    {
+        Assert.AreEqual(0, _repositorio.ObtenerTodos().Count());
+    }
+
 }
