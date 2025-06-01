@@ -677,4 +677,15 @@ public class PruebasGestorProyectos
         
         CollectionAssert.AreEqual(new List<Tarea> { tarea1, tarea3 }, res);
     }
+        
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void ObtenerTareaPorIdDevuelveErrorSiProyectoNoPertenece()
+    {
+        var gp = new GestorProyectos();
+        var proyecto = new Proyecto();
+        var tarea = new Tarea();
+        
+        var res = gp.ObtenerTareaPorId(tarea.Id, proyecto);
+    }
 }
