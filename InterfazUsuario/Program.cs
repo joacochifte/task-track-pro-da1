@@ -2,10 +2,12 @@ using Dominio;
 using Gestores;
 using Gestores.Interfaces;
 using ApexCharts;
+using DataAccess;
 using DataAccess.InterfacesRepositorios;
 using DataAccess.Repositorios;
 using InterfazUsuario.Components;
 using InterfazUsuario.Data;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -26,6 +28,12 @@ builder.Services.AddSingleton<LogicaSesion>();
 builder.Services.AddApexCharts();
 
 builder.Services.AddAutoMapper(typeof(Mapper).Assembly);
+
+builder.Services.AddDbContextFactory<SqlContext>(
+    options => options.UseSqlServer(
+        builder.Configuration.GetConnectionString("DefaultConnection"),
+        providerOptions => providerOptions.EnableRetryOnFailure()
+    ));
 
 var app = builder.Build();
 
