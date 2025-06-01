@@ -24,6 +24,11 @@ public class SqlContext : DbContext
         base.OnModelCreating(modelBuilder);
         
         ConfigurarUsuario(modelBuilder);
+        ConfigurarProyecto(modelBuilder);
+        ConfigurarDependencia(modelBuilder);
+        ConfigurarSucesor(modelBuilder);
+        ConfigurarTarea(modelBuilder);
+        ConfigurarRecursoTareas(modelBuilder);
     }
 
     private void ConfigurarUsuario(ModelBuilder modelBuilder)

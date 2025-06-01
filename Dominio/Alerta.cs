@@ -2,6 +2,8 @@ namespace Dominio;
 
 public class Alerta
 {
+    public int Id { get; set; }
+    
     private string _titulo = "Sin título";
     public bool Vista { get; set; }
 
