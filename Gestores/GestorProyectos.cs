@@ -327,6 +327,6 @@ public class GestorProyectos : IGestorProyectos
     public List<Tarea> TareasNoCompletadas(Proyecto proyecto)
     {
         ValidarProyectoPerteneceAListaDeProyectos(proyecto);
-        return proyecto.Tareas.Where(tarea => !(tarea.Estado == EstadoTarea.Completado)).ToList();
+        return proyecto.TareasNoCompletadas();
     }
 }
