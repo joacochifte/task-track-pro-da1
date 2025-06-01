@@ -49,5 +49,25 @@ public class PruebasRepositorioProyectoDb
 
         Assert.AreEqual(proyecto, proyectoObtenido);
     }
+    
+    [TestMethod]
+    public void ActualizarProyecto()
+    {
+        var proyecto = new Proyecto("Nombre original", "Desc", DateTime.Today);
+        _repositorio.Insertar(proyecto);
+        _repositorio.Guardar();
+
+        var nuevoNombre = "Nombre actualizado";
+        var nuevaDesc = "Desc actualizado";
+        proyecto.Nombre = nuevoNombre;
+        proyecto.Descripcion = nuevaDesc;
+
+        _repositorio.Actualizar(proyecto);
+        _repositorio.Guardar();
+
+        var actualizado = _repositorio.ObtenerPorId(proyecto.Id);
+        Assert.AreEqual(nuevoNombre, actualizado.Nombre);
+        Assert.AreEqual(nuevaDesc, actualizado.Descripcion);
+    }
 
 }
