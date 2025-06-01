@@ -3,10 +3,40 @@ namespace Dominio.Test;
 [TestClass]
 public class PruebasRecursoTarea
 {
+    private RecursoTarea _recursoTarea;
+    
+    [TestInitialize]
+    public void Setup()
+    {
+        _recursoTarea = new RecursoTarea();
+    }
+    
     [TestMethod]
     public void ConstruirRecursoTarea()
     {
-        var recursoTarea = new RecursoTarea();
-        Assert.IsInstanceOfType<RecursoTarea>(recursoTarea);
+        Assert.IsInstanceOfType<RecursoTarea>(_recursoTarea);
     }
+
+    [TestMethod]
+    public void ObtenerCantidadPorDefectoEn1()
+    {
+        Assert.AreEqual(1, _recursoTarea.Cantidad);
+    }
+
+    [TestMethod]
+    public void EstablecerCantidad()
+    {
+        const int NuevoValor = 3;   
+        _recursoTarea.Cantidad = NuevoValor;
+        Assert.AreEqual(NuevoValor, _recursoTarea.Cantidad);
+    }
+
+    [TestMethod]
+    public void EstablecerRecurso()
+    {
+        var recurso = new Recurso();
+        _recursoTarea.Recurso = recurso;
+        Assert.AreEqual(recurso, _recursoTarea.Recurso);
+    }
+
 }
