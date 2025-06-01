@@ -28,4 +28,9 @@ public class ControllerGestorUsuarios
     {
         return _gu.ObtenerUsuarioDTOPorId(id);
     }
+
+    public List<UsuarioResumenDTO> MiembrosDisponiblesParaAgregarAProyecto(ProyectoParticipantesDTO proyectoDTO)
+    {
+        return _gu.MiembrosDisponiblesParaAgregarAProyecto(proyectoDTO);
+    }
 }
