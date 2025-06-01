@@ -12,7 +12,11 @@ public class RepositorioProyectoDb : IRepositorio<Proyecto>
         _sql = sql;
     }
 
-    public IEnumerable<Proyecto> ObtenerTodos() => throw new NotImplementedException();
+    public IEnumerable<Proyecto> ObtenerTodos()
+    {
+        return _sql.Proyectos.ToList();
+    }
+
     public Proyecto ObtenerPorId(int id) => throw new NotImplementedException();
     public void Insertar(Proyecto entidad) => throw new NotImplementedException();
     public void Borrar(int id) => throw new NotImplementedException();
