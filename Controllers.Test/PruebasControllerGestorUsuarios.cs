@@ -18,6 +18,20 @@ public class PruebasControllerGestorUsuarios
     }
     
     [TestMethod]
+    public void IniciarSesionDelegaEnElGestorCorrectamente()
+    {
+        var mockGestor = new Mock<IGestorUsuarios>();
+        ControllerGestorUsuarios gestorUsuariosContoller = new ControllerGestorUsuarios(mockGestor.Object);
+        
+        var email ="hola@gmail.com";
+        var contrasena = "123456";
+        
+        gestorUsuariosContoller.IniciarSesion(email, contrasena);
+        
+        mockGestor.Verify(g => g.IniciarSesionDTO(email, contrasena), Times.Once);
+    }
+    
+    [TestMethod]
     public void MiembrosDisponiblesParaAgregarAProyectoDelegaEnElGestorCorrectamente()
     {
         var mockGestor = new Mock<IGestorUsuarios>();
