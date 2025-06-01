@@ -1,9 +1,9 @@
 using Dominio;
-using Dominio.InterfacesRepositorios;
 using Gestores;
 using Gestores.Interfaces;
-using Gestores.Repositorios;
 using ApexCharts;
+using DataAccess.InterfacesRepositorios;
+using DataAccess.Repositorios;
 using InterfazUsuario.Components;
 using InterfazUsuario.Data;
 

@@ -21,4 +21,8 @@
       <ProjectReference Include="..\Gestores\Gestores.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+      <Folder Include="PruebasRepositorio\" />
+    </ItemGroup>
+
 </Project>

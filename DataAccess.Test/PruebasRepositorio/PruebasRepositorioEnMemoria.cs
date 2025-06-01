@@ -1,7 +1,7 @@
-﻿using Dominio;
-using Gestores.Repositorios;
+﻿using DataAccess.Repositorios;
+using Dominio;
 
-namespace Gestores.Test.PruebasRepositorio;
+namespace DataAccess.Test.PruebasRepositorio;
 
 // Se usa la clase concreta Usuario para testear el repositorio genérico.
 [TestClass]

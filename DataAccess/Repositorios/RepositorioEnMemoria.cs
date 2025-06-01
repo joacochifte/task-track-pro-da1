@@ -1,7 +1,7 @@
-﻿using Dominio;
-using Dominio.InterfacesRepositorios;
+﻿using DataAccess.InterfacesRepositorios;
+using Dominio;
 
-namespace Gestores.Repositorios;
+namespace DataAccess.Repositorios;
 
 public class RepositorioEnMemoria<T> : IRepositorio<T> where T : EntidadBase
 {

@@ -1,7 +1,7 @@
 using System.Reflection;
+using DataAccess.Repositorios;
 using Dominio;
 using Dominio.Excepciones;
-using Gestores.Repositorios;
 
 namespace Gestores.Test;
 

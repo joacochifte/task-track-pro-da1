@@ -1,4 +1,4 @@
-﻿namespace Dominio.InterfacesRepositorios;
+﻿namespace DataAccess.InterfacesRepositorios;
 
 public interface IRepositorio<T>
 {

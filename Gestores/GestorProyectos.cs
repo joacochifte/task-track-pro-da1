@@ -1,8 +1,8 @@
-﻿using Dominio;
+﻿using DataAccess.InterfacesRepositorios;
+using DataAccess.Repositorios;
+using Dominio;
 using Dominio.Excepciones;
-using Dominio.InterfacesRepositorios;
 using Gestores.Interfaces;
-using Gestores.Repositorios;
 
 namespace Gestores;
 
