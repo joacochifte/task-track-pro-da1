@@ -594,7 +594,7 @@ public class PruebasGestorProyectos
 
         var fechaInicio = DateTime.Today;
         var fechaFin = DateTime.Today.AddDays(1);
-        Assert.IsTrue(gp.ObtenerDisponibilidadRecurso(recurso, fechaInicio, fechaFin));
+        Assert.IsTrue(gp.ObtenerDisponibilidadRecurso(recurso, fechaInicio, fechaFin, 3));
     }
 
     [TestMethod]
@@ -611,7 +611,7 @@ public class PruebasGestorProyectos
         var fechaFin = DateTime.Today.AddDays(3);
         p.AgregarTarea(t, admin);
         p.AsignarRecursoATarea(admin, t, recurso, 3);
-        Assert.IsFalse(gp.ObtenerDisponibilidadRecurso(recurso, fechaInicio, fechaFin));
+        Assert.IsFalse(gp.ObtenerDisponibilidadRecurso(recurso, fechaInicio, fechaFin, 1));
     }
 
     [TestMethod]
@@ -628,7 +628,7 @@ public class PruebasGestorProyectos
         var fechaFin = DateTime.Today.AddDays(3);
         p.AgregarTarea(t, admin);
         p.AsignarRecursoATarea(admin, t, recurso, 3);
-        Assert.IsTrue(gp.ObtenerDisponibilidadRecurso(recurso, fechaInicio, fechaFin));
+        Assert.IsTrue(gp.ObtenerDisponibilidadRecurso(recurso, fechaInicio, fechaFin, 3));
     }
 
     [TestMethod]
@@ -722,7 +722,7 @@ public class PruebasGestorProyectos
 
         Assert.AreEqual(nuevoLider, proyecto1.Lider);
     }
-    
+
     [TestMethod]
     [ExpectedException(typeof(NoAutorizadoException))]
     public void ModificarLiderDeProyectoConUsuarioNoAdmin()
@@ -733,10 +733,52 @@ public class PruebasGestorProyectos
         var admin = new Usuario { EsAdminSistema = true };
 
         var proyecto1 = new Proyecto("P1", "desc", hoy, admin, antiguoLider);
-        
+
         var gestor = new GestorProyectos();
         gestor.AgregarProyecto(proyecto1, admin);
 
         gestor.ModificarLiderDeProyecto(proyecto1, nuevoLider, antiguoLider);
+    }
+
+    [TestMethod]
+    public void ObtenerDisponibilidadDeRecursoPorFechaHayClavePorCadaFecha()
+    {
+        var gp = new GestorProyectos();
+        var r = new Recurso();
+        var dic = gp.DisponibilidadRecursoPorFechas(r, DateTime.Today, DateTime.Today.AddDays(2));
+        var fechas = new List<DateTime>
+        {
+            DateTime.Today,
+            DateTime.Today.AddDays(1),
+            DateTime.Today.AddDays(2),
+        };
+        CollectionAssert.AreEquivalent(fechas, dic.Keys);
+    }
+
+    [TestMethod]
+    public void ObtenerDisponibilidadDeRecursoPorFechaPorDefectoEsCantiadDeRecurso()
+    {
+        var gp = new GestorProyectos();
+        var recurso = new Recurso { CantidadDisponible = 3 };
+        var dic = gp.DisponibilidadRecursoPorFechas(recurso, DateTime.Today, DateTime.Today.AddDays(3));
+        Assert.IsTrue(dic.All(t => t.Value == 3));
+    }
+
+    [TestMethod]
+    public void ObtenerDisponibilidadDeRecursoPorFechasCuandoElRecursoEsUtilizado()
+    {
+        var gp = new GestorProyectos();
+        var recurso = new Recurso { CantidadDisponible = 3 };
+        var admin = new Usuario { EsAdminSistema = true };
+        var p = new Proyecto { Administrador = admin };
+        var t = new Tarea {FechaInicio = DateTime.Today, Duracion = 24};
+        gp.AgregarProyecto(p, admin);
+        p.AgregarTarea(t, admin);
+        p.AsignarRecursoATarea(admin, t, recurso, 2);
+
+        var dic = gp.DisponibilidadRecursoPorFechas(recurso, DateTime.Today, DateTime.Today.AddDays(4));
+        
+        Assert.AreEqual(1, dic[DateTime.Today]);
+        Assert.AreEqual(3, dic[DateTime.Today.AddDays(1)]);
     }
 }

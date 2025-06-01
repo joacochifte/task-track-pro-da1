@@ -27,10 +27,12 @@ public interface IGestorProyectos
 
     public List<Proyecto> ObtenerProyectosVisibles(Usuario usuario);
 
-    public bool ObtenerDisponibilidadRecurso(Recurso recurso, DateTime fechaInicio, DateTime fechaFin);
+    public bool ObtenerDisponibilidadRecurso(Recurso recurso, DateTime fechaInicio, DateTime fechaFin, int cantidad);
 
     public DateTime EncontrarFechaDisponible(Recurso recurso, int cantidadNecesaria, int duracionEnHoras);
     void ModificarLiderDeProyecto(Proyecto proyecto, Usuario nuevoLider, Usuario usuarioLogueado);
     public List<Proyecto> ProyectosLideradosPor(Usuario usuario);
     public string ExportarProyectosLideradosPor(Usuario usuario, IExportadorProyectos exportador);
+    public Dictionary<DateTime, int> DisponibilidadRecursoPorFechas(Recurso recurso, DateTime fechaInicio,
+        DateTime fechaFin);
 }

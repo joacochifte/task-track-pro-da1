@@ -158,9 +158,9 @@ public class GestorProyectos : IGestorProyectos
         return proyectos;
     }
 
-    public bool ObtenerDisponibilidadRecurso(Recurso recurso, DateTime fechaInicio, DateTime fechaFin)
+    public bool ObtenerDisponibilidadRecurso(Recurso recurso, DateTime fechaInicio, DateTime fechaFin, int cantidad)
     {
-        return DisponibilidadTotalRecurso(recurso, fechaInicio, fechaFin) > 0;
+        return DisponibilidadTotalRecurso(recurso, fechaInicio, fechaFin) >= cantidad;
     }
 
     private int DisponibilidadTotalRecurso(Recurso recurso, DateTime fechaInicio, DateTime fechaFin)
@@ -213,11 +213,23 @@ public class GestorProyectos : IGestorProyectos
             .Where(p => p.Lider != null && p.Lider.Equals(usuario))
             .ToList();
     }
-    
+
     public void ModificarLiderDeProyecto(Proyecto proyecto, Usuario nuevoLider, Usuario usuarioQueIntentaModificar)
     {
         ValidarPermisosDeModificacionDeProyecto(usuarioQueIntentaModificar, proyecto);
         ValidarProyectoPerteneceAListaDeProyectos(proyecto);
         proyecto.Lider = nuevoLider;
+    }
+
+    public Dictionary<DateTime, int> DisponibilidadRecursoPorFechas(Recurso recurso, DateTime fechaInicio,
+        DateTime fechaFin)
+    {
+        var dic = new  Dictionary<DateTime, int>();
+        for (DateTime fechaActual = fechaInicio; fechaActual <= fechaFin; fechaActual = fechaActual.AddDays(1))
+        {
+            dic.TryAdd(fechaActual, DisponibilidadTotalRecurso(recurso, fechaActual, fechaActual.AddDays(1)));
+        }
+
+        return dic;
     }
 }
