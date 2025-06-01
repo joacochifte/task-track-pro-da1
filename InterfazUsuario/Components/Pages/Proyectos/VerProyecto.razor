@@ -33,6 +33,7 @@
             <p><strong>Descripción:</strong> @_proyecto.Descripcion</p>
             <p><strong>Fecha de Inicio:</strong> @_proyecto.FechaInicio.ToShortDateString()</p>
             <p><strong>Administrador:</strong> @(_proyecto.Administrador?.Nombre)</p>
+            <p><strong>Líder:</strong> @(_proyecto.Lider?.Nombre ?? "Sin líder asignado")</p>
             <p><strong>Id:</strong> @(_proyecto.Id)</p>
 
             @if (_proyecto.Administrador.Equals(LogicaSesion.ObtenerUsuarioLogeado()) || LogicaSesion.ObtenerUsuarioLogeado().EsAdminSistema)
@@ -68,6 +69,20 @@
                     </select>
                 </div>
             </div>
+            
+            <div class="mb-3">
+                <p><strong>Líder:</strong> @(_proyecto.Lider?.Nombre ?? "Sin líder asignado")</p>
+                <div class="d-flex gap-2 mb-3">
+                    <select class="form-select w-50" @bind="_idNuevoLider">
+                        <option value="">-- Sin líder asignado --</option>
+                        @foreach (var usuario in Gu.Usuarios)
+                        {
+                            <option value="@usuario.Id">@usuario.Nombre (@usuario.Email)</option>
+                        }
+                    </select>
+                </div>
+            </div>
+
 
             <p><strong>Id:</strong> @_proyecto.Id</p>
 
@@ -241,6 +256,7 @@
 
     private int _idUsuarioAAgregar;
     private int _idNuevoAdmin;
+    private int? _idNuevoLider = null;
     
     private bool _editar;
     private bool _mostrarConfirmacionEliminarProyecto;
@@ -304,6 +320,7 @@
         {
             _nuevaDescripcion = _proyecto.Descripcion;
             _idNuevoAdmin = _proyecto.Administrador.Id;
+            _idNuevoLider = _proyecto.Lider?.Id;
             _editar = true;
             _mensajeError = null;
         }
@@ -327,6 +344,18 @@
             {
                 Usuario nuevoAdmin = Gu.ObtenerUsuarioPorId(_idNuevoAdmin);
                 GestorProyectos.ModificarAdministradorDeProyecto(_proyecto, nuevoAdmin, _usuarioLogueado);
+            }
+            if (_idNuevoLider.HasValue)
+            {
+                var nuevoLider = Gu.ObtenerUsuarioPorId(_idNuevoLider.Value);
+                if (_proyecto.Lider == null || _proyecto.Lider.Id != _idNuevoLider.Value)
+                {
+                    GestorProyectos.ModificarLiderDeProyecto(_proyecto, nuevoLider, _usuarioLogueado);
+                }
+            }
+            else
+            {
+                _proyecto.Lider = null; 
             }
             _mensajeError = null;
             RefrescarVista();

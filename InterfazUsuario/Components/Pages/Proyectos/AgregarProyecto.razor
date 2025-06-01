@@ -38,6 +38,18 @@
         </select>
     </div>
     
+    <div class="mb-3">
+        <label><strong>Líder del proyecto (opcional):</strong></label>
+        <select class="form-select" @bind="_idDelLider">
+            <option value="-1">Sin líder asignado</option>
+            @foreach (var usuario in _usuariosDisponibles)
+            {
+                <option value="@usuario.Id">@usuario.Nombre (@usuario.Email)</option>
+            }
+        </select>
+    </div>
+
+    
     @if (_mensajeError is not null)
     {
         <p class="text-danger">@_mensajeError</p>
@@ -53,6 +65,7 @@
     private string _nuevaDescripcion = "";
     private DateTime _nuevaFechaInicio = DateTime.Today;
     private int _idDelAdministrador;
+    private int? _idDelLider;
     private string? _mensajeError;
 
     private List<Usuario> _usuariosDisponibles;
@@ -69,7 +82,17 @@
         try
         {
             Usuario admin = Gu.ObtenerUsuarioPorId(_idDelAdministrador);
-            Proyecto proyecto = new Proyecto(_nuevoNombre, _nuevaDescripcion, _nuevaFechaInicio, admin);
+            Proyecto proyecto;
+            if (_idDelLider != null)
+            {
+                Usuario lider = Gu.ObtenerUsuarioPorId(_idDelLider.Value);
+                proyecto = new Proyecto(_nuevoNombre, _nuevaDescripcion, _nuevaFechaInicio, admin, lider);
+            }
+            else
+            {
+                proyecto = new Proyecto(_nuevoNombre, _nuevaDescripcion, _nuevaFechaInicio, admin);
+            }
+            
             GestorProyectos.AgregarProyecto(proyecto, _usuarioLogueado);
             NavigationManager.NavigateTo("/proyectos");
         }
