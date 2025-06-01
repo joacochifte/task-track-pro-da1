@@ -40,7 +40,7 @@ public class PruebasGestorUsuarios
     [TestMethod]
     public void AgregarAdministrador()
     {
-        _gu.AgregarAdministrador("Nombre", "Apellido", "mail@prueba.com", _fechaEjemplo, "Contraseña_Inicial1", null);
+        _gu.AgregarAdministrador("Nombre", "Apellido", "mail@prueba.com", _fechaEjemplo, "Contraseña_Inicial1", (Usuario?) null);
         var admin = _gu.IniciarSesion("mail@prueba.com", "Contraseña_Inicial1");
         Assert.AreEqual("mail@prueba.com", admin.Email);
         Assert.IsTrue(admin.EsAdminSistema);
@@ -49,7 +49,7 @@ public class PruebasGestorUsuarios
     [TestMethod]
     public void IniciarSesion()
     {
-        _gu.AgregarAdministrador("Nombre", "Apellido", "mail@prueba.com", _fechaEjemplo, "Contraseña_Prueba1", null);
+        _gu.AgregarAdministrador("Nombre", "Apellido", "mail@prueba.com", _fechaEjemplo, "Contraseña_Prueba1", (Usuario?) null);
         var user = _gu.IniciarSesion("mail@prueba.com", "Contraseña_Prueba1");
         Assert.AreEqual(new Usuario("Nombre", "Apellido", "mail@prueba.com", _fechaEjemplo, "Contraseña_Prueba1"), user);
     }
@@ -58,9 +58,9 @@ public class PruebasGestorUsuarios
     [ExpectedException(typeof(NoAutorizadoException))]
     public void AgregarAdministradorSiNoEsElPrimero()
     {
-        _gu.AgregarAdministrador("Nombre", "Apellido", "mail@prueba.com", _fechaEjemplo, "Contraseña_Inicial1", null);
+        _gu.AgregarAdministrador("Nombre", "Apellido", "mail@prueba.com", _fechaEjemplo, "Contraseña_Inicial1", (Usuario?) null);
         // Solo el primer administrador es permitido agregarse sin estar loggeado como administrador.
-        _gu.AgregarAdministrador("Nombre2", "Apellido2", "mail2@prueba.com", _fechaEjemplo, "Contraseña_Inicial2", null);
+        _gu.AgregarAdministrador("Nombre2", "Apellido2", "mail2@prueba.com", _fechaEjemplo, "Contraseña_Inicial2", (Usuario?) null);
     }
     
     [TestMethod]
@@ -131,7 +131,7 @@ public class PruebasGestorUsuarios
     [ExpectedException(typeof(ArgumentException))]
     public void AdministradorReseteaContrasenaDeMailNoExistente()
     {
-        _gu.AgregarAdministrador("Nombre", "Apellido", "admin@prueba.com", _fechaEjemplo, "Contraseña_Inicial1", null);
+        _gu.AgregarAdministrador("Nombre", "Apellido", "admin@prueba.com", _fechaEjemplo, "Contraseña_Inicial1", (Usuario?) null);
         var admin = _gu.IniciarSesion("admin@prueba.com", "Contraseña_Inicial1");
         _gu.ResetearContrasena("mail@prueba.com", admin);
     }
@@ -180,7 +180,7 @@ public class PruebasGestorUsuarios
     [ExpectedException(typeof(NoAutorizadoException))]
     public void UsuariosNoPuedenResetearAContrasenaPorDefecto()
     {
-        _gu.AgregarAdministrador("Nombre", "Apellido", "mail@prueba.com", _fechaEjemplo, "Contraseña_Prueba1", null);
+        _gu.AgregarAdministrador("Nombre", "Apellido", "mail@prueba.com", _fechaEjemplo, "Contraseña_Prueba1", (Usuario?) null);
         
         var usuarioNoAdmin = new Usuario();
         
@@ -192,7 +192,7 @@ public class PruebasGestorUsuarios
     {
         typeof(Usuario).GetField("_contadorIds", BindingFlags.NonPublic | BindingFlags.Static).SetValue(null, 1);
         
-        _gu.AgregarAdministrador("Nombre", "Apellido", "admin@prueba.com", _fechaEjemplo, "Contraseña_Inicial1", null);
+        _gu.AgregarAdministrador("Nombre", "Apellido", "admin@prueba.com", _fechaEjemplo, "Contraseña_Inicial1", (Usuario?) null);
 
         var usuario = _gu.ObtenerUsuarioPorId(1);
         Assert.AreEqual(1, usuario.Id);
@@ -209,7 +209,7 @@ public class PruebasGestorUsuarios
     public void ModificarNombreUsuario()
     {
         var email = "admin@prueba.com";
-        _gu.AgregarAdministrador("Nombre", "Apellido", email, _fechaEjemplo, "Contraseña_Inicial1", null);
+        _gu.AgregarAdministrador("Nombre", "Apellido", email, _fechaEjemplo, "Contraseña_Inicial1", (Usuario?) null);
         var admin = _gu.IniciarSesion("admin@prueba.com", "Contraseña_Inicial1");
 
         var nuevoNombre = "NuevoNombre";
@@ -222,7 +222,7 @@ public class PruebasGestorUsuarios
     public void UsuariosNoAdminsNoPuedenModificarNombre()
     {
         var email = "admin@prueba.com";
-        _gu.AgregarAdministrador("Nombre", "Apellido", email, _fechaEjemplo, "Contraseña_Inicial1", null);
+        _gu.AgregarAdministrador("Nombre", "Apellido", email, _fechaEjemplo, "Contraseña_Inicial1", (Usuario?) null);
 
         var usuarioNoAdmin = new Usuario();
         
@@ -235,7 +235,7 @@ public class PruebasGestorUsuarios
     public void ModificarNombreDeMailNoExistenteTiraExcepcion()
     {
         var email = "admin@prueba.com";
-        _gu.AgregarAdministrador("Nombre", "Apellido", email, _fechaEjemplo, "Contraseña_Inicial1", null);
+        _gu.AgregarAdministrador("Nombre", "Apellido", email, _fechaEjemplo, "Contraseña_Inicial1", (Usuario?) null);
         var admin = _gu.IniciarSesion("admin@prueba.com", "Contraseña_Inicial1");
 
         var nuevoNombre = "NuevoNombre";
@@ -246,7 +246,7 @@ public class PruebasGestorUsuarios
     public void ModificarApellidoUsuario()
     {
         var email = "admin@prueba.com";
-        _gu.AgregarAdministrador("Nombre", "Apellido", email, _fechaEjemplo, "Contraseña_Inicial1", null);
+        _gu.AgregarAdministrador("Nombre", "Apellido", email, _fechaEjemplo, "Contraseña_Inicial1", (Usuario?) null);
         var admin = _gu.IniciarSesion("admin@prueba.com", "Contraseña_Inicial1");
 
         var nuevoApellido = "NuevoApellido";
@@ -259,7 +259,7 @@ public class PruebasGestorUsuarios
     public void UsuariosNoAdminsNoPuedenModificarApellido()
     {
         var email = "admin@prueba.com";
-        _gu.AgregarAdministrador("Nombre", "Apellido", email, _fechaEjemplo, "Contraseña_Inicial1", null);
+        _gu.AgregarAdministrador("Nombre", "Apellido", email, _fechaEjemplo, "Contraseña_Inicial1", (Usuario?) null);
 
         var usuarioNoAdmin = new Usuario();
         
@@ -272,7 +272,7 @@ public class PruebasGestorUsuarios
     public void ModificarApellidoDeMailNoExistenteTiraExcepcion()
     {
         var email = "admin@prueba.com";
-        _gu.AgregarAdministrador("Nombre", "Apellido", email, _fechaEjemplo, "Contraseña_Inicial1", null);
+        _gu.AgregarAdministrador("Nombre", "Apellido", email, _fechaEjemplo, "Contraseña_Inicial1", (Usuario?) null);
         var admin = _gu.IniciarSesion("admin@prueba.com", "Contraseña_Inicial1");
 
         var nuevoApellido = "NuevoApellido";
@@ -283,7 +283,7 @@ public class PruebasGestorUsuarios
     public void ModificarEmailUsuario()
     {
         var antiguoMail = "admin@prueba.com";
-        _gu.AgregarAdministrador("Nombre", "Apellido", antiguoMail, _fechaEjemplo, "Contraseña_Inicial1", null);
+        _gu.AgregarAdministrador("Nombre", "Apellido", antiguoMail, _fechaEjemplo, "Contraseña_Inicial1", (Usuario?) null);
         var admin = _gu.IniciarSesion("admin@prueba.com", "Contraseña_Inicial1");
 
         var nuevoMail = "nuevo@mail.com";
@@ -296,7 +296,7 @@ public class PruebasGestorUsuarios
     public void UsuariosNoAdminsNoPuedenModificarEmail()
     {
         var antiguoMail = "admin@prueba.com";
-        _gu.AgregarAdministrador("Nombre", "Apellido", antiguoMail, _fechaEjemplo, "Contraseña_Inicial1", null);
+        _gu.AgregarAdministrador("Nombre", "Apellido", antiguoMail, _fechaEjemplo, "Contraseña_Inicial1", (Usuario?) null);
         
         var usuarioNoAdmin = new Usuario();
         
@@ -309,7 +309,7 @@ public class PruebasGestorUsuarios
     public void ModificarEmailDeMailNoExistenteTiraExcepcion()
     {
         var antiguoMail = "admin@prueba.com";
-        _gu.AgregarAdministrador("Nombre", "Apellido", antiguoMail, _fechaEjemplo, "Contraseña_Inicial1", null);
+        _gu.AgregarAdministrador("Nombre", "Apellido", antiguoMail, _fechaEjemplo, "Contraseña_Inicial1", (Usuario?) null);
         var admin = _gu.IniciarSesion("admin@prueba.com", "Contraseña_Inicial1");
         
         var nuevoMail = "nuevo@mail.com";
@@ -325,7 +325,7 @@ public class PruebasGestorUsuarios
     [TestMethod]
     public void HayUsuariosEsTrueCuandoHayUsuarios()
     {
-        _gu.AgregarAdministrador("Admin", "Admin", "admin@mail.com", _fechaEjemplo, "Pass_Admin1", null);
+        _gu.AgregarAdministrador("Admin", "Admin", "admin@mail.com", _fechaEjemplo, "Pass_Admin1", (Usuario?) null);
         Assert.IsTrue(_gu.HayUsuarios());
     }
     
@@ -385,7 +385,7 @@ public class PruebasGestorUsuarios
         var gestor1 =  new GestorUsuarios(repo);
         var gestor2 =  new GestorUsuarios(repo);
 
-        gestor1.AgregarAdministrador("Nombre", "Apellido", "admin@mail.com", _fechaEjemplo, "Pass_Admin1", null);
+        gestor1.AgregarAdministrador("Nombre", "Apellido", "admin@mail.com", _fechaEjemplo, "Pass_Admin1", (Usuario?) null);
         var usuarioAgregado = gestor1.Usuarios.First();
         
         CollectionAssert.Contains(gestor2.Usuarios, usuarioAgregado);
@@ -394,7 +394,7 @@ public class PruebasGestorUsuarios
     [TestMethod]
     public void EliminarUsuarioLoBorraDeProyecto()
     {
-        _gu.AgregarAdministrador("Admin", "Admin", "admin@mail.com", _fechaEjemplo, "Pass_Admin1", null);
+        _gu.AgregarAdministrador("Admin", "Admin", "admin@mail.com", _fechaEjemplo, "Pass_Admin1", (Usuario?) null);
         var usuario = _gu.Usuarios.First();
         var proyecto = new Proyecto();
         var gp = new GestorProyectos();
@@ -408,7 +408,7 @@ public class PruebasGestorUsuarios
     [TestMethod]
     public void EliminarUsuarioLoBorraDeTareasAsignadas()
     {
-        _gu.AgregarAdministrador("Admin", "Admin", "admin@mail.com", _fechaEjemplo, "Pass_Admin1", null);
+        _gu.AgregarAdministrador("Admin", "Admin", "admin@mail.com", _fechaEjemplo, "Pass_Admin1", (Usuario?) null);
         var usuario = _gu.Usuarios.First();
         var proyecto = new Proyecto("Nombre", "Descripción", DateTime.Today, usuario);
         var gp = new GestorProyectos();
