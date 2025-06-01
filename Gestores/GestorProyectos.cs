@@ -316,4 +316,9 @@ public class GestorProyectos : IGestorProyectos
         
         proyecto.AsignarMiembroATarea(usuarioAAsignar, tarea, usuarioVerificarPermisos);
     }
+    
+    public List<Tarea> TareasNoCompletadas(Proyecto proyecto)
+    {
+        return new List<Tarea>();
+    }
 }
