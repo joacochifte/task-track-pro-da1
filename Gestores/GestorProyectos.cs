@@ -329,4 +329,10 @@ public class GestorProyectos : IGestorProyectos
         ValidarProyectoPerteneceAListaDeProyectos(proyecto);
         return proyecto.TareasNoCompletadas();
     }
+
+    public Tarea ObtenerTareaPorId(int id, Proyecto proyecto)
+    {
+        ValidarProyectoPerteneceAListaDeProyectos(proyecto);
+        return new Tarea();
+    }
 }
