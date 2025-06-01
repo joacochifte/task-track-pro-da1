@@ -39,4 +39,13 @@ public class ProyectoDTO
             FechaInicio = proyectoDto.FechaInicio,
         };
     }
+    
+    public static explicit operator ProyectoParticipantesDTO(ProyectoDTO proyectoDto)
+    {
+        return new ProyectoParticipantesDTO
+        {
+            Administrador = proyectoDto.Administrador,
+            MiembrosDelProyecto =  proyectoDto.MiembrosDelProyecto
+        };
+    }
 }
