@@ -316,6 +316,13 @@ public class GestorProyectos : IGestorProyectos
         
         proyecto.AsignarMiembroATarea(usuarioAAsignar, tarea, usuarioVerificarPermisos);
     }
+
+    public List<TareaDTO> TareasNoCompletadas(ProyectoDTO proyectoDto)
+    {
+        Proyecto proyecto = _mapper.Map<Proyecto>(proyectoDto);
+        List<Tarea> tareas = TareasNoCompletadas(proyecto);
+        return _mapper.Map<List<TareaDTO>>(tareas);
+    }
     
     public List<Tarea> TareasNoCompletadas(Proyecto proyecto)
     {

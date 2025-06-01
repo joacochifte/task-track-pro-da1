@@ -37,4 +37,6 @@ public interface IGestorProyectos
     public void AsignarMiembroATareaDeProyecto(ProyectoDTO proyectoDto, TareaDTO tareaDto,
         UsuarioDTO usuarioAAsignarDto,
         UsuarioVerificarPermisosDTO usuarioVerificarPermisosDto);
+
+    public List<TareaDTO> TareasNoCompletadas(ProyectoDTO proyectoDto);
 }
