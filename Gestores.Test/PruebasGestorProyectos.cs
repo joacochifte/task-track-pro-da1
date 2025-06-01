@@ -688,4 +688,20 @@ public class PruebasGestorProyectos
         
         var res = gp.ObtenerTareaPorId(tarea.Id, proyecto);
     }
+    
+    [TestMethod]
+    public void ObtenerTareaPorIdDelegaEnProyectoCorrectamente()
+    {
+        var gp = new GestorProyectos();
+        var usuario = new Usuario() { EsAdminSistema = true };
+        var proyecto = new Proyecto();
+        var tarea = new Tarea();
+    
+        proyecto.Tareas.Add(tarea);
+        gp.AgregarProyecto(proyecto, usuario);
+        
+        var resultado = gp.ObtenerTareaPorId(tarea.Id, proyecto);
+        
+        Assert.AreEqual(tarea, resultado);
+    }
 }
