@@ -39,4 +39,12 @@ public class PruebasRecursoTarea
         Assert.AreEqual(recurso, _recursoTarea.Recurso);
     }
 
+    [TestMethod]
+    public void EstablecerTarea()
+    {
+        var tarea = new Tarea();
+        _recursoTarea.Tarea = tarea;
+        Assert.AreEqual(tarea, _recursoTarea.Tarea);
+    }
+
 }
