@@ -5,7 +5,7 @@ namespace Gestores.Interfaces;
 
 public interface IGestorUsuarios
 {
-    public List<Usuario> Usuarios { get; }
+    public List<UsuarioDTO> UsuariosDTO { get; }
     
     public void AgregarUsuario(string nombre, string apellido, string email, DateTime fechaNacimiento,
         string contrasena, UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDTO);

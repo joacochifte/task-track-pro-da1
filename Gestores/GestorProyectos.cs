@@ -37,11 +37,11 @@ public class GestorProyectos : IGestorProyectos
         _repositorio.Insertar(p);
     }
 
-    public void AgregarProyecto(int proyectoId, UsuarioVerificarPermisosDTO usuarioQueIntentaAgregarDTO)
+    public void AgregarProyecto(ProyectoDTO proyectoDto, UsuarioVerificarPermisosDTO usuarioQueIntentaAgregarDTO)
     {
-        Proyecto _proyecto = _repositorio.ObtenerPorId(proyectoId);
-        Usuario _usuarioQueIntenta = _mapper.Map<Usuario>(usuarioQueIntentaAgregarDTO);
-        AgregarProyecto(_proyecto, _usuarioQueIntenta);
+        Proyecto proyecto = _mapper.Map<Proyecto>(proyectoDto);
+        Usuario usuarioQueIntenta = _mapper.Map<Usuario>(usuarioQueIntentaAgregarDTO);
+        AgregarProyecto(proyecto, usuarioQueIntenta);
     }
     
     public void AgregarProyecto(Proyecto p, Usuario usuarioQueIntentaAgregar)
@@ -295,5 +295,25 @@ public class GestorProyectos : IGestorProyectos
         }
 
         return fecha;
+    }
+
+    public void AgregarTareaAProyecto(ProyectoDTO proyectoDto, TareaDTO tareaDto, UsuarioVerificarPermisosDTO usuarioVerificarPermisosDto)
+    {
+        var proyecto = _mapper.Map<Proyecto>(proyectoDto);
+        var tarea = _mapper.Map<Tarea>(tareaDto);
+        var usuario = _mapper.Map<Usuario>(usuarioVerificarPermisosDto);
+
+        proyecto.AgregarTarea(tarea, usuario);
+    }
+
+    public void AsignarMiembroATareaDeProyecto(ProyectoDTO proyectoDto, TareaDTO tareaDto, UsuarioDTO usuarioAAsignarDto,
+        UsuarioVerificarPermisosDTO usuarioVerificarPermisosDto)
+    {
+        var proyecto = _mapper.Map<Proyecto>(proyectoDto);
+        var tarea = _mapper.Map<Tarea>(tareaDto);
+        var usuarioAAsignar = _mapper.Map<Usuario>(usuarioAAsignarDto);
+        var usuarioVerificarPermisos = _mapper.Map<Usuario>(usuarioVerificarPermisosDto);
+        
+        proyecto.AsignarMiembroATarea(usuarioAAsignar, tarea, usuarioVerificarPermisos);
     }
 }

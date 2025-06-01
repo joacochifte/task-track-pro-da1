@@ -11,4 +11,15 @@ public class UsuarioDTO
     public List<ProyectoDTO> ProyectosEnLosQueEsMiembro { get; set; } = [];
     public List<TareaDTO> TareasAsignadas { get; set; } = [];
     public List<AlertaDTO> Alertas { get; } = [];
+
+    public static explicit operator UsuarioVerificarPermisosDTO(UsuarioDTO usuarioDto)
+    {
+        return new UsuarioVerificarPermisosDTO
+        {
+            Email = usuarioDto.Email,
+            Nombre = usuarioDto.Nombre,
+            EsAdminSistema = usuarioDto.EsAdminSistema,
+            ProyectosEnLosQueEsMiembro = usuarioDto.ProyectosEnLosQueEsMiembro.Select(proyectoDto => (ProyectoResumenDTO) proyectoDto).ToList()
+        };
+    }
 }

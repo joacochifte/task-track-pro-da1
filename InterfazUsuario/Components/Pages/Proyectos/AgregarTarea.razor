@@ -1,13 +1,13 @@
 ﻿@page "/tareas/agregar-tarea/{IdProyecto:int}"
-@using Gestores.Interfaces
-@using Dominio
+@using Controllers
+@using DTO
 @using InterfazUsuario.Data
 @rendermode InteractiveServer
 
-@inject IGestorProyectos GestorProyectos
-@inject IGestorUsuarios Gu
 @inject LogicaSesion LogicaSesion
 @inject NavigationManager NavigationManager
+@inject ControllerGestorProyectos Gp
+@inject ControllerGestorUsuarios Gu
 
 <PageTitle>Agregar Tarea</PageTitle>
 
@@ -62,12 +62,12 @@
 
     private List<int> _idsUsuariosSeleccionados;
 
-    private Proyecto _proyecto;
-    private Usuario? _usuarioLogueado;
+    private ProyectoDTO _proyecto;
+    private UsuarioDTO? _usuarioLogueado;
 
     protected override void OnInitialized()
     {
-        _proyecto = GestorProyectos.ObtenerProyectoPorId(IdProyecto);
+        _proyecto = Gp.ObtenerProyectoPorId(IdProyecto);
         _usuarioLogueado = LogicaSesion.ObtenerUsuarioLogeado();
     }
     private void OnMiembrosSeleccionadosChanged(ChangeEventArgs e)
@@ -85,8 +85,8 @@
     {
         try
         {
-            Tarea tarea = new Tarea(_nuevoTitulo, _nuevaDescripcion, _nuevaFechaInicio, _nuevaDuracion);
-            _proyecto.AgregarTarea(tarea, _usuarioLogueado);
+            var tarea = new TareaDTO(_nuevoTitulo, _nuevaDescripcion, _nuevaFechaInicio, _nuevaDuracion);
+            Gp.AgregarTareaAProyecto(_proyecto, tarea, (UsuarioVerificarPermisosDTO) _usuarioLogueado);
             AgregarUsuariosATarea(tarea);
             Volver();
         }
@@ -96,13 +96,13 @@
         }
     }
 
-    private void AgregarUsuariosATarea(Tarea tarea)
+    private void AgregarUsuariosATarea(TareaDTO tarea)
     {
         if (_idsUsuariosSeleccionados == null || !_idsUsuariosSeleccionados.Any()) return;
         foreach (int idUsuario in _idsUsuariosSeleccionados)
         {
-            Usuario usuario = Gu.ObtenerUsuarioPorId(idUsuario);
-            _proyecto.AsignarMiembroATarea(usuario, tarea, _usuarioLogueado);
+            var usuario = Gu.ObtenerUsuarioPorId(idUsuario);
+            Gp.AsignarMiembroATarea(_proyecto, tarea, usuario, (UsuarioVerificarPermisosDTO) _usuarioLogueado);
         }
     }
 }

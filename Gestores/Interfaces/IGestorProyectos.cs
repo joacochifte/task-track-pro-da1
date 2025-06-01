@@ -5,7 +5,7 @@ namespace Gestores.Interfaces;
 
 public interface IGestorProyectos
 {
-    public void AgregarProyecto(int proyectoId, UsuarioVerificarPermisosDTO usuarioQueIntentaAgregarDTO);
+    public void AgregarProyecto(ProyectoDTO proyectoDto, UsuarioVerificarPermisosDTO usuarioQueIntentaAgregarDTO);
     
     public void EliminarProyecto(int proyectoId, UsuarioVerificarPermisosDTO usuarioQueIntentaEliminarDTO);
 
@@ -30,4 +30,11 @@ public interface IGestorProyectos
     public bool ObtenerDisponibilidadRecurso(RecursoCantidadDisponibleDTO recursoDTO, DateTime fechaInicio, DateTime fechaFin);
 
     public DateTime EncontrarFechaDisponible(RecursoCantidadDisponibleDTO recursoDTO, int cantidadNecesaria, int duracionEnHoras);
+
+    public void AgregarTareaAProyecto(ProyectoDTO proyectoDto, TareaDTO tareaDto,
+        UsuarioVerificarPermisosDTO usuarioVerificarPermisosDto);
+
+    public void AsignarMiembroATareaDeProyecto(ProyectoDTO proyectoDto, TareaDTO tareaDto,
+        UsuarioDTO usuarioAAsignarDto,
+        UsuarioVerificarPermisosDTO usuarioVerificarPermisosDto);
 }

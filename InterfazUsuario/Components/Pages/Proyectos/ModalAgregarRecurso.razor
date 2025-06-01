@@ -1,7 +1,9 @@
-﻿@using Dominio
+﻿@using Controllers
 @using Dominio.Excepciones
-@using Gestores.Interfaces
-@inject IGestorProyectos Gp
+@using DTO
+
+@inject ControllerGestorProyectos Gp
+
 
 @if (Visible)
 {
@@ -35,7 +37,7 @@
     public Action AccionAlForzar { get; set; }
     
     private bool Visible { get; set; }
-    private Recurso _recurso;
+    private RecursoCantidadDisponibleDTO _recurso;
     private DateTime _fechaInicio;
     private int _duracionTarea;
     private int _cantidadNecesaria;
@@ -67,7 +69,7 @@
     public class DatosModalAgregarRecurso
     {
         public Action AccionAlForzar { get; set; }
-        public Recurso Recurso { get; set; }
+        public RecursoCantidadDisponibleDTO Recurso { get; set; }
         public DateTime FechaInicio { get; set; }
         public int DuracionTarea { get; set; }
         public int CantidadNecesaria { get; set; }

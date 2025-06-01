@@ -23,12 +23,12 @@ public class PruebasControllerGestorProyectos
         var mockGestor = new Mock<IGestorProyectos>();
         ControllerGestorProyectos gestorProyectoContoller = new ControllerGestorProyectos(mockGestor.Object);
         
-        var proyecto = new Proyecto("nombre", "desc", DateTime.Today);
+        var proyecto = new ProyectoDTO("nombre", "desc", DateTime.Today);
         var usuario = new UsuarioVerificarPermisosDTO();
         
-        gestorProyectoContoller.AgregarProyecto(proyecto.Id, usuario);
+        gestorProyectoContoller.AgregarProyecto(proyecto, usuario);
         
-        mockGestor.Verify(g => g.AgregarProyecto(proyecto.Id, usuario), Times.Once);
+        mockGestor.Verify(g => g.AgregarProyecto(proyecto, usuario), Times.Once);
     }
     
     [TestMethod]
@@ -141,7 +141,7 @@ public class PruebasControllerGestorProyectos
         
         var proyecto = new Proyecto("nombre", "desc", DateTime.Today);
         
-        gestorProyectoContoller.ObtenerProyectoDTOPorId(proyecto.Id);
+        gestorProyectoContoller.ObtenerProyectoPorId(proyecto.Id);
         
         mockGestor.Verify(g => g.ObtenerProyectoDTOPorId(proyecto.Id), Times.Once);
     }

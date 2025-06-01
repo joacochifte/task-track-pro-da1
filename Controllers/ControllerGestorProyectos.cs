@@ -11,9 +11,9 @@ public class ControllerGestorProyectos
         _gestorProyectos = gestorProyectos;
     }
     
-    public void AgregarProyecto(int proyectoId, UsuarioVerificarPermisosDTO usuarioQueIntentaAgregarDTO)
+    public void AgregarProyecto(ProyectoDTO proyecto, UsuarioVerificarPermisosDTO usuarioQueIntentaAgregarDTO)
     {
-        _gestorProyectos.AgregarProyecto(proyectoId, usuarioQueIntentaAgregarDTO);
+        _gestorProyectos.AgregarProyecto(proyecto, usuarioQueIntentaAgregarDTO);
     }
     
     public void EliminarProyecto(int proyectoId, UsuarioVerificarPermisosDTO usuarioQueIntentaAgregarDTO)
@@ -53,7 +53,7 @@ public class ControllerGestorProyectos
         return _gestorProyectos.EsAdminDeAlgunProyecto(usuario);
     }
     
-    public ProyectoDTO ObtenerProyectoDTOPorId(int id)
+    public ProyectoDTO ObtenerProyectoPorId(int id)
     {
         return _gestorProyectos.ObtenerProyectoDTOPorId(id);
     }
@@ -71,5 +71,16 @@ public class ControllerGestorProyectos
     public DateTime EncontrarFechaDisponible(RecursoCantidadDisponibleDTO recurso, int cantidadNecesaria, int duracionEnHoras)
     {
         return _gestorProyectos.EncontrarFechaDisponible(recurso,  cantidadNecesaria, duracionEnHoras);
+    }
+
+    public void AgregarTareaAProyecto(ProyectoDTO proyectoDto, TareaDTO tareaDto, UsuarioVerificarPermisosDTO usuarioQueIntentaAgregarDto)
+    {
+        _gestorProyectos.AgregarTareaAProyecto(proyectoDto, tareaDto, usuarioQueIntentaAgregarDto);
+    }
+
+    public void AsignarMiembroATarea(ProyectoDTO proyectoDto, TareaDTO tareaDto, UsuarioDTO usuarioAAsignar,
+        UsuarioVerificarPermisosDTO usuarioQueRealizaOperacion)
+    {
+        _gestorProyectos.AsignarMiembroATareaDeProyecto(proyectoDto, tareaDto, usuarioAAsignar, usuarioQueRealizaOperacion);
     }
 }

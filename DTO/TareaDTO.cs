@@ -22,4 +22,12 @@ public class TareaDTO
     public List<DependenciaDTO> Dependencias { get; } = [];
     public EstadoTarea Estado { get; set; } = EstadoTarea.Pendiente;
     public List<UsuarioDTO> UsuariosAsignados { get; set; } = [];
+
+    public TareaDTO(string titulo, string descripcion, DateTime fechaInicio, int duracion)
+    {
+        Titulo = titulo;
+        Descripcion = descripcion;
+        FechaInicio = fechaInicio;
+        Duracion = duracion;
+    }
 }

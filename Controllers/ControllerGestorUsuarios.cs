@@ -1,0 +1,31 @@
+using DTO;
+using Gestores.Interfaces;
+
+namespace Controllers;
+
+public class ControllerGestorUsuarios
+{
+    private IGestorUsuarios _gu;
+
+    public List<UsuarioDTO> Usuarios => _gu.UsuariosDTO;
+    
+    public ControllerGestorUsuarios(IGestorUsuarios gu)
+    {
+        _gu = gu;
+    }
+    
+    public UsuarioDTO IniciarSesion(string email, string contrasena)
+    {
+        return _gu.IniciarSesionDTO(email, contrasena);
+    }
+
+    public bool HayUsuarios()
+    {
+        return _gu.HayUsuarios();
+    }
+
+    public UsuarioDTO ObtenerUsuarioPorId(int id)
+    {
+        return _gu.ObtenerUsuarioDTOPorId(id);
+    }
+}

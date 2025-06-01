@@ -13,6 +13,7 @@ public class GestorUsuarios : IGestorUsuarios
     private readonly IMapper _mapper;
     private IRepositorio<Usuario> _repositorio;
     public List<Usuario> Usuarios => _repositorio.ObtenerTodos().ToList();
+    public List<UsuarioDTO> UsuariosDTO => Usuarios.Select(u => _mapper.Map<UsuarioDTO>(u)).ToList();
 
     public GestorUsuarios()
     {

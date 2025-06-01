@@ -11,4 +11,32 @@ public class ProyectoDTO
     public UsuarioDTO Administrador { get; set; }
     public UsuarioDTO? Lider { get; set; }
     public int DuracionEnHoras { get; set; } = 0;
+
+    public ProyectoDTO()
+    {
+    }
+
+    public ProyectoDTO(string nombre, string descripcion, DateTime fechaInicio)
+    {
+        Nombre = nombre;
+        Descripcion = descripcion;
+        FechaInicio = fechaInicio;
+    }
+
+    public ProyectoDTO(string nombre, string descripcion, DateTime fechaInicio, UsuarioDTO administrador)
+        : this(nombre, descripcion, fechaInicio)
+    {
+        Administrador = administrador;
+    }
+
+    public static explicit operator ProyectoResumenDTO(ProyectoDTO proyectoDto)
+    {
+        return new ProyectoResumenDTO
+        {
+            Id = proyectoDto.Id,
+            Nombre = proyectoDto.Nombre,
+            Descripcion = proyectoDto.Descripcion,
+            FechaInicio = proyectoDto.FechaInicio,
+        };
+    }
 }

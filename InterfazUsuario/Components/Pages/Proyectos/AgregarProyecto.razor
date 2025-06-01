@@ -1,13 +1,16 @@
 ﻿@page "/proyectos/agregar-proyecto"
-@using Gestores.Interfaces
+@using Controllers
 @using Dominio
+@using DTO
+@using Gestores
 @using InterfazUsuario.Data
-@rendermode InteractiveServer
 
-@inject IGestorProyectos GestorProyectos
-@inject IGestorUsuarios Gu;
 @inject NavigationManager NavigationManager
 @inject LogicaSesion LogicaSesion
+@inject ControllerGestorUsuarios Gu
+@inject ControllerGestorProyectos Gp
+
+@rendermode InteractiveServer
 
 <PageTitle>Agregar Proyecto</PageTitle>
 
@@ -55,8 +58,8 @@
     private int _idDelAdministrador;
     private string? _mensajeError;
 
-    private List<Usuario> _usuariosDisponibles;
-    private Usuario? _usuarioLogueado;
+    private List<UsuarioDTO> _usuariosDisponibles;
+    private UsuarioDTO? _usuarioLogueado;
 
     protected override void OnInitialized()
     {
@@ -68,9 +71,9 @@
     {
         try
         {
-            Usuario admin = Gu.ObtenerUsuarioPorId(_idDelAdministrador);
-            Proyecto proyecto = new Proyecto(_nuevoNombre, _nuevaDescripcion, _nuevaFechaInicio, admin);
-            GestorProyectos.AgregarProyecto(proyecto, _usuarioLogueado);
+            var admin = Gu.ObtenerUsuarioPorId(_idDelAdministrador);
+            var proyecto = new ProyectoDTO(_nuevoNombre, _nuevaDescripcion, _nuevaFechaInicio, admin);
+            Gp.AgregarProyecto(proyecto, (UsuarioVerificarPermisosDTO) _usuarioLogueado);
             NavigationManager.NavigateTo("/proyectos");
         }
         catch (ArgumentException e) when (e.Message.StartsWith("No existe una entidad asociada con el id"))

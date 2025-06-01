@@ -1,12 +1,12 @@
 ﻿@page "/proyectos"
-@using Gestores.Interfaces
-@using Dominio
+@using Controllers
+@using DTO
 @using InterfazUsuario.Data
 @rendermode InteractiveServer
 
-@inject IGestorProyectos GestorProyectos
 @inject LogicaSesion LogicaSesion
 @inject NavigationManager NavigationManager
+@inject ControllerGestorProyectos Gp
 
 <PageTitle>Proyectos</PageTitle>
 
@@ -47,16 +47,16 @@
 
 @code {
 
-    private Usuario _usuarioLogueado;
-    private List<Proyecto> _proyectos = new();
+    private UsuarioDTO _usuarioLogueado;
+    private List<ProyectoResumenDTO> _proyectos = new();
     
     protected override void OnInitialized()
     {
         _usuarioLogueado = LogicaSesion.ObtenerUsuarioLogeado();
-        _proyectos = GestorProyectos.ObtenerProyectosVisibles(_usuarioLogueado);
+        _proyectos = Gp.ObtenerProyectosVisibles((UsuarioVerificarPermisosDTO) _usuarioLogueado);
     }
 
-    public void VerProyecto(Proyecto proyecto)
+    public void VerProyecto(ProyectoResumenDTO proyecto)
     {
         NavigationManager.NavigateTo($"/proyectos/{proyecto.Id}");
     }

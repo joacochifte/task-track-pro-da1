@@ -1,22 +1,22 @@
-﻿using Dominio;
-using Gestores.Interfaces;
+﻿using Controllers;
+using DTO;
 
 namespace InterfazUsuario.Data;
 
 public class LogicaSesion
 {
-    private IGestorUsuarios _gu;
+    private ControllerGestorUsuarios _controller;
+    
+    private UsuarioDTO? _usuarioLogeado;
 
-    private Usuario? _usuarioLogeado;
-
-    public LogicaSesion(IGestorUsuarios gu)
+    public LogicaSesion(ControllerGestorUsuarios controller)
     {
-        _gu = gu;
+        _controller = controller;
     }
 
     public void IniciarSesion(string email, string contrasena)
     {
-        var usuario = _gu.IniciarSesion(email, contrasena);
+        var usuario = _controller.IniciarSesion(email, contrasena);
 
         _usuarioLogeado = usuario;
     }
@@ -26,7 +26,7 @@ public class LogicaSesion
         _usuarioLogeado = null;
     }
 
-    public Usuario? ObtenerUsuarioLogeado()
+    public UsuarioDTO? ObtenerUsuarioLogeado()
     {
         return _usuarioLogeado;
     }

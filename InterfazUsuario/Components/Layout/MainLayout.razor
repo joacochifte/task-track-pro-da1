@@ -1,11 +1,11 @@
-﻿@using Dominio
-@using Gestores.Interfaces
+﻿@using Controllers
+@using DTO
 @using InterfazUsuario.Components.Pages.Usuarios
 @using InterfazUsuario.Data
 @inherits LayoutComponentBase
-@inject IGestorUsuarios Gu
 @inject NavigationManager Navigation
 @inject LogicaSesion LogicaSesion
+@inject ControllerGestorUsuarios Gu
 
 <div class="page">
     <div class="sidebar">
@@ -33,7 +33,7 @@
 </div>
 
 @code {
-    private Usuario? _usuarioLogeado;
+    private UsuarioDTO? _usuarioLogeado;
     
     protected override void OnInitialized()
     {
