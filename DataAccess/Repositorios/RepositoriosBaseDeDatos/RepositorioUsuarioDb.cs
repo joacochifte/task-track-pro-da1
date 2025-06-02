@@ -35,20 +35,25 @@ public class RepositorioUsuarioDb : IRepositorio<Usuario>
                throw new ArgumentException($"No existe usuario con id {id}");
     }
 
-    public void Insertar(Usuario entidad)
+    public Usuario Insertar(Usuario entidad)
     {
         var entrada = _sql.Usuarios.Add(entidad);
+        Guardar();
+
+        return entrada.Entity;
     }
 
     public void Borrar(int id)
     {
         var usuario = ObtenerPorId(id);
         _sql.Usuarios.Remove(usuario);
+        Guardar();
     }
 
     public void Actualizar(Usuario entidad)
     {
         _sql.Usuarios.Update(entidad);
+        Guardar();
     }
 
     public void Guardar()

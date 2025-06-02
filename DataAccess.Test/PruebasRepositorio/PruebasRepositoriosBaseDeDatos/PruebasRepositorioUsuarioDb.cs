@@ -77,4 +77,79 @@ public class PruebasRepositorioUsuarioDb
         
         Assert.IsFalse(_repositorio.ObtenerTodos().Contains(usuario));
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void IdNoExistenteTiraExcepcion()
+    {
+        _repositorio.ObtenerPorId(10000);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void BorrarPorIdNoExistenteTiraExcepcion()
+    {
+        _repositorio.Borrar(10000);
+    }
+
+    [TestMethod]
+    public void ElUsuarioIncluyeSuListaDeProyectos()
+    {
+        var usuario = new Usuario
+        {
+            Email = "prueba@mail.com"
+        };
+        var proyecto = new Proyecto
+        {
+            Nombre = "Nombre del proyecto"
+        };
+        usuario.AsignarAProyecto(proyecto);
+        
+        _repositorio.Insertar(usuario);
+
+        var usuarioObtenido = _repositorio.ObtenerPorId(usuario.Id);
+        Assert.IsTrue(usuarioObtenido.ProyectosEnLosQueEsMiembro.Contains(proyecto));
+    }
+
+    [TestMethod]
+    public void ElUsuarioIncluyeSuListaDeTareasAsignadas()
+    {
+        var usuario = new Usuario
+        {
+            Email = "mail@prueba.com"
+        };
+
+        const string tituloTarea = "Título";
+        
+        var tarea = new Tarea
+        {
+            Titulo = tituloTarea
+        };
+        
+        usuario.TareasAsignadas.Add(tarea);
+
+        _repositorio.Insertar(usuario);
+        
+        var usuarioObtenido = _repositorio.ObtenerPorId(usuario.Id);
+        Assert.IsTrue(usuarioObtenido.TareasAsignadas.Any(t => t.Titulo == tituloTarea));
+    }
+
+    [TestMethod]
+    public void ElUsuarioIncluyeSuListaDeAlertas()
+    {
+        var usuario = new Usuario
+        {
+            Email = "mail@prueba.com"
+        };
+
+        const string tituloAlerta = "Título";
+        
+        usuario.AgregarAlerta(tituloAlerta, "");
+        
+        _repositorio.Insertar(usuario);
+
+        var usuarioObtenido = _repositorio.ObtenerPorId(usuario.Id);
+        
+        Assert.IsTrue(usuarioObtenido.Alertas.Any(a => a.Titulo == tituloAlerta));
+    }
 }

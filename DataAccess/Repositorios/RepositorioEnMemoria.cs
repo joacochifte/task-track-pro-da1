@@ -12,7 +12,7 @@ public class RepositorioEnMemoria<T> : IRepositorio<T> where T : EntidadBase
         return _entidades;
     }
 
-    public void Insertar(T entidad)
+    public T Insertar(T entidad)
     {
         if (_entidades.Any(x => x.Id == entidad.Id))
         {
@@ -20,6 +20,8 @@ public class RepositorioEnMemoria<T> : IRepositorio<T> where T : EntidadBase
             
         }
         _entidades.Add(entidad);
+
+        return entidad;
     }
 
     public T ObtenerPorId(int id)

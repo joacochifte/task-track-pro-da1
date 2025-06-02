@@ -32,10 +32,12 @@ public class RepositorioProyectoDb : IRepositorio<Proyecto>
                ?? throw new ArgumentException($"No existe proyecto con id {id}");
     }
 
-    public void Insertar(Proyecto entidad)
+    public Proyecto Insertar(Proyecto entidad)
     {
-        _sql.Proyectos.Add(entidad);
+        var proyectoEntrada = _sql.Proyectos.Add(entidad);
         Guardar();
+
+        return proyectoEntrada.Entity;
     }
     
     public void Borrar(int id)
