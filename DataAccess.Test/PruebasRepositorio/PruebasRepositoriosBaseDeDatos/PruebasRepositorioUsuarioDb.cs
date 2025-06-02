@@ -11,7 +11,7 @@ public class PruebasRepositorioUsuarioDb
     [TestInitialize]
     public void Setup()
     {
-        var sqlContext = HelperBdEnMemoria.ObtenerContexto();
+        var sqlContext = HelperBdEnMemoria.ObtenerContexto("PruebasUsuarios");
         _repositorio = new RepositorioUsuarioDb(sqlContext);
     }
     

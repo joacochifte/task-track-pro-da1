@@ -11,7 +11,7 @@ public class PruebasRepositorioProyectoDb
     [TestInitialize]
     public void Setup()
     {
-        var contexto = HelperBdEnMemoria.ObtenerContexto();
+        var contexto = HelperBdEnMemoria.ObtenerContexto("PruebasProyecto");
         _repositorio = new RepositorioProyectoDb(contexto);
     }
 
@@ -83,4 +83,101 @@ public class PruebasRepositorioProyectoDb
         Assert.IsFalse(_repositorio.ObtenerTodos().Contains(proyecto));
     }
 
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void BuscarIdDeProyectoNoExistenteTiraExcepcion()
+    {
+        _repositorio.ObtenerPorId(1000);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void BorrarProyectoNoExistenteTiraExcepcion()
+    {
+        _repositorio.Borrar(1000);
+    }
+
+    [TestMethod]
+    public void ObtenerProyectoIncluyeMiembrosDelProyecto()
+    {
+        var proyecto = new Proyecto
+        {
+            Nombre = "Nombre proyecto"
+        };
+
+        var usuario = new Usuario
+        {
+            Id = 1000,
+            Email = "mail@prueba.com"
+        };
+        
+        proyecto.AgregarMiembro(usuario);
+
+        _repositorio.Insertar(proyecto);
+
+        var proyectoObtenido = _repositorio.ObtenerPorId(proyecto.Id);
+        
+        Assert.IsTrue(proyectoObtenido.MiembrosDelProyecto.Contains(usuario));
+    }
+
+    [TestMethod]
+    public void ObtenerProyectoIncluyeTareasDelProyecto()
+    {
+        var proyecto = new Proyecto
+        {
+            Nombre = "Nombre"
+        };
+
+        const string tituloTarea = "Título";
+        
+        var tarea = new Tarea
+        {
+            Titulo = tituloTarea
+        };
+
+        var admin = new Usuario
+        {
+            EsAdminSistema = true
+        };
+        
+        proyecto.AgregarTarea(tarea, admin);
+
+        _repositorio.Insertar(proyecto);
+
+        var proyectoObtenido = _repositorio.ObtenerPorId(proyecto.Id);
+        
+        Assert.IsTrue(proyectoObtenido.Tareas.Any(t => t.Titulo == tituloTarea));
+
+    }
+
+    [TestMethod]
+    public void AgregarUnaTareaAgregarCorrectamenteEnDb()
+    {
+        var proyecto = new Proyecto
+        {
+            Id = 2500,
+            Nombre = "Nombre_1"
+        };
+        
+        _repositorio.Insertar(proyecto);
+
+        const string tituloTarea = "Título_1";
+
+        var tarea = new Tarea
+        {
+            Id = 0,
+            Titulo = tituloTarea
+        };
+
+        var admin = new Usuario { EsAdminSistema = true };
+        
+        proyecto.AgregarTarea(tarea, admin);
+
+        _repositorio.Actualizar(proyecto);
+
+        var proyectoObtenido = _repositorio.ObtenerPorId(proyecto.Id);
+        
+        Assert.IsTrue(proyectoObtenido.Tareas.Any(t => t.Titulo == tituloTarea));
+    }
+    
 }

@@ -4,10 +4,10 @@ namespace DataAccess;
 
 public static class HelperBdEnMemoria
 {
-    public static SqlContext ObtenerContexto()
+    public static SqlContext ObtenerContexto(string nombreBd)
     {
         var opciones = new DbContextOptionsBuilder<SqlContext>()
-            .UseInMemoryDatabase("TaskTrackPro")
+            .UseInMemoryDatabase(nombreBd)
             .Options;
         return new SqlContext(opciones);
     }

@@ -11,7 +11,7 @@ public class Tarea
     private DateTime _fechaInicio =  DateTime.Today;
     private bool _atrasada;
     private static int _contadorIds = 1;
-    public int Id { get; private set; }
+    public int Id { get; set; }
     public string Titulo
     {
         get => _titulo;
