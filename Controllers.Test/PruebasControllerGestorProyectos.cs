@@ -201,4 +201,18 @@ public class PruebasControllerGestorProyectos
         
         mockGestor.Verify(g => g.TareasNoCompletadas(proyecto), Times.Once);
     }
+    
+    [TestMethod]
+    public void ObtenerTareaPorIdDelegaEnElGestorCorrectamente()
+    {
+        var mockGestor = new Mock<IGestorProyectos>();
+        ControllerGestorProyectos gestorProyectoContoller = new ControllerGestorProyectos(mockGestor.Object);
+
+        var proyecto = new ProyectoDTO();
+        var tarea = new Tarea();
+        
+        gestorProyectoContoller.ObtenerTareaPorId(tarea.Id, proyecto);
+        
+        mockGestor.Verify(g => g.ObtenerTareaPorId(tarea.Id, proyecto), Times.Once);
+    }
 }
