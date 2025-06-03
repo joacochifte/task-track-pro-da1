@@ -343,8 +343,9 @@ public class GestorProyectos : IGestorProyectos
         return proyecto.ObtenerTareaPorId(tareaId);
     }
     
-    public void TareasDisponiblesParaAsignar(Tarea tarea, Proyecto proyecto)
+    public List<Tarea> TareasDisponiblesParaAsignar(Tarea tarea, Proyecto proyecto)
     {
         ValidarProyectoPerteneceAListaDeProyectos(proyecto);
+        return proyecto.TareasDisponiblesParaAsignar(tarea);
     }
 }
