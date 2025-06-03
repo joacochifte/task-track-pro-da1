@@ -716,4 +716,27 @@ public class PruebasGestorProyectos
         
         gp.TareasDisponiblesParaAsignar(tarea, proyecto);
     }
+    
+    [TestMethod]
+    public void TareasDisponiblesParaAsignarDelegaEnProyectoCorrectamente()
+    {
+        var gp = new GestorProyectos();
+        var usuario = new Usuario() { EsAdminSistema = true };
+        var proyecto = new Proyecto();
+        var tarea = new Tarea("tarea", "descripcion", DateTime.Today, 1);
+        var tareaDisponibles = new List<Tarea>();
+        var tarea1 = new Tarea("tarea1", "descripcion1", DateTime.Today, 1);
+        var  tarea2 = new Tarea("tarea2", "descripcion2", DateTime.Today, 2);
+    
+        proyecto.AgregarTarea(tarea, usuario);
+        proyecto.AgregarTarea(tarea1, usuario);
+        proyecto.AgregarTarea(tarea2, usuario);
+        gp.AgregarProyecto(proyecto, usuario);
+        tareaDisponibles.Add(tarea1);
+        tareaDisponibles.Add(tarea2);
+        
+        var resultado = gp.TareasDisponiblesParaAsignar(tarea, proyecto);
+        
+        CollectionAssert.AreEqual(new List<Tarea> { tarea1, tarea2 }, resultado);
+    }
 }
