@@ -813,4 +813,24 @@ public class PruebasGestorProyectos
         
         gp.EliminarAsignacionDeTarea(usuario, tarea, admin, proyecto);
     }
+    
+    [TestMethod]
+    public void EliminarAsignacionDeTareaDelegaEnProyectoCorrectamente()
+    {
+        var gp = new GestorProyectos();
+        var proyecto = new Proyecto();
+        var tarea = new Tarea();
+        var admin = new Usuario() { EsAdminSistema = true };
+        var usuario = new Usuario();
+        
+        tarea.UsuariosAsignados.Add(usuario);
+        usuario.TareasAsignadas.Add(tarea);
+        proyecto.Tareas.Add(tarea);
+        proyecto.MiembrosDelProyecto.Add(usuario);
+        gp.AgregarProyecto(proyecto, admin);
+        
+        gp.EliminarAsignacionDeTarea(usuario, tarea, admin, proyecto);
+        
+        Assert.IsTrue(!tarea.UsuariosAsignados.Contains(usuario) && !usuario.TareasAsignadas.Contains(tarea));
+    }
 }
