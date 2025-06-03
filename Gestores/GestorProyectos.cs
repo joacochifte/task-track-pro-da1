@@ -329,6 +329,13 @@ public class GestorProyectos : IGestorProyectos
         ValidarProyectoPerteneceAListaDeProyectos(proyecto);
         return proyecto.TareasNoCompletadas();
     }
+    
+    public TareaDTO ObtenerTareaPorId(int tareaId, ProyectoDTO proyectoDTO)
+    {
+        Proyecto proyecto = _mapper.Map<Proyecto>(proyectoDTO);
+        Tarea tarea = ObtenerTareaPorId(tareaId, proyecto);
+        return _mapper.Map<TareaDTO>(tarea);
+    }
 
     public Tarea ObtenerTareaPorId(int tareaId, Proyecto proyecto)
     {

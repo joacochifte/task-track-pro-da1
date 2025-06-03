@@ -39,4 +39,6 @@ public interface IGestorProyectos
         UsuarioVerificarPermisosDTO usuarioVerificarPermisosDto);
 
     public List<TareaDTO> TareasNoCompletadas(ProyectoDTO proyectoDto);
+
+    public TareaDTO ObtenerTareaPorId(int tareaId, ProyectoDTO proyectoDTO);
 }
