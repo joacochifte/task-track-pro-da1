@@ -704,4 +704,16 @@ public class PruebasGestorProyectos
         
         Assert.AreEqual(tarea, resultado);
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void TareasDisponiblesParaAsignarDevuelveErrorSiProyectoNoPertenece()
+    {
+        var gp = new GestorProyectos();
+        var proyecto = new Proyecto();
+        var tarea = new Tarea();
+        proyecto.Tareas.Add(tarea);
+        
+        gp.TareasDisponiblesParaAsignar(tarea, proyecto);
+    }
 }
