@@ -41,4 +41,6 @@ public interface IGestorProyectos
     public List<TareaDTO> TareasNoCompletadas(ProyectoDTO proyectoDto);
 
     public TareaDTO ObtenerTareaPorId(int tareaId, ProyectoDTO proyectoDTO);
+
+    public List<TareaIdTituloDTO> TareasDisponiblesParaAsignar(TareaDTO tareaDTO, ProyectoDTO proyectoDTO);
 }

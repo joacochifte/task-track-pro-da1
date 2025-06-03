@@ -343,6 +343,14 @@ public class GestorProyectos : IGestorProyectos
         return proyecto.ObtenerTareaPorId(tareaId);
     }
     
+    public List<TareaIdTituloDTO> TareasDisponiblesParaAsignar(TareaDTO tareaDTO, ProyectoDTO proyectoDTO)
+    {
+        Proyecto proyecto = _mapper.Map<Proyecto>(proyectoDTO);
+        Tarea tarea = _mapper.Map<Tarea>(tareaDTO);
+        List<Tarea> tareas = TareasDisponiblesParaAsignar(tarea, proyecto);
+        return _mapper.Map<List<TareaIdTituloDTO>>(tareas);
+    }
+    
     public List<Tarea> TareasDisponiblesParaAsignar(Tarea tarea, Proyecto proyecto)
     {
         ValidarProyectoPerteneceAListaDeProyectos(proyecto);
