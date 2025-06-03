@@ -360,6 +360,15 @@ public class GestorProyectos : IGestorProyectos
         ValidarProyectoPerteneceAListaDeProyectos(proyecto);
         proyecto.AsignarMiembroATarea(miembroDeProyecto, tarea, usuarioQueIntentaAsignar);
     }
+
+    public void AsignarRecursoATarea(UsuarioVerificarPermisosDTO usuarioQueIntentaDTO, int tareaId, RecursoDTO recursoDTO, int cantidad, ProyectoDTO proyectoDTO)
+    {
+        Proyecto proyecto = _mapper.Map<Proyecto>(proyectoDTO);
+        Usuario usuarioQueIntenta =  _mapper.Map<Usuario>(usuarioQueIntentaDTO);
+        Recurso recurso = _mapper.Map<Recurso>(recursoDTO);
+        Tarea tarea = ObtenerTareaPorId(tareaId, proyecto);
+        AsignarRecursoATarea(usuarioQueIntenta, tarea, recurso, cantidad, proyecto);
+    }
     
     public void AsignarRecursoATarea(Usuario usuario, Tarea tarea, Recurso recurso, int cantidad, Proyecto proyecto)
     {

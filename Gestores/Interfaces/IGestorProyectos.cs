@@ -42,4 +42,7 @@ public interface IGestorProyectos
 
     public void AsignarMiembroATarea(UsuarioDTO usuarioDTO, int tareaId,
         UsuarioVerificarPermisosDTO usuarioQueIntentaAsignarDTO, ProyectoDTO proyectoDTO);
+
+    public void AsignarRecursoATarea(UsuarioVerificarPermisosDTO usuarioQueIntentaDTO, int tareaId,
+        RecursoDTO recursoDTO, int cantidad, ProyectoDTO proyectoDTO);
 }
