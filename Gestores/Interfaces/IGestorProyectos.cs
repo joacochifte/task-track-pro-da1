@@ -45,4 +45,8 @@ public interface IGestorProyectos
 
     public void AsignarRecursoATarea(UsuarioVerificarPermisosDTO usuarioQueIntentaDTO, int tareaId,
         RecursoDTO recursoDTO, int cantidad, ProyectoDTO proyectoDTO);
+
+    public void EliminarAsignacionDeTarea(UsuarioDTO miembroDeProyectoDTO, int tareaId,
+        UsuarioVerificarPermisosDTO usuarioQueIntentaDesasignarDTO,
+        ProyectoDTO proyectoDTO);
 }
