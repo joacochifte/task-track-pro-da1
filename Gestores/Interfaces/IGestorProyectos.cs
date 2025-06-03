@@ -43,4 +43,7 @@ public interface IGestorProyectos
     public TareaDTO ObtenerTareaPorId(int tareaId, ProyectoDTO proyectoDTO);
 
     public List<TareaIdTituloDTO> TareasDisponiblesParaAsignar(TareaDTO tareaDTO, ProyectoDTO proyectoDTO);
+
+    public void AsignarMiembroATarea(UsuarioDTO usuarioDTO, int tareaId,
+        UsuarioVerificarPermisosDTO usuarioQueIntentaAsignarDTO, ProyectoDTO proyectoDTO);
 }
