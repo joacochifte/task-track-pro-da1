@@ -786,4 +786,24 @@ public class PruebasGestorProyectos
         
         gp.AsignarRecursoATarea(admin, tarea, recurso, 2, proyecto);
     }
+    
+    [TestMethod]
+    public void AsignarRecursoATareaDelegaEnProyectoCorrectamente()
+    {
+        var gp = new GestorProyectos();
+        Proyecto proyecto = new Proyecto();
+        Usuario usuario = new Usuario();
+        Tarea tarea = new Tarea();
+        Recurso recurso = new Recurso();
+        Usuario adminSistemas = new Usuario() { EsAdminSistema = true };
+        
+        proyecto.Tareas.Add(tarea);
+        proyecto.MiembrosDelProyecto.Add(usuario);
+        proyecto.Administrador = usuario;
+        gp.AgregarProyecto(proyecto, adminSistemas);
+
+        gp.AsignarRecursoATarea(usuario, tarea, recurso, 3, proyecto);
+        
+        Assert.IsTrue(tarea.Recursos.ContainsKey(recurso) && tarea.Recursos[recurso] == 3);
+    }
 }
