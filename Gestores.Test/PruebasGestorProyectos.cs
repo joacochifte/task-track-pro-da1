@@ -753,4 +753,23 @@ public class PruebasGestorProyectos
         
         gp.AsignarMiembroATarea(usuario, tarea, admin, proyecto);
     }
+    
+    [TestMethod]
+    public void AsignarMiembroATareaDelegaEnProyectoCorrectamente()
+    {
+        var gp = new GestorProyectos();
+        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var miembroDeProyecto = new Usuario("Ana", "López", "ana@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var adminSistemas = new Usuario() { EsAdminSistema = true };
+        var proyecto = new Proyecto("Nombre", "Descripción", DateTime.Today, administrador);
+        var tarea = new Tarea();
+
+        proyecto.MiembrosDelProyecto.Add(miembroDeProyecto);
+        proyecto.Tareas.Add(tarea);
+        gp.AgregarProyecto(proyecto, adminSistemas);
+
+        gp.AsignarMiembroATarea(miembroDeProyecto, tarea, administrador, proyecto);
+
+        Assert.IsTrue(tarea.UsuariosAsignados.Contains(miembroDeProyecto) && miembroDeProyecto.TareasAsignadas.Contains(tarea));
+    }
 }
