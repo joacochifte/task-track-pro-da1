@@ -356,4 +356,9 @@ public class GestorProyectos : IGestorProyectos
         ValidarProyectoPerteneceAListaDeProyectos(proyecto);
         return proyecto.TareasDisponiblesParaAsignar(tarea);
     }
+        
+    public void AsignarMiembroATarea(Usuario miembroDeProyecto, Tarea tarea, Usuario usuarioQueIntentaAsignar, Proyecto proyecto)
+    {
+        ValidarProyectoPerteneceAListaDeProyectos(proyecto);
+    }
 }
