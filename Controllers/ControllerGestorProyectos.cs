@@ -88,4 +88,9 @@ public class ControllerGestorProyectos
     {
         return _gestorProyectos.TareasNoCompletadas(proyectoDto);
     }
+    
+    public TareaDTO ObtenerTareaPorId(int tareaId, ProyectoDTO proyectoDto)
+    {
+        return _gestorProyectos.ObtenerTareaPorId(tareaId, proyectoDto);
+    }
 }
