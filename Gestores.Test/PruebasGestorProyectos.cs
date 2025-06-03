@@ -739,4 +739,18 @@ public class PruebasGestorProyectos
         
         CollectionAssert.AreEqual(new List<Tarea> { tarea1, tarea2 }, resultado);
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void AsignarMiembroATareaDevuelveErrorSiProyectoNoPertenece()
+    {
+        var gp = new GestorProyectos();
+        var proyecto = new Proyecto();
+        var tarea = new Tarea();
+        var admin = new Usuario() { EsAdminSistema = true };
+        var usuario = new Usuario();
+        proyecto.Tareas.Add(tarea);
+        
+        gp.AsignarMiembroATarea(usuario, tarea, admin, proyecto);
+    }
 }
