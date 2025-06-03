@@ -364,5 +364,6 @@ public class GestorProyectos : IGestorProyectos
     public void AsignarRecursoATarea(Usuario usuario, Tarea tarea, Recurso recurso, int cantidad, Proyecto proyecto)
     {
         ValidarProyectoPerteneceAListaDeProyectos(proyecto);
+        proyecto.AsignarRecursoATarea(usuario, tarea, recurso, cantidad);
     }
 }
