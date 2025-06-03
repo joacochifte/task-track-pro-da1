@@ -23,6 +23,11 @@ public class TareaDTO
     public EstadoTarea Estado { get; set; } = EstadoTarea.Pendiente;
     public List<UsuarioDTO> UsuariosAsignados { get; set; } = [];
 
+    public TareaDTO()
+    {
+        
+    }
+    
     public TareaDTO(string titulo, string descripcion, DateTime fechaInicio, int duracion)
     {
         Titulo = titulo;

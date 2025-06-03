@@ -215,4 +215,18 @@ public class PruebasControllerGestorProyectos
         
         mockGestor.Verify(g => g.ObtenerTareaPorId(tarea.Id, proyecto), Times.Once);
     }
+    
+    [TestMethod]
+    public void TareasDisponiblesParaAsignarDelegaEnElGestorCorrectamente()
+    {
+        var mockGestor = new Mock<IGestorProyectos>();
+        ControllerGestorProyectos gestorProyectoContoller = new ControllerGestorProyectos(mockGestor.Object);
+
+        var proyecto = new ProyectoDTO();
+        var tarea = new TareaDTO();
+        
+        gestorProyectoContoller.TareasDisponiblesParaAsignar(tarea, proyecto);
+        
+        mockGestor.Verify(g => g.TareasDisponiblesParaAsignar(tarea, proyecto), Times.Once);
+    }
 }
