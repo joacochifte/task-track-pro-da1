@@ -360,4 +360,9 @@ public class GestorProyectos : IGestorProyectos
         ValidarProyectoPerteneceAListaDeProyectos(proyecto);
         proyecto.AsignarMiembroATarea(miembroDeProyecto, tarea, usuarioQueIntentaAsignar);
     }
+    
+    public void AsignarRecursoATarea(Usuario usuario, Tarea tarea, Recurso recurso, int cantidad, Proyecto proyecto)
+    {
+        ValidarProyectoPerteneceAListaDeProyectos(proyecto);
+    }
 }
