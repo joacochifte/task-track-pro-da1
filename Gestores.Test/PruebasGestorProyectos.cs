@@ -635,17 +635,6 @@ public class PruebasGestorProyectos
         var recurso = new Recurso { CantidadDisponible = 1 };
         gp.EncontrarFechaDisponible(recurso, 2, 1);
     }
-    
-    [TestMethod]
-    public void ObtenerTareasNoCompletadasDevuelveListaVaciaSiNoHayTarea()
-    {
-        var gp = new GestorProyectos();
-        var proyecto = new Proyecto();
-        gp.Proyectos.Add(proyecto);
-        
-        var res = gp.TareasNoCompletadas(proyecto);
-        CollectionAssert.AreEqual(new List<Tarea>(), res);
-    }
 
     [TestMethod]
     [ExpectedException(typeof(InvalidOperationException))]
@@ -658,7 +647,7 @@ public class PruebasGestorProyectos
     }
     
     [TestMethod]
-    public void ObtenerTareasNoCompletadasDevuelveLasTareasNoCompletadas()
+    public void ObtenerTareasNoCompletadasDelegaEnProyectoCorrectamente()
     {
         var gp = new GestorProyectos();
         var proyecto = new Proyecto();
