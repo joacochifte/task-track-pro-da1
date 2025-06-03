@@ -78,12 +78,6 @@ public class ControllerGestorProyectos
         _gestorProyectos.AgregarTareaAProyecto(proyectoDto, tareaDto, usuarioQueIntentaAgregarDto);
     }
 
-    public void AsignarMiembroATarea(ProyectoDTO proyectoDto, TareaDTO tareaDto, UsuarioDTO usuarioAAsignar,
-        UsuarioVerificarPermisosDTO usuarioQueRealizaOperacion)
-    {
-        _gestorProyectos.AsignarMiembroATareaDeProyecto(proyectoDto, tareaDto, usuarioAAsignar, usuarioQueRealizaOperacion);
-    }
-
     public List<TareaDTO> TareasNoCompletadas(ProyectoDTO proyectoDto)
     {
         return _gestorProyectos.TareasNoCompletadas(proyectoDto);
