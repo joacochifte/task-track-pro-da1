@@ -772,4 +772,18 @@ public class PruebasGestorProyectos
 
         Assert.IsTrue(tarea.UsuariosAsignados.Contains(miembroDeProyecto) && miembroDeProyecto.TareasAsignadas.Contains(tarea));
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void AsignarRecursoATareaDevuelveErrorSiProyectoNoPertenece()
+    {
+        var gp = new GestorProyectos();
+        var proyecto = new Proyecto();
+        var tarea = new Tarea();
+        var admin = new Usuario() { EsAdminSistema = true };
+        var recurso = new Recurso();
+        proyecto.Tareas.Add(tarea);
+        
+        gp.AsignarRecursoATarea(admin, tarea, recurso, 2, proyecto);
+    }
 }
