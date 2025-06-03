@@ -795,4 +795,22 @@ public class PruebasGestorProyectos
         
         Assert.IsTrue(tarea.Recursos.ContainsKey(recurso) && tarea.Recursos[recurso] == 3);
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void EliminarAsignacionDeTareaDevuelveErrorSiProyectoNoPertenece()
+    {
+        var gp = new GestorProyectos();
+        var proyecto = new Proyecto();
+        var tarea = new Tarea();
+        var admin = new Usuario() { EsAdminSistema = true };
+        var usuario = new Usuario();
+        
+        tarea.UsuariosAsignados.Add(usuario);
+        usuario.TareasAsignadas.Add(tarea);
+        proyecto.Tareas.Add(tarea);
+        proyecto.MiembrosDelProyecto.Add(usuario);
+        
+        gp.EliminarAsignacionDeTarea(usuario, tarea, admin, proyecto);
+    }
 }
