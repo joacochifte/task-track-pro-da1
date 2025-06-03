@@ -98,4 +98,10 @@ public class ControllerGestorProyectos
     {
         _gestorProyectos.AsignarMiembroATarea(usuarioDTO, tareaId, usuarioQueIntentaAsignarDTO, proyectoDTO);
     }
+    
+    public void AsignarRecursoATarea(UsuarioVerificarPermisosDTO usuarioQueIntentaDTO, int tareaId,
+        RecursoDTO recursoDTO, int cantidad, ProyectoDTO proyectoDTO)
+    {
+        _gestorProyectos.AsignarRecursoATarea(usuarioQueIntentaDTO, tareaId, recursoDTO, cantidad, proyectoDTO);
+    }
 }
