@@ -93,4 +93,9 @@ public class ControllerGestorProyectos
     {
         return _gestorProyectos.ObtenerTareaPorId(tareaId, proyectoDto);
     }
+    
+    public List<TareaIdTituloDTO> TareasDisponiblesParaAsignar(TareaDTO tareaDTO, ProyectoDTO proyectoDTO)
+    {
+        return _gestorProyectos.TareasDisponiblesParaAsignar(tareaDTO, proyectoDTO);
+    }
 }
