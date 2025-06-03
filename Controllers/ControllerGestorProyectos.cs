@@ -92,4 +92,10 @@ public class ControllerGestorProyectos
     {
         return _gestorProyectos.TareasDisponiblesParaAsignar(tareaDTO, proyectoDTO);
     }
+    
+    public void AsignarMiembroATarea(UsuarioDTO usuarioDTO, int tareaId,
+        UsuarioVerificarPermisosDTO usuarioQueIntentaAsignarDTO, ProyectoDTO proyectoDTO)
+    {
+        _gestorProyectos.AsignarMiembroATarea(usuarioDTO, tareaId, usuarioQueIntentaAsignarDTO, proyectoDTO);
+    }
 }
