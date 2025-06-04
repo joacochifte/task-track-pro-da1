@@ -65,14 +65,16 @@ public class SqlContext : DbContext
     {
         modelBuilder.Entity<Sucesor>()
             .HasOne(s => s.Tarea)
-            .WithMany();
+            .WithMany()
+            .HasForeignKey("TareaId");
     }
 
     private void ConfigurarDependencia(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Dependencia>()
             .HasOne(d => d.Tarea)
-            .WithMany();
+            .WithMany()
+            .HasForeignKey("TareaId");
     }
 
     private void ConfigurarRecursoTareas(ModelBuilder modelBuilder)
