@@ -38,4 +38,15 @@ public class PruebasGestorTareas
         
         Assert.IsTrue(tarea.Estado == EstadoTarea.Bloqueado);
     }
+    
+    [TestMethod]
+    public void EstablecerTareaPendienteDelegaEnLaTareaCorrectamente()
+    {
+        var gestorTareas = new GestorTareas();
+        var tarea = new Tarea();
+        
+        gestorTareas.EstablecerTareaPendiente(tarea);
+        
+        Assert.IsTrue(tarea.Estado == EstadoTarea.Pendiente);
+    }
 }
