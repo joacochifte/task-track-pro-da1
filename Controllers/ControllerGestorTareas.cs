@@ -16,4 +16,9 @@ public class ControllerGestorTareas
     {
         return _gestorTareas.RecursosSinCantidades(tareaDTO);
     }
+
+    public void BloquearTarea(TareaDTO tareaDTO)
+    {
+        _gestorTareas.BloquearTarea(tareaDTO);
+    }
 }
