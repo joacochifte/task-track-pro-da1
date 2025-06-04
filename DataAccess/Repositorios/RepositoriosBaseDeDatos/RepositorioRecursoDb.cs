@@ -12,12 +12,18 @@ public class RepositorioRecursoDb : IRepositorio<Recurso>
     {
         _sql = sql;
     }
+    
+    private IQueryable<Recurso> ObtenerTodosIntermediario()
+    {
+        return _sql.Recursos; ;
+    }
 
     public IEnumerable<Recurso> ObtenerTodos()
     {
-        return _sql.Recursos;
+        return ObtenerTodosIntermediario().ToList();
     }
 
+    
     public Recurso ObtenerPorId(int id)
     {
         return _sql.Recursos.FirstOrDefault(r => r.Id == id)

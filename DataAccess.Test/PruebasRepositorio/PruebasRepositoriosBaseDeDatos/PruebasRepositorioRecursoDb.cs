@@ -14,7 +14,13 @@ public class PruebasRepositorioRecursoDb
         var sqlContext = HelperBdEnMemoria.ObtenerContexto("PruebasRecursos");
         _repositorio = new RepositorioRecursoDb(sqlContext);
     }
-
+    
+    [TestMethod]
+    public void ObtenerTodosPorDefectoEsVacia()
+    {
+        Assert.AreEqual(0, _repositorio.ObtenerTodos().Count());
+    }
+    
     [TestMethod]
     public void InstanciarRepositorioRecursoDbEnMemoria()
     {
@@ -25,7 +31,7 @@ public class PruebasRepositorioRecursoDb
     public void ObtenerRecursoPorId()
     {
         var recurso = new Recurso();
-        recurso.Nombre = "Recurso 1";
+        recurso.Nombre = "Recurso 12";
         _repositorio.Insertar(recurso);
         _repositorio.Guardar();
 
@@ -39,22 +45,15 @@ public class PruebasRepositorioRecursoDb
     {
         var recurso = new Recurso();
         _repositorio.Insertar(recurso);
-        _repositorio.Guardar();
 
         var id = recurso.Id;
         
         const string nuevoNombre = "Nuevo nombre";
         recurso.Nombre = nuevoNombre;
         _repositorio.Actualizar(recurso);
-        _repositorio.Guardar();
+
         
         Assert.AreEqual(nuevoNombre, _repositorio.ObtenerPorId(id).Nombre);
-    }
-    
-    [TestMethod]
-    public void ObtenerTodosPorDefectoEsVacia()
-    {
-        Assert.AreEqual(0, _repositorio.ObtenerTodos().Count());
     }
     
     [TestMethod]
@@ -65,11 +64,7 @@ public class PruebasRepositorioRecursoDb
             Nombre = "Recurso 1"
         };
         _repositorio.Insertar(recurso);
-        _repositorio.Guardar();
         _repositorio.Borrar(recurso.Id);
-        _repositorio.Guardar();
-        
-        
         
         Assert.IsFalse(_repositorio.ObtenerTodos().Contains(recurso));
     }
