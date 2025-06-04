@@ -166,6 +166,14 @@ public class PruebasRepositorioRecursoDb
         var recurso = new Recurso { Nombre = "" };
         _repositorio.Insertar(recurso);
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void InsertarRecursoConTipoVacioTiraExcepcion()
+    {
+        var recurso = new Recurso { Nombre = "RecursoConTipoVacio", Tipo = "" };
+        _repositorio.Insertar(recurso);
+    }
 
-
+    
 }
