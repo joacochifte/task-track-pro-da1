@@ -68,4 +68,14 @@ public class PruebasRepositorioRecursoDb
         
         Assert.IsFalse(_repositorio.ObtenerTodos().Contains(recurso));
     }
+    
+    [TestMethod]
+    public void InsertarRecurso()
+    {
+        var recurso = new Recurso() { Nombre = "Recurso insertar" };
+        _repositorio.Insertar(recurso);
+        _repositorio.Guardar();
+        Assert.IsTrue(_repositorio.ObtenerTodos().Contains(recurso));
+    }
+    
 }
