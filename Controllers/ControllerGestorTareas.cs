@@ -11,4 +11,9 @@ public class ControllerGestorTareas
     {
         _gestorTareas = gestor;
     }
+    
+    public List<RecursoResumenDTO> RecursosSinCantidades(TareaAsignadosDTO tareaDTO)
+    {
+        return _gestorTareas.RecursosSinCantidades(tareaDTO);
+    }
 }
