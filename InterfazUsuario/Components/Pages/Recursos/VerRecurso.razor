@@ -1,7 +1,8 @@
 ﻿@page "/VerRecurso/{RecursoId:int}/{CantidadRecurso:int}"
+@using Controllers
+@using DTO
 @using Dominio
-@using Gestores.Interfaces
-@inject IGestorRecursos GestorRecursos
+@inject ControllerGestorRecursos Gr
 @inject NavigationManager Navigation
 @rendermode InteractiveServer
 
@@ -31,11 +32,11 @@
     [Parameter] public int CantidadRecurso { get; set; }
     [Parameter, SupplyParameterFromQuery] public string? Origen { get; set; }
 
-    Recurso _recurso;
+    RecursoDTO _recurso;
 
     protected override void OnInitialized()
     {
-        _recurso = GestorRecursos.ObtenerRecursoPorId(RecursoId);
+        _recurso = Gr.ObtenerRecursoDTOPorId(RecursoId);
     }
     
     private Action IrAModificar(int idRecurso, int cantidadRecurso)
