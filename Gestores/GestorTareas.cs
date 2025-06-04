@@ -23,4 +23,9 @@ public class GestorTareas
     {
         tarea.CompletarTarea();
     }
+        
+    public void AgregarDependencia(Tarea tarea, Dependencia dependencia)
+    {
+        tarea.AgregarDependencia(dependencia);
+    }
 }
