@@ -1,4 +1,5 @@
 ﻿using DataAccess.Repositorios.RepositoriosBaseDeDatos;
+using Dominio;
 
 namespace DataAccess.Test.PruebasRepositorio.PruebasRepositoriosBaseDeDatos;
 
@@ -19,4 +20,18 @@ public class PruebasRepositorioRecursoDb
     {
         Assert.IsInstanceOfType<RepositorioRecursoDb>(_repositorio);
     }
+    
+    [TestMethod]
+    public void ObtenerRecursoPorId()
+    {
+        var recurso = new Recurso() { Nombre = "Recurso 1" };
+        _repositorio.Insertar(recurso);
+        _repositorio.Guardar();
+
+        var recursoObtenido = _repositorio.ObtenerPorId(recurso.Id);
+
+        Assert.AreEqual(recurso, recursoObtenido);
+    }
+
+    
 }
