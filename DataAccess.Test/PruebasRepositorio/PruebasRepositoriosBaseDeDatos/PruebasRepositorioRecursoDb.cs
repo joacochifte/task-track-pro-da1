@@ -1,5 +1,6 @@
 ﻿using DataAccess.Repositorios.RepositoriosBaseDeDatos;
 using Dominio;
+using Microsoft.EntityFrameworkCore;
 
 namespace DataAccess.Test.PruebasRepositorio.PruebasRepositoriosBaseDeDatos;
 
@@ -125,5 +126,20 @@ public class PruebasRepositorioRecursoDb
         Assert.AreEqual("Nuevo", actualizado.Tipo);
         Assert.AreEqual("Nueva descripcion", actualizado.Descripcion);
         Assert.AreEqual(5, actualizado.CantidadDisponible);
+    }
+    
+    [TestMethod]
+    public void InsertarRecursoConProyecto()
+    {
+        var proyecto = new Proyecto { Nombre = "Proyecto A" };
+
+        var recurso = new Recurso { Nombre = "RecursoConProyecto", Tipo = "Tipo", CantidadDisponible = 5 };
+        recurso.IncrementarProyectos(proyecto);
+
+        _repositorio.Insertar(recurso);
+        _repositorio.Guardar();
+
+        var obtenido = _repositorio.ObtenerPorId(recurso.Id);
+        Assert.IsNotNull(obtenido.ObtenerProyectoExclusivo());
     }
 }
