@@ -21,4 +21,9 @@ public class ControllerGestorTareas
     {
         _gestorTareas.BloquearTarea(tareaDTO);
     }
+    
+    public void EstablecerTareaPendiente(TareaDTO tareaDTO)
+    {
+        _gestorTareas.EstablecerTareaPendiente(tareaDTO);
+    }
 }
