@@ -49,10 +49,11 @@ public class PruebasRepositorioUsuarioDb
     public void ActualizarUsuario()
     {
         var usuario = new Usuario();
-        var id = usuario.Id;
         _repositorio.Insertar(usuario);
         _repositorio.Guardar();
 
+        var id = usuario.Id;
+        
         const string nuevoNombre = "Nuevo nombre";
         usuario.Nombre = nuevoNombre;
         _repositorio.Actualizar(usuario);

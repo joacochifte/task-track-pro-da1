@@ -12,7 +12,6 @@ public class Usuario : EntidadBase
     private byte[] _sal = [];
     private byte[] _hashContrasena = [];
     private DateTime _fechaNacimiento;
-    private static int _contadorIds = 1;
 
     public Usuario(): this("Usuario123!")
     {
@@ -26,7 +25,6 @@ public class Usuario : EntidadBase
             throw new ArgumentException("Contrasena invalida");
         }
         SetearContrasena(contrasena);
-        Id = _contadorIds++;
     }
 
     public Usuario(string nombre, string apellido, string email, DateTime fechaNac, string contrasena) :

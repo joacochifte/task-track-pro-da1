@@ -10,7 +10,6 @@ public class Tarea
     private int _finMasTardio = int.MaxValue;
     private DateTime _fechaInicio =  DateTime.Today;
     private bool _atrasada;
-    private static int _contadorIds = 1;
     public int Id { get; set; }
     public string Titulo
     {
@@ -142,7 +141,6 @@ public class Tarea
 
     public Tarea()
     {
-        Id = _contadorIds++;
     }
 
     public Tarea(string unTitulo, string unaDescripcion, DateTime unaFechaInicio, int unaDuracion) : this()

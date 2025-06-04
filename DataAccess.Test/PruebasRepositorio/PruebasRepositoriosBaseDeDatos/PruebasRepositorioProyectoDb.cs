@@ -107,7 +107,6 @@ public class PruebasRepositorioProyectoDb
 
         var usuario = new Usuario
         {
-            Id = 1000,
             Email = "mail@prueba.com"
         };
         
@@ -155,7 +154,6 @@ public class PruebasRepositorioProyectoDb
     {
         var proyecto = new Proyecto
         {
-            Id = 2500,
             Nombre = "Nombre_1"
         };
         
@@ -165,7 +163,6 @@ public class PruebasRepositorioProyectoDb
 
         var tarea = new Tarea
         {
-            Id = 0,
             Titulo = tituloTarea
         };
 

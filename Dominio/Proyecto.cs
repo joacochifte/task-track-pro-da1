@@ -18,7 +18,6 @@ public class Proyecto : EntidadBase
             _nombre = value;
         }
     }
-    private static int _contadorIds = 1;
     private string _descripcion = "";
     public string Descripcion {
         get => _descripcion;
@@ -54,7 +53,6 @@ public class Proyecto : EntidadBase
     public int DuracionEnHoras { get; private set; } = 0;
     public Proyecto()
     {
-        Id = _contadorIds++;
     }
 
     public Proyecto(string nombre, string descripcion, DateTime fechaInicio) : this()

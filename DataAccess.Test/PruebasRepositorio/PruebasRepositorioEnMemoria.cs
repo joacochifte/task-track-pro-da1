@@ -31,18 +31,6 @@ public class PruebasRepositorioEnMemoria
     }
 
     [TestMethod]
-    [ExpectedException(typeof(InvalidOperationException))]
-    public void InsertarElementoConIdYaExistenteTiraExcepcion()
-    {
-        var repo = new RepositorioEnMemoria<Usuario>();
-        var usuario1 = new Usuario();
-        var usuario2 = new Usuario();
-        usuario2.Id = usuario1.Id;
-        repo.Insertar(usuario1);
-        repo.Insertar(usuario2);
-    }
-    
-    [TestMethod]
     public void BuscarPorId()
     {
         var repo = new RepositorioEnMemoria<Usuario>();
@@ -95,5 +83,18 @@ public class PruebasRepositorioEnMemoria
     {
         var repo = new RepositorioEnMemoria<Usuario>();
         repo.Guardar();
+    }
+
+    [TestMethod]
+    public void IdsDeEntidadesInsertadasConsecutivasSeDiferencianEn1()
+    {
+        var repo = new RepositorioEnMemoria<Usuario>();
+        var usuario1 = new Usuario();
+        var usuario2 = new Usuario();
+
+        repo.Insertar(usuario1);
+        repo.Insertar(usuario2);
+        
+        Assert.AreEqual(usuario1.Id + 1, usuario2.Id);
     }
 }

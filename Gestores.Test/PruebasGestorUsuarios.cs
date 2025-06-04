@@ -190,8 +190,6 @@ public class PruebasGestorUsuarios
     [TestMethod]
     public void ObtenerUsuarioPorId()
     {
-        typeof(Usuario).GetField("_contadorIds", BindingFlags.NonPublic | BindingFlags.Static).SetValue(null, 1);
-        
         _gu.AgregarAdministrador("Nombre", "Apellido", "admin@prueba.com", _fechaEjemplo, "Contraseña_Inicial1", null);
 
         var usuario = _gu.ObtenerUsuarioPorId(1);
