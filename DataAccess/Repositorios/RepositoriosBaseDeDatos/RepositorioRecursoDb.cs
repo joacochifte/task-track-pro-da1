@@ -13,14 +13,9 @@ public class RepositorioRecursoDb : IRepositorio<Recurso>
         _sql = sql;
     }
     
-    private IQueryable<Recurso> ObtenerTodosIntermediario()
-    {
-        return _sql.Recursos; 
-    }
-
     public IEnumerable<Recurso> ObtenerTodos()
     {
-        return ObtenerTodosIntermediario().ToList();
+        return _sql.Recursos;
     }
 
     
