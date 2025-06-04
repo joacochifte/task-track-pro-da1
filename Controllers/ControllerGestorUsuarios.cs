@@ -33,4 +33,10 @@ public class ControllerGestorUsuarios
     {
         return _gu.MiembrosDisponiblesParaAgregarAProyecto(proyectoDTO);
     }
+
+    public List<UsuarioResumenDTO> MiembrosDelProyectoNoAsignadosATarea(ProyectoParticipantesDTO proyectoDTO,
+        TareaAsignadosDTO tareaDTO)
+    {
+        return _gu.MiembrosDelProyectoNoAsignadosATarea(proyectoDTO, tareaDTO);
+    }
 }
