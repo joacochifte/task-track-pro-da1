@@ -102,7 +102,7 @@
         foreach (int idUsuario in _idsUsuariosSeleccionados)
         {
             var usuario = Gu.ObtenerUsuarioPorId(idUsuario);
-            Gp.AsignarMiembroATarea(_proyecto, tarea, usuario, (UsuarioVerificarPermisosDTO) _usuarioLogueado);
+            Gp.AsignarMiembroATarea(usuario, tarea.Id, (UsuarioVerificarPermisosDTO) _usuarioLogueado, _proyecto);
         }
     }
 }
