@@ -14,13 +14,6 @@ public class RepositorioProyectoDb : IRepositorio<Proyecto>
         _sql = sql;
     }
 
-    private IIncludableQueryable<Proyecto, List<Tarea>> IncluirTodosIntermediario()
-    {
-        return _sql.Proyectos
-            .Include(p => p.MiembrosDelProyecto)
-            .Include(p => p.Tareas);
-    }
-
     public IEnumerable<Proyecto> ObtenerTodos()
     {
         return _sql.Proyectos;

@@ -19,15 +19,6 @@ public class RepositorioUsuarioDb : IRepositorio<Usuario>
         return _sql.Usuarios;
     }
 
-    private IIncludableQueryable<Usuario, List<Proyecto>> ObtenerTodosIntermediario()
-    {
-        return _sql
-            .Usuarios
-            .Include(u => u.TareasAsignadas)
-            .Include(u => u.Alertas)
-            .Include(u => u.ProyectosEnLosQueEsMiembro);
-    }
-
     public Usuario ObtenerPorId(int id)
     {
         return _sql.Usuarios
