@@ -34,7 +34,9 @@ public class RepositorioRecursoDb : IRepositorio<Recurso>
 
     public void Borrar(int id)
     {
-        throw new NotImplementedException();
+        var recurso = ObtenerPorId(id);
+        _sql.Recursos.Remove(recurso);
+        Guardar();
     }
 
     public void Actualizar(Recurso entidad)
