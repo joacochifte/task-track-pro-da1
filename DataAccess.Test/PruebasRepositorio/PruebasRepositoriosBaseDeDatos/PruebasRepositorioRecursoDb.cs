@@ -93,4 +93,19 @@ public class PruebasRepositorioRecursoDb
         Assert.IsTrue(_repositorio.ObtenerTodos().Contains(recurso));
     }
     
+    [TestMethod]
+    public void InsertarDosRecursos()
+    {
+        var r1 = new Recurso { Nombre = "R1" };
+        var r2 = new Recurso { Nombre = "R2" };
+
+        _repositorio.Insertar(r1);
+        _repositorio.Insertar(r2);
+        _repositorio.Guardar();
+
+        var todos = _repositorio.ObtenerTodos();
+        Assert.IsTrue(todos.Any(r => r.Nombre == "R1"));
+        Assert.IsTrue(todos.Any(r => r.Nombre == "R2"));
+    }
+
 }
