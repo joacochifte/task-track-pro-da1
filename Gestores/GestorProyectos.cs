@@ -395,5 +395,6 @@ public class GestorProyectos : IGestorProyectos
     public void DesasignarRecursoDeTarea(Usuario usuario, Tarea tarea, Recurso recurso, Proyecto proyecto)
     {
         ValidarProyectoPerteneceAListaDeProyectos(proyecto);
+        proyecto.DesasignarRecursoDeTarea(usuario, tarea, recurso);
     }
 }
