@@ -410,5 +410,6 @@ public class GestorProyectos : IGestorProyectos
     public void EliminarTarea(Tarea tarea, Usuario usuarioQueIntentaEliminar, Proyecto proyecto)
     {
         ValidarProyectoPerteneceAListaDeProyectos(proyecto);
+        proyecto.EliminarTarea(tarea, usuarioQueIntentaEliminar);
     }
 }
