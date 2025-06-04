@@ -406,6 +406,14 @@ public class GestorProyectos : IGestorProyectos
         ValidarProyectoPerteneceAListaDeProyectos(proyecto);
         proyecto.DesasignarRecursoDeTarea(usuario, tarea, recurso);
     }
+
+    public void EliminarTarea(int tareaId, UsuarioVerificarPermisosDTO usuarioQueIntentaEliminarDTO, ProyectoDTO proyectoDTO)
+    {
+        Proyecto proyecto = _mapper.Map<Proyecto>(proyectoDTO);
+        Usuario usuarioQueIntenta =  _mapper.Map<Usuario>(usuarioQueIntentaEliminarDTO);
+        Tarea tarea = ObtenerTareaPorId(tareaId, proyecto);
+        EliminarTarea(tarea, usuarioQueIntenta, proyecto);
+    }
     
     public void EliminarTarea(Tarea tarea, Usuario usuarioQueIntentaEliminar, Proyecto proyecto)
     {
