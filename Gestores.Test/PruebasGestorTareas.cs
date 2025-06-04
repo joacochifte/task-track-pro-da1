@@ -73,4 +73,22 @@ public class PruebasGestorTareas
         
         CollectionAssert.AreEqual(new List<Dependencia> { dependencia }, tarea.Dependencias);
     }
+    
+    [TestMethod]
+    public void EliminarDependenciaDelegaEnLaTareaCorrectamente()
+    {
+        var gestorTareas = new GestorTareas();
+        var tarea = new Tarea();
+        var tareaDependencia1 = new Tarea();
+        var tareaDependencia2 = new Tarea();
+        var dependencia1 = new Dependencia() {Tarea = tareaDependencia1};
+        var dependencia2 = new Dependencia() {Tarea = tareaDependencia2};
+        
+        tarea.Dependencias.Add(dependencia1);
+        tarea.Dependencias.Add(dependencia2);
+        
+        gestorTareas.EliminarDependencia(tarea, tareaDependencia1.Id);
+        
+        CollectionAssert.AreEqual(new List<Dependencia> {dependencia2}, tarea.Dependencias);
+    }
 }
