@@ -15,7 +15,7 @@ public class RepositorioRecursoDb : IRepositorio<Recurso>
 
     public IEnumerable<Recurso> ObtenerTodos()
     {
-        throw new NotImplementedException();
+        return _sql.Recursos;
     }
 
     public Recurso ObtenerPorId(int id)
