@@ -15,4 +15,17 @@ public class PruebasControllerGestorTareas
         var controlador = new ControllerGestorTareas(mockGestor.Object);
         Assert.IsInstanceOfType(controlador, typeof(ControllerGestorTareas));
     }
+    
+    [TestMethod]
+    public void RecursosSinCantidadesDelegaEnElGestorCorrectamente()
+    {
+        var mockGestor = new Mock<IGestorTareas>();
+        var controlador = new ControllerGestorTareas(mockGestor.Object);
+
+        var tareaDTO = new TareaAsignadosDTO();
+        
+        controlador.RecursosSinCantidades(tareaDTO);
+        
+        mockGestor.Verify(g => g.RecursosSinCantidades(tareaDTO), Times.Once);
+    }
 }

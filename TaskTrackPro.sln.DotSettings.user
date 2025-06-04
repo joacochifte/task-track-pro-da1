@@ -78,6 +78,7 @@
   &lt;TestAncestor&gt;&#xD;
     &lt;TestId&gt;MSTest::592539E9-EB53-440A-98BB-7E284BE4BF09::net8.0::Gestores.Test.PruebasGestorTareas&lt;/TestId&gt;&#xD;
     &lt;TestId&gt;MSTest::0CC60FB1-5BC4-47A7-A6BA-7FB15EBE1E93::net8.0::Aplicacion.Test.PruebasControllerGestorTareas.CrearControllerGestorRecursos&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;MSTest::0CC60FB1-5BC4-47A7-A6BA-7FB15EBE1E93::net8.0::Aplicacion.Test.PruebasControllerGestorTareas.RecursosSinCantidadesDelegaEnElGestorCorrectamente&lt;/TestId&gt;&#xD;
   &lt;/TestAncestor&gt;&#xD;
 &lt;/SessionState&gt;</s:String>
 	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=a0596f1b_002Dce9c_002D4657_002D99c6_002D971efd83ce67/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="DesasignarRecursoDeTareaDeTareaDevuelveErrorSiProyectoNoPertenece" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
