@@ -424,7 +424,7 @@ public class PruebasGestorUsuarios
     }
     
     [TestMethod]
-    public void AsignarMiembroATareaDelegaEnUsuarioCorrectamente()
+    public void ModificarContrasenaDelegaEnUsuarioCorrectamente()
     {
         var usuario = new Usuario("Test123!");
         
