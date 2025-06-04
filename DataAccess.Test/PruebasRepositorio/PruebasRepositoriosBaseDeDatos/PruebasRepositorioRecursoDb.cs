@@ -24,7 +24,8 @@ public class PruebasRepositorioRecursoDb
     [TestMethod]
     public void ObtenerRecursoPorId()
     {
-        var recurso = new Recurso() { Nombre = "Recurso 1" };
+        var recurso = new Recurso();
+        recurso.Nombre = "Recurso 1";
         _repositorio.Insertar(recurso);
         _repositorio.Guardar();
 

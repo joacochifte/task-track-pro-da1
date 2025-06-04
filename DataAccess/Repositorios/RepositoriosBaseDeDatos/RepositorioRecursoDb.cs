@@ -20,12 +20,16 @@ public class RepositorioRecursoDb : IRepositorio<Recurso>
 
     public Recurso ObtenerPorId(int id)
     {
-        throw new NotImplementedException();
+        return _sql.Recursos.FirstOrDefault(r => r.Id == id)
+               ?? throw new ArgumentException($"No existe un recurso con id {id}");
     }
 
     public Recurso Insertar(Recurso entidad)
     {
-        throw new NotImplementedException();
+        var entrada = _sql.Recursos.Add(entidad);
+        Guardar();
+
+        return entrada.Entity;
     }
 
     public void Borrar(int id)
@@ -40,6 +44,6 @@ public class RepositorioRecursoDb : IRepositorio<Recurso>
 
     public void Guardar()
     {
-        throw new NotImplementedException();
+        _sql.SaveChanges();
     }
 }
