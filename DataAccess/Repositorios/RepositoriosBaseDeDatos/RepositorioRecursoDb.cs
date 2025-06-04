@@ -39,7 +39,8 @@ public class RepositorioRecursoDb : IRepositorio<Recurso>
 
     public void Actualizar(Recurso entidad)
     {
-        throw new NotImplementedException();
+        _sql.Recursos.Update(entidad);
+        Guardar();
     }
 
     public void Guardar()
