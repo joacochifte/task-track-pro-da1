@@ -31,4 +31,9 @@ public class ControllerGestorTareas
     {
         _gestorTareas.CompletarTarea(tareaDTO);
     }
+    
+    public void AgregarDependencia(TareaDTO tareaDTO, DependenciaDTO dependenciaDTO)
+    {
+        _gestorTareas.AgregarDependencia(tareaDTO, dependenciaDTO);
+    }
 }
