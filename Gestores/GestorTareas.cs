@@ -9,6 +9,11 @@ public class GestorTareas : IGestorTareas
 {
     private readonly IMapper _mapper;
 
+    public GestorTareas()
+    {
+        
+    }
+
     public GestorTareas(IMapper mapper)
     {
         _mapper = mapper;
