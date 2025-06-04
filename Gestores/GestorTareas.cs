@@ -8,4 +8,9 @@ public class GestorTareas
     {
         return tarea.RecursosSinCantidades();
     }
+    
+    public void BloquearTarea(Tarea tarea)
+    {
+        tarea.BloquearTarea();
+    }
 }
