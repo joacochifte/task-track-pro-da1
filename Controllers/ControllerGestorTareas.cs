@@ -26,4 +26,9 @@ public class ControllerGestorTareas
     {
         _gestorTareas.EstablecerTareaPendiente(tareaDTO);
     }
+    
+    public void CompletarTarea(TareaDTO tareaDTO)
+    {
+        _gestorTareas.CompletarTarea(tareaDTO);
+    }
 }
