@@ -67,4 +67,18 @@ public class PruebasControllerGestorTareas
         
         mockGestor.Verify(g => g.CompletarTarea(tareaDTO), Times.Once);
     }
+    
+    [TestMethod]
+    public void AgregarDependenciaDelegaEnElGestorCorrectamente()
+    {
+        var mockGestor = new Mock<IGestorTareas>();
+        var controlador = new ControllerGestorTareas(mockGestor.Object);
+
+        var tareaDTO = new TareaDTO();
+        var dependenciaDTO = new DependenciaDTO();
+        
+        controlador.AgregarDependencia(tareaDTO, dependenciaDTO);
+        
+        mockGestor.Verify(g => g.AgregarDependencia(tareaDTO, dependenciaDTO), Times.Once);
+    }
 }
