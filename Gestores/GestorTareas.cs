@@ -13,4 +13,9 @@ public class GestorTareas
     {
         tarea.BloquearTarea();
     }
+        
+    public void EstablecerTareaPendiente(Tarea tarea)
+    {
+        tarea.EstablecerTareaPendiente();
+    }
 }
