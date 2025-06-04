@@ -71,14 +71,14 @@ public class SqlContext : DbContext
     {
         modelBuilder.Entity<Sucesor>()
             .HasOne(s => s.Tarea)
-            .WithMany(t => t.Sucesores);
+            .WithMany();
     }
 
     private void ConfigurarDependencia(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Dependencia>()
             .HasOne(d => d.Tarea)
-            .WithMany(t => t.Dependencias);
+            .WithMany();
     }
 
     private void ConfigurarRecursoTareas(ModelBuilder modelBuilder)
