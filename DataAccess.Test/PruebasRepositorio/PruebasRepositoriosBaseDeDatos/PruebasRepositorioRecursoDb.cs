@@ -142,4 +142,21 @@ public class PruebasRepositorioRecursoDb
         var obtenido = _repositorio.ObtenerPorId(recurso.Id);
         Assert.IsNotNull(obtenido.ObtenerProyectoExclusivo());
     }
+    
+    [TestMethod]
+    public void InsertarRecursoConCantidadDisponibleCorrecta()
+    {
+        var recurso = new Recurso
+        {
+            Nombre = "Recurso Con Cantidad Disponible ",
+            Tipo = "Software",
+            CantidadDisponible = 10
+        };
+        _repositorio.Insertar(recurso);
+        _repositorio.Guardar();
+
+        var recursoObtenido = _repositorio.ObtenerPorId(recurso.Id);
+        Assert.AreEqual(10, recursoObtenido.CantidadDisponible);
+    }
+
 }
