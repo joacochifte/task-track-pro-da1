@@ -36,4 +36,9 @@ public class ControllerGestorTareas
     {
         _gestorTareas.AgregarDependencia(tareaDTO, dependenciaDTO);
     }
+    
+    public void EliminarDependencia(TareaDTO tareaDTO, int dependenciaId)
+    {
+        _gestorTareas.EliminarDependencia(tareaDTO, dependenciaId);
+    }
 }
