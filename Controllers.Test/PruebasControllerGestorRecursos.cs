@@ -18,6 +18,17 @@ public class PruebasControllerGestorRecursos
     }
     
     [TestMethod]
+    public void ObtenerRecursosdDelegaEnElGestorCorrectamente()
+    {
+        var mockGestorRecursos = new Mock<IGestorRecursos>();
+        var controlador = new ControllerGestorRecursos(mockGestorRecursos.Object);
+
+        controlador.ObtenerRecursos();
+
+        mockGestorRecursos.Verify(g => g.ObtenerRecursos(), Times.Once);
+    }
+    
+    [TestMethod]
     public void AgregarRecursoDelegaEnElGestorCorrectamente()
     {
         var mockGestor = new Mock<IGestorRecursos>();
@@ -154,5 +165,4 @@ public class PruebasControllerGestorRecursos
 
         mockGestorRecursos.Verify(g => g.ObtenerRecursoDTOPorId(id), Times.Once);
     }
-
 }
