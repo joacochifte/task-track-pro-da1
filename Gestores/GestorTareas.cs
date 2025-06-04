@@ -18,4 +18,9 @@ public class GestorTareas
     {
         tarea.EstablecerTareaPendiente();
     }
+    
+    public void CompletarTarea(Tarea tarea)
+    {
+        tarea.CompletarTarea();
+    }
 }
