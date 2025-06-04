@@ -49,4 +49,15 @@ public class PruebasGestorTareas
         
         Assert.IsTrue(tarea.Estado == EstadoTarea.Pendiente);
     }
+    
+    [TestMethod]
+    public void CompletarTareaDelegaEnLaTareaCorrectamente()
+    {
+        var gestorTareas = new GestorTareas();
+        var tarea = new Tarea();
+        
+        gestorTareas.CompletarTarea(tarea);
+        
+        Assert.IsTrue(tarea.Estado == EstadoTarea.Completado);
+    }
 }
