@@ -1,10 +1,9 @@
 ﻿@page "/Recursos"
-@using Gestores.Interfaces
-@using Dominio
-@using Dominio.Excepciones
+@using Controllers
+@using DTO
 @using InterfazUsuario.Data
-@inject IGestorRecursos GestorRecursos
-@inject IGestorProyectos GestorProyectos
+@inject ControllerGestorRecursos Gr
+@inject ControllerGestorProyectos Gp
 @inject LogicaSesion LogicaSesion
 @inject NavigationManager Navigation
 @rendermode InteractiveServer
@@ -40,7 +39,7 @@
     </tbody>
 </table>
 
-@if (GestorProyectos.EsAdminDeAlgunProyecto(LogicaSesion.ObtenerUsuarioLogeado()) || LogicaSesion.ObtenerUsuarioLogeado().EsAdminSistema)
+@if (Gp.EsAdminDeAlgunProyecto((UsuarioVerificarPermisosDTO) LogicaSesion.ObtenerUsuarioLogeado()) || LogicaSesion.ObtenerUsuarioLogeado().EsAdminSistema)
 {
     <button class="btn btn-primary" @onclick="IrAIngresarRecurso">Agregar Recurso</button>
 }
@@ -54,11 +53,11 @@
 @code {
     private string? _mensajeError;
     
-    List<Recurso> _listaRecursos = new List<Recurso>();
+    List<RecursoDTO> _listaRecursos = new List<RecursoDTO>();
 
     protected override void OnInitialized()
     {
-        _listaRecursos = GestorRecursos.Recursos;
+        _listaRecursos = Gr.ObtenerRecursos();
     }
     
     void IrAIngresarRecurso()
@@ -71,12 +70,12 @@
         return () => { Navigation.NavigateTo($"/VerRecurso/{idRecurso}/{cantidadRecurso}?origen=/Recursos"); };
     }
     
-    void EliminarRecurso(Usuario usuario, String nombre)
+    void EliminarRecurso(UsuarioDTO usuario, String nombre)
     {
         try
         {
-            GestorRecursos.EliminarRecurso(usuario, nombre);
-            _listaRecursos = GestorRecursos.Recursos;
+            Gr.EliminarRecurso((UsuarioVerificarPermisosDTO) usuario, nombre);
+            _listaRecursos = Gr.ObtenerRecursos();
             _mensajeError = null;
 
         }
