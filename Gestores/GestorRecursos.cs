@@ -30,6 +30,11 @@ public class GestorRecursos : IGestorRecursos
         _mapper = mapper;
     }
 
+    public List<RecursoDTO> ObtenerRecursos()
+    {
+        return _mapper.Map<List<RecursoDTO>>((Recursos));
+    }
+
     public void AgregarRecurso(UsuarioVerificarPermisosDTO usuarioDTO, RecursoDTO recursoDTO)
     {
         Usuario _usuarioQueIntenta = _mapper.Map<Usuario>(usuarioDTO);

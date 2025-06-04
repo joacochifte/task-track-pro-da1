@@ -6,6 +6,8 @@ namespace Gestores.Interfaces;
 public interface IGestorRecursos
 {
     public List<Recurso> Recursos { get; }
+
+    public List<RecursoDTO> ObtenerRecursos();
     
     public void AgregarRecurso(UsuarioVerificarPermisosDTO usuarioDTO, RecursoDTO recursoDTO);
 
