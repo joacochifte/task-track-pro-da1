@@ -23,12 +23,12 @@ public class RepositorioProyectoDb : IRepositorio<Proyecto>
 
     public IEnumerable<Proyecto> ObtenerTodos()
     {
-        return IncluirTodosIntermediario();
+        return _sql.Proyectos;
     }
 
     public Proyecto ObtenerPorId(int id)
     {
-        return IncluirTodosIntermediario().FirstOrDefault(p => p.Id == id)
+        return _sql.Proyectos.FirstOrDefault(p => p.Id == id)
                ?? throw new ArgumentException($"No existe proyecto con id {id}");
     }
 

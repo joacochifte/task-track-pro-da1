@@ -16,7 +16,7 @@ public class RepositorioUsuarioDb : IRepositorio<Usuario>
 
     public IEnumerable<Usuario> ObtenerTodos()
     {
-        return ObtenerTodosIntermediario();
+        return _sql.Usuarios;
     }
 
     private IIncludableQueryable<Usuario, List<Proyecto>> ObtenerTodosIntermediario()
@@ -30,7 +30,7 @@ public class RepositorioUsuarioDb : IRepositorio<Usuario>
 
     public Usuario ObtenerPorId(int id)
     {
-        return ObtenerTodosIntermediario()
+        return _sql.Usuarios
             .FirstOrDefault(u => u.Id == id) ??
                throw new ArgumentException($"No existe usuario con id {id}");
     }
