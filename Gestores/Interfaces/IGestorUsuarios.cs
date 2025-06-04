@@ -29,6 +29,8 @@ public interface IGestorUsuarios
 
     public void ModificarEmail(string antiguoEmail, string nuevoEmail, UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDTO);
 
+    public void ModificarContrasena(int usuarioId, string antiguaContrasena, string nuevaContrasena);
+
     public bool HayUsuarios();
 
     public List<UsuarioResumenDTO> MiembrosDisponiblesParaAgregarAProyecto(ProyectoParticipantesDTO proyectoDTO);

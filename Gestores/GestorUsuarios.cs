@@ -248,6 +248,12 @@ public class GestorUsuarios : IGestorUsuarios
     {
         return proyecto.MiembrosDelProyecto.Where(u => !tarea.UsuariosAsignados.Contains(u)).ToList();
     }
+
+    public void ModificarContrasena(int usuarioId, string antiguaContrasena, string nuevaContrasena)
+    {
+        Usuario usuario = ObtenerUsuarioPorId(usuarioId);
+        ModificarContrasena(usuario, antiguaContrasena, nuevaContrasena);
+    }
     
     public void ModificarContrasena(Usuario usuario, string antiguaContrasena, string nuevaContrasena)
     {
