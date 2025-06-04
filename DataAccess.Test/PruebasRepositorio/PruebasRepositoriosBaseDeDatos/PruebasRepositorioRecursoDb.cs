@@ -77,6 +77,14 @@ public class PruebasRepositorioRecursoDb
     }
     
     [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void BorrarRecursoPorIdNoExistenteTiraExcepcion()
+    {
+        _repositorio.Borrar(10000);
+    }
+    
+    
+    [TestMethod]
     public void InsertarRecurso()
     {
         var recurso = new Recurso() { Nombre = "Recurso insertar" };
