@@ -51,4 +51,9 @@ public class PruebasRepositorioRecursoDb
         Assert.AreEqual(nuevoNombre, _repositorio.ObtenerPorId(id).Nombre);
     }
     
+    [TestMethod]
+    public void ObtenerTodosPorDefectoEsVacia()
+    {
+        Assert.AreEqual(0, _repositorio.ObtenerTodos().Count());
+    }
 }
