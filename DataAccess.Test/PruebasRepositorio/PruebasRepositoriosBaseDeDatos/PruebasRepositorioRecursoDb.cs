@@ -33,6 +33,22 @@ public class PruebasRepositorioRecursoDb
 
         Assert.AreEqual(recurso, recursoObtenido);
     }
+    
+    [TestMethod]
+    public void ActualizarRecurso()
+    {
+        var recurso = new Recurso();
+        _repositorio.Insertar(recurso);
+        _repositorio.Guardar();
 
+        var id = recurso.Id;
+        
+        const string nuevoNombre = "Nuevo nombre";
+        recurso.Nombre = nuevoNombre;
+        _repositorio.Actualizar(recurso);
+        _repositorio.Guardar();
+        
+        Assert.AreEqual(nuevoNombre, _repositorio.ObtenerPorId(id).Nombre);
+    }
     
 }
