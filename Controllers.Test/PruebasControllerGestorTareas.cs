@@ -1,6 +1,7 @@
 ﻿using Moq;
 using Gestores.Interfaces;
 using Controllers;
+using Dominio;
 using DTO;
 
 namespace Aplicacion.Test;
@@ -80,5 +81,19 @@ public class PruebasControllerGestorTareas
         controlador.AgregarDependencia(tareaDTO, dependenciaDTO);
         
         mockGestor.Verify(g => g.AgregarDependencia(tareaDTO, dependenciaDTO), Times.Once);
+    }
+    
+    [TestMethod]
+    public void EliminarDependenciaDelegaEnElGestorCorrectamente()
+    {
+        var mockGestor = new Mock<IGestorTareas>();
+        var controlador = new ControllerGestorTareas(mockGestor.Object);
+
+        var tareaDTO = new TareaDTO();
+        var dependenciaDTO = new TareaDTO();
+        
+        controlador.EliminarDependencia(tareaDTO, dependenciaDTO.Id);
+        
+        mockGestor.Verify(g => g.EliminarDependencia(tareaDTO, dependenciaDTO.Id), Times.Once);
     }
 }
