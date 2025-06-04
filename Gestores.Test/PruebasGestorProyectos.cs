@@ -881,4 +881,20 @@ public class PruebasGestorProyectos
         
         gp.EliminarTarea(tarea, admin, proyecto);
     }
+    
+    [TestMethod]
+    public void EliminarTareaDelegaEnProyectoCorrectamente()
+    {
+        var gp = new GestorProyectos();
+        var proyecto = new Proyecto();
+        var tarea = new Tarea();
+        var admin = new Usuario() { EsAdminSistema = true };
+        
+        proyecto.Tareas.Add(tarea);
+        gp.AgregarProyecto(proyecto, admin);
+        
+        gp.EliminarTarea(tarea, admin, proyecto);
+        
+        Assert.IsTrue(!proyecto.Tareas.Contains(tarea));
+    }
 }
