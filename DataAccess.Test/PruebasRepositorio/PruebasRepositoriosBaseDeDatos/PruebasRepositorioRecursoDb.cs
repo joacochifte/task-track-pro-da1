@@ -56,4 +56,21 @@ public class PruebasRepositorioRecursoDb
     {
         Assert.AreEqual(0, _repositorio.ObtenerTodos().Count());
     }
+    
+    [TestMethod]
+    public void BorrarRecurso()
+    {
+        var recurso = new Recurso()
+        {
+            Nombre = "Recurso 1"
+        };
+        _repositorio.Insertar(recurso);
+        _repositorio.Guardar();
+        _repositorio.Borrar(recurso.Id);
+        _repositorio.Guardar();
+        
+        
+        
+        Assert.IsFalse(_repositorio.ObtenerTodos().Contains(recurso));
+    }
 }
