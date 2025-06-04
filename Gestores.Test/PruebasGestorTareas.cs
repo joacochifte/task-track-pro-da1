@@ -60,4 +60,17 @@ public class PruebasGestorTareas
         
         Assert.IsTrue(tarea.Estado == EstadoTarea.Completado);
     }
+    
+    [TestMethod]
+    public void AgregarDependenciaDelegaEnLaTareaCorrectamente()
+    {
+        var gestorTareas = new GestorTareas();
+        var tarea = new Tarea();
+        var tareaDependencia = new Tarea();
+        var dependencia = new Dependencia() {Tarea = tareaDependencia};
+        
+        gestorTareas.AgregarDependencia(tarea, dependencia);
+        
+        CollectionAssert.AreEqual(new List<Dependencia> { dependencia }, tarea.Dependencias);
+    }
 }
