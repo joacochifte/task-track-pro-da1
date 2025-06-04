@@ -206,5 +206,27 @@ public class PruebasRepositorioProyectoDb
         
         Assert.IsTrue(proyectoObtenido.Tareas.Any(t => t.Dependencias.Any(d => d.Tarea.Titulo == t1.Titulo)));
     }
+
+    [TestMethod]
+    public void ObtenerProyectoObtieneRecursosDeTarea()
+    {
+        var proyecto = new Proyecto();
+        _repositorio.Insertar(proyecto);
+        var t = new Tarea();
+        var admin = new Usuario { EsAdminSistema = true };
+        proyecto.AgregarTarea(t, admin);
+
+        var nombreRecurso =  Guid.NewGuid().ToString("N");
+        var recurso = new Recurso
+        {
+            Nombre = nombreRecurso
+        };
+        proyecto.AsignarRecursoATarea(admin, t, recurso, 5);
+        
+        _repositorio.Actualizar(proyecto);
+        var proyectoObtenido = _repositorio.ObtenerPorId(proyecto.Id);
+        var recursosUsados = proyectoObtenido.RecursosUsadosPorProyecto();
+        Assert.IsTrue(recursosUsados.Any(r => r.Nombre == nombreRecurso));
+    }
     
 }
