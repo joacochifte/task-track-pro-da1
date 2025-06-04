@@ -74,6 +74,11 @@
     &lt;TestId&gt;MSTest::ECF0AE92-FD7C-4155-8D13-3EB56E109657::net8.0::Aplicacion.Test.PruebasProyectoResumenDTO.CrearProyectoResumenDTO&lt;/TestId&gt;&#xD;
   &lt;/TestAncestor&gt;&#xD;
 &lt;/SessionState&gt;</s:String>
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=9a644ea9_002D4f74_002D4512_002Da31c_002D96e7c3a37e35/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="PruebasGestorTareas" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
+  &lt;TestAncestor&gt;&#xD;
+    &lt;TestId&gt;MSTest::592539E9-EB53-440A-98BB-7E284BE4BF09::net8.0::Gestores.Test.PruebasGestorTareas&lt;/TestId&gt;&#xD;
+  &lt;/TestAncestor&gt;&#xD;
+&lt;/SessionState&gt;</s:String>
 	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=a0596f1b_002Dce9c_002D4657_002D99c6_002D971efd83ce67/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="DesasignarRecursoDeTareaDeTareaDevuelveErrorSiProyectoNoPertenece" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
   &lt;TestAncestor&gt;&#xD;
     &lt;TestId&gt;MSTest::592539E9-EB53-440A-98BB-7E284BE4BF09::net8.0::Gestores.Test.PruebasGestorProyectos.DesasignarRecursoDeTareaDeTareaDevuelveErrorSiProyectoNoPertenece&lt;/TestId&gt;&#xD;
