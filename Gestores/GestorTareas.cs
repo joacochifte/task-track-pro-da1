@@ -1,6 +1,7 @@
-﻿namespace Gestores;
+﻿using Dominio;
+
+namespace Gestores;
 
 public class GestorTareas
 {
-    
 }

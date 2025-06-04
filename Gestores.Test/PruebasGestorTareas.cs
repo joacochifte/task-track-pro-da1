@@ -1,4 +1,6 @@
-﻿namespace Gestores.Test;
+﻿using Dominio;
+
+namespace Gestores.Test;
 
 [TestClass]
 public class PruebasGestorTareas
@@ -8,5 +10,21 @@ public class PruebasGestorTareas
     {
         GestorTareas gestorTareas = new GestorTareas();
         Assert.IsInstanceOfType<GestorTareas>(gestorTareas);
+    }
+    
+    [TestMethod]
+    public void RecursosSinCantidadesDelegaEnLaTareaCorrectamente()
+    {
+        var gestorTareas = new GestorTareas();
+        var tarea = new Tarea();
+        var recurso1 =  new Recurso() {Nombre = "Recurso1"};
+        var recurso2 =  new Recurso() {Nombre = "Recurso2"};
+        
+        tarea.Recursos.Add(recurso1, 3);
+        tarea.Recursos.Add(recurso2, 2);
+        
+        var res = gestorTareas.RecursosSinCantidades(tarea);
+        
+        CollectionAssert.AreEqual(new List<Recurso> { recurso1, recurso2 }, res);
     }
 }
