@@ -1,4 +1,6 @@
-﻿namespace DataAccess.Test.PruebasRepositorio.PruebasRepositoriosBaseDeDatos;
+﻿using DataAccess.Repositorios.RepositoriosBaseDeDatos;
+
+namespace DataAccess.Test.PruebasRepositorio.PruebasRepositoriosBaseDeDatos;
 
 [TestClass]
 public class PruebasRepositorioRecursoDb
