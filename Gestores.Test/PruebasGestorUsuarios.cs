@@ -422,4 +422,14 @@ public class PruebasGestorUsuarios
         
         CollectionAssert.DoesNotContain(t.UsuariosAsignados, usuario);
     }
+    
+    [TestMethod]
+    public void AsignarMiembroATareaDelegaEnUsuarioCorrectamente()
+    {
+        var usuario = new Usuario("Test123!");
+        
+        _gu.ModificarContrasena(usuario, "Test123!",  "Test124!");
+        
+        Assert.IsTrue(usuario.ComprobarContrasena("Test124!"));
+    }
 }
