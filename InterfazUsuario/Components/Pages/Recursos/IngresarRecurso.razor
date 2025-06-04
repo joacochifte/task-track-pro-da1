@@ -1,12 +1,11 @@
 ﻿@page "/IngresarRecurso"
 @page "/IngresarRecurso/{ProyectoId:int}"
-@using Dominio
-@using Gestores.Interfaces
+@using Controllers
+@using DTO
 @using Dominio.Excepciones
-@using Gestores
 @using InterfazUsuario.Data
-@inject IGestorRecursos GestorRecursos
-@inject IGestorProyectos GestorProyectos
+@inject ControllerGestorRecursos Gr
+@inject ControllerGestorProyectos Gp
 @inject LogicaSesion LogicaSesion
 @inject NavigationManager Navigation
 @rendermode InteractiveServer
@@ -56,7 +55,7 @@
     
     private string? _mensajeError;
 
-    Proyecto? _proyecto;
+    ProyectoDTO? _proyecto;
     private string _nombre = "";
     private string _tipo = "";
     private string _descripcion = "";
@@ -66,7 +65,7 @@
     {
         if (ProyectoId.HasValue)
         {
-            _proyecto = GestorProyectos.ObtenerProyectoPorId(ProyectoId.Value);
+            _proyecto = Gp.ObtenerProyectoPorId(ProyectoId.Value);
         }
     }
     
@@ -79,7 +78,7 @@
         }
         try
         {
-            GestorRecursos.AgregarRecurso(LogicaSesion.ObtenerUsuarioLogeado(), _nombre, _tipo, _cantidad, _descripcion, _proyecto);
+            Gr.AgregarRecurso((UsuarioVerificarPermisosDTO) LogicaSesion.ObtenerUsuarioLogeado(), _nombre, _tipo, _cantidad, _descripcion,(ProyectoParticipantesDTO) _proyecto);
             _mensajeError = null;
             Navigation.NavigateTo(Origen ?? "/");
         }
