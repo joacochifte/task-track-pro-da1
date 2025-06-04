@@ -41,6 +41,13 @@ public class PruebasRepositorioRecursoDb
     }
     
     [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void IdNoExistenteTiraExcepcion()
+    {
+        _repositorio.ObtenerPorId(10000);
+    }
+    
+    [TestMethod]
     public void ActualizarRecurso()
     {
         var recurso = new Recurso();
