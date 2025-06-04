@@ -1,17 +1,46 @@
-﻿using Dominio;
+﻿using AutoMapper;
+using Dominio;
+using DTO;
+using Gestores.Interfaces;
 
 namespace Gestores;
 
-public class GestorTareas
+public class GestorTareas : IGestorTareas
 {
+    private readonly IMapper _mapper;
+
+    public GestorTareas(IMapper mapper)
+    {
+        _mapper = mapper;
+    }
+    
+    public List<RecursoResumenDTO> RecursosSinCantidades(TareaAsignadosDTO tareaDTO)
+    {
+        Tarea tarea = _mapper.Map<Tarea>(tareaDTO);
+        List<Recurso> recursos = RecursosSinCantidades(tarea);
+        return _mapper.Map<List<RecursoResumenDTO>>(recursos);
+    }
+    
     public List<Recurso> RecursosSinCantidades(Tarea tarea)
     {
         return tarea.RecursosSinCantidades();
+    }
+
+    public void BloquearTarea(TareaDTO tareaDTO)
+    {
+        Tarea tarea = _mapper.Map<Tarea>(tareaDTO);
+        tarea.BloquearTarea();
     }
     
     public void BloquearTarea(Tarea tarea)
     {
         tarea.BloquearTarea();
+    }
+    
+    public void EstablecerTareaPendiente(TareaDTO tareaDTO)
+    {
+        Tarea tarea = _mapper.Map<Tarea>(tareaDTO);
+        tarea.EstablecerTareaPendiente();
     }
         
     public void EstablecerTareaPendiente(Tarea tarea)
@@ -19,14 +48,33 @@ public class GestorTareas
         tarea.EstablecerTareaPendiente();
     }
     
+    public void CompletarTarea(TareaDTO tareaDTO)
+    {
+        Tarea tarea = _mapper.Map<Tarea>(tareaDTO);
+        tarea.CompletarTarea();
+    }
+    
     public void CompletarTarea(Tarea tarea)
     {
         tarea.CompletarTarea();
+    }
+
+    public void AgregarDependencia(TareaDTO tareaDTO, DependenciaDTO dependenciaDTO)
+    {
+        Tarea tarea = _mapper.Map<Tarea>(tareaDTO);
+        Dependencia dependencia = _mapper.Map<Dependencia>(dependenciaDTO);
+        tarea.AgregarDependencia(dependencia);
     }
         
     public void AgregarDependencia(Tarea tarea, Dependencia dependencia)
     {
         tarea.AgregarDependencia(dependencia);
+    }
+
+    public void EliminarDependencia(TareaDTO tareaDTO, int dependenciaId)
+    {
+        Tarea tarea = _mapper.Map<Tarea>(tareaDTO);
+        tarea.EliminarDependencia(dependenciaId);
     }
         
     public void EliminarDependencia(Tarea tarea, int dependenciaId)
