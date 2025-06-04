@@ -28,4 +28,17 @@ public class PruebasControllerGestorTareas
         
         mockGestor.Verify(g => g.RecursosSinCantidades(tareaDTO), Times.Once);
     }
+    
+    [TestMethod]
+    public void BloquearTareaDelegaEnElGestorCorrectamente()
+    {
+        var mockGestor = new Mock<IGestorTareas>();
+        var controlador = new ControllerGestorTareas(mockGestor.Object);
+
+        var tareaDTO = new TareaDTO();
+        
+        controlador.BloquearTarea(tareaDTO);
+        
+        mockGestor.Verify(g => g.BloquearTarea(tareaDTO), Times.Once);
+    }
 }
