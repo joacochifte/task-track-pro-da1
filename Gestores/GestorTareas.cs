@@ -28,4 +28,9 @@ public class GestorTareas
     {
         tarea.AgregarDependencia(dependencia);
     }
+        
+    public void EliminarDependencia(Tarea tarea, int dependenciaId)
+    {
+        tarea.EliminarDependencia(dependenciaId);
+    }
 }
