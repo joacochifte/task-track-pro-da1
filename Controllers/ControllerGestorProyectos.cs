@@ -110,4 +110,10 @@ public class ControllerGestorProyectos
     {
         _gestorProyectos.EliminarAsignacionDeTarea(usuarioDTO, tareaId, usuarioQueIntentaDesasignarDTO, proyectoDTO);
     }
+    
+    public void DesasignarRecursoDeTarea(UsuarioVerificarPermisosDTO usuarioQueIntentaDesasignarDTO, int tareaId,
+        RecursoDTO recursoDTO, ProyectoDTO proyectoDTO)
+    {
+        _gestorProyectos.DesasignarRecursoDeTarea(usuarioQueIntentaDesasignarDTO, tareaId, recursoDTO, proyectoDTO);
+    }
 }
