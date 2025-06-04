@@ -158,5 +158,14 @@ public class PruebasRepositorioRecursoDb
         var recursoObtenido = _repositorio.ObtenerPorId(recurso.Id);
         Assert.AreEqual(10, recursoObtenido.CantidadDisponible);
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void InsertarRecursoConNombreVacioTiraExcepcion()
+    {
+        var recurso = new Recurso { Nombre = "" };
+        _repositorio.Insertar(recurso);
+    }
+
 
 }
