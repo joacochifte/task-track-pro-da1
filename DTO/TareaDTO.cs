@@ -35,4 +35,13 @@ public class TareaDTO
         FechaInicio = fechaInicio;
         Duracion = duracion;
     }
+    
+    public static explicit operator TareaAsignadosDTO(TareaDTO tareaDto)
+    {
+        return new TareaAsignadosDTO
+        {
+            Recursos = tareaDto.Recursos,
+            UsuariosAsignados = tareaDto.UsuariosAsignados
+        };
+    }
 }

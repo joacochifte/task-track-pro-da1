@@ -4,7 +4,7 @@ namespace Gestores.Interfaces;
 
 public interface IGestorTareas
 {
-    public List<RecursoResumenDTO> RecursosSinCantidades(TareaAsignadosDTO tareaDTO);
+    public List<RecursoDTO> RecursosSinCantidades(TareaAsignadosDTO tareaDTO);
 
     public void BloquearTarea(TareaDTO tareaDTO);
 

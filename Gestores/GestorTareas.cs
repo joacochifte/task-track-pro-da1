@@ -14,11 +14,11 @@ public class GestorTareas : IGestorTareas
         _mapper = mapper;
     }
     
-    public List<RecursoResumenDTO> RecursosSinCantidades(TareaAsignadosDTO tareaDTO)
+    public List<RecursoDTO> RecursosSinCantidades(TareaAsignadosDTO tareaDTO)
     {
         Tarea tarea = _mapper.Map<Tarea>(tareaDTO);
         List<Recurso> recursos = RecursosSinCantidades(tarea);
-        return _mapper.Map<List<RecursoResumenDTO>>(recursos);
+        return _mapper.Map<List<RecursoDTO>>(recursos);
     }
     
     public List<Recurso> RecursosSinCantidades(Tarea tarea)

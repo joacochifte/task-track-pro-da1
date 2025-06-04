@@ -8,4 +8,14 @@ public class RecursoDTO
     public string Descripcion { get; set; }
     public ProyectoDTO Proyecto { get; set; }
     public int CantidadDisponible { get; set; }
+    
+    public static explicit operator RecursoCantidadDisponibleDTO(RecursoDTO recursoDto)
+    {
+        return new RecursoCantidadDisponibleDTO
+        {
+            Id = recursoDto.Id,
+            Nombre =  recursoDto.Nombre,
+            CantidadDisponible = recursoDto.CantidadDisponible,
+        };
+    }
 }
