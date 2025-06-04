@@ -107,5 +107,23 @@ public class PruebasRepositorioRecursoDb
         Assert.IsTrue(todos.Any(r => r.Nombre == "R1"));
         Assert.IsTrue(todos.Any(r => r.Nombre == "R2"));
     }
+    
+    [TestMethod]
+    public void ActualizarDatosDelRecurso()
+    {
+        var recurso = new Recurso { Nombre = "Recurso", Tipo = "Viejo", Descripcion = "Desc", CantidadDisponible = 1 };
+        _repositorio.Insertar(recurso);
+        _repositorio.Guardar();
 
+        recurso.Tipo = "Nuevo";
+        recurso.Descripcion = "Nueva descripcion";
+        recurso.CantidadDisponible = 5;
+        _repositorio.Actualizar(recurso);
+        _repositorio.Guardar();
+
+        var actualizado = _repositorio.ObtenerPorId(recurso.Id);
+        Assert.AreEqual("Nuevo", actualizado.Tipo);
+        Assert.AreEqual("Nueva descripcion", actualizado.Descripcion);
+        Assert.AreEqual(5, actualizado.CantidadDisponible);
+    }
 }
