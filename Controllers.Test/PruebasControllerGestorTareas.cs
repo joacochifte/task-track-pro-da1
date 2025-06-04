@@ -41,4 +41,17 @@ public class PruebasControllerGestorTareas
         
         mockGestor.Verify(g => g.BloquearTarea(tareaDTO), Times.Once);
     }
+    
+    [TestMethod]
+    public void EstablecerTareaPendienteDelegaEnElGestorCorrectamente()
+    {
+        var mockGestor = new Mock<IGestorTareas>();
+        var controlador = new ControllerGestorTareas(mockGestor.Object);
+
+        var tareaDTO = new TareaDTO();
+        
+        controlador.EstablecerTareaPendiente(tareaDTO);
+        
+        mockGestor.Verify(g => g.EstablecerTareaPendiente(tareaDTO), Times.Once);
+    }
 }
