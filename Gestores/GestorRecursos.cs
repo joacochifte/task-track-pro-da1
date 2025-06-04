@@ -1,5 +1,7 @@
+using DataAccess;
 using DataAccess.InterfacesRepositorios;
 using DataAccess.Repositorios;
+using DataAccess.Repositorios.RepositoriosBaseDeDatos;
 using Dominio;
 using Dominio.Excepciones;
 using Gestores.Interfaces;
@@ -13,7 +15,9 @@ public class GestorRecursos : IGestorRecursos
 
     public GestorRecursos()
     {
-        _repositorio = new RepositorioEnMemoria<Recurso>();
+        var nombreBd = Guid.NewGuid().ToString("N");
+        var opciones = HelperBdEnMemoria.ObtenerContexto(nombreBd);
+        _repositorio = new RepositorioRecursoDb(opciones);
     }
     
     public GestorRecursos(IRepositorio<Recurso> repositorio)

@@ -1,5 +1,7 @@
-﻿using DataAccess.InterfacesRepositorios;
+﻿using DataAccess;
+using DataAccess.InterfacesRepositorios;
 using DataAccess.Repositorios;
+using DataAccess.Repositorios.RepositoriosBaseDeDatos;
 using Dominio;
 using Dominio.Excepciones;
 using Gestores.Interfaces;
@@ -13,7 +15,9 @@ public class GestorProyectos : IGestorProyectos
 
     public GestorProyectos()
     {
-        _repositorio = new RepositorioEnMemoria<Proyecto>();
+        var nombreBd = Guid.NewGuid().ToString("N");
+        var opciones = HelperBdEnMemoria.ObtenerContexto(nombreBd);
+        _repositorio = new RepositorioProyectoDb(opciones);
     }
     
     public GestorProyectos(IRepositorio<Proyecto> repositorio)
@@ -56,7 +60,6 @@ public class GestorProyectos : IGestorProyectos
     public void AsignarUsuarioAProyecto(Usuario usuario, Proyecto proyecto, Usuario usuarioQueIntentaModificar)
     {
         ValidarPermisosDeEliminacionYAsignacion(usuarioQueIntentaModificar, proyecto);
-        usuario.AsignarAProyecto(proyecto);
         proyecto.AgregarMiembro(usuario);
     }
 

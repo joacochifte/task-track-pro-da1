@@ -86,7 +86,8 @@ public class Proyecto : EntidadBase
     {
         if (!MiembrosDelProyecto.Contains(usuario))
         {
-            MiembrosDelProyecto.Add(usuario); 
+            MiembrosDelProyecto.Add(usuario);
+            usuario.AsignarAProyecto(this);
         }
     }
 
