@@ -27,4 +27,15 @@ public class PruebasGestorTareas
         
         CollectionAssert.AreEqual(new List<Recurso> { recurso1, recurso2 }, res);
     }
+    
+    [TestMethod]
+    public void BloquearTareaDelegaEnLaTareaCorrectamente()
+    {
+        var gestorTareas = new GestorTareas();
+        var tarea = new Tarea();
+        
+        gestorTareas.BloquearTarea(tarea);
+        
+        Assert.IsTrue(tarea.Estado == EstadoTarea.Bloqueado);
+    }
 }
