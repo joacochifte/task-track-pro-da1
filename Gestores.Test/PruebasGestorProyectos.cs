@@ -849,4 +849,22 @@ public class PruebasGestorProyectos
         
         gp.DesasignarRecursoDeTarea(admin, tarea, recurso, proyecto);
     }
+    
+    [TestMethod]
+    public void DesasignarRecursoDeTareaDelegaEnProyectoCorrectamente()
+    {
+        var gp = new GestorProyectos();
+        var proyecto = new Proyecto();
+        var tarea = new Tarea();
+        var recurso = new Recurso();
+        var admin = new Usuario() { EsAdminSistema = true };
+        
+        tarea.AgregarRecurso(recurso,2);
+        proyecto.Tareas.Add(tarea);
+        gp.AgregarProyecto(proyecto, admin);
+        
+        gp.DesasignarRecursoDeTarea(admin, tarea, recurso, proyecto);
+        
+        Assert.IsTrue(!tarea.Recursos.ContainsKey(recurso));
+    }
 }
