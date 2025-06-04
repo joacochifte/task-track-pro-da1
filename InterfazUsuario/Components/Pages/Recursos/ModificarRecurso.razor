@@ -1,9 +1,9 @@
 ﻿@page "/ModificarRecurso/{RecursoId:int}/{CantidadRecurso:int}"
-@using Dominio
-@using Gestores.Interfaces
+@using Controllers
+@using DTO
 @using Dominio.Excepciones
 @using InterfazUsuario.Data
-@inject IGestorRecursos GestorRecursos
+@inject ControllerGestorRecursos Gr
 @inject LogicaSesion LogicaSesion
 @inject NavigationManager Navigation
 @rendermode InteractiveServer
@@ -61,7 +61,7 @@
     public int CantidadRecurso { get; set; }
     [Parameter, SupplyParameterFromQuery] public string? Origen { get; set; }
 
-    Recurso _recurso;
+    RecursoDTO _recurso;
     
     private string _nuevoTipo;
     private string _nuevaDescripcion;
@@ -69,7 +69,7 @@
     
     protected override void OnInitialized()
     {
-        _recurso = GestorRecursos.ObtenerRecursoPorId(RecursoId);
+        _recurso = Gr.ObtenerRecursoDTOPorId(RecursoId);
         _nuevoTipo = _recurso.Tipo;
         _nuevaDescripcion = _recurso.Descripcion;
     }
@@ -78,9 +78,9 @@
     {
         try
         {
-            GestorRecursos.ModificarTipo(LogicaSesion.ObtenerUsuarioLogeado(),  _recurso.Nombre, _nuevoTipo);
-            GestorRecursos.ModificarDescripcion(LogicaSesion.ObtenerUsuarioLogeado(), _recurso.Nombre, _nuevaDescripcion);
-            GestorRecursos.ModificarCantidad(LogicaSesion.ObtenerUsuarioLogeado(), _recurso.Nombre, _nuevaCantidad);
+            Gr.ModificarTipo((UsuarioVerificarPermisosDTO) LogicaSesion.ObtenerUsuarioLogeado(),  _recurso.Nombre, _nuevoTipo);
+            Gr.ModificarDescripcion((UsuarioVerificarPermisosDTO) LogicaSesion.ObtenerUsuarioLogeado(), _recurso.Nombre, _nuevaDescripcion);
+            Gr.ModificarCantidad((UsuarioVerificarPermisosDTO) LogicaSesion.ObtenerUsuarioLogeado(), _recurso.Nombre, _nuevaCantidad);
             _mensajeError = null;
             Navigation.NavigateTo($"/VerRecurso/{idRecurso}/{cantidadRecurso}?origen={Origen}");
         }
