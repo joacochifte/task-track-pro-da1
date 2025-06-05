@@ -81,4 +81,18 @@ public class PruebasControllerGestorUsuarios
         
         mockGestor.Verify(g => g.MiembrosDelProyectoNoAsignadosATarea(proyecto, tarea), Times.Once);
     }
+    
+    [TestMethod]
+    public void ModificarContrasenaDelegaEnElGestorCorrectamente()
+    {
+        var mockGestor = new Mock<IGestorUsuarios>();
+        ControllerGestorUsuarios gestorUsuariosContoller = new ControllerGestorUsuarios(mockGestor.Object);
+        
+        var usuario = new Usuario("Test123!");
+        var nuevaContrasena = "Test124!";
+        
+        gestorUsuariosContoller.ModificarContrasena(usuario.Id, "Test123!", nuevaContrasena);
+        
+        mockGestor.Verify(g => g.ModificarContrasena(usuario.Id, "Test123!", nuevaContrasena), Times.Once);
+    }
 }
