@@ -45,6 +45,11 @@
     &lt;TestId&gt;MSTest::0CC60FB1-5BC4-47A7-A6BA-7FB15EBE1E93::net8.0::Aplicacion.Test.PruebasControllerGestorProyectos.TareasDisponiblesParaAsignarDelegaEnElGestorCorrectamente&lt;/TestId&gt;&#xD;
   &lt;/TestAncestor&gt;&#xD;
 &lt;/SessionState&gt;</s:String>
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=3e6e6ad9_002D8184_002D4663_002Da4ba_002D8af72119d444/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="AgregarProyectoConParamsDelegaEnElGestorCorrectamente" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
+  &lt;TestAncestor&gt;&#xD;
+    &lt;TestId&gt;MSTest::0CC60FB1-5BC4-47A7-A6BA-7FB15EBE1E93::net8.0::Aplicacion.Test.PruebasControllerGestorProyectos.AgregarProyectoConParamsDelegaEnElGestorCorrectamente&lt;/TestId&gt;&#xD;
+  &lt;/TestAncestor&gt;&#xD;
+&lt;/SessionState&gt;</s:String>
 	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=453b4e83_002D469e_002D4ec1_002D8082_002D1cb6ee6c7616/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="All tests from PruebasProyecto.cs" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
   &lt;Solution /&gt;&#xD;
 &lt;/SessionState&gt;</s:String>

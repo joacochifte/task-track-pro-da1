@@ -18,6 +18,23 @@ public class PruebasControllerGestorProyectos
     }
     
     [TestMethod]
+    public void AgregarProyectoConParamsDelegaEnElGestorCorrectamente()
+    {
+        var mockGestor = new Mock<IGestorProyectos>();
+        ControllerGestorProyectos gestorProyectoContoller = new ControllerGestorProyectos(mockGestor.Object);
+        
+        var usuario = new UsuarioVerificarPermisosDTO();
+        var admin = new UsuarioDTO();
+        var fechaInicio = DateTime.Today;
+        var descripcion = "Escritorio";
+        var nombre = "Escritorio";
+        
+        gestorProyectoContoller.AgregarProyecto(nombre, descripcion, fechaInicio, admin, usuario);
+        
+        mockGestor.Verify(g => g.AgregarProyecto(nombre, descripcion, fechaInicio, admin, usuario), Times.Once);
+    }
+    
+    [TestMethod]
     public void AgregarProyectoDelegaEnElGestorCorrectamente()
     {
         var mockGestor = new Mock<IGestorProyectos>();
