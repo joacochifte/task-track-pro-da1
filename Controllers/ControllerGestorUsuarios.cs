@@ -39,4 +39,9 @@ public class ControllerGestorUsuarios
     {
         return _gu.MiembrosDelProyectoNoAsignadosATarea(proyectoDTO, tareaDTO);
     }
+    
+    public void ModificarContrasena(int usuarioId, string antiguaContrasena, string nuevaContrasena)
+    {
+        _gu.ModificarContrasena(usuarioId, antiguaContrasena, nuevaContrasena);
+    }
 }
