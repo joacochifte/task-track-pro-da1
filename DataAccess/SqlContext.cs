@@ -19,8 +19,6 @@ public class SqlContext : DbContext
         
         ConfigurarUsuario(modelBuilder);
         ConfigurarProyecto(modelBuilder);
-        ConfigurarDependencia(modelBuilder);
-        ConfigurarSucesor(modelBuilder);
         ConfigurarTarea(modelBuilder);
         ConfigurarRecursoTareas(modelBuilder);
     }
@@ -55,40 +53,22 @@ public class SqlContext : DbContext
         modelBuilder.Entity<Tarea>()
             .HasOne(t => t.Proyecto)
             .WithMany(p => p.Tareas);
+        
 
         modelBuilder.Entity<Tarea>()
             .HasMany(t => t.UsuariosAsignados)
             .WithMany(u => u.TareasAsignadas);
-    }
 
-    private void ConfigurarSucesor(ModelBuilder modelBuilder)
-    {
-        modelBuilder.Entity<Sucesor>()
-            .HasOne(s => s.Tarea)
-            .WithMany()
-            .HasForeignKey(s => s.TareaId)
-            .OnDelete(DeleteBehavior.Restrict);
+        modelBuilder.Entity<Tarea>()
+            .HasMany(t => t.Dependencias)
+            .WithOne(d => d.TareaSucesora)
+            .HasForeignKey(d => d.TareaSucesoraId);
 
-        modelBuilder.Entity<Sucesor>()
-            .HasOne(s => s.TareaPredecesora)
-            .WithMany()
-            .HasForeignKey(s => s.TareaPredecesoraId)
-            .OnDelete(DeleteBehavior.Restrict);
-    }
+        modelBuilder.Entity<Tarea>()
+            .HasMany(t => t.Sucesores)
+            .WithOne(d => d.TareaPredecesora)
+            .HasForeignKey(d => d.TareaPredecesoraId);
 
-    private void ConfigurarDependencia(ModelBuilder modelBuilder)
-    {
-        modelBuilder.Entity<Dependencia>()
-            .HasOne(d => d.Tarea)
-            .WithMany()
-            .HasForeignKey(d => d.TareaId)
-            .OnDelete(DeleteBehavior.Restrict);
-
-        modelBuilder.Entity<Dependencia>()
-            .HasOne(d => d.TareaSucesora)
-            .WithMany()
-            .HasForeignKey(d => d.TareaSucesoraId)
-            .OnDelete(DeleteBehavior.Restrict);
     }
 
     private void ConfigurarRecursoTareas(ModelBuilder modelBuilder)
