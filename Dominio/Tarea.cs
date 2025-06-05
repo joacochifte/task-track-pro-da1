@@ -216,6 +216,7 @@ public class Tarea
 
         if (!ExisteSucesorConMismaTarea(d.Tarea))
         {
+            d.TareaPredecesora = this;
             Sucesores.Add(d);
             var dependencia = new Dependencia();
             dependencia.Tarea = this;
@@ -227,6 +228,7 @@ public class Tarea
     public void AgregarDependencia(Dependencia d)
     {
         if (ExisteDependenciaConMismaTarea(d.Tarea)) return;
+        d.TareaSucesora = this;
         Dependencias.Add(d);
         var sucesor = new Sucesor();
         sucesor.Tarea = this;

@@ -674,4 +674,48 @@ public class PruebasTarea
         var t = new Tarea { FechaInicio = DateTime.Today, Duracion = 24 };
         Assert.AreEqual(DateTime.Today.AddDays(1), t.FechaFin);
     }
+
+    [TestMethod]
+    public void AsignarDependenciaATareaSeAsignaASiMismaComoSucesor()
+    {
+        var t1 = new Tarea
+        {
+            Titulo = "A"
+        };
+
+        var t2 = new Tarea
+        {
+            Titulo = "B"
+        };
+
+        var a_b = new Dependencia
+        {
+            Tarea = t1
+        };
+        t2.AgregarDependencia(a_b);
+        
+        Assert.AreEqual(t2, a_b.TareaSucesora);
+    }
+
+    [TestMethod]
+    public void AsignarSUcesorATareaSeAsignaASiMismaComoPredecesor()
+    {
+        var t1 = new Tarea
+        {
+            Titulo = "A"
+        };
+
+        var t2 = new Tarea
+        {
+            Titulo = "B"
+        };
+
+        var a_b = new Sucesor
+        {
+            Tarea = t2
+        };
+        t1.AgregarSucesor(a_b);
+        
+        Assert.AreEqual(t1, a_b.TareaPredecesora);
+    }
 }

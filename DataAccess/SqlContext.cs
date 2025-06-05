@@ -66,7 +66,14 @@ public class SqlContext : DbContext
         modelBuilder.Entity<Sucesor>()
             .HasOne(s => s.Tarea)
             .WithMany()
-            .HasForeignKey("TareaId");
+            .HasForeignKey(s => s.TareaId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<Sucesor>()
+            .HasOne(s => s.TareaPredecesora)
+            .WithMany()
+            .HasForeignKey(s => s.TareaPredecesoraId)
+            .OnDelete(DeleteBehavior.Restrict);
     }
 
     private void ConfigurarDependencia(ModelBuilder modelBuilder)
@@ -74,7 +81,14 @@ public class SqlContext : DbContext
         modelBuilder.Entity<Dependencia>()
             .HasOne(d => d.Tarea)
             .WithMany()
-            .HasForeignKey("TareaId");
+            .HasForeignKey(d => d.TareaId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<Dependencia>()
+            .HasOne(d => d.TareaSucesora)
+            .WithMany()
+            .HasForeignKey(d => d.TareaSucesoraId)
+            .OnDelete(DeleteBehavior.Restrict);
     }
 
     private void ConfigurarRecursoTareas(ModelBuilder modelBuilder)
