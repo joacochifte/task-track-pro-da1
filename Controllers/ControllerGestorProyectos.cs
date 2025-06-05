@@ -11,6 +11,12 @@ public class ControllerGestorProyectos
         _gestorProyectos = gestorProyectos;
     }
     
+    public void AgregarProyecto(string nombre, string descripcion, DateTime fechaInicio, UsuarioDTO adminDTO,
+        UsuarioVerificarPermisosDTO usuarioQueIntentaAgregarDTO)
+    {
+        _gestorProyectos.AgregarProyecto(nombre, descripcion, fechaInicio, adminDTO, usuarioQueIntentaAgregarDTO);
+    }
+    
     public void AgregarProyecto(ProyectoDTO proyecto, UsuarioVerificarPermisosDTO usuarioQueIntentaAgregarDTO)
     {
         _gestorProyectos.AgregarProyecto(proyecto, usuarioQueIntentaAgregarDTO);
