@@ -67,4 +67,10 @@ public class ControllerGestorUsuarios
     {
         _gu.ModificarNombre(email, nuevoNombre, usuarioQueRealizaOperacionDTO);
     }
+        
+    public void ModificarApellido(string email, string nuevoApellido,
+        UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDTO)
+    {
+        _gu.ModificarApellido(email, nuevoApellido, usuarioQueRealizaOperacionDTO);
+    }
 }
