@@ -44,4 +44,10 @@ public class ControllerGestorUsuarios
     {
         _gu.ModificarContrasena(usuarioId, antiguaContrasena, nuevaContrasena);
     }
+    
+    public void AgregarUsuario(string nombre, string apellido, string email, DateTime fechaNacimiento,
+        string contrasena, UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDTO)
+    {
+        _gu.AgregarUsuario(nombre, apellido,  email, fechaNacimiento, contrasena, usuarioQueRealizaOperacionDTO);
+    }
 }
