@@ -1,6 +1,8 @@
 ﻿@page "/CambiarContrasena"
-@using Dominio
+@using Controllers
+@using DTO
 @using InterfazUsuario.Data
+@inject ControllerGestorUsuarios Gu
 @inject LogicaSesion LogicaSesion
 @rendermode InteractiveServer
 
@@ -39,7 +41,7 @@
     private string _contrasenaActual;
     private string _nuevaContrasena;
     
-    Usuario _usuario;
+    UsuarioDTO _usuario;
     
     protected override void OnInitialized()
     {
@@ -56,7 +58,7 @@
         }
         try
         {
-            _usuario.ModificarContrasena(_contrasenaActual, _nuevaContrasena);
+            Gu.ModificarContrasena(_usuario.Id, _contrasenaActual, _nuevaContrasena);
             _mensajeError = null;
             _contrasenaActual = "";
             _nuevaContrasena = "";
