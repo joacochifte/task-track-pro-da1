@@ -135,4 +135,18 @@ public class PruebasControllerGestorUsuarios
         mockGestor.Verify(g => g.AgregarAdministrador(nombre, apellido,  email, fechaNacimiento,
             contrasena, usuario), Times.Once);
     }
+    
+    [TestMethod]
+    public void EliminarUsuarioDelegaEnElGestorCorrectamente()
+    {
+        var mockGestor = new Mock<IGestorUsuarios>();
+        ControllerGestorUsuarios gestorUsuariosContoller = new ControllerGestorUsuarios(mockGestor.Object);
+
+        var usuario = new Usuario();
+        var usuarioQueIntenta = new UsuarioVerificarPermisosDTO();
+        
+        gestorUsuariosContoller.EliminarUsuario(usuario.Email, usuarioQueIntenta);
+        
+        mockGestor.Verify(g => g.EliminarUsuario(usuario.Email, usuarioQueIntenta), Times.Once);
+    }
 }
