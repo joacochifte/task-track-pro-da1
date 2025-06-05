@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace DataAccess.Migrations
 {
     [DbContext(typeof(SqlContext))]
-    [Migration("20250605122512_MigracionIntegracionPreliminar")]
+    [Migration("20250605125510_MigracionIntegracionPreliminar")]
     partial class MigracionIntegracionPreliminar
     {
         /// <inheritdoc />
@@ -88,7 +88,7 @@ namespace DataAccess.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("AdminId")
+                    b.Property<int?>("AdminId")
                         .HasColumnType("int");
 
                     b.Property<string>("Descripcion")
@@ -332,7 +332,7 @@ namespace DataAccess.Migrations
                     b.HasOne("Dominio.Tarea", "TareaSucesora")
                         .WithMany("Dependencias")
                         .HasForeignKey("TareaSucesoraId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Tarea");
@@ -345,12 +345,12 @@ namespace DataAccess.Migrations
                     b.HasOne("Dominio.Usuario", "Administrador")
                         .WithMany()
                         .HasForeignKey("AdminId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("Dominio.Usuario", "Lider")
                         .WithMany()
-                        .HasForeignKey("LiderId");
+                        .HasForeignKey("LiderId")
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("Administrador");
 
@@ -362,13 +362,13 @@ namespace DataAccess.Migrations
                     b.HasOne("Dominio.Recurso", "Recurso")
                         .WithMany()
                         .HasForeignKey("RecursoId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Dominio.Tarea", "Tarea")
                         .WithMany("Recursos")
                         .HasForeignKey("TareaId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Recurso");
@@ -387,7 +387,7 @@ namespace DataAccess.Migrations
                     b.HasOne("Dominio.Tarea", "TareaPredecesora")
                         .WithMany("Sucesores")
                         .HasForeignKey("TareaPredecesoraId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Tarea");
@@ -399,7 +399,8 @@ namespace DataAccess.Migrations
                 {
                     b.HasOne("Dominio.Proyecto", "Proyecto")
                         .WithMany("Tareas")
-                        .HasForeignKey("ProyectoId");
+                        .HasForeignKey("ProyectoId")
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("Proyecto");
                 });

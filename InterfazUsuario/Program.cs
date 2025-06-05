@@ -5,6 +5,7 @@ using ApexCharts;
 using DataAccess;
 using DataAccess.InterfacesRepositorios;
 using DataAccess.Repositorios;
+using DataAccess.Repositorios.RepositoriosBaseDeDatos;
 using InterfazUsuario.Components;
 using InterfazUsuario.Data;
 using Microsoft.EntityFrameworkCore;
@@ -15,25 +16,25 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
-builder.Services.AddSingleton<IRepositorio<Usuario>, RepositorioEnMemoria<Usuario>>();
-builder.Services.AddSingleton<IRepositorio<Recurso>, RepositorioEnMemoria<Recurso>>();
-builder.Services.AddSingleton<IRepositorio<Proyecto>, RepositorioEnMemoria<Proyecto>>();
-
-builder.Services.AddScoped<IGestorRecursos, GestorRecursos>();
-builder.Services.AddScoped<IGestorProyectos, GestorProyectos>();
-builder.Services.AddSingleton<IGestorUsuarios, GestorUsuarios>();
-
-builder.Services.AddSingleton<LogicaSesion>();
-
-builder.Services.AddApexCharts();
-
-builder.Services.AddAutoMapper(typeof(Mapper).Assembly);
-
 builder.Services.AddDbContextFactory<SqlContext>(
     options => options.UseSqlServer(
         builder.Configuration.GetConnectionString("DefaultConnection"),
         providerOptions => providerOptions.EnableRetryOnFailure()
     ));
+
+builder.Services.AddScoped<IRepositorio<Usuario>, RepositorioUsuarioDb>();
+builder.Services.AddScoped<IRepositorio<Recurso>, RepositorioRecursoDb>();
+builder.Services.AddScoped<IRepositorio<Proyecto>, RepositorioProyectoDb>();
+
+builder.Services.AddScoped<IGestorRecursos, GestorRecursos>();
+builder.Services.AddScoped<IGestorProyectos, GestorProyectos>();
+builder.Services.AddScoped<IGestorUsuarios, GestorUsuarios>();
+
+builder.Services.AddScoped<LogicaSesion>();
+
+builder.Services.AddApexCharts();
+
+builder.Services.AddAutoMapper(typeof(Mapper).Assembly);
 
 var app = builder.Build();
 

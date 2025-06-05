@@ -74,7 +74,7 @@ namespace DataAccess.Migrations
                     Nombre = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Descripcion = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     FechaInicio = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    AdminId = table.Column<int>(type: "int", nullable: false),
+                    AdminId = table.Column<int>(type: "int", nullable: true),
                     LiderId = table.Column<int>(type: "int", nullable: true),
                     DuracionEnHoras = table.Column<int>(type: "int", nullable: false)
                 },
@@ -86,12 +86,13 @@ namespace DataAccess.Migrations
                         column: x => x.AdminId,
                         principalTable: "Usuarios",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "FK_Proyectos_Usuarios_LiderId",
                         column: x => x.LiderId,
                         principalTable: "Usuarios",
-                        principalColumn: "Id");
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateTable(
@@ -145,7 +146,8 @@ namespace DataAccess.Migrations
                         name: "FK_Tarea_Proyectos_ProyectoId",
                         column: x => x.ProyectoId,
                         principalTable: "Proyectos",
-                        principalColumn: "Id");
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateTable(
@@ -172,7 +174,7 @@ namespace DataAccess.Migrations
                         column: x => x.TareaSucesoraId,
                         principalTable: "Tarea",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateTable(
@@ -193,13 +195,13 @@ namespace DataAccess.Migrations
                         column: x => x.RecursoId,
                         principalTable: "Recursos",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "FK_RecursoTarea_Tarea_TareaId",
                         column: x => x.TareaId,
                         principalTable: "Tarea",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateTable(
@@ -226,7 +228,7 @@ namespace DataAccess.Migrations
                         column: x => x.TareaPredecesoraId,
                         principalTable: "Tarea",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateTable(

@@ -48,7 +48,7 @@ public class Proyecto : EntidadBase
     public List<Usuario> MiembrosDelProyecto { get; set; } = [];
     
     public List<Tarea> Tareas { get; } = [];
-    public Usuario Administrador { get; set; }
+    public Usuario? Administrador { get; set; }
     public Usuario? Lider { get; set; }
     public int DuracionEnHoras { get; private set; } = 0;
     public Proyecto()

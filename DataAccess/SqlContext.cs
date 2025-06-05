@@ -39,20 +39,24 @@ public class SqlContext : DbContext
         modelBuilder.Entity<Proyecto>()
             .HasOne(p => p.Administrador)
             .WithMany()
-            .HasForeignKey("AdminId");
+            .HasForeignKey("AdminId")
+            .IsRequired(false)
+            .OnDelete(DeleteBehavior.Restrict);
         
         modelBuilder.Entity<Proyecto>()
             .HasOne(p => p.Lider)
             .WithMany()
             .HasForeignKey("LiderId")
-            .IsRequired(false);
+            .IsRequired(false)
+            .OnDelete(DeleteBehavior.Restrict);
     }
 
     private void ConfigurarTarea(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Tarea>()
             .HasOne(t => t.Proyecto)
-            .WithMany(p => p.Tareas);
+            .WithMany(p => p.Tareas)
+            .OnDelete(DeleteBehavior.Restrict);
         
 
         modelBuilder.Entity<Tarea>()
@@ -62,12 +66,14 @@ public class SqlContext : DbContext
         modelBuilder.Entity<Tarea>()
             .HasMany(t => t.Dependencias)
             .WithOne(d => d.TareaSucesora)
-            .HasForeignKey(d => d.TareaSucesoraId);
+            .HasForeignKey(d => d.TareaSucesoraId)
+            .OnDelete(DeleteBehavior.Restrict);
 
         modelBuilder.Entity<Tarea>()
             .HasMany(t => t.Sucesores)
             .WithOne(d => d.TareaPredecesora)
-            .HasForeignKey(d => d.TareaPredecesoraId);
+            .HasForeignKey(d => d.TareaPredecesoraId)
+            .OnDelete(DeleteBehavior.Restrict);
 
     }
 
@@ -76,11 +82,13 @@ public class SqlContext : DbContext
         modelBuilder.Entity<RecursoTarea>()
             .HasOne(rt => rt.Tarea)
             .WithMany(t => t.Recursos)
-            .HasForeignKey("TareaId");
+            .HasForeignKey("TareaId")
+            .OnDelete(DeleteBehavior.Restrict);
         
         modelBuilder.Entity<RecursoTarea>()
             .HasOne(rt => rt.Recurso)
             .WithMany()
-            .HasForeignKey("RecursoId");
+            .HasForeignKey("RecursoId")
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }
