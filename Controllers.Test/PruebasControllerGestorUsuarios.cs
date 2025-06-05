@@ -164,4 +164,19 @@ public class PruebasControllerGestorUsuarios
         
         mockGestor.Verify(g => g.ModificarNombre(usuario.Email, nuevoNombre, usuarioQueIntenta), Times.Once);
     }
+    
+    [TestMethod]
+    public void ModificarApellidoDelegaEnElGestorCorrectamente()
+    {
+        var mockGestor = new Mock<IGestorUsuarios>();
+        ControllerGestorUsuarios gestorUsuariosContoller = new ControllerGestorUsuarios(mockGestor.Object);
+
+        var usuario = new Usuario();
+        var nuevoApellido = "Perez";
+        var usuarioQueIntenta = new UsuarioVerificarPermisosDTO();
+        
+        gestorUsuariosContoller.ModificarApellido(usuario.Email, nuevoApellido, usuarioQueIntenta);
+        
+        mockGestor.Verify(g => g.ModificarApellido(usuario.Email, nuevoApellido, usuarioQueIntenta), Times.Once);
+    }
 }
