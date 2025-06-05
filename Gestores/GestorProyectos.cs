@@ -30,10 +30,10 @@ public class GestorProyectos : IGestorProyectos
         _mapper = mapper;
     }
     
-    public void AgregarProyecto(string nombre, string descripcion, DateTime fechaInicio, Usuario usuarioQueIntentaAgregar)
+    public void AgregarProyecto(string nombre, string descripcion, DateTime fechaInicio, Usuario admin, Usuario usuarioQueIntentaAgregar)
     {   
         ValidarPermisosDeAgregarProyecto(usuarioQueIntentaAgregar);
-        Proyecto p = new Proyecto(nombre, descripcion, fechaInicio);
+        Proyecto p = new Proyecto(nombre, descripcion, fechaInicio, admin);
         _repositorio.Insertar(p);
     }
 

@@ -29,10 +29,11 @@ public class PruebasGestorProyectos
         var nombre = "Nombre";
         var descripcion = "descripción";
         var fechaInicio = DateTime.Today;
+        var adminProyecto = new Usuario();
         var usuarioQueIntentaAgregar = new Usuario();
         usuarioQueIntentaAgregar.EsAdminSistema = true;
         GestorProyectos gestorProyecto = new GestorProyectos();
-        gestorProyecto.AgregarProyecto(nombre, descripcion, fechaInicio, usuarioQueIntentaAgregar);
+        gestorProyecto.AgregarProyecto(nombre, descripcion, fechaInicio, adminProyecto, usuarioQueIntentaAgregar);
 
         Assert.IsTrue(gestorProyecto.Proyectos.Any(proyecto =>
             proyecto.Nombre == nombre && proyecto.Descripcion == descripcion && proyecto.FechaInicio == fechaInicio));
@@ -444,11 +445,12 @@ public class PruebasGestorProyectos
         var nombre = "Nombre";
         var descripcion = "descripción";
         var fechaInicio = DateTime.Today;
+        Usuario adminProyecto = new Usuario();
         Usuario usuarioAdmin = new Usuario();
         usuarioAdmin.EsAdminSistema = true;
 
         GestorProyectos gestorProyecto = new GestorProyectos();
-        gestorProyecto.AgregarProyecto(nombre, descripcion, fechaInicio, usuarioAdmin);
+        gestorProyecto.AgregarProyecto(nombre, descripcion, fechaInicio, adminProyecto, usuarioAdmin);
 
         var proyectoAgregado = gestorProyecto.Proyectos.First();
         int idProyectoAgregado = proyectoAgregado.Id;
@@ -463,11 +465,12 @@ public class PruebasGestorProyectos
         var nombre = "Nombre";
         var descripcion = "descripción";
         var fechaInicio = DateTime.Today;
+        Usuario adminProyecto = new Usuario();
         Usuario usuarioAdmin = new Usuario();
         usuarioAdmin.EsAdminSistema = true;
 
         GestorProyectos gestorProyecto = new GestorProyectos();
-        gestorProyecto.AgregarProyecto(nombre, descripcion, fechaInicio, usuarioAdmin);
+        gestorProyecto.AgregarProyecto(nombre, descripcion, fechaInicio, adminProyecto, usuarioAdmin);
 
         var proyectoAgregado = gestorProyecto.Proyectos.First();
         int idProyectoAgregado = proyectoAgregado.Id;
