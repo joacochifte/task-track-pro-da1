@@ -52,6 +52,9 @@
     </div>
 </div>
 @code {
+    [CascadingParameter]
+    public Usuario UsuarioLogueado { get; set; }
+    
     [Parameter] public int IdProyecto { get; set; }
     private string _nuevoTitulo;
     private string _nuevaDescripcion;
@@ -63,12 +66,10 @@
     private List<int> _idsUsuariosSeleccionados;
 
     private Proyecto _proyecto;
-    private Usuario? _usuarioLogueado;
 
     protected override void OnInitialized()
     {
         _proyecto = GestorProyectos.ObtenerProyectoPorId(IdProyecto);
-        _usuarioLogueado = LogicaSesion.ObtenerUsuarioLogeado();
     }
     private void OnMiembrosSeleccionadosChanged(ChangeEventArgs e)
     {
@@ -86,7 +87,7 @@
         try
         {
             Tarea tarea = new Tarea(_nuevoTitulo, _nuevaDescripcion, _nuevaFechaInicio, _nuevaDuracion);
-            _proyecto.AgregarTarea(tarea, _usuarioLogueado);
+            _proyecto.AgregarTarea(tarea, UsuarioLogueado);
             AgregarUsuariosATarea(tarea);
             Volver();
         }
@@ -102,7 +103,7 @@
         foreach (int idUsuario in _idsUsuariosSeleccionados)
         {
             Usuario usuario = Gu.ObtenerUsuarioPorId(idUsuario);
-            _proyecto.AsignarMiembroATarea(usuario, tarea, _usuarioLogueado);
+            _proyecto.AsignarMiembroATarea(usuario, tarea, UsuarioLogueado);
         }
     }
 }
