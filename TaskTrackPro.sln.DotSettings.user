@@ -21,6 +21,7 @@
     &lt;TestId&gt;MSTest::0CC60FB1-5BC4-47A7-A6BA-7FB15EBE1E93::net8.0::Aplicacion.Test.PruebasControllerGestorUsuarios.EliminarUsuarioDelegaEnElGestorCorrectamente&lt;/TestId&gt;&#xD;
     &lt;TestId&gt;MSTest::0CC60FB1-5BC4-47A7-A6BA-7FB15EBE1E93::net8.0::Aplicacion.Test.PruebasControllerGestorUsuarios.ModificarNombreDelegaEnElGestorCorrectamente&lt;/TestId&gt;&#xD;
     &lt;TestId&gt;MSTest::0CC60FB1-5BC4-47A7-A6BA-7FB15EBE1E93::net8.0::Aplicacion.Test.PruebasControllerGestorUsuarios.ModificarApellidoDelegaEnElGestorCorrectamente&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;MSTest::0CC60FB1-5BC4-47A7-A6BA-7FB15EBE1E93::net8.0::Aplicacion.Test.PruebasControllerGestorUsuarios.ModificarEmailDelegaEnElGestorCorrectamente&lt;/TestId&gt;&#xD;
   &lt;/TestAncestor&gt;&#xD;
 &lt;/SessionState&gt;</s:String>
 	

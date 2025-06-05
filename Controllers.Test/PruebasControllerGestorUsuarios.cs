@@ -179,4 +179,19 @@ public class PruebasControllerGestorUsuarios
         
         mockGestor.Verify(g => g.ModificarApellido(usuario.Email, nuevoApellido, usuarioQueIntenta), Times.Once);
     }
+    
+    [TestMethod]
+    public void ModificarEmailDelegaEnElGestorCorrectamente()
+    {
+        var mockGestor = new Mock<IGestorUsuarios>();
+        ControllerGestorUsuarios gestorUsuariosContoller = new ControllerGestorUsuarios(mockGestor.Object);
+
+        var usuario = new Usuario();
+        var nuevoEmail = "Test123@test.com";
+        var usuarioQueIntenta = new UsuarioVerificarPermisosDTO();
+        
+        gestorUsuariosContoller.ModificarEmail(usuario.Email, nuevoEmail, usuarioQueIntenta);
+        
+        mockGestor.Verify(g => g.ModificarEmail(usuario.Email, nuevoEmail, usuarioQueIntenta), Times.Once);
+    }
 }
