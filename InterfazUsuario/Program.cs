@@ -3,6 +3,7 @@ using Dominio.InterfacesRepositorios;
 using Gestores;
 using Gestores.Interfaces;
 using Gestores.Repositorios;
+using Controllers;
 using ApexCharts;
 using InterfazUsuario.Components;
 using InterfazUsuario.Data;
@@ -20,6 +21,11 @@ builder.Services.AddSingleton<IRepositorio<Proyecto>, RepositorioEnMemoria<Proye
 builder.Services.AddScoped<IGestorRecursos, GestorRecursos>();
 builder.Services.AddScoped<IGestorProyectos, GestorProyectos>();
 builder.Services.AddSingleton<IGestorUsuarios, GestorUsuarios>();
+builder.Services.AddScoped<IGestorTareas, GestorTareas>();
+
+builder.Services.AddSingleton<ControllerGestorUsuarios>();
+builder.Services.AddScoped<ControllerGestorProyectos>();
+builder.Services.AddScoped<ControllerGestorRecursos>();
 
 builder.Services.AddSingleton<LogicaSesion>();
 
