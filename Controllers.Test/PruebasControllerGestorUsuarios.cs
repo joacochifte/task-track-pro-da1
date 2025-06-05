@@ -194,4 +194,18 @@ public class PruebasControllerGestorUsuarios
         
         mockGestor.Verify(g => g.ModificarEmail(usuario.Email, nuevoEmail, usuarioQueIntenta), Times.Once);
     }
+    
+    [TestMethod]
+    public void ResetearContrasenaDelegaEnElGestorCorrectamente()
+    {
+        var mockGestor = new Mock<IGestorUsuarios>();
+        ControllerGestorUsuarios gestorUsuariosContoller = new ControllerGestorUsuarios(mockGestor.Object);
+
+        var usuario = new Usuario();
+        var usuarioQueIntenta = new UsuarioVerificarPermisosDTO();
+        
+        gestorUsuariosContoller.ResetearContrasena(usuario.Email, usuarioQueIntenta);
+        
+        mockGestor.Verify(g => g.ResetearContrasena(usuario.Email, usuarioQueIntenta), Times.Once);
+    }
 }
