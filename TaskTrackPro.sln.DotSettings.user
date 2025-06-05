@@ -16,6 +16,7 @@
 	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=07da9f9f_002D5ea6_002D4b23_002D95dc_002D079d77c464eb/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="ModificarContrasenaDelegaEnElGestorCorrectamente" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
   &lt;TestAncestor&gt;&#xD;
     &lt;TestId&gt;MSTest::0CC60FB1-5BC4-47A7-A6BA-7FB15EBE1E93::net8.0::Aplicacion.Test.PruebasControllerGestorUsuarios.ModificarContrasenaDelegaEnElGestorCorrectamente&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;MSTest::0CC60FB1-5BC4-47A7-A6BA-7FB15EBE1E93::net8.0::Aplicacion.Test.PruebasControllerGestorUsuarios.AgregarUsuarioDelegaEnElGestorCorrectamente&lt;/TestId&gt;&#xD;
   &lt;/TestAncestor&gt;&#xD;
 &lt;/SessionState&gt;</s:String>
 	
