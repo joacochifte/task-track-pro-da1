@@ -115,4 +115,24 @@ public class PruebasControllerGestorUsuarios
         mockGestor.Verify(g => g.AgregarUsuario(nombre, apellido,  email, fechaNacimiento,
              contrasena, usuario), Times.Once);
     }
+    
+    [TestMethod]
+    public void AgregarAdministradorDelegaEnElGestorCorrectamente()
+    {
+        var mockGestor = new Mock<IGestorUsuarios>();
+        ControllerGestorUsuarios gestorUsuariosContoller = new ControllerGestorUsuarios(mockGestor.Object);
+
+        var nombre = "Juan";
+        var apellido = "Perez";
+        var email = "Test123@test.com";
+        var fechaNacimiento = new DateTime(1997, 09, 01);
+        var contrasena = "Test123!";
+        var usuario = new UsuarioVerificarPermisosDTO();
+        
+        gestorUsuariosContoller.AgregarAdministrador(nombre, apellido,  email, fechaNacimiento,
+            contrasena, usuario);
+        
+        mockGestor.Verify(g => g.AgregarAdministrador(nombre, apellido,  email, fechaNacimiento,
+            contrasena, usuario), Times.Once);
+    }
 }
