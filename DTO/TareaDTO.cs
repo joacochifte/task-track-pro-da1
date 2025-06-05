@@ -19,7 +19,7 @@ public class TareaDTO
     public bool Atrasada { get; set; }
     public Dictionary<RecursoDTO, int> Recursos { get; set; } = new();
     public List<SucesorDTO> Sucesores { get; set; } = [];
-    public List<DependenciaDTO> Dependencias { get; } = [];
+    public List<DependenciaDTO> Dependencias { get; set; } = [];
     public EstadoTarea Estado { get; set; } = EstadoTarea.Pendiente;
     public List<UsuarioDTO> UsuariosAsignados { get; set; } = [];
 

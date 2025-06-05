@@ -6,7 +6,6 @@ public class RecursoDTO
     public int Id { get; set; }
     public string Tipo { get; set; }
     public string Descripcion { get; set; }
-    public ProyectoDTO Proyecto { get; set; }
     public int CantidadDisponible { get; set; }
     
     public static explicit operator RecursoCantidadDisponibleDTO(RecursoDTO recursoDto)
