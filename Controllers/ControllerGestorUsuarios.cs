@@ -84,4 +84,9 @@ public class ControllerGestorUsuarios
     {
         return _gu.ResetearContrasena(email, usuarioQueRealizaOperacionDTO);
     }
+    
+    public void RestablecerContrasenaPorDefecto(string email, UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDTO)
+    {
+        _gu.RestablecerContrasenaPorDefecto(email, usuarioQueRealizaOperacionDTO);
+    }
 }
