@@ -41,7 +41,7 @@
     <div class="mb-3">
         <label><strong>Líder del proyecto (opcional):</strong></label>
         <select class="form-select" @bind="_idDelLider">
-            <option value="-1">Sin líder asignado</option>
+            <option value="">Sin líder asignado</option>
             @foreach (var usuario in _usuariosDisponibles)
             {
                 <option value="@usuario.Id">@usuario.Nombre (@usuario.Email)</option>
