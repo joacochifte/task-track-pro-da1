@@ -50,4 +50,10 @@ public class ControllerGestorUsuarios
     {
         _gu.AgregarUsuario(nombre, apellido,  email, fechaNacimiento, contrasena, usuarioQueRealizaOperacionDTO);
     }
+    
+    public void AgregarAdministrador(string nombre, string apellido, string email, DateTime fechaNacimiento,
+        string contrasena, UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDTO)
+    {
+        _gu.AgregarAdministrador(nombre, apellido,  email, fechaNacimiento, contrasena, usuarioQueRealizaOperacionDTO);
+    }
 }
