@@ -72,8 +72,7 @@
         try
         {
             var admin = Gu.ObtenerUsuarioPorId(_idDelAdministrador);
-            var proyecto = new ProyectoDTO(_nuevoNombre, _nuevaDescripcion, _nuevaFechaInicio, admin);
-            Gp.AgregarProyecto(proyecto, (UsuarioVerificarPermisosDTO) _usuarioLogueado);
+            Gp.AgregarProyecto(_nuevoNombre, _nuevaDescripcion, _nuevaFechaInicio, admin, (UsuarioVerificarPermisosDTO) _usuarioLogueado);
             NavigationManager.NavigateTo("/proyectos");
         }
         catch (ArgumentException e) when (e.Message.StartsWith("No existe una entidad asociada con el id"))
