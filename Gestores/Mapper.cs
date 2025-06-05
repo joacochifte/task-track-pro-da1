@@ -11,6 +11,7 @@ public class Mapper :  Profile
         CreateMap<UsuarioVerificarPermisosDTO, Usuario>();
         CreateMap<Usuario, UsuarioVerificarPermisosDTO>();
         CreateMap<Usuario, UsuarioDTO>();
+        CreateMap<UsuarioDTO, Usuario>();
         CreateMap<Usuario, UsuarioResumenDTO>();
         
         CreateMap<ProyectoDTO, Proyecto>();

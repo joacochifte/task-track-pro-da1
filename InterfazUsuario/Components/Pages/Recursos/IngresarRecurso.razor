@@ -78,7 +78,12 @@
         }
         try
         {
-            Gr.AgregarRecurso((UsuarioVerificarPermisosDTO) LogicaSesion.ObtenerUsuarioLogeado(), _nombre, _tipo, _cantidad, _descripcion,(ProyectoParticipantesDTO) _proyecto);
+            ProyectoParticipantesDTO proyectoParticipantes = null;
+            if (_proyecto != null)
+            {
+                proyectoParticipantes = (ProyectoParticipantesDTO) _proyecto;
+            }
+            Gr.AgregarRecurso((UsuarioVerificarPermisosDTO) LogicaSesion.ObtenerUsuarioLogeado(), _nombre, _tipo, _cantidad, _descripcion, proyectoParticipantes);
             _mensajeError = null;
             Navigation.NavigateTo(Origen ?? "/");
         }
