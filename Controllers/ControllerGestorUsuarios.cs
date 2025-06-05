@@ -61,4 +61,10 @@ public class ControllerGestorUsuarios
     {
         _gu.EliminarUsuario(email, usuarioQueRealizaOperacionDTO);
     }
+    
+    public void ModificarNombre(string email, string nuevoNombre,
+        UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDTO)
+    {
+        _gu.ModificarNombre(email, nuevoNombre, usuarioQueRealizaOperacionDTO);
+    }
 }
