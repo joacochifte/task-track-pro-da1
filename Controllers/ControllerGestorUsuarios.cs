@@ -56,4 +56,9 @@ public class ControllerGestorUsuarios
     {
         _gu.AgregarAdministrador(nombre, apellido,  email, fechaNacimiento, contrasena, usuarioQueRealizaOperacionDTO);
     }
+    
+    public void EliminarUsuario(string email, UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDTO)
+    {
+        _gu.EliminarUsuario(email, usuarioQueRealizaOperacionDTO);
+    }
 }
