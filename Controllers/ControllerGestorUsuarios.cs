@@ -79,4 +79,9 @@ public class ControllerGestorUsuarios
     {
         _gu.ModificarEmail(email, nuevoApellido, usuarioQueRealizaOperacionDTO);
     }
+    
+    public string ResetearContrasena(string email, UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDTO)
+    {
+        return _gu.ResetearContrasena(email, usuarioQueRealizaOperacionDTO);
+    }
 }
