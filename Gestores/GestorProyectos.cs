@@ -29,6 +29,14 @@ public class GestorProyectos : IGestorProyectos
         _repositorio = repositorio;
         _mapper = mapper;
     }
+
+    public void AgregarProyecto(string nombre, string descripcion, DateTime fechaInicio, UsuarioDTO adminDTO,
+        UsuarioVerificarPermisosDTO usuarioQueIntentaAgregarDTO)
+    {
+        Usuario usuarioQueIntentaAgregar = _mapper.Map<Usuario>(usuarioQueIntentaAgregarDTO);
+        Usuario admin = _mapper.Map<Usuario>(adminDTO);
+        AgregarProyecto(nombre, descripcion, fechaInicio, admin,  usuarioQueIntentaAgregar);
+    }
     
     public void AgregarProyecto(string nombre, string descripcion, DateTime fechaInicio, Usuario admin, Usuario usuarioQueIntentaAgregar)
     {   
