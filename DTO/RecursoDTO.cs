@@ -7,6 +7,20 @@ public class RecursoDTO
     public string Tipo { get; set; }
     public string Descripcion { get; set; }
     public int CantidadDisponible { get; set; }
+     
+    public override bool Equals(object? obj)
+    {
+        if (obj is not RecursoDTO recurso)
+        {
+            return false;
+        }
+        return Nombre == recurso.Nombre;
+    }
+
+    public override int GetHashCode()
+    {
+        return HashCode.Combine(Nombre);
+    }
     
     public static explicit operator RecursoCantidadDisponibleDTO(RecursoDTO recursoDto)
     {
