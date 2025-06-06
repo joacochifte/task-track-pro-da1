@@ -425,9 +425,11 @@ public class GestorProyectos : IGestorProyectos
 
     public void EliminarTarea(int tareaId, UsuarioVerificarPermisosDTO usuarioQueIntentaEliminarDTO, ProyectoDTO proyectoDTO)
     {
-        Proyecto proyecto = _mapper.Map<Proyecto>(proyectoDTO);
-        Usuario usuarioQueIntenta =  _mapper.Map<Usuario>(usuarioQueIntentaEliminarDTO);
-        Tarea tarea = ObtenerTareaPorId(tareaId, proyecto);
+        var proyDTO = _mapper.Map<Proyecto>(proyectoDTO);
+        var proyecto = _repositorio.ObtenerPorId(proyDTO.Id);
+        
+        var usuarioQueIntenta =  _mapper.Map<Usuario>(usuarioQueIntentaEliminarDTO);
+        var tarea = ObtenerTareaPorId(tareaId, proyecto);
         EliminarTarea(tarea, usuarioQueIntenta, proyecto);
     }
     
