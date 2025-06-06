@@ -305,6 +305,9 @@ else
     
     private void RefrescarVista()
     {
+        _proyecto = Gp.ObtenerProyectoPorId(IdProyecto);
+        _tarea = Gp.ObtenerTareaPorId(IdTarea, _proyecto);
+        
         _miembros = _tarea.UsuariosAsignados.ToList();
         _miembrosDisponiblesParaAsignar = Gu.MiembrosDelProyectoNoAsignadosATarea((ProyectoParticipantesDTO) _proyecto, (TareaAsignadosDTO) _tarea);
         var primerMiembro = _miembrosDisponiblesParaAsignar.FirstOrDefault();
@@ -435,7 +438,8 @@ else
         try
         {
             Gt.EstablecerTareaPendiente(_tarea);
-            RefrescarVista();
+            _proyecto = Gp.ObtenerProyectoPorId(IdProyecto);
+            _tarea = Gp.ObtenerTareaPorId(IdTarea, _proyecto);
         }
         catch (Exception e)
         {

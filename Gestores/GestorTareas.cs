@@ -49,10 +49,15 @@ public class GestorTareas : IGestorTareas
         tarea.BloquearTarea();
     }
     
-    public void EstablecerTareaPendiente(TareaDTO tareaDTO)
+    public void EstablecerTareaPendiente(TareaDTO tareaDto)
     {
-        Tarea tarea = _mapper.Map<Tarea>(tareaDTO);
+        var proyecto = _repositorio.ObtenerPorId(tareaDto.IdProyecto);
+        var tarea = proyecto.ObtenerTareaPorId(tareaDto.Id);
+
         tarea.EstablecerTareaPendiente();
+
+        proyecto.CaminoCritico();
+        _repositorio.Actualizar(proyecto);
     }
         
     public void EstablecerTareaPendiente(Tarea tarea)
