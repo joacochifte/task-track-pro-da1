@@ -424,8 +424,7 @@ else
         try
         {
             Gt.BloquearTarea(_tarea);
-            _proyecto = Gp.ObtenerProyectoPorId(IdProyecto);
-            _tarea = Gp.ObtenerTareaPorId(IdTarea, _proyecto);
+            RefrescarVista();
         }
         catch (Exception e)
         {
@@ -484,9 +483,7 @@ else
             }
 
             Gt.ModificarDuracionDeTarea(_tarea, _nuevaDuracion);
-            _proyecto = Gp.ObtenerProyectoPorId(IdProyecto);
-            _tarea = Gp.ObtenerTareaPorId(IdTarea, _proyecto);
-            _nuevaDuracion = _tarea.Duracion;
+            RefrescarVista();
             _modificarDuracion = false;
         }
         catch (Exception e)
