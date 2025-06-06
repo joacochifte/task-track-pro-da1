@@ -24,7 +24,25 @@ public class Mapper :  Profile
         CreateMap<RecursoCantidadDisponibleDTO, Recurso>();
         CreateMap<Recurso, RecursoResumenDTO>();
         
-        CreateMap<TareaDTO, Tarea>();
+        CreateMap<TareaDTO, Tarea>()
+            .ForMember(dest => dest.FinMasTardio, opt => opt.Ignore())
+            .ForMember(dest => dest.Holgura, opt => opt.Ignore())
+            .ForMember(dest => dest.ComienzoMasTardio, opt => opt.Ignore())
+            .ForMember(dest => dest.ComienzoMasTemprano, opt => opt.Ignore())
+            .ForMember(dest => dest.FinMasTemprano, opt => opt.Ignore())
+            .AfterMap((dto, tarea) =>
+            {
+                tarea.Duracion = dto.Duracion;
+                tarea.FechaInicio = dto.FechaInicio;
+
+                if (dto.ComienzoMasTemprano >= 0)
+                    tarea.ComienzoMasTemprano = dto.ComienzoMasTemprano;
+
+                if (dto.FinMasTardio > 0)
+                    tarea.FinMasTardio = dto.FinMasTardio;
+            });
+
+
         CreateMap<Tarea, TareaDTO>();
         CreateMap<TareaAsignadosDTO, Tarea>();
         CreateMap<Tarea, TareaIdTituloDTO>();
