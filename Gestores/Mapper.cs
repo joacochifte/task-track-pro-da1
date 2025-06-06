@@ -58,5 +58,12 @@ public class Mapper :  Profile
         CreateMap<Tarea, TareaIdTituloDTO>();
         
         CreateMap<DependenciaDTO, Dependencia>();
+        CreateMap<Dependencia, DependenciaDTO>();
+
+        CreateMap<SucesorDTO, Sucesor>();
+        CreateMap<Sucesor, SucesorDTO>();
+
+        CreateMap<Alerta, AlertaDTO>();
+        CreateMap<AlertaDTO, Alerta>();
     }
 }

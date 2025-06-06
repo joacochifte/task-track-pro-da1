@@ -222,4 +222,30 @@ public class PruebasControllerGestorUsuarios
         
         mockGestor.Verify(g => g.RestablecerContrasenaPorDefecto(usuario.Email, usuarioQueIntenta), Times.Once);
     }
+
+    [TestMethod]
+    public void ObtenerAlertasDeUsuarioDelegaEnGestorCorrectamente()
+    {
+        var mockGestor = new Mock<IGestorUsuarios>();
+        var controllerGu = new ControllerGestorUsuarios(mockGestor.Object);
+
+        var usuario = new Usuario();
+        controllerGu.ObtenerAlertasDeUsuario(usuario.Id);
+        
+        mockGestor.Verify(g => g.ObtenerAlertasDeUsuario(usuario.Id), Times.Once);
+    }
+    
+    [TestMethod]
+    public void MarcarAlertaComoVistaDelegaEnGestorCorrectamente()
+    {
+        var mockGestor = new Mock<IGestorUsuarios>();
+        var controllerGu = new ControllerGestorUsuarios(mockGestor.Object);
+
+        var usuario = new Usuario();
+        const string tituloAlerta = "titulo";
+        usuario.AgregarAlerta(tituloAlerta, "");
+        controllerGu.MarcarAlertaComoVista(usuario.Id, tituloAlerta);
+        
+        mockGestor.Verify(g => g.MarcarAlertaComoVista(usuario.Id, tituloAlerta), Times.Once);
+    }
 }

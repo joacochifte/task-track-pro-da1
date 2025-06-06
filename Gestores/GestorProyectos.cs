@@ -12,6 +12,7 @@ public class GestorProyectos : IGestorProyectos
 {
     private readonly IMapper _mapper;
     private IRepositorio<Proyecto> _repositorio;
+    private IRepositorio<Usuario> _repositorioUsuarios;
     public List<Proyecto> Proyectos => _repositorio.ObtenerTodos().ToList();
     
     public GestorProyectos()
@@ -24,9 +25,10 @@ public class GestorProyectos : IGestorProyectos
         _repositorio = repositorio;
     }
 
-    public GestorProyectos(IRepositorio<Proyecto> repositorio, IMapper mapper)
+    public GestorProyectos(IRepositorio<Proyecto> repositorio, IRepositorio<Usuario> repositorioUsuarios, IMapper mapper)
     {
         _repositorio = repositorio;
+        _repositorioUsuarios = repositorioUsuarios;
         _mapper = mapper;
     }
 
@@ -105,7 +107,7 @@ public class GestorProyectos : IGestorProyectos
 
     public void AsignarUsuarioAProyecto(UsuarioDTO usuarioDTO, int proyectoId, UsuarioVerificarPermisosDTO usuarioQueIntentaModificarDTO)
     {
-        Usuario _usuario = _mapper.Map<Usuario>(usuarioDTO);
+        Usuario _usuario = _repositorioUsuarios.ObtenerPorId(usuarioDTO.Id);
         Proyecto _proyecto = ObtenerProyectoPorId(proyectoId);
         Usuario _usuarioQueIntenta = _mapper.Map<Usuario>(usuarioQueIntentaModificarDTO);
         AsignarUsuarioAProyecto(_usuario, _proyecto, _usuarioQueIntenta);
@@ -317,6 +319,8 @@ public class GestorProyectos : IGestorProyectos
         proyecto.AgregarTarea(tarea, usuario);
         
         _repositorio.Actualizar(proyecto);
+
+        tareaDto.Id = tarea.Id;
     }
 
 
@@ -351,7 +355,7 @@ public class GestorProyectos : IGestorProyectos
     public List<TareaIdTituloDTO> TareasDisponiblesParaAsignar(TareaDTO tareaDTO, ProyectoDTO proyectoDTO)
     {
         Proyecto proyecto = _repositorio.ObtenerPorId(proyectoDTO.Id);
-        Tarea tarea = _mapper.Map<Tarea>(tareaDTO);
+        Tarea tarea = proyecto.ObtenerTareaPorId(tareaDTO.Id);
         List<Tarea> tareas = TareasDisponiblesParaAsignar(tarea, proyecto);
         return _mapper.Map<List<TareaIdTituloDTO>>(tareas);
     }
@@ -364,7 +368,7 @@ public class GestorProyectos : IGestorProyectos
 
     public void AsignarMiembroATarea(UsuarioDTO usuarioDTO, int tareaId, UsuarioVerificarPermisosDTO usuarioQueIntentaAsignarDTO, ProyectoDTO proyectoDTO)
     {
-        Usuario usuario = _mapper.Map<Usuario>(usuarioDTO);
+        Usuario usuario = _repositorioUsuarios.ObtenerPorId(usuarioDTO.Id);
         Proyecto proyecto = _repositorio.ObtenerPorId(proyectoDTO.Id);
         Usuario usuarioQueIntenta =  _mapper.Map<Usuario>(usuarioQueIntentaAsignarDTO);
         Tarea tarea = ObtenerTareaPorId(tareaId, proyecto);

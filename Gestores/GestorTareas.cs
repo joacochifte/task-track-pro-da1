@@ -83,8 +83,15 @@ public class GestorTareas : IGestorTareas
 
     public void AgregarDependencia(TareaDTO tareaDTO, DependenciaDTO dependenciaDTO)
     {
-        Tarea tarea = _mapper.Map<Tarea>(tareaDTO);
-        Dependencia dependencia = _mapper.Map<Dependencia>(dependenciaDTO);
+        var proyecto = _repositorio.ObtenerPorId(tareaDTO.IdProyecto);
+        var tarea = proyecto.ObtenerTareaPorId(tareaDTO.Id);
+        var tareaPredecesoraId = dependenciaDTO.Tarea.Id;
+        var tareaPredecesora = proyecto.ObtenerTareaPorId(tareaPredecesoraId);
+        Dependencia dependencia = new()
+        {
+            Tarea = tareaPredecesora,
+            Tipo = dependenciaDTO.Tipo
+        };
         tarea.AgregarDependencia(dependencia);
     }
         
@@ -110,7 +117,6 @@ public class GestorTareas : IGestorTareas
         var tarea = proyecto.ObtenerTareaPorId(tareaDTO.Id);
         tarea.Duracion = duracion;
 
-        proyecto.CaminoCritico(); 
         _repositorio.Actualizar(proyecto); 
     }
 
