@@ -26,6 +26,7 @@ builder.Services.AddScoped<IGestorTareas, GestorTareas>();
 builder.Services.AddSingleton<ControllerGestorUsuarios>();
 builder.Services.AddScoped<ControllerGestorProyectos>();
 builder.Services.AddScoped<ControllerGestorRecursos>();
+builder.Services.AddScoped<ControllerGestorTareas>();
 
 builder.Services.AddSingleton<LogicaSesion>();
 
