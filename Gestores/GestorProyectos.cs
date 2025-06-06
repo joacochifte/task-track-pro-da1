@@ -319,6 +319,8 @@ public class GestorProyectos : IGestorProyectos
         proyecto.AgregarTarea(tarea, usuario);
         
         _repositorio.Actualizar(proyecto);
+
+        tareaDto.Id = tarea.Id;
     }
 
 
