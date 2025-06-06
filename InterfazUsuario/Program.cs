@@ -33,6 +33,9 @@ builder.Services.AddApexCharts();
 
 builder.Services.AddAutoMapper(typeof(Mapper).Assembly);
 
+builder.Logging.AddFilter("Microsoft.AspNetCore.Components.Server.Circuits.RemoteNavigationManager", LogLevel.Critical);
+builder.Logging.AddFilter("Microsoft.AspNetCore.Components.Server.Circuits.CircuitHost", LogLevel.Critical);
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
