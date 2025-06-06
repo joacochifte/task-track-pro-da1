@@ -472,6 +472,12 @@ else
     {
         try
         {
+            if (_nuevaDuracion < 0)
+            {
+                _errorModal?.Mostrar("La duración no puede ser negativa.");
+                return;
+            }
+
             _tarea.Duracion = _nuevaDuracion;
             _modificarDuracion = false;
         }
@@ -480,6 +486,7 @@ else
             _errorModal?.Mostrar(e.Message);
         }
     }
+
 
     private void ModificarFechaInicio()
     {
