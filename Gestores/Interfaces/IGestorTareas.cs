@@ -15,4 +15,5 @@ public interface IGestorTareas
     public void AgregarDependencia(TareaDTO tareaDTO, DependenciaDTO dependenciaDTO);
 
     public void EliminarDependencia(TareaDTO tareaDTO, int dependenciaId);
+    void ModificarDuracion(TareaDTO tareaDto, int duracionEnHoras);
 }

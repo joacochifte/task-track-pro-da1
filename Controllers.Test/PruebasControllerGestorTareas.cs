@@ -108,6 +108,6 @@ public class PruebasControllerGestorTareas
 
         controlador.ModificarDuracionDeTarea(tareaDTO, 3);
         
-        mockGestor.Verify(g => g.ModificarDuracionDeTarea(tareaDTO, 3), Times.Once);
+        mockGestor.Verify(g => g.ModificarDuracion(tareaDTO, 3), Times.Once);
     }
 }

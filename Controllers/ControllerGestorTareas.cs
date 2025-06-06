@@ -41,4 +41,9 @@ public class ControllerGestorTareas
     {
         _gestorTareas.EliminarDependencia(tareaDTO, dependenciaId);
     }
+
+    public void ModificarDuracionDeTarea(TareaDTO tareaDTO, int duracionEnHoras)
+    {
+        _gestorTareas.ModificarDuracion(tareaDTO, duracionEnHoras);
+    }
 }

@@ -86,4 +86,10 @@ public class GestorTareas : IGestorTareas
     {
         tarea.EliminarDependencia(dependenciaId);
     }
+
+    public void ModificarDuracion(TareaDTO tareaDTO, int duracion)
+    {
+        Tarea tarea = _mapper.Map<Tarea>(tareaDTO);
+        tarea.Duracion = duracion;
+    }
 }
