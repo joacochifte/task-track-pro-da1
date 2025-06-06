@@ -16,12 +16,19 @@ public class RepositorioProyectoDb : IRepositorio<Proyecto>
 
     public IEnumerable<Proyecto> ObtenerTodos()
     {
-        return _sql.Proyectos;
+        return _sql.Proyectos
+            .Include(p => p.MiembrosDelProyecto)
+            .Include(p => p.Tareas)
+            .ThenInclude(t => t.Dependencias)
+            .Include(p => p.Tareas)
+            .ThenInclude(t => t.Sucesores)
+            .Include(p => p.Tareas)
+            .ThenInclude(t => t.Recursos);
     }
 
     public Proyecto ObtenerPorId(int id)
     {
-        return _sql.Proyectos.FirstOrDefault(p => p.Id == id)
+        return ObtenerTodos().FirstOrDefault(p => p.Id == id)
                ?? throw new ArgumentException($"No existe proyecto con id {id}");
     }
 

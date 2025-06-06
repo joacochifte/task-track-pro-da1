@@ -16,7 +16,10 @@ public class RepositorioUsuarioDb : IRepositorio<Usuario>
 
     public IEnumerable<Usuario> ObtenerTodos()
     {
-        return _sql.Usuarios;
+        return _sql.Usuarios
+            .Include(u => u.TareasAsignadas)
+            .Include(u => u.ProyectosEnLosQueEsMiembro)
+            .Include(u => u.Alertas);
     }
 
     public Usuario ObtenerPorId(int id)
