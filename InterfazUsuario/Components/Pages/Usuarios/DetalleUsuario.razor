@@ -113,6 +113,11 @@
         _nuevoEmail = _usuario.Email;
     }
 
+    private void RefrescarVista()
+    {
+        _usuario = Gu.ObtenerUsuarioPorId(IdUsuario);
+    }
+
     private void Volver()
     {
         Navigation.NavigateTo("/usuarios");
@@ -137,6 +142,7 @@
         {
             Gu.ModificarNombre(_usuario.Email, _nuevoNombre,(UsuarioVerificarPermisosDTO) _usuarioLogeado);
             _mensajeError = null;
+            RefrescarVista();
         }
         catch (Exception e)
         {
@@ -152,6 +158,7 @@
         {
             Gu.ModificarApellido(_usuario.Email, _nuevoApellido,(UsuarioVerificarPermisosDTO) _usuarioLogeado);
             _mensajeError = null;
+            RefrescarVista();
         }
         catch (Exception e)
         {
@@ -166,6 +173,8 @@
         try
         {
             Gu.ModificarEmail(_usuario.Email, _nuevoEmail,(UsuarioVerificarPermisosDTO) _usuarioLogeado);
+            _mensajeError = null;
+            RefrescarVista();
         }
         catch (Exception e)
         {
