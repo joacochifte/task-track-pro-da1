@@ -421,7 +421,8 @@ else
         try
         {
             Gt.BloquearTarea(_tarea);
-            RefrescarVista();
+            _proyecto = Gp.ObtenerProyectoPorId(IdProyecto);
+            _tarea = Gp.ObtenerTareaPorId(IdTarea, _proyecto);
         }
         catch (Exception e)
         {
