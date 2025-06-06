@@ -96,4 +96,18 @@ public class PruebasControllerGestorTareas
         
         mockGestor.Verify(g => g.EliminarDependencia(tareaDTO, dependenciaDTO.Id), Times.Once);
     }
+
+    [TestMethod]
+    public void ModificarDuracionDeTareaDelegaEnElGestorCorrectamente()
+    {
+        var mockGestor = new Mock<IGestorTareas>();
+        var controlador = new ControllerGestorTareas(mockGestor.Object);
+
+        var tareaDTO = new TareaDTO();
+
+
+        controlador.ModificarDuracionDeTarea(tareaDTO, 3);
+        
+        mockGestor.Verify(g => g.ModificarDuracionDeTarea(tareaDTO, 3), Times.Once);
+    }
 }
