@@ -67,8 +67,13 @@ public class GestorTareas : IGestorTareas
     
     public void CompletarTarea(TareaDTO tareaDTO)
     {
-        Tarea tarea = _mapper.Map<Tarea>(tareaDTO);
+        var proyecto = _repositorio.ObtenerPorId(tareaDTO.IdProyecto);
+        var tarea = proyecto.ObtenerTareaPorId(tareaDTO.Id);
+
         tarea.CompletarTarea();
+
+        proyecto.CaminoCritico();
+        _repositorio.Actualizar(proyecto);
     }
     
     public void CompletarTarea(Tarea tarea)
