@@ -276,6 +276,16 @@ namespace DataAccess.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<byte[]>("_hashContrasena")
+                        .IsRequired()
+                        .HasColumnType("varbinary(max)")
+                        .HasColumnName("HashContrasena");
+
+                    b.Property<byte[]>("_sal")
+                        .IsRequired()
+                        .HasColumnType("varbinary(max)")
+                        .HasColumnName("Sal");
+
                     b.HasKey("Id");
 
                     b.ToTable("Usuarios");

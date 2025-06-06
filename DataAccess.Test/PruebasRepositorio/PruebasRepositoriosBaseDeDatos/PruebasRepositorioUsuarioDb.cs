@@ -153,4 +153,18 @@ public class PruebasRepositorioUsuarioDb
         
         Assert.IsTrue(usuarioObtenido.Alertas.Any(a => a.Titulo == tituloAlerta));
     }
+
+    [TestMethod]
+    public void UsuarioIncluyeSuHashYSal()
+    {
+        const string contrasena = "Pass_User1";
+        
+        var usuario = new Usuario(contrasena);
+        
+        _repositorio.Insertar(usuario);
+
+        var usuarioObtenido = _repositorio.ObtenerPorId(usuario.Id);
+        
+        Assert.IsTrue(usuarioObtenido.ComprobarContrasena(contrasena));
+    }
 }

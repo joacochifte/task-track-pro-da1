@@ -32,6 +32,14 @@ public class SqlContext : DbContext
         modelBuilder.Entity<Usuario>()
             .HasMany(u => u.TareasAsignadas)
             .WithMany(t => t.UsuariosAsignados);
+
+        modelBuilder.Entity<Usuario>()
+            .Property<byte[]>("_sal")
+            .HasColumnName("Sal");
+
+        modelBuilder.Entity<Usuario>()
+            .Property<byte[]>("_hashContrasena")
+            .HasColumnName("HashContrasena");
     }
 
     private void ConfigurarProyecto(ModelBuilder modelBuilder)
