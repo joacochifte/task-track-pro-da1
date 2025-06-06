@@ -29,6 +29,16 @@ public class ControllerGestorUsuarios
         return _gu.ObtenerUsuarioDTOPorId(id);
     }
 
+    public List<AlertaDTO> ObtenerAlertasDeUsuario(int idUsuario)
+    {
+        return _gu.ObtenerAlertasDeUsuario(idUsuario);
+    }
+
+    public void MarcarAlertaComoVista(int idUsuario, string tituloAlerta)
+    {
+        _gu.MarcarAlertaComoVista(idUsuario, tituloAlerta);
+    }
+
     public List<UsuarioResumenDTO> MiembrosDisponiblesParaAgregarAProyecto(ProyectoParticipantesDTO proyectoDTO)
     {
         return _gu.MiembrosDisponiblesParaAgregarAProyecto(proyectoDTO);

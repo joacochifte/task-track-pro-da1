@@ -259,4 +259,17 @@ public class GestorUsuarios : IGestorUsuarios
     {
         usuario.ModificarContrasena(antiguaContrasena, nuevaContrasena);
     }
+
+    public List<AlertaDTO> ObtenerAlertasDeUsuario(int idUsuario)
+    {
+        var usuario = ObtenerUsuarioPorId(idUsuario);
+        return _mapper.Map<List<AlertaDTO>>(usuario.Alertas);
+    }
+
+    public void MarcarAlertaComoVista(int idUsuario, string tituloAlerta)
+    {
+        var usuario = ObtenerUsuarioPorId(idUsuario);
+        var alerta = usuario.Alertas.First(a => a.Titulo == tituloAlerta);
+        alerta.Vista = true;
+    }
 }

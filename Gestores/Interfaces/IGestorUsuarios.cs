@@ -36,4 +36,8 @@ public interface IGestorUsuarios
     public List<UsuarioResumenDTO> MiembrosDisponiblesParaAgregarAProyecto(ProyectoParticipantesDTO proyectoDTO);
 
     public List<UsuarioResumenDTO> MiembrosDelProyectoNoAsignadosATarea(ProyectoParticipantesDTO proyectoDTO, TareaAsignadosDTO tareaDTO);
+    
+    public List<AlertaDTO> ObtenerAlertasDeUsuario(int idUsuario);
+
+    public void MarcarAlertaComoVista(int idUsuario, string tituloAlerta);
 }
