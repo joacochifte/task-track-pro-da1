@@ -110,4 +110,17 @@ public class PruebasControllerGestorTareas
         
         mockGestor.Verify(g => g.ModificarDuracion(tareaDTO, 3), Times.Once);
     }
+    
+    [TestMethod]
+    public void MarcarTareaComoAtrasadaDelegaEnElGestorCorrectamente()
+    {
+        var mockGestor = new Mock<IGestorTareas>();
+        var controlador = new ControllerGestorTareas(mockGestor.Object);
+        var tareaDto = new TareaDTO();
+
+        controlador.MarcarTareaComoAtrasada(tareaDto);
+
+        mockGestor.Verify(g => g.MarcarTareaComoAtrasada(tareaDto), Times.Once);
+    }
+
 }
