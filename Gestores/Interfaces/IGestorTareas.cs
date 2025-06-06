@@ -17,4 +17,5 @@ public interface IGestorTareas
     public void EliminarDependencia(TareaDTO tareaDTO, int dependenciaId);
     void ModificarDuracion(TareaDTO tareaDto, int duracionEnHoras);
     void MarcarTareaComoAtrasada(TareaDTO tareaDto);
+    void MarcarTareaComoNoAtrasada(TareaDTO tareaDto);
 }

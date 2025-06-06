@@ -118,4 +118,9 @@ public class GestorTareas : IGestorTareas
     {
         throw new NotImplementedException();
     }
+
+    public void MarcarTareaComoNoAtrasada(TareaDTO tareaDto)
+    {
+        throw new NotImplementedException();
+    }
 }

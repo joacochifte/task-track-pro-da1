@@ -52,4 +52,8 @@ public class ControllerGestorTareas
         _gestorTareas.MarcarTareaComoAtrasada(tareaDto);
     }
 
+    public void MarcarTareaComoNoAtrasada(TareaDTO tareaDto)
+    {
+        _gestorTareas.MarcarTareaComoNoAtrasada(tareaDto);
+    }
 }

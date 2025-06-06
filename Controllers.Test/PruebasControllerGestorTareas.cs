@@ -123,6 +123,7 @@ public class PruebasControllerGestorTareas
         mockGestor.Verify(g => g.MarcarTareaComoAtrasada(tareaDto), Times.Once);
     }
     
+    [TestMethod]
     public void MarcarTareaComoNoAtrasadaDelegaEnElGestorCorrectamente()
     {
         var mockGestor = new Mock<IGestorTareas>();
