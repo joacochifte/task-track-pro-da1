@@ -478,7 +478,10 @@ else
                 return;
             }
 
-            _tarea.Duracion = _nuevaDuracion;
+            Gt.ModificarDuracionDeTarea(_tarea, _nuevaDuracion);
+            _proyecto = Gp.ObtenerProyectoPorId(IdProyecto);
+            _tarea = Gp.ObtenerTareaPorId(IdTarea, _proyecto);
+            _nuevaDuracion = _tarea.Duracion;
             _modificarDuracion = false;
         }
         catch (Exception e)

@@ -22,6 +22,8 @@ public class TareaDTO
     public List<DependenciaDTO> Dependencias { get; set; } = [];
     public EstadoTarea Estado { get; set; } = EstadoTarea.Pendiente;
     public List<UsuarioDTO> UsuariosAsignados { get; set; } = [];
+    public int IdProyecto { get; set; }
+
 
     public TareaDTO()
     {

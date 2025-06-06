@@ -38,7 +38,7 @@ public class Mapper :  Profile
                 if (dto.ComienzoMasTemprano >= 0)
                     tarea.ComienzoMasTemprano = dto.ComienzoMasTemprano;
 
-                if (dto.FinMasTardio > 0)
+                if (dto.FinMasTardio >= 0)
                     tarea.FinMasTardio = dto.FinMasTardio;
             });
 

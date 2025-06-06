@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using Dominio;
+using Dominio.InterfacesRepositorios;
 using DTO;
 using Gestores.Interfaces;
 
@@ -8,14 +9,15 @@ namespace Gestores;
 public class GestorTareas : IGestorTareas
 {
     private readonly IMapper _mapper;
-
+    private readonly IRepositorio<Proyecto> _repositorio;
     public GestorTareas()
     {
         
     }
 
-    public GestorTareas(IMapper mapper)
+    public GestorTareas(IRepositorio<Proyecto> repo, IMapper mapper)
     {
+        _repositorio = repo;
         _mapper = mapper;
     }
     
@@ -89,7 +91,12 @@ public class GestorTareas : IGestorTareas
 
     public void ModificarDuracion(TareaDTO tareaDTO, int duracion)
     {
-        Tarea tarea = _mapper.Map<Tarea>(tareaDTO);
+        var proyecto = _repositorio.ObtenerPorId(tareaDTO.IdProyecto);
+        var tarea = proyecto.ObtenerTareaPorId(tareaDTO.Id);
         tarea.Duracion = duracion;
+
+        proyecto.CaminoCritico(); 
+        _repositorio.Actualizar(proyecto); 
     }
+
 }
