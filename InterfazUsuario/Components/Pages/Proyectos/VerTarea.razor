@@ -56,7 +56,8 @@ else
 }
 <p>
     <strong>¿Atrasada?</strong> @(_tarea.Atrasada ? "Sí" : "No")
-    <button class="btn-primary btn btn-sm" @onclick="() => _tarea.Atrasada = !_tarea.Atrasada">@(_tarea.Atrasada ? "Marcar como no atrasada" : "Marcar como atrasada")</button>
+    <button class="btn-primary btn btn-sm" @onclick="() => AtrasarTarea()">Marcar como atrasada</button>
+    <button class="btn-primary btn btn-sm" @onclick="() => NoAtrasarTarea()">Marcar como no atrasada</button>
 </p>
 <p><strong>Estado</strong> @_tarea.Estado</p>
 <p><strong>Id: </strong> @_tarea.Id</p>
@@ -552,4 +553,17 @@ else
         Gt.EliminarDependencia(_tarea, idTarea);
         RefrescarVista();
     }
+
+    private void AtrasarTarea()
+    {
+        Gt.MarcarTareaComoAtrasada(_tarea);
+        RefrescarVista();
+    }
+    
+    private void NoAtrasarTarea()
+    {
+        Gt.MarcarTareaComoNoAtrasada(_tarea);
+        RefrescarVista();
+    }
+    
 }

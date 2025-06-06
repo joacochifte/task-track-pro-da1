@@ -114,13 +114,19 @@ public class GestorTareas : IGestorTareas
         _repositorio.Actualizar(proyecto); 
     }
 
-    public void MarcarTareaComoAtrasada(TareaDTO tareaDto)
+    public void MarcarTareaComoAtrasada(TareaDTO tareaDTO)
     {
-        throw new NotImplementedException();
+        var proyecto = _repositorio.ObtenerPorId(tareaDTO.IdProyecto);
+        var tarea = proyecto.ObtenerTareaPorId(tareaDTO.Id);
+        tarea.Atrasada = true;
+        _repositorio.Actualizar(proyecto); 
     }
 
-    public void MarcarTareaComoNoAtrasada(TareaDTO tareaDto)
+    public void MarcarTareaComoNoAtrasada(TareaDTO tareaDTO)
     {
-        throw new NotImplementedException();
+        var proyecto = _repositorio.ObtenerPorId(tareaDTO.IdProyecto);
+        var tarea = proyecto.ObtenerTareaPorId(tareaDTO.Id);
+        tarea.Atrasada = false;
+        _repositorio.Actualizar(proyecto); 
     }
 }

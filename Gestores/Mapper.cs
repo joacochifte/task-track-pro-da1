@@ -39,8 +39,18 @@ public class Mapper :  Profile
                     tarea.ComienzoMasTemprano = dto.ComienzoMasTemprano;
 
                 if (dto.FinMasTardio >= 0)
-                    tarea.FinMasTardio = dto.FinMasTardio;
+                {
+                    int comienzoTardio = dto.FinMasTardio - dto.Duracion;
+                    int holgura = (dto.ComienzoMasTemprano >= 0)
+                        ? comienzoTardio - dto.ComienzoMasTemprano
+                        : 0;
+
+                    if (holgura >= 0)
+                        tarea.FinMasTardio = dto.FinMasTardio;
+                    // Si holgura sería negativa, mejor no setear nada
+                }
             });
+
 
 
         CreateMap<Tarea, TareaDTO>();
