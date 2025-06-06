@@ -1,20 +1,18 @@
 @page "/alertas"
 @rendermode InteractiveServer
 @using Dominio
-@using InterfazUsuario.Data
-@inject LogicaSesion LogicaSesion
 
 <PageTitle>Alertas</PageTitle>
 
 <h3>Alertas</h3>
  
-@if (_usuario == null)
+@if (UsuarioLogueado == null)
 {
     <p class="text-danger">Debes iniciar sesión para ver tus alertas</p>
 }
 else
 {
-    @foreach (var alerta in _usuario.Alertas.Where(a => !a.Vista))
+    @foreach (var alerta in UsuarioLogueado.Alertas.Where(a => !a.Vista))
     {
         <div class="alert alert-primary" role="alert">
             <h4 class="alert-heading">@alerta.Titulo</h4>
@@ -22,18 +20,14 @@ else
             <button class="btn btn-primary" @onclick="() => { alerta.Vista = true; }">Marcar como vista</button>
         </div>
     }
-    @if (_usuario.Alertas.All(a => a.Vista))
+    @if (UsuarioLogueado.Alertas.All(a => a.Vista))
     {
         <p>No tienes alertas nuevas.</p>
     }
 }
 
 @code {
-    Usuario? _usuario;
-
-    protected override void OnInitialized()
-    {
-        _usuario = LogicaSesion.ObtenerUsuarioLogeado();
-    }
+    [CascadingParameter]
+    public Usuario UsuarioLogueado { get; set; }
 
 }

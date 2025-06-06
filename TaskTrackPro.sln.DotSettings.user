@@ -12,8 +12,37 @@
 	<s:String x:Key="/Default/CodeInspection/ExcludedFiles/FilesAndFoldersToSkip2/=7020124F_002D9FFC_002D4AC3_002D8F3D_002DAAB8E0240759_002Ff_003AThrowHelper_002Ecs_002Fl_003A_002E_002E_003F_002E_002E_003FAppData_003FRoaming_003FJetBrains_003FRider2025_002E1_003Fresharper_002Dhost_003FSourcesCache_003F2c8e7ca976f350cba9836d5565dac56b11e0b56656fa786460eb1395857a6fa_003FThrowHelper_002Ecs/@EntryIndexedValue">ForceIncluded</s:String>
 	<s:String x:Key="/Default/CodeInspection/ExcludedFiles/FilesAndFoldersToSkip2/=7020124F_002D9FFC_002D4AC3_002D8F3D_002DAAB8E0240759_002Ff_003AThrowHelper_002Ecs_002Fl_003A_002E_002E_003F_002E_002E_003F_002Econfig_003FJetBrains_003FRider2024_002E3_003Fresharper_002Dhost_003FDecompilerCache_003Fdecompiler_003F1bfed006d68e48c9bb05e4184a51e09b64c00_003F99_003Ff0c1cdd2_003FThrowHelper_002Ecs/@EntryIndexedValue">ForceIncluded</s:String>
 	<s:String x:Key="/Default/CodeInspection/ExcludedFiles/FilesAndFoldersToSkip2/=7020124F_002D9FFC_002D4AC3_002D8F3D_002DAAB8E0240759_002Ff_003AUnitTestRunner_002Ecs_002Fl_003A_002E_002E_003F_002E_002E_003F_002Econfig_003FJetBrains_003FRider2024_002E3_003Fresharper_002Dhost_003FDecompilerCache_003Fdecompiler_003F7a68ce0a7f004fd29a39e7e22579b7e627dc0_003F02_003F7d0a3a81_003FUnitTestRunner_002Ecs/@EntryIndexedValue">ForceIncluded</s:String>
+<<<<<<< HEAD
 	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=1ca32708_002D343b_002D4f43_002Da024_002D59d27402281b/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="All tests from Solution" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
   &lt;Solution /&gt;
+=======
+	<s:String x:Key="/Default/Environment/Highlighting/HighlightingSourceSnapshotLocation/@EntryValue">C:\Users\USUARIO\AppData\Local\JetBrains\Rider2025.1\resharper-host\temp\Rider\vAny\CoverageData\_TaskTrackPro.1393888143\Snapshot\snapshot.utdcvr</s:String>
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=0a801450_002Dbcdd_002D44ed_002D92b2_002De8a9fcc423d9/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="ExportarProyectosJSONConUnProyectoSinTareas" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
+  &lt;TestAncestor&gt;&#xD;
+    &lt;TestId&gt;MSTest::E22FFCB5-A1D5-4A11-93AA-17D982089A6A::net8.0::Dominio.Test.PruebasExportadorProyectosJSON&lt;/TestId&gt;&#xD;
+  &lt;/TestAncestor&gt;&#xD;
+&lt;/SessionState&gt;</s:String>
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=1a43d62c_002Db7ca_002D49d5_002Da2f0_002D1895bfc4e1f3/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="ExportarProyectosLideradosPorDevuelveSoloProyectosDondeElUsuarioEsLider" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
+  &lt;Solution /&gt;&#xD;
+&lt;/SessionState&gt;</s:String>
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=1eb1a464_002D3eaa_002D404d_002D92e5_002D45043cc3590a/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="All tests from Solution" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
+  &lt;Solution /&gt;&#xD;
+&lt;/SessionState&gt;</s:String>
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=453b4e83_002D469e_002D4ec1_002D8082_002D1cb6ee6c7616/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="All tests from PruebasProyecto.cs" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
+  &lt;Solution /&gt;&#xD;
+&lt;/SessionState&gt;</s:String>
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=4e94f5a4_002D6dac_002D4239_002Db27e_002D2a307e6823e5/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="ExportarProyectosCSVListaVaciaRetornaStringVacio" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
+  &lt;TestAncestor&gt;&#xD;
+    &lt;TestId&gt;MSTest::E22FFCB5-A1D5-4A11-93AA-17D982089A6A::net8.0::Dominio.Test.PruebasExportadorProyectosCSV&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;MSTest::E22FFCB5-A1D5-4A11-93AA-17D982089A6A::net8.0::Dominio.Test.PruebasExportadorProyectosJSON&lt;/TestId&gt;&#xD;
+  &lt;/TestAncestor&gt;&#xD;
+&lt;/SessionState&gt;</s:String>
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=50350c94_002Dc1b9_002D4adf_002D95e8_002D01b71959e49e/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="All tests from Solution" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
+  &lt;Solution /&gt;&#xD;
+&lt;/SessionState&gt;</s:String>
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=545755da_002Dc1c2_002D4990_002D935d_002D4c12bdf07404/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="All tests from Solution #2" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
+  &lt;Solution /&gt;&#xD;
+>>>>>>> develop
 &lt;/SessionState&gt;</s:String>
 	
 	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=48f6f07a_002D5c49_002D4a8d_002D9f94_002D69d4c42e1ad0/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="All tests from Solution" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
@@ -36,6 +65,7 @@
   &lt;/TestAncestor&gt;&#xD;
 &lt;/SessionState&gt;</s:String>
 	
+<<<<<<< HEAD
 	
 	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=e69bfba8_002Da831_002D4340_002D952e_002D14f87b1980b5/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="PruebasRepositorioProyectoDb" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
   &lt;TestAncestor&gt;&#xD;
@@ -43,6 +73,10 @@
     &lt;TestId&gt;MSTest::872B9835-4693-4BCF-8D52-EA59F03477B8::net8.0::DataAccess.Test.PruebasRepositorio.PruebasRepositoriosBaseDeDatos.PruebasRepositorioUsuarioDb.InstanciarRepositorioUsuarioDbEnMemoria&lt;/TestId&gt;&#xD;
     &lt;TestId&gt;MSTest::872B9835-4693-4BCF-8D52-EA59F03477B8::net8.0::DataAccess.Test.PruebasRepositorio.PruebasRepositoriosBaseDeDatos.PruebasRepositorioUsuarioDb&lt;/TestId&gt;&#xD;
   &lt;/TestAncestor&gt;&#xD;
+=======
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=83372d8d_002D9846_002D4f95_002D8677_002Da8bc61c72b05/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="All tests from Solution" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
+  &lt;Solution /&gt;&#xD;
+>>>>>>> develop
 &lt;/SessionState&gt;</s:String>
 	
 	
@@ -90,6 +124,7 @@
 &lt;/SessionState&gt;</s:String>
 	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=4c7527b4_002Ddc78_002D42db_002D8e54_002D85315bfa7290/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="PruebasRecursoDTO" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
   &lt;TestAncestor&gt;&#xD;
+<<<<<<< HEAD
     &lt;TestId&gt;MSTest::872B9835-4693-4BCF-8D52-EA59F03477B8::net8.0::DataAccess.Test.PruebasRepositorio.PruebasRepositoriosBaseDeDatos.PruebasRepositorioRecursoDb&lt;/TestId&gt;&#xD;
   &lt;/TestAncestor&gt;&#xD;
 &lt;/SessionState&gt;</s:String>
@@ -98,4 +133,54 @@
     &lt;Namespace&gt;DataAccess.Test.PruebasRepositorio.PruebasRepositoriosBaseDeDatos&lt;/Namespace&gt;
     &lt;Project Location="/home/juani/RiderProjects/TaskTrackPro/DataAccess.Test" Presentation="&amp;lt;DataAccess.Test&amp;gt;" /&gt;
   &lt;/And&gt;
+=======
+    &lt;TestId&gt;MSTest::ECF0AE92-FD7C-4155-8D13-3EB56E109657::net8.0::Aplicacion.Test.PruebasProyectoResumenDTO&lt;/TestId&gt;&#xD;
+  &lt;/TestAncestor&gt;&#xD;
+&lt;/SessionState&gt;</s:String>
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=d7b510a7_002D8ceb_002D46b9_002Da345_002D6752b2183ebf/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="All tests from Solution" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
+  &lt;Solution /&gt;&#xD;
+&lt;/SessionState&gt;</s:String>
+
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=f2cf3bdb_002D68e4_002D46e4_002Da9ab_002D9b7ea96c6a27/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="PruebasProyectoResumenDTO" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
+  &lt;TestAncestor&gt;&#xD;
+    &lt;TestId&gt;MSTest::ECF0AE92-FD7C-4155-8D13-3EB56E109657::net8.0::Aplicacion.Test.PruebasProyectoResumenDTO&lt;/TestId&gt;&#xD;
+  &lt;/TestAncestor&gt;&#xD;
+
+&lt;/SessionState&gt;</s:String>
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=4c7527b4_002Ddc78_002D42db_002D8e54_002D85315bfa7290/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="PruebasRecursoDTO" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
+  &lt;TestAncestor&gt;&#xD;
+    &lt;TestId&gt;MSTest::ECF0AE92-FD7C-4155-8D13-3EB56E109657::net8.0::Aplicacion.Test.PruebasRecursoDTO&lt;/TestId&gt;&#xD;
+  &lt;/TestAncestor&gt;&#xD;
+>>>>>>> develop
 &lt;/SessionState&gt;</s:String></wpf:ResourceDictionary>

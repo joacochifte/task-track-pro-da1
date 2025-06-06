@@ -4,6 +4,7 @@ using DataAccess.Repositorios;
 using DataAccess.Repositorios.RepositoriosBaseDeDatos;
 using Dominio;
 using Dominio.Excepciones;
+using Dominio.InterfacesExportadores;
 using Gestores.Interfaces;
 
 namespace Gestores;
@@ -156,7 +157,7 @@ public class GestorProyectos : IGestorProyectos
             return Proyectos;
         }
         var proyectos = usuario.ProyectosEnLosQueEsMiembro.ToList();
-        proyectos.AddRange(Proyectos.Where(p => p.Administrador != null && p.Administrador.Equals(usuario) && !proyectos.Contains(p)));
+        proyectos.AddRange(Proyectos.Where(p => (p.Administrador != null && p.Administrador.Equals(usuario) && !proyectos.Contains(p)) || (p.Lider != null && p.Lider.Equals(usuario) && !proyectos.Contains(p))));
         return proyectos;
     }
 
@@ -196,8 +197,31 @@ public class GestorProyectos : IGestorProyectos
                 fecha = fecha.AddDays(1);
             }
         }
-
+        
         return fecha;
+    }
+        
+    public string ExportarProyectosLideradosPor(Usuario usuario, IExportadorProyectos exportador)
+    {
+        var proyectosDelLider = Proyectos
+            .Where(p => p.Lider != null && p.Lider.Equals(usuario))
+            .ToList();
+        
+        return exportador.Exportar(proyectosDelLider);
+    }   
+    
+    public List<Proyecto> ProyectosLideradosPor(Usuario usuario)
+    {
+        return Proyectos
+            .Where(p => p.Lider != null && p.Lider.Equals(usuario))
+            .ToList();
+    }
+
+    public void ModificarLiderDeProyecto(Proyecto proyecto, Usuario nuevoLider, Usuario usuarioQueIntentaModificar)
+    {
+        ValidarPermisosDeModificacionDeProyecto(usuarioQueIntentaModificar, proyecto);
+        ValidarProyectoPerteneceAListaDeProyectos(proyecto);
+        proyecto.Lider = nuevoLider;
     }
 
     public Dictionary<DateTime, int> DisponibilidadRecursoPorFechas(Recurso recurso, DateTime fechaInicio,

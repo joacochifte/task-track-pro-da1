@@ -1,13 +1,11 @@
 ﻿@page "/proyectos/agregar-proyecto"
 @using Gestores.Interfaces
 @using Dominio
-@using InterfazUsuario.Data
 @rendermode InteractiveServer
 
 @inject IGestorProyectos GestorProyectos
 @inject IGestorUsuarios Gu;
 @inject NavigationManager NavigationManager
-@inject LogicaSesion LogicaSesion
 
 <PageTitle>Agregar Proyecto</PageTitle>
 
@@ -38,6 +36,18 @@
         </select>
     </div>
     
+    <div class="mb-3">
+        <label><strong>Líder del proyecto (opcional):</strong></label>
+        <select class="form-select" @bind="_idDelLider">
+            <option value="">Sin líder asignado</option>
+            @foreach (var usuario in _usuariosDisponibles)
+            {
+                <option value="@usuario.Id">@usuario.Nombre (@usuario.Email)</option>
+            }
+        </select>
+    </div>
+
+    
     @if (_mensajeError is not null)
     {
         <p class="text-danger">@_mensajeError</p>
@@ -49,18 +59,20 @@
     </div>
 </div>
 @code {
+    [CascadingParameter]
+    public Usuario UsuarioLogueado { get; set; }
+    
     private string _nuevoNombre = "";
     private string _nuevaDescripcion = "";
     private DateTime _nuevaFechaInicio = DateTime.Today;
     private int _idDelAdministrador;
+    private int? _idDelLider;
     private string? _mensajeError;
 
     private List<Usuario> _usuariosDisponibles;
-    private Usuario? _usuarioLogueado;
 
     protected override void OnInitialized()
     {
-        _usuarioLogueado = LogicaSesion.ObtenerUsuarioLogeado();
         _usuariosDisponibles = Gu.Usuarios;
     }
 
@@ -69,8 +81,18 @@
         try
         {
             Usuario admin = Gu.ObtenerUsuarioPorId(_idDelAdministrador);
-            Proyecto proyecto = new Proyecto(_nuevoNombre, _nuevaDescripcion, _nuevaFechaInicio, admin);
-            GestorProyectos.AgregarProyecto(proyecto, _usuarioLogueado);
+            Proyecto proyecto;
+            if (_idDelLider != null)
+            {
+                Usuario lider = Gu.ObtenerUsuarioPorId(_idDelLider.Value);
+                proyecto = new Proyecto(_nuevoNombre, _nuevaDescripcion, _nuevaFechaInicio, admin, lider);
+            }
+            else
+            {
+                proyecto = new Proyecto(_nuevoNombre, _nuevaDescripcion, _nuevaFechaInicio, admin);
+            }
+            
+            GestorProyectos.AgregarProyecto(proyecto, UsuarioLogueado);
             NavigationManager.NavigateTo("/proyectos");
         }
         catch (ArgumentException e) when (e.Message.StartsWith("No existe una entidad asociada con el id"))

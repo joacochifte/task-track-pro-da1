@@ -2,18 +2,14 @@
 @using Gestores.Interfaces
 @using Dominio
 @using Dominio.Enums
-@using Dominio.Excepciones
-@using InterfazUsuario.Data
 @using InterfazUsuario.Components.Auxiliares
 
 @rendermode InteractiveServer
 
 @inject NavigationManager Navigation
-@inject NavigationManager NavigationManager
 @inject IGestorProyectos GestorProyectos
 @inject IGestorUsuarios Gu
 @inject IGestorRecursos GestorRecursos
-@inject LogicaSesion LogicaSesion
 
 <PageTitle>Tarea: @_tarea.Titulo (@_tarea.Id)</PageTitle>
 
@@ -123,7 +119,7 @@ else
             <li>
                 @recurso.Nombre
                 <button @onclick="() => VerRecurso(recurso.Id, _tarea.UsoTotalDeRecurso(recurso))" class="btn btn-primary btn-sm">Ver</button>
-                @if (GestorProyectos.EsAdminDeAlgunProyecto(LogicaSesion.ObtenerUsuarioLogeado()) || LogicaSesion.ObtenerUsuarioLogeado().EsAdminSistema) 
+                @if (GestorProyectos.EsAdminDeAlgunProyecto(UsuarioLogueado) || UsuarioLogueado.EsAdminSistema) 
                     { 
                         <button class="btn btn-secondary btn-sm ms-2" @onclick="() => DesasignarRecurso(recurso.Id)">Desasignar</button> 
                     }
@@ -132,7 +128,7 @@ else
             <hr/>
         }
     }
-    @if (GestorProyectos.EsAdminDeAlgunProyecto(LogicaSesion.ObtenerUsuarioLogeado()) || LogicaSesion.ObtenerUsuarioLogeado().EsAdminSistema)
+    @if (GestorProyectos.EsAdminDeAlgunProyecto(UsuarioLogueado) || UsuarioLogueado.EsAdminSistema)
     {
         <div class="d-flex align-items-center gap-2 mb-3">
             <label><strong>Recurso:</strong></label>
@@ -148,7 +144,7 @@ else
         </div>
     }
 
-    @if (GestorProyectos.EsAdminDeAlgunProyecto(LogicaSesion.ObtenerUsuarioLogeado()) || LogicaSesion.ObtenerUsuarioLogeado().EsAdminSistema)
+    @if (GestorProyectos.EsAdminDeAlgunProyecto(UsuarioLogueado) || UsuarioLogueado.EsAdminSistema)
     {
         <button class="btn btn-primary" @onclick="IrAIngresarRecurso">Agregar Recurso</button>
     }
@@ -248,12 +244,12 @@ else
 
 <button class="btn btn-primary" @onclick="() => Volver()">Volver</button> 
 @code {
+    [CascadingParameter]
+    public Usuario UsuarioLogueado { get; set; }
     
     [Parameter] public int IdProyecto { get; set; }
     [Parameter] public int IdTarea { get; set; }
     
-    Usuario? _usuarioLogueado;
-
     private Proyecto? _proyecto;
     private Tarea _tarea;
 
@@ -277,13 +273,9 @@ else
 
     private int _nuevaDuracion;
     private DateTime _nuevaFechaInicio;
-    
+
     protected override void OnInitialized()
     {
-        
-        _usuarioLogueado = LogicaSesion.ObtenerUsuarioLogeado();
-
-
         _proyecto = GestorProyectos.ObtenerProyectoPorId(IdProyecto);
         _tarea = _proyecto.ObtenerTareaPorId(IdTarea);
         
@@ -318,7 +310,7 @@ else
 
     private void Volver()
     {
-        NavigationManager.NavigateTo($"/proyectos/{IdProyecto}");
+        Navigation.NavigateTo($"/proyectos/{IdProyecto}");
     }
     
     private void AsignarMiembro()
@@ -326,7 +318,7 @@ else
         try
         {
             var usuario = Gu.ObtenerUsuarioPorId(_idMiembroAAsignar);
-            _proyecto.AsignarMiembroATarea(usuario, _tarea, _usuarioLogueado);
+            _proyecto.AsignarMiembroATarea(usuario, _tarea, UsuarioLogueado);
             RefrescarVista();
         }
         catch (Exception e)
@@ -341,7 +333,7 @@ else
         try
         {
             var usuario = Gu.ObtenerUsuarioPorId(idMiembro);
-            _proyecto.EliminarAsignacionDeTarea(usuario, _tarea, _usuarioLogueado);
+            _proyecto.EliminarAsignacionDeTarea(usuario, _tarea, UsuarioLogueado);
             RefrescarVista();
         }
         catch (Exception e)
@@ -363,7 +355,7 @@ else
             var recursoAAsignar = GestorRecursos.ObtenerRecursoPorId(_idRecursoAAsignar);
             if (GestorProyectos.ObtenerDisponibilidadRecurso(recursoAAsignar, _tarea.FechaInicio, _tarea.FechaFin, _cantidadRecursos))
             {
-                _proyecto.AsignarRecursoATarea(_usuarioLogueado, _tarea, recursoAAsignar, _cantidadRecursos);
+                _proyecto.AsignarRecursoATarea(UsuarioLogueado, _tarea, recursoAAsignar, _cantidadRecursos);
                 RefrescarVista();
             }
             else
@@ -372,7 +364,7 @@ else
                 {
                     AccionAlForzar = () =>
                     {
-                        _proyecto.AsignarRecursoATarea(_usuarioLogueado, _tarea, recursoAAsignar, _cantidadRecursos);
+                        _proyecto.AsignarRecursoATarea(UsuarioLogueado, _tarea, recursoAAsignar, _cantidadRecursos);
                         Navigation.NavigateTo(Navigation.Uri, forceLoad: true);
                     },
                     Recurso = recursoAAsignar,
@@ -398,7 +390,7 @@ else
         try
         {
             var recursoAsignado = GestorRecursos.ObtenerRecursoPorId(idRecurso);
-            _proyecto.DesasignarRecursoDeTarea(_usuarioLogueado, _tarea, recursoAsignado);
+            _proyecto.DesasignarRecursoDeTarea(UsuarioLogueado, _tarea, recursoAsignado);
             RefrescarVista();
         }
         catch (Exception e)
@@ -455,7 +447,7 @@ else
     {
         try
         {
-            _proyecto.EliminarTarea(_tarea, _usuarioLogueado);
+            _proyecto.EliminarTarea(_tarea, UsuarioLogueado);
             Volver();
         }
         catch (Exception e)
@@ -529,7 +521,7 @@ else
 
     private Action RedirigirATarea(int idTarea)
     {
-        return () => NavigationManager.NavigateTo($"/tareas/{IdProyecto}/{idTarea}");
+        return () => Navigation.NavigateTo($"/tareas/{IdProyecto}/{idTarea}", forceLoad: true);
     }
 
     private void EliminarDependencia(int idTarea)

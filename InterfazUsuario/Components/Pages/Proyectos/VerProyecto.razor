@@ -1,14 +1,12 @@
 ﻿@page "/proyectos/{Id:int}"
 @using Gestores.Interfaces
 @using Dominio
-@using InterfazUsuario.Data
 
 @rendermode InteractiveServer
 
 @inject NavigationManager NavigationManager
 @inject IGestorProyectos GestorProyectos
 @inject IGestorUsuarios Gu
-@inject LogicaSesion LogicaSesion
 
 
 <PageTitle>Proyecto: @_proyecto.Nombre (@Id)</PageTitle>
@@ -33,9 +31,10 @@
             <p><strong>Descripción:</strong> @_proyecto.Descripcion</p>
             <p><strong>Fecha de Inicio:</strong> @_proyecto.FechaInicio.ToShortDateString()</p>
             <p><strong>Administrador:</strong> @(_proyecto.Administrador?.Nombre)</p>
+            <p><strong>Líder:</strong> @(_proyecto.Lider?.Nombre ?? "Sin líder asignado")</p>
             <p><strong>Id:</strong> @(_proyecto.Id)</p>
 
-            @if (_proyecto.Administrador.Equals(LogicaSesion.ObtenerUsuarioLogeado()) || LogicaSesion.ObtenerUsuarioLogeado().EsAdminSistema)
+            @if (_proyecto.Administrador.Equals(UsuarioLogueado) || UsuarioLogueado.EsAdminSistema)
             {
                 <div class="d-flex justify-content-between mt-2">
                     <button class="btn-primary btn me-2"@onclick="() => EditarProyecto()">Editar</button>
@@ -68,6 +67,20 @@
                     </select>
                 </div>
             </div>
+            
+            <div class="mb-3">
+                <p><strong>Líder:</strong> @(_proyecto.Lider?.Nombre ?? "Sin líder asignado")</p>
+                <div class="d-flex gap-2 mb-3">
+                    <select class="form-select w-50" @bind="_idNuevoLider">
+                        <option value="">-- Sin líder asignado --</option>
+                        @foreach (var usuario in Gu.Usuarios)
+                        {
+                            <option value="@usuario.Id">@usuario.Nombre (@usuario.Email)</option>
+                        }
+                    </select>
+                </div>
+            </div>
+
 
             <p><strong>Id:</strong> @_proyecto.Id</p>
 
@@ -103,9 +116,9 @@
                 {
                     <li>
                         @miembro.Nombre (@miembro.Email) (@miembro.Id)
-                        @if (_proyecto.Administrador.Equals(LogicaSesion.ObtenerUsuarioLogeado()) || LogicaSesion.ObtenerUsuarioLogeado().EsAdminSistema)
+                        @if (_proyecto.Administrador.Equals(UsuarioLogueado) || UsuarioLogueado.EsAdminSistema)
                         {
-                            <button class="btn btn-secondary btn-sm ms-2" @onclick="() => EliminarMiembro(miembro.Id, _proyecto, _usuarioLogueado)">Eliminar</button>
+                            <button class="btn btn-secondary btn-sm ms-2" @onclick="() => EliminarMiembro(miembro.Id, _proyecto, UsuarioLogueado)">Eliminar</button>
                         }
                     </li>
 
@@ -114,7 +127,7 @@
             </ul>
         }
         
-        @if (_proyecto.Administrador.Equals(LogicaSesion.ObtenerUsuarioLogeado()) || LogicaSesion.ObtenerUsuarioLogeado().EsAdminSistema)
+        @if (_proyecto.Administrador.Equals(UsuarioLogueado) || UsuarioLogueado.EsAdminSistema)
         {
             <h5>Agregar miembro</h5>
             @if (!_usuariosDisponiblesParaAgregar.Any())
@@ -179,7 +192,7 @@
             </table>
         }
         
-        @if (_proyecto.Administrador.Equals(LogicaSesion.ObtenerUsuarioLogeado()) || LogicaSesion.ObtenerUsuarioLogeado().EsAdminSistema)
+        @if (_proyecto.Administrador.Equals(UsuarioLogueado) || UsuarioLogueado.EsAdminSistema)
         {
             <div class="d-flex justify-content-between mt-4">
                 <button class="btn btn-primary" @onclick="() => AgregarTarea()">Agregar Tarea</button>
@@ -215,7 +228,7 @@
         
         <div class="d-flex justify-content-between mt-4">
             <button class="btn btn-primary" @onclick="() => Volver()">Volver</button>
-            @if (_proyecto.Administrador.Equals(LogicaSesion.ObtenerUsuarioLogeado()) || LogicaSesion.ObtenerUsuarioLogeado().EsAdminSistema)
+            @if (_proyecto.Administrador.Equals(UsuarioLogueado) || UsuarioLogueado.EsAdminSistema)
             {
                 <div>
                     <button class="btn btn-danger  btn"@onclick="() => MostrarConfirmacion()">Eliminar Proyecto</button>
@@ -226,10 +239,12 @@
 </div>
 
 @code {
+    [CascadingParameter]
+    public Usuario UsuarioLogueado { get; set; }
+    
     [Parameter]
     public int Id { get; set; }
 
-    Usuario? _usuarioLogueado;
 
     private Proyecto? _proyecto;
     private List<Usuario> _usuarios = new();
@@ -241,6 +256,7 @@
 
     private int _idUsuarioAAgregar;
     private int _idNuevoAdmin;
+    private int? _idNuevoLider = null;
     
     private bool _editar;
     private bool _mostrarConfirmacionEliminarProyecto;
@@ -252,7 +268,6 @@
     
     protected override void OnInitialized()
     {
-        _usuarioLogueado = LogicaSesion.ObtenerUsuarioLogeado();
         _proyecto = GestorProyectos.ObtenerProyectoPorId(Id);
         _editar = false;
         _mostrarConfirmacionEliminarProyecto = false;
@@ -288,7 +303,7 @@
     {
         try
         {
-            GestorProyectos.EliminarProyecto(_proyecto, _usuarioLogueado);
+            GestorProyectos.EliminarProyecto(_proyecto, UsuarioLogueado);
             Volver();
             _mensajeError = null;
         }
@@ -304,6 +319,7 @@
         {
             _nuevaDescripcion = _proyecto.Descripcion;
             _idNuevoAdmin = _proyecto.Administrador.Id;
+            _idNuevoLider = _proyecto.Lider?.Id;
             _editar = true;
             _mensajeError = null;
         }
@@ -320,13 +336,25 @@
         {
             if (_nuevaDescripcion != _proyecto.Descripcion)
             {
-                GestorProyectos.ModificarDescripcion(_proyecto, _nuevaDescripcion, _usuarioLogueado);
+                GestorProyectos.ModificarDescripcion(_proyecto, _nuevaDescripcion, UsuarioLogueado);
             }
 
             if (_idNuevoAdmin != _proyecto.Administrador.Id)
             {
                 Usuario nuevoAdmin = Gu.ObtenerUsuarioPorId(_idNuevoAdmin);
-                GestorProyectos.ModificarAdministradorDeProyecto(_proyecto, nuevoAdmin, _usuarioLogueado);
+                GestorProyectos.ModificarAdministradorDeProyecto(_proyecto, nuevoAdmin, UsuarioLogueado);
+            }
+            if (_idNuevoLider.HasValue)
+            {
+                var nuevoLider = Gu.ObtenerUsuarioPorId(_idNuevoLider.Value);
+                if (_proyecto.Lider == null || _proyecto.Lider.Id != _idNuevoLider.Value)
+                {
+                    GestorProyectos.ModificarLiderDeProyecto(_proyecto, nuevoLider, UsuarioLogueado);
+                }
+            }
+            else
+            {
+                _proyecto.Lider = null; 
             }
             _mensajeError = null;
             RefrescarVista();
@@ -386,7 +414,7 @@
         try
         {
             Usuario usuario = Gu.ObtenerUsuarioPorId(_idUsuarioAAgregar);
-            GestorProyectos.AsignarUsuarioAProyecto(usuario, _proyecto, _usuarioLogueado);
+            GestorProyectos.AsignarUsuarioAProyecto(usuario, _proyecto, UsuarioLogueado);
             _mensajeError = null;
             RefrescarVista();
         }

@@ -6,6 +6,7 @@ using DataAccess;
 using DataAccess.InterfacesRepositorios;
 using DataAccess.Repositorios;
 using DataAccess.Repositorios.RepositoriosBaseDeDatos;
+using Blazored.LocalStorage;
 using InterfazUsuario.Components;
 using InterfazUsuario.Data;
 using Microsoft.EntityFrameworkCore;
@@ -15,6 +16,10 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
+
+builder.Services.AddSignalR(e => {
+    e.MaximumReceiveMessageSize = 1024 * 400;
+});
 
 builder.Services.AddDbContextFactory<SqlContext>(
     options => options.UseSqlServer(
@@ -30,11 +35,15 @@ builder.Services.AddScoped<IGestorRecursos, GestorRecursos>();
 builder.Services.AddScoped<IGestorProyectos, GestorProyectos>();
 builder.Services.AddScoped<IGestorUsuarios, GestorUsuarios>();
 
+builder.Services.AddBlazoredLocalStorage();
 builder.Services.AddScoped<LogicaSesion>();
 
 builder.Services.AddApexCharts();
 
 builder.Services.AddAutoMapper(typeof(Mapper).Assembly);
+
+builder.Logging.AddFilter("Microsoft.AspNetCore.Components.Server.Circuits.RemoteNavigationManager", LogLevel.Critical);
+builder.Logging.AddFilter("Microsoft.AspNetCore.Components.Server.Circuits.CircuitHost", LogLevel.Critical);
 
 var app = builder.Build();
 

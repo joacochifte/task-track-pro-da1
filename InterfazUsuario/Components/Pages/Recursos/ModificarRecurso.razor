@@ -2,9 +2,7 @@
 @using Dominio
 @using Gestores.Interfaces
 @using Dominio.Excepciones
-@using InterfazUsuario.Data
 @inject IGestorRecursos GestorRecursos
-@inject LogicaSesion LogicaSesion
 @inject NavigationManager Navigation
 @rendermode InteractiveServer
 
@@ -60,6 +58,9 @@
     [Parameter]
     public int CantidadRecurso { get; set; }
     [Parameter, SupplyParameterFromQuery] public string? Origen { get; set; }
+    
+    [CascadingParameter]
+    public Usuario UsuarioLogueado { get; set; }
 
     Recurso _recurso;
     
@@ -78,9 +79,9 @@
     {
         try
         {
-            GestorRecursos.ModificarTipo(LogicaSesion.ObtenerUsuarioLogeado(),  _recurso.Nombre, _nuevoTipo);
-            GestorRecursos.ModificarDescripcion(LogicaSesion.ObtenerUsuarioLogeado(), _recurso.Nombre, _nuevaDescripcion);
-            GestorRecursos.ModificarCantidad(LogicaSesion.ObtenerUsuarioLogeado(), _recurso.Nombre, _nuevaCantidad);
+            GestorRecursos.ModificarTipo(UsuarioLogueado,  _recurso.Nombre, _nuevoTipo);
+            GestorRecursos.ModificarDescripcion(UsuarioLogueado, _recurso.Nombre, _nuevaDescripcion);
+            GestorRecursos.ModificarCantidad(UsuarioLogueado, _recurso.Nombre, _nuevaCantidad);
             _mensajeError = null;
             Navigation.NavigateTo($"/VerRecurso/{idRecurso}/{cantidadRecurso}?origen={Origen}");
         }
