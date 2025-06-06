@@ -1,7 +1,5 @@
 ﻿@page "/CambiarContrasena"
 @using Dominio
-@using InterfazUsuario.Data
-@inject LogicaSesion LogicaSesion
 @rendermode InteractiveServer
 
 <PageTitle>Cambiar Contrasena</PageTitle>
@@ -33,19 +31,15 @@
 }
 
 @code {
+    [CascadingParameter]
+    public Usuario UsuarioLogueado { get; set; }
+    
     private string? _mensajeError;
     private string? _mensajeExito;
 
     private string _contrasenaActual;
     private string _nuevaContrasena;
     
-    Usuario _usuario;
-    
-    protected override void OnInitialized()
-    {
-        _usuario = LogicaSesion.ObtenerUsuarioLogeado();
-    }
-
     private void ModificarContrasena()
     {
         if (string.IsNullOrWhiteSpace(_contrasenaActual) || string.IsNullOrWhiteSpace(_nuevaContrasena))
@@ -56,7 +50,7 @@
         }
         try
         {
-            _usuario.ModificarContrasena(_contrasenaActual, _nuevaContrasena);
+            UsuarioLogueado.ModificarContrasena(_contrasenaActual, _nuevaContrasena);
             _mensajeError = null;
             _contrasenaActual = "";
             _nuevaContrasena = "";

@@ -1,11 +1,9 @@
 ﻿@page "/proyectos"
 @using Gestores.Interfaces
 @using Dominio
-@using InterfazUsuario.Data
 @rendermode InteractiveServer
 
 @inject IGestorProyectos GestorProyectos
-@inject LogicaSesion LogicaSesion
 @inject NavigationManager NavigationManager
 
 <PageTitle>Proyectos</PageTitle>
@@ -64,7 +62,7 @@
         </tbody>
     </table>
 
-    @if (LogicaSesion.ObtenerUsuarioLogeado().EsAdminSistema)
+    @if (UsuarioLogueado.EsAdminSistema)
     {
         <div class="d-flex justify-content-end mt-4">
             <button class="btn btn-primary btn-sm"@onclick="() => AgregarProyecto()">Agregar Proyecto</button>
@@ -73,8 +71,9 @@
 </div>
 
 @code {
-
-    private Usuario _usuarioLogueado;
+    [CascadingParameter]
+    public Usuario UsuarioLogueado { get; set; }
+    
     private List<Proyecto> _proyectos = new();
     private bool mostrarOpcionesExportar;
     private bool mostrarCuadroTexto;
@@ -84,8 +83,7 @@
 
     protected override void OnInitialized()
     {
-        _usuarioLogueado = LogicaSesion.ObtenerUsuarioLogeado();
-        _proyectos = GestorProyectos.ObtenerProyectosVisibles(_usuarioLogueado);
+        _proyectos = GestorProyectos.ObtenerProyectosVisibles(UsuarioLogueado);
         mostrarOpcionesExportar = false;
         mostrarCuadroTexto = false;
     }
@@ -119,7 +117,7 @@
     private void ExportarJSON()
     {
         var exportador = new ExportadorProyectosJSON();
-        _textoExportado = GestorProyectos.ExportarProyectosLideradosPor(_usuarioLogueado, exportador);
+        _textoExportado = GestorProyectos.ExportarProyectosLideradosPor(UsuarioLogueado, exportador);
         _tipoExportacion = "JSON";
         if (string.IsNullOrWhiteSpace(_textoExportado) || _textoExportado == "[]")
         {
@@ -135,7 +133,7 @@
     private void ExportarCSV()
     {
         var exportador = new ExportadorProyectosCSV();
-        _textoExportado = GestorProyectos.ExportarProyectosLideradosPor(_usuarioLogueado, exportador);
+        _textoExportado = GestorProyectos.ExportarProyectosLideradosPor(UsuarioLogueado, exportador);
         _tipoExportacion = "CSV";
         if (string.IsNullOrWhiteSpace(_textoExportado) || _textoExportado == "[]")
         {

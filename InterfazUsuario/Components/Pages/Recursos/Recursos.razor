@@ -1,11 +1,8 @@
 ﻿@page "/Recursos"
 @using Gestores.Interfaces
 @using Dominio
-@using Dominio.Excepciones
-@using InterfazUsuario.Data
 @inject IGestorRecursos GestorRecursos
 @inject IGestorProyectos GestorProyectos
-@inject LogicaSesion LogicaSesion
 @inject NavigationManager Navigation
 @rendermode InteractiveServer
 
@@ -33,14 +30,14 @@
             <td>@recurso.Id</td>
             <td>
                 <button class="btn btn-primary btn-sm" @onclick="VerRecurso(recurso.Id, 0)" >Ver</button>
-                <button class="btn btn-danger" @onclick="() => EliminarRecurso(LogicaSesion.ObtenerUsuarioLogeado(), recurso.Nombre)">Eliminar</button>
+                <button class="btn btn-danger" @onclick="() => EliminarRecurso(UsuarioLogueado, recurso.Nombre)">Eliminar</button>
             </td>
         </tr>
     }
     </tbody>
 </table>
 
-@if (GestorProyectos.EsAdminDeAlgunProyecto(LogicaSesion.ObtenerUsuarioLogeado()) || LogicaSesion.ObtenerUsuarioLogeado().EsAdminSistema)
+@if (GestorProyectos.EsAdminDeAlgunProyecto(UsuarioLogueado) || UsuarioLogueado.EsAdminSistema)
 {
     <button class="btn btn-primary" @onclick="IrAIngresarRecurso">Agregar Recurso</button>
 }
@@ -52,6 +49,9 @@
 
 
 @code {
+    [CascadingParameter]
+    public Usuario UsuarioLogueado { get; set; }
+    
     private string? _mensajeError;
     
     List<Recurso> _listaRecursos = new List<Recurso>();

@@ -1,13 +1,11 @@
 ﻿@page "/proyectos/agregar-proyecto"
 @using Gestores.Interfaces
 @using Dominio
-@using InterfazUsuario.Data
 @rendermode InteractiveServer
 
 @inject IGestorProyectos GestorProyectos
 @inject IGestorUsuarios Gu;
 @inject NavigationManager NavigationManager
-@inject LogicaSesion LogicaSesion
 
 <PageTitle>Agregar Proyecto</PageTitle>
 
@@ -61,6 +59,9 @@
     </div>
 </div>
 @code {
+    [CascadingParameter]
+    public Usuario UsuarioLogueado { get; set; }
+    
     private string _nuevoNombre = "";
     private string _nuevaDescripcion = "";
     private DateTime _nuevaFechaInicio = DateTime.Today;
@@ -69,11 +70,9 @@
     private string? _mensajeError;
 
     private List<Usuario> _usuariosDisponibles;
-    private Usuario? _usuarioLogueado;
 
     protected override void OnInitialized()
     {
-        _usuarioLogueado = LogicaSesion.ObtenerUsuarioLogeado();
         _usuariosDisponibles = Gu.Usuarios;
     }
 
@@ -93,7 +92,7 @@
                 proyecto = new Proyecto(_nuevoNombre, _nuevaDescripcion, _nuevaFechaInicio, admin);
             }
             
-            GestorProyectos.AgregarProyecto(proyecto, _usuarioLogueado);
+            GestorProyectos.AgregarProyecto(proyecto, UsuarioLogueado);
             NavigationManager.NavigateTo("/proyectos");
         }
         catch (ArgumentException e) when (e.Message.StartsWith("No existe una entidad asociada con el id"))

@@ -6,25 +6,35 @@
 @inject IGestorUsuarios Gu
 @inject NavigationManager Navigation
 @inject LogicaSesion LogicaSesion
+@rendermode InteractiveServer
 
-<div class="page">
-    <div class="sidebar">
-        <NavMenu/>
-    </div>
+@if (!_seInicializo)
+{
+    <p>Cargando...</p>
+}
+else
+{
+    <CascadingValue TValue="Usuario?" Value="_usuarioLogeado">
+        <div class="page">
+            <div class="sidebar">
+                <NavMenu/>
+            </div>
 
-    <main>
-        <div class="top-row px-4">
-            @if (_usuarioLogeado != null)
-            {
-                <BotonCerrarSesion />
-            }
+            <main>
+                <div class="top-row px-4">
+                    @if (_usuarioLogeado != null)
+                    {
+                        <BotonCerrarSesion />
+                    }
+                </div>
+
+                <article class="content px-4">
+                    @Body
+                </article>
+            </main>
         </div>
-
-        <article class="content px-4">
-            @Body
-        </article>
-    </main>
-</div>
+    </CascadingValue>
+}
 
 <div id="blazor-error-ui">
     Ha ocurrido un error inesperado.
@@ -33,22 +43,38 @@
 </div>
 
 @code {
+    private bool _seInicializo;
     private Usuario? _usuarioLogeado;
     
-    protected override void OnInitialized()
+    protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        _usuarioLogeado = LogicaSesion.ObtenerUsuarioLogeado();
-        
-        if (!YaSeEncuentraEnLoginOCrearAdmin())
+        if (!_seInicializo && firstRender)
         {
-            if (!Gu.HayUsuarios())
+            var idUsuarioLogeado = await LogicaSesion.ObtenerUsuarioLogeado();
+            try
             {
-                Navigation.NavigateTo("/usuarios/primer-admin");
-            } else if (_usuarioLogeado == null)
-            {
-                Navigation.NavigateTo("/usuarios/login");
+                _usuarioLogeado = Gu.ObtenerUsuarioPorId(idUsuarioLogeado);
             }
+            catch (Exception)
+            {
+                await LogicaSesion.CerrarSesion();
+                _usuarioLogeado = null;
+            }
+            if (!YaSeEncuentraEnLoginOCrearAdmin())
+            {
+                if (!Gu.HayUsuarios())
+                {
+                    Navigation.NavigateTo("/usuarios/primer-admin");
+                } else if (_usuarioLogeado == null)
+                {
+                    Navigation.NavigateTo("/usuarios/login");
+                }
+            }
+
+            _seInicializo = true;
+            StateHasChanged();
         }
+        await base.OnAfterRenderAsync(firstRender);
     }
 
     private bool YaSeEncuentraEnLoginOCrearAdmin()

@@ -3,11 +3,8 @@
 @using Dominio
 @using Gestores.Interfaces
 @using Dominio.Excepciones
-@using Gestores
-@using InterfazUsuario.Data
 @inject IGestorRecursos GestorRecursos
 @inject IGestorProyectos GestorProyectos
-@inject LogicaSesion LogicaSesion
 @inject NavigationManager Navigation
 @rendermode InteractiveServer
 
@@ -54,6 +51,9 @@
     [SupplyParameterFromQuery(Name = "origen")]
     public string? Origen { get; set; }
     
+    [CascadingParameter]
+    public Usuario UsuarioLogueado { get; set; }
+    
     private string? _mensajeError;
 
     Proyecto? _proyecto;
@@ -79,7 +79,7 @@
         }
         try
         {
-            GestorRecursos.AgregarRecurso(LogicaSesion.ObtenerUsuarioLogeado(), _nombre, _tipo, _cantidad, _descripcion, _proyecto);
+            GestorRecursos.AgregarRecurso(UsuarioLogueado, _nombre, _tipo, _cantidad, _descripcion, _proyecto);
             _mensajeError = null;
             Navigation.NavigateTo(Origen ?? "/");
         }
