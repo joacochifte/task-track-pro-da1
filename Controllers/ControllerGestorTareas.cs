@@ -46,4 +46,10 @@ public class ControllerGestorTareas
     {
         _gestorTareas.ModificarDuracion(tareaDTO, duracion);
     }
+    
+    public void MarcarTareaComoAtrasada(TareaDTO tareaDto)
+    {
+        _gestorTareas.MarcarTareaComoAtrasada(tareaDto);
+    }
+
 }

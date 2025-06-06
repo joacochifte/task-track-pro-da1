@@ -114,4 +114,8 @@ public class GestorTareas : IGestorTareas
         _repositorio.Actualizar(proyecto); 
     }
 
+    public void MarcarTareaComoAtrasada(TareaDTO tareaDto)
+    {
+        throw new NotImplementedException();
+    }
 }
