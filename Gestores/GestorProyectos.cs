@@ -464,7 +464,14 @@ public class GestorProyectos : IGestorProyectos
             .Where(p => p.Lider != null && p.Lider.Equals(usuario))
             .ToList();
     }
-
+    
+    public void ModificarLiderDeProyecto(ProyectoDTO proyectoDTO, UsuarioDTO nuevoLiderDTO, UsuarioVerificarPermisosDTO usuarioQueIntentaModificar)
+    {
+        var proyecto = ObtenerProyectoPorId(proyectoDTO.Id);
+        Usuario nuevoLider = _mapper.Map<Usuario>(nuevoLiderDTO);
+        Usuario usuario = _mapper.Map<Usuario>(usuarioQueIntentaModificar);
+        ModificarLiderDeProyecto(proyecto, nuevoLider, usuario);
+    }
     public void ModificarLiderDeProyecto(Proyecto proyecto, Usuario nuevoLider, Usuario usuarioQueIntentaModificar)
     {
         ValidarPermisosDeModificacionDeProyecto(usuarioQueIntentaModificar, proyecto);

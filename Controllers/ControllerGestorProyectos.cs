@@ -134,10 +134,10 @@ public class ControllerGestorProyectos
         throw new NotImplementedException();
     }
 
-    public void ModificarLiderDeProyecto(ProyectoDTO proyectoDTO, UsuarioDTO nuevoLider,
+    public void ModificarLiderDeProyecto(ProyectoDTO proyectoDTO, UsuarioDTO nuevoLiderDTO,
         UsuarioVerificarPermisosDTO UsuarioQueRealizaAccion)
     {
-        throw new NotImplementedException();
+        _gestorProyectos.ModificarLiderDeProyecto(proyectoDTO, nuevoLiderDTO, UsuarioQueRealizaAccion);
     }
     
     public List<RecursoDTO> RecursosUsadosPorProyecto(ProyectoDTO proyectoDto)
