@@ -17,6 +17,7 @@ public class Mapper :  Profile
         CreateMap<ProyectoDTO, Proyecto>();
         CreateMap<Proyecto, ProyectoDTO>();
         CreateMap<Proyecto, ProyectoResumenDTO>();
+        CreateMap<ProyectoResumenDTO, Proyecto>();
         CreateMap<ProyectoParticipantesDTO, Proyecto>();
         
         CreateMap<RecursoDTO, Recurso>();
