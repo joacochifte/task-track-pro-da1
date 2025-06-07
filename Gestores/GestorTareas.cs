@@ -102,7 +102,8 @@ public class GestorTareas : IGestorTareas
 
     public void EliminarDependencia(TareaDTO tareaDTO, int dependenciaId)
     {
-        Tarea tarea = _mapper.Map<Tarea>(tareaDTO);
+        var proyecto = _repositorio.ObtenerPorId(tareaDTO.IdProyecto);
+        var tarea = proyecto.ObtenerTareaPorId(tareaDTO.Id);
         tarea.EliminarDependencia(dependenciaId);
     }
         
