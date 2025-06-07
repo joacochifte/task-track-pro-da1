@@ -451,9 +451,7 @@ public class GestorProyectos : IGestorProyectos
 
     public string ExportarProyectosLideradosPor(Usuario usuario, IExportadorProyectos exportador)
     {
-        var proyectosDelLider = Proyectos
-            .Where(p => p.Lider != null && p.Lider.Equals(usuario))
-            .ToList();
+        var proyectosDelLider = ProyectosLideradosPor(usuario);
         
         return exportador.Exportar(proyectosDelLider);
     }   
