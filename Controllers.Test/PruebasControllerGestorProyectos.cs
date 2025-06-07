@@ -342,4 +342,19 @@ public class PruebasControllerGestorProyectos
         
         mockGestor.Verify(g => g.ModificarLiderDeProyecto(proyecto, nuevoLider, usuarioQueIntentaAsignar), Times.Once);
     }
+    
+    [TestMethod]
+    public void EliminarLiderDeProyectoDelegaCorrectamente()
+    {
+        var mockGestor = new Mock<IGestorProyectos>();
+        ControllerGestorProyectos gestorProyectoContoller = new ControllerGestorProyectos(mockGestor.Object);
+
+        var proyecto = new ProyectoDTO();
+        var nuevoLider = new UsuarioDTO();
+        var usuarioQueIntentaAsignar =  new UsuarioVerificarPermisosDTO();
+        
+        gestorProyectoContoller.EliminarLiderDeProyecto(proyecto, usuarioQueIntentaAsignar);
+        
+        mockGestor.Verify(g => g.EliminarLiderDeProyecto(proyecto, usuarioQueIntentaAsignar), Times.Once);
+    }
 }

@@ -350,7 +350,7 @@
             }
             else
             {
-                _proyecto.Lider = null; 
+                Gp.ModificarLiderDeProyecto(_proyecto, null, (UsuarioVerificarPermisosDTO) UsuarioLogueado); 
             }
             _mensajeError = null;
             RefrescarVista();
