@@ -1064,4 +1064,21 @@ public class PruebasGestorProyectos
         Assert.AreEqual(1, dic[DateTime.Today]);
         Assert.AreEqual(3, dic[DateTime.Today.AddDays(1)]);
     }
+    
+    [TestMethod]
+    public void EliminarLiderDeProyectoEliminaCorrectamente()
+    {
+        var hoy = DateTime.Today;
+        var antiguoLider = new Usuario { Email = "lider@example.com" };
+        var admin = new Usuario { EsAdminSistema = true };
+
+        var proyecto1 = new Proyecto("P1", "desc", hoy, admin, antiguoLider);
+
+        var gestor = new GestorProyectos();
+        gestor.AgregarProyecto(proyecto1, admin);
+
+        gestor.EliminarLiderDeProyecto(proyecto1, admin);
+
+        Assert.AreEqual(null, proyecto1.Lider);
+    }
 }

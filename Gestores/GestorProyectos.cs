@@ -498,7 +498,7 @@ public class GestorProyectos : IGestorProyectos
         EliminarLiderDeProyecto(proyecto, usuario);
     }
 
-    private void EliminarLiderDeProyecto(Proyecto proyecto, Usuario usuarioQueIntentaEliminar)
+    public void EliminarLiderDeProyecto(Proyecto proyecto, Usuario usuarioQueIntentaEliminar)
     {
         ValidarPermisosDeModificacionDeProyecto(usuarioQueIntentaEliminar, proyecto);
         ValidarProyectoPerteneceAListaDeProyectos(proyecto);
