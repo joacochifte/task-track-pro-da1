@@ -366,8 +366,8 @@ public class PruebasControllerGestorProyectos
         
         var lider = new UsuarioDTO();
 
-        gestorProyectoContoller.ExportarProyectosLideradosPor(lider);
+        gestorProyectoContoller.ExportarProyectosLideradosPor(lider, "CSV");
         
-        mockGestor.Verify(g => g.ExportarProyectosLideradosPor(lider), Times.Once);
+        mockGestor.Verify(g => g.ExportarProyectosLideradosPor(lider, "CSV"), Times.Once);
     }
 }
