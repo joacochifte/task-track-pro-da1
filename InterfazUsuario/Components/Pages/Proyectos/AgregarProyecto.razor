@@ -83,7 +83,6 @@
         try
         {
             var admin = Gu.ObtenerUsuarioPorId(_idDelAdministrador);
-            Gp.AgregarProyecto(_nuevoNombre, _nuevaDescripcion, _nuevaFechaInicio, admin, (UsuarioVerificarPermisosDTO) UsuarioLogueado);
             ProyectoDTO proyecto;
             if (_idDelLider != null)
             {
