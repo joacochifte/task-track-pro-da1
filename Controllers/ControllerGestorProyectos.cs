@@ -69,9 +69,9 @@ public class ControllerGestorProyectos
         return _gestorProyectos.ObtenerProyectosVisibles(usuario);
     }
         
-    public bool ObtenerDisponibilidadRecurso(RecursoCantidadDisponibleDTO recurso, DateTime fechaInicio, DateTime fechaFin)
+    public bool ObtenerDisponibilidadRecurso(RecursoCantidadDisponibleDTO recurso, DateTime fechaInicio, DateTime fechaFin, int cantidad)
     {
-        return _gestorProyectos.ObtenerDisponibilidadRecurso(recurso,  fechaInicio, fechaFin);
+        return _gestorProyectos.ObtenerDisponibilidadRecurso(recurso,  fechaInicio, fechaFin, cantidad);
     }
     
     public DateTime EncontrarFechaDisponible(RecursoCantidadDisponibleDTO recurso, int cantidadNecesaria, int duracionEnHoras)
@@ -127,5 +127,27 @@ public class ControllerGestorProyectos
         ProyectoDTO proyectoDTO)
     {
         _gestorProyectos.EliminarTarea(tareaId, usuarioQueIntentaEliminarDTO, proyectoDTO);
+    }
+
+    public string ExportarProyectosLideradosPor(UsuarioDTO usuario, string tipoExportacion)
+    {
+        throw new NotImplementedException();
+    }
+
+    public void ModificarLiderDeProyecto(ProyectoDTO proyectoDTO, UsuarioDTO nuevoLider,
+        UsuarioVerificarPermisosDTO UsuarioQueRealizaAccion)
+    {
+        throw new NotImplementedException();
+    }
+    
+    public List<RecursoDTO> RecursosUsadosPorProyecto(ProyectoDTO proyectoDto)
+    {
+        throw new NotImplementedException();
+    }
+    
+    public Dictionary<DateTime, int> DisponibilidadRecursoPorFechas(RecursoDTO recursoDto, DateTime fechaInicio,
+        DateTime fechaFin)
+    {
+        throw new NotImplementedException();
     }
 }

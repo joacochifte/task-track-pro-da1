@@ -60,6 +60,9 @@
     [Parameter]
     public int CantidadRecurso { get; set; }
     [Parameter, SupplyParameterFromQuery] public string? Origen { get; set; }
+    
+    [CascadingParameter]
+    public UsuarioDTO? UsuarioLogueado { get; set; }
 
     RecursoDTO _recurso;
     
@@ -79,9 +82,9 @@
     {
         try
         {
-            Gr.ModificarTipo((UsuarioVerificarPermisosDTO) LogicaSesion.ObtenerUsuarioLogeado(),  _recurso.Nombre, _nuevoTipo);
-            Gr.ModificarDescripcion((UsuarioVerificarPermisosDTO) LogicaSesion.ObtenerUsuarioLogeado(), _recurso.Nombre, _nuevaDescripcion);
-            Gr.ModificarCantidad((UsuarioVerificarPermisosDTO) LogicaSesion.ObtenerUsuarioLogeado(), _recurso.Nombre, _nuevaCantidad);
+            Gr.ModificarTipo((UsuarioVerificarPermisosDTO) UsuarioLogueado,  _recurso.Nombre, _nuevoTipo);
+            Gr.ModificarDescripcion((UsuarioVerificarPermisosDTO) UsuarioLogueado, _recurso.Nombre, _nuevaDescripcion);
+            Gr.ModificarCantidad((UsuarioVerificarPermisosDTO) UsuarioLogueado, _recurso.Nombre, _nuevaCantidad);
             _mensajeError = null;
             Navigation.NavigateTo($"/VerRecurso/{idRecurso}/{cantidadRecurso}?origen={Origen}");
         }

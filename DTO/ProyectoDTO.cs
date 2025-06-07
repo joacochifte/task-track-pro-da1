@@ -29,6 +29,13 @@ public class ProyectoDTO
         Administrador = administrador;
     }
 
+    public ProyectoDTO(string nombre, string descripcion, DateTime fechaInicio, UsuarioDTO administrador,
+        UsuarioDTO lider)
+        : this(nombre, descripcion, fechaInicio, administrador)
+    {
+        Lider = lider;
+    }
+
     public static explicit operator ProyectoResumenDTO(ProyectoDTO proyectoDto)
     {
         return new ProyectoResumenDTO

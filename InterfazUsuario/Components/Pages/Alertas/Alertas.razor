@@ -1,16 +1,14 @@
 @page "/alertas"
 @rendermode InteractiveServer
-@using Controllers
 @using DTO
-@using InterfazUsuario.Data
-@inject LogicaSesion LogicaSesion
+@using Controllers
 @inject ControllerGestorUsuarios Gu
 
 <PageTitle>Alertas</PageTitle>
 
 <h3>Alertas</h3>
  
-@if (_usuario == null)
+@if (UsuarioLogueado == null)
 {
     <p class="text-danger">Debes iniciar sesión para ver tus alertas</p>
 }
@@ -31,23 +29,24 @@ else
 }
 
 @code {
-    UsuarioDTO? _usuario;
+    [CascadingParameter]
+    public UsuarioDTO? UsuarioLogueado { get; set; }
+    
     List<AlertaDTO> _alertas;
 
     protected override void OnInitialized()
     {
-        _usuario = LogicaSesion.ObtenerUsuarioLogeado();
         ObtenerAlertas();
     }
-
+    
     private void ObtenerAlertas()
     {
-        _alertas = Gu.ObtenerAlertasDeUsuario(_usuario.Id);
+        _alertas = Gu.ObtenerAlertasDeUsuario(UsuarioLogueado.Id);
     }
 
     private void MarcarAlertaComoVista(string tituloAlerta)
     {
-        Gu.MarcarAlertaComoVista(_usuario.Id, tituloAlerta);
+        Gu.MarcarAlertaComoVista(UsuarioLogueado.Id, tituloAlerta);
         ObtenerAlertas();
     }
 }

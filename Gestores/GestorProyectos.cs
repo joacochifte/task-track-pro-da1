@@ -3,6 +3,7 @@ using DTO;
 using Dominio;
 using Dominio.Excepciones;
 using Dominio.InterfacesRepositorios;
+using Dominio.InterfacesExportadores;
 using Gestores.Interfaces;
 using Gestores.Repositorios;
 
@@ -256,20 +257,20 @@ public class GestorProyectos : IGestorProyectos
             return Proyectos;
         }
         var proyectos = usuario.ProyectosEnLosQueEsMiembro.ToList();
-        proyectos.AddRange(Proyectos.Where(p => p.Administrador != null && p.Administrador.Equals(usuario) && !proyectos.Contains(p)));
+        proyectos.AddRange(Proyectos.Where(p => (p.Administrador != null && p.Administrador.Equals(usuario) && !proyectos.Contains(p)) || (p.Lider != null && p.Lider.Equals(usuario) && !proyectos.Contains(p))));
         return proyectos;
     }
 
     public bool ObtenerDisponibilidadRecurso(RecursoCantidadDisponibleDTO recursoDTO, DateTime fechaInicio,
-        DateTime fechaFin)
+        DateTime fechaFin, int cantidad)
     {
         Recurso _recurso = _mapper.Map<Recurso>(recursoDTO);
-        return ObtenerDisponibilidadRecurso(_recurso, fechaInicio, fechaFin);
+        return ObtenerDisponibilidadRecurso(_recurso, fechaInicio, fechaFin, cantidad);
     }
 
-    public bool ObtenerDisponibilidadRecurso(Recurso recurso, DateTime fechaInicio, DateTime fechaFin)
+    public bool ObtenerDisponibilidadRecurso(Recurso recurso, DateTime fechaInicio, DateTime fechaFin, int cantidad)
     {
-        return DisponibilidadTotalRecurso(recurso, fechaInicio, fechaFin) > 0;
+        return DisponibilidadTotalRecurso(recurso, fechaInicio, fechaFin) >= cantidad;
     }
 
     private int DisponibilidadTotalRecurso(Recurso recurso, DateTime fechaInicio, DateTime fechaFin)
@@ -310,7 +311,7 @@ public class GestorProyectos : IGestorProyectos
                 fecha = fecha.AddDays(1);
             }
         }
-
+        
         return fecha;
     }
 
@@ -441,10 +442,45 @@ public class GestorProyectos : IGestorProyectos
         var tarea = ObtenerTareaPorId(tareaId, proyecto);
         EliminarTarea(tarea, usuarioQueIntenta, proyecto);
     }
-    
+
     public void EliminarTarea(Tarea tarea, Usuario usuarioQueIntentaEliminar, Proyecto proyecto)
     {
         ValidarProyectoPerteneceAListaDeProyectos(proyecto);
         proyecto.EliminarTarea(tarea, usuarioQueIntentaEliminar);
+    }
+
+    public string ExportarProyectosLideradosPor(Usuario usuario, IExportadorProyectos exportador)
+    {
+        var proyectosDelLider = Proyectos
+            .Where(p => p.Lider != null && p.Lider.Equals(usuario))
+            .ToList();
+        
+        return exportador.Exportar(proyectosDelLider);
+    }   
+    
+    public List<Proyecto> ProyectosLideradosPor(Usuario usuario)
+    {
+        return Proyectos
+            .Where(p => p.Lider != null && p.Lider.Equals(usuario))
+            .ToList();
+    }
+
+    public void ModificarLiderDeProyecto(Proyecto proyecto, Usuario nuevoLider, Usuario usuarioQueIntentaModificar)
+    {
+        ValidarPermisosDeModificacionDeProyecto(usuarioQueIntentaModificar, proyecto);
+        ValidarProyectoPerteneceAListaDeProyectos(proyecto);
+        proyecto.Lider = nuevoLider;
+    }
+
+    public Dictionary<DateTime, int> DisponibilidadRecursoPorFechas(Recurso recurso, DateTime fechaInicio,
+        DateTime fechaFin)
+    {
+        var dic = new  Dictionary<DateTime, int>();
+        for (DateTime fechaActual = fechaInicio; fechaActual <= fechaFin; fechaActual = fechaActual.AddDays(1))
+        {
+            dic.TryAdd(fechaActual, DisponibilidadTotalRecurso(recurso, fechaActual, fechaActual.AddDays(1)));
+        }
+
+        return dic;
     }
 }

@@ -1,12 +1,9 @@
 ﻿@page "/proyectos/agregar-proyecto"
 @using Controllers
-@using Dominio
 @using DTO
 @using Gestores
-@using InterfazUsuario.Data
 
 @inject NavigationManager NavigationManager
-@inject LogicaSesion LogicaSesion
 @inject ControllerGestorUsuarios Gu
 @inject ControllerGestorProyectos Gp
 
@@ -41,6 +38,18 @@
         </select>
     </div>
     
+    <div class="mb-3">
+        <label><strong>Líder del proyecto (opcional):</strong></label>
+        <select class="form-select" @bind="_idDelLider">
+            <option value="">Sin líder asignado</option>
+            @foreach (var usuario in _usuariosDisponibles)
+            {
+                <option value="@usuario.Id">@usuario.Nombre (@usuario.Email)</option>
+            }
+        </select>
+    </div>
+
+    
     @if (_mensajeError is not null)
     {
         <p class="text-danger">@_mensajeError</p>
@@ -52,18 +61,20 @@
     </div>
 </div>
 @code {
+    [CascadingParameter]
+    public UsuarioDTO? UsuarioLogueado { get; set; }
+    
     private string _nuevoNombre = "";
     private string _nuevaDescripcion = "";
     private DateTime _nuevaFechaInicio = DateTime.Today;
     private int _idDelAdministrador;
+    private int? _idDelLider;
     private string? _mensajeError;
 
     private List<UsuarioDTO> _usuariosDisponibles;
-    private UsuarioDTO? _usuarioLogueado;
 
     protected override void OnInitialized()
     {
-        _usuarioLogueado = LogicaSesion.ObtenerUsuarioLogeado();
         _usuariosDisponibles = Gu.Usuarios;
     }
 
@@ -72,7 +83,19 @@
         try
         {
             var admin = Gu.ObtenerUsuarioPorId(_idDelAdministrador);
-            Gp.AgregarProyecto(_nuevoNombre, _nuevaDescripcion, _nuevaFechaInicio, admin, (UsuarioVerificarPermisosDTO) _usuarioLogueado);
+            Gp.AgregarProyecto(_nuevoNombre, _nuevaDescripcion, _nuevaFechaInicio, admin, (UsuarioVerificarPermisosDTO) UsuarioLogueado);
+            ProyectoDTO proyecto;
+            if (_idDelLider != null)
+            {
+                UsuarioDTO lider = Gu.ObtenerUsuarioPorId(_idDelLider.Value);
+                proyecto = new ProyectoDTO(_nuevoNombre, _nuevaDescripcion, _nuevaFechaInicio, admin, lider);
+            }
+            else
+            {
+                proyecto = new ProyectoDTO(_nuevoNombre, _nuevaDescripcion, _nuevaFechaInicio, admin);
+            }
+            
+            Gp.AgregarProyecto(proyecto, (UsuarioVerificarPermisosDTO) UsuarioLogueado);
             NavigationManager.NavigateTo("/proyectos");
         }
         catch (ArgumentException e) when (e.Message.StartsWith("No existe una entidad asociada con el id"))

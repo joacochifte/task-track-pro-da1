@@ -1,17 +1,42 @@
 ﻿@page "/proyectos"
 @using Controllers
 @using DTO
-@using InterfazUsuario.Data
-@rendermode InteractiveServer
 
-@inject LogicaSesion LogicaSesion
 @inject NavigationManager NavigationManager
 @inject ControllerGestorProyectos Gp
+
+@rendermode InteractiveServer
 
 <PageTitle>Proyectos</PageTitle>
 
 <h3>Proyectos</h3>
+<p class="text-danger mt-2">@_mensajeError</p>
 <div class="container mt-4">
+    @if (!mostrarOpcionesExportar)
+    {
+        <div class="d-flex justify-content-start mt-2">
+            <button class="btn btn-success btn-sm" @onclick="OpcionesExportar">Exportar proyectos (liderados)</button>
+        </div>
+    }
+    else
+    {
+        <div class="d-flex justify-content-start mt-4 gap-2">
+            <button class="btn btn-warning btn-sm" @onclick="ExportarJSON">Exportar JSON</button>
+            <button class="btn btn-info btn-sm" @onclick="ExportarCSV">Exportar CSV</button>
+            <button class="btn btn-secondary btn-sm" @onclick="CerrarCuadroExportacion">Volver</button>
+        </div>
+    }
+
+    @if (mostrarCuadroTexto)
+    {
+        @if (!string.IsNullOrEmpty(_textoExportado) && !_textoExportado.Equals("[]"))
+        {
+            <div class="mt-3">
+                <h6>Contenido exportado (@_tipoExportacion):</h6>
+                <textarea class="form-control" style="height: 300px;" readonly>@_textoExportado</textarea>
+            </div>
+        }
+    }
     <table class="table">
         <thead>
         <tr>
@@ -37,23 +62,32 @@
         }
         </tbody>
     </table>
-    @if (LogicaSesion.ObtenerUsuarioLogeado().EsAdminSistema)
-    { 
+
+    @if (UsuarioLogueado.EsAdminSistema)
+    {
         <div class="d-flex justify-content-end mt-4">
-            <button class="btn btn-primary btn-sm"@onclick="()=>AgregarProyecto()">Agregar Proyecto</button>
+            <button class="btn btn-primary btn-sm"@onclick="() => AgregarProyecto()">Agregar Proyecto</button>
         </div>
     }
 </div>
 
 @code {
+    [CascadingParameter]
+    public UsuarioDTO? UsuarioLogueado { get; set; }
 
-    private UsuarioDTO _usuarioLogueado;
     private List<ProyectoResumenDTO> _proyectos = new();
     
+    private bool mostrarOpcionesExportar;
+    private bool mostrarCuadroTexto;
+    private string _textoExportado = "";
+    private string _tipoExportacion = "";
+    private string? _mensajeError;
+
     protected override void OnInitialized()
     {
-        _usuarioLogueado = LogicaSesion.ObtenerUsuarioLogeado();
-        _proyectos = Gp.ObtenerProyectosVisibles((UsuarioVerificarPermisosDTO) _usuarioLogueado);
+        _proyectos = Gp.ObtenerProyectosVisibles((UsuarioVerificarPermisosDTO) UsuarioLogueado);
+        mostrarOpcionesExportar = false;
+        mostrarCuadroTexto = false;
     }
 
     public void VerProyecto(ProyectoResumenDTO proyecto)
@@ -65,4 +99,51 @@
     {
         NavigationManager.NavigateTo($"/proyectos/agregar-proyecto");
     }
+    
+    private void OpcionesExportar()
+    {
+        mostrarOpcionesExportar = !mostrarOpcionesExportar;
+        _mensajeError = "";
+    }
+
+    private void CerrarCuadroExportacion()
+    {
+        mostrarCuadroTexto = false;
+        mostrarOpcionesExportar = false;
+        _textoExportado = "";
+        _tipoExportacion = "";
+        _mensajeError = "";
+    }
+
+
+    private void ExportarJSON()
+    {
+        _textoExportado = Gp.ExportarProyectosLideradosPor(UsuarioLogueado, "JSON");
+        _tipoExportacion = "JSON";
+        if (string.IsNullOrWhiteSpace(_textoExportado) || _textoExportado == "[]")
+        {
+            _mensajeError = "No existen proyectos en los cuales eres líder.";
+        }
+        else
+        {
+            _mensajeError = "";
+            mostrarCuadroTexto = true;
+        }
+    }
+
+    private void ExportarCSV()
+    {
+        _textoExportado = Gp.ExportarProyectosLideradosPor(UsuarioLogueado, "CSV");
+        _tipoExportacion = "CSV";
+        if (string.IsNullOrWhiteSpace(_textoExportado) || _textoExportado == "[]")
+        {
+            _mensajeError = "No existen proyectos en los cuales eres líder.";
+        }
+        else
+        {
+            _mensajeError = "";
+            mostrarCuadroTexto = true;
+        }
+    }
+    
 }

@@ -186,9 +186,9 @@ public class PruebasControllerGestorProyectos
         var fechaInicio = DateTime.Today;
         var fechaFin = DateTime.Today.AddDays(1);
         
-        gestorProyectoContoller.ObtenerDisponibilidadRecurso(recurso, fechaInicio, fechaFin);
+        gestorProyectoContoller.ObtenerDisponibilidadRecurso(recurso, fechaInicio, fechaFin, 1);
         
-        mockGestor.Verify(g => g.ObtenerDisponibilidadRecurso(recurso, fechaInicio, fechaFin), Times.Once);
+        mockGestor.Verify(g => g.ObtenerDisponibilidadRecurso(recurso, fechaInicio, fechaFin, 1), Times.Once);
     }
     
     [TestMethod]

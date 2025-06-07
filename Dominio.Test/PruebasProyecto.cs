@@ -1311,6 +1311,26 @@ public class PruebasProyecto
     }
     
     [TestMethod]
+    public void ObtenerRecursosUsadosPorProyectoSiNoHayRecursos()
+    {
+        var proyecto = new Proyecto();
+        Assert.AreEqual(0, proyecto.RecursosUsadosPorProyecto().Count);
+    }
+
+    [TestMethod]
+    public void ObtenerRecursosUsadosPorProyectoSiHayRecursos()
+    {
+        var recurso = new Recurso();
+        var admin = new  Usuario { EsAdminSistema = true };
+        var proyecto = new Proyecto();
+        var t = new Tarea();
+        proyecto.AgregarTarea(t, admin);
+        proyecto.AsignarRecursoATarea(admin, t, recurso, 3);
+        
+        Assert.IsTrue(proyecto.RecursosUsadosPorProyecto().Contains(recurso));
+    }
+    
+    [TestMethod]
     public void ProyectoPuedeTenerLider()
     {
         var proyecto = new Proyecto();

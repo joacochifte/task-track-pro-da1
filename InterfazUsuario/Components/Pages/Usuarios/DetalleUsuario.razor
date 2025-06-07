@@ -3,10 +3,8 @@
 
 @using Controllers
 @using DTO
-@using InterfazUsuario.Data
 @inject ControllerGestorUsuarios Gu
 @inject NavigationManager Navigation
-@inject LogicaSesion LogicaSesion
 
 <PageTitle>Usuario: @_usuario.Nombre @_usuario.Apellido (@_usuario.Id)</PageTitle>
 
@@ -86,6 +84,9 @@
 
 
 @code {
+    [CascadingParameter]
+    public UsuarioDTO? UsuarioLogueado { get; set; }
+    
     [Parameter]
     public int IdUsuario { get; set; }
     
@@ -102,11 +103,8 @@
     private string? _mensajeError;
     private string? _mensajeContrasena;
 
-    private UsuarioDTO? _usuarioLogeado;
-
     protected override void OnInitialized()
     {
-        _usuarioLogeado = LogicaSesion.ObtenerUsuarioLogeado();
         _usuario = Gu.ObtenerUsuarioPorId(IdUsuario);
         _nuevoNombre = _usuario.Nombre;
         _nuevoApellido = _usuario.Apellido;
@@ -127,7 +125,7 @@
     {
         try
         {
-            Gu.EliminarUsuario(_usuario.Email,(UsuarioVerificarPermisosDTO) _usuarioLogeado);
+            Gu.EliminarUsuario(_usuario.Email,(UsuarioVerificarPermisosDTO) UsuarioLogueado);
             Volver();
         }
         catch (Exception e)
@@ -140,7 +138,7 @@
     {
         try
         {
-            Gu.ModificarNombre(_usuario.Email, _nuevoNombre,(UsuarioVerificarPermisosDTO) _usuarioLogeado);
+            Gu.ModificarNombre(_usuario.Email, _nuevoNombre,(UsuarioVerificarPermisosDTO) UsuarioLogueado);
             _mensajeError = null;
             RefrescarVista();
         }
@@ -156,7 +154,7 @@
     {
         try
         {
-            Gu.ModificarApellido(_usuario.Email, _nuevoApellido,(UsuarioVerificarPermisosDTO) _usuarioLogeado);
+            Gu.ModificarApellido(_usuario.Email, _nuevoApellido,(UsuarioVerificarPermisosDTO) UsuarioLogueado);
             _mensajeError = null;
             RefrescarVista();
         }
@@ -172,7 +170,7 @@
     {
         try
         {
-            Gu.ModificarEmail(_usuario.Email, _nuevoEmail,(UsuarioVerificarPermisosDTO) _usuarioLogeado);
+            Gu.ModificarEmail(_usuario.Email, _nuevoEmail,(UsuarioVerificarPermisosDTO) UsuarioLogueado);
             _mensajeError = null;
             RefrescarVista();
         }
@@ -188,7 +186,7 @@
     {
         try
         {
-            var contrasenaGenerada = Gu.ResetearContrasena(_usuario.Email,(UsuarioVerificarPermisosDTO) _usuarioLogeado);
+            var contrasenaGenerada = Gu.ResetearContrasena(_usuario.Email,(UsuarioVerificarPermisosDTO) UsuarioLogueado);
             _mensajeContrasena = $"La contraseña autogenerada para este usuario es {contrasenaGenerada}";
             _mensajeError = null;
         }
@@ -202,7 +200,7 @@
     {
         try
         {
-            Gu.RestablecerContrasenaPorDefecto(_usuario.Email,(UsuarioVerificarPermisosDTO) _usuarioLogeado);
+            Gu.RestablecerContrasenaPorDefecto(_usuario.Email,(UsuarioVerificarPermisosDTO) UsuarioLogueado);
             _mensajeContrasena = $"Se reestableció la contraseña del usuario a la contraseña por defecto: Usuario123!";
             _mensajeError = null;
         }

@@ -22,4 +22,5 @@ public class UsuarioDTO
             ProyectosEnLosQueEsMiembro = usuarioDto.ProyectosEnLosQueEsMiembro.Select(proyectoDto => (ProyectoResumenDTO) proyectoDto).ToList()
         };
     }
+
 }

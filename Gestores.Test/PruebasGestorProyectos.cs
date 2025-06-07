@@ -1,4 +1,5 @@
-﻿using Dominio;
+﻿using System.Text.Json;
+using Dominio;
 using Dominio.Excepciones;
 using Gestores.Repositorios;
 
@@ -406,13 +407,17 @@ public class PruebasGestorProyectos
     {
         var gestorProyectos = new GestorProyectos();
         var administradorDeProyecto = new Usuario("Juan", "Pérez", "juan@mail.com", _fechaEjemplo, "Abcd1234*");
-        var nuevoAdministradorDeProyecto = new Usuario("Marcos", "González", "marcos@mail.com", _fechaEjemplo, "Abcd1234*");
-        var administradorDeSistema = new Usuario("Camila", "Rodríguez", "camila@mail.com", _fechaEjemplo, "Abcd1234*") {EsAdminSistema = true};
-        var falsoAdministradorDeSistema = new Usuario("Matias", "Rodríguez", "matias@mail.com", _fechaEjemplo, "Abcd1234*");
+        var nuevoAdministradorDeProyecto =
+            new Usuario("Marcos", "González", "marcos@mail.com", _fechaEjemplo, "Abcd1234*");
+        var administradorDeSistema = new Usuario("Camila", "Rodríguez", "camila@mail.com", _fechaEjemplo, "Abcd1234*")
+            { EsAdminSistema = true };
+        var falsoAdministradorDeSistema =
+            new Usuario("Matias", "Rodríguez", "matias@mail.com", _fechaEjemplo, "Abcd1234*");
         var proyecto = new Proyecto("Proyecto", "Descripción", DateTime.Today, administradorDeProyecto);
 
         gestorProyectos.AgregarProyecto(proyecto, administradorDeSistema);
-        gestorProyectos.ModificarAdministradorDeProyecto(proyecto, nuevoAdministradorDeProyecto, falsoAdministradorDeSistema);
+        gestorProyectos.ModificarAdministradorDeProyecto(proyecto, nuevoAdministradorDeProyecto,
+            falsoAdministradorDeSistema);
     }
 
     [TestMethod]
@@ -430,7 +435,7 @@ public class PruebasGestorProyectos
         gestorProyectos.ModificarAdministradorDeProyecto(proyecto, nuevoAdministradorDeProyecto,
             administradorDeSistema);
     }
-    
+
     [TestMethod]
     public void UsuarioEsAdminDeAlgunProyecto()
     {
@@ -443,7 +448,7 @@ public class PruebasGestorProyectos
 
         Assert.IsTrue(gestorProyectos.EsAdminDeAlgunProyecto(administradorDeProyecto));
     }
-    
+
     [TestMethod]
     public void UsuarioNoEsAdminDeNingunProyecto()
     {
@@ -451,12 +456,12 @@ public class PruebasGestorProyectos
         var administradorDeProyecto = new Usuario("Juan", "Pérez", "juan@mail.com", _fechaEjemplo, "Abcd1234*");
         var usuario = new Usuario("Marcos", "González", "marcos@mail.com", _fechaEjemplo, "Abcd1234*");
         var proyecto = new Proyecto("Proyecto", "Descripción", DateTime.Today, administradorDeProyecto);
-        
+
         gestorProyectos.Proyectos.Add(proyecto);
 
         Assert.IsFalse(gestorProyectos.EsAdminDeAlgunProyecto(usuario));
     }
-    
+
     [TestMethod]
     public void DarProyectoConId()
     {
@@ -475,7 +480,7 @@ public class PruebasGestorProyectos
 
         Assert.AreEqual(gestorProyecto.ObtenerProyectoPorId(idProyectoAgregado), proyectoAgregado);
     }
-    
+
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
     public void DarProyectoConIdNoEncontrado()
@@ -495,7 +500,7 @@ public class PruebasGestorProyectos
 
         Assert.AreEqual(gestorProyecto.ObtenerProyectoPorId(idProyectoAgregado + 1), proyectoAgregado);
     }
-    
+
     [TestMethod]
     public void AgregarProyectoConAdmin()
     {
@@ -512,7 +517,7 @@ public class PruebasGestorProyectos
         Assert.IsTrue(gestorProyecto.Proyectos.Any(proyecto =>
             proyecto.Nombre == nombre && proyecto.Descripcion == descripcion && proyecto.FechaInicio == fechaInicio));
     }
-    
+
     [TestMethod]
     [ExpectedException(typeof(NoAutorizadoException))]
     public void AgregarProyectoConUsuarioNoAdministrador()
@@ -521,7 +526,7 @@ public class PruebasGestorProyectos
         var descripcion = "descripción";
         var fechaInicio = DateTime.Today;
         var usuario = new Usuario();
-        
+
         Proyecto proyecto = new Proyecto(nombre, descripcion, fechaInicio, usuario);
 
         GestorProyectos gestorProyecto = new GestorProyectos();
@@ -545,7 +550,7 @@ public class PruebasGestorProyectos
         Assert.IsTrue(proyectos.Contains(p1));
         Assert.IsTrue(proyectos.Contains(p2));
     }
-    
+
     [TestMethod]
     public void ObtenerProyectosVisiblesParaAdminDeUnProyectoPeroNoMiembro()
     {
@@ -559,7 +564,28 @@ public class PruebasGestorProyectos
         gestor.AgregarProyecto(p1, admin);
         gestor.AgregarProyecto(p2, admin);
         gestor.AsignarUsuarioAProyecto(usuario, p1, admin);
-        
+
+        var proyectos = gestor.ObtenerProyectosVisibles(usuario);
+
+        Assert.AreEqual(2, proyectos.Count);
+        Assert.IsTrue(proyectos.Contains(p1));
+        Assert.IsTrue(proyectos.Contains(p2));
+    }
+    
+    [TestMethod]
+    public void ObtenerProyectosVisiblesParaLiderDeUnProyectoPeroNoMiembro()
+    {
+        var gestor = new GestorProyectos();
+        var admin = new Usuario("Admin123!");
+        admin.EsAdminSistema = true;
+        var usuario = new Usuario("Usuario123!");
+        var p1 = new Proyecto("proyecto 1", "ssss", DateTime.Today);
+        var p2 = new Proyecto("proyecto 2", "ssss", DateTime.Today);
+        p1.Lider = usuario;
+        p2.Administrador = usuario;
+        gestor.AgregarProyecto(p1, admin);
+        gestor.AgregarProyecto(p2, admin);
+
         var proyectos = gestor.ObtenerProyectosVisibles(usuario);
 
         Assert.AreEqual(2, proyectos.Count);
@@ -571,13 +597,13 @@ public class PruebasGestorProyectos
     public void GestoresConMismoRepositorioCompartenLista()
     {
         var repo = new RepositorioEnMemoria<Proyecto>();
-        var gestor1 =  new GestorProyectos(repo);
-        var gestor2 =  new GestorProyectos(repo);
+        var gestor1 = new GestorProyectos(repo);
+        var gestor2 = new GestorProyectos(repo);
 
         var admin = new Usuario { EsAdminSistema = true };
         var p = new Proyecto();
         gestor1.AgregarProyecto(p, admin);
-        
+
         CollectionAssert.Contains(gestor2.Proyectos, p);
     }
 
@@ -586,12 +612,12 @@ public class PruebasGestorProyectos
     {
         var gp = new GestorProyectos();
         var recurso = new Recurso { CantidadDisponible = 3 };
-        
+
         var fechaInicio = DateTime.Today;
         var fechaFin = DateTime.Today.AddDays(1);
-        Assert.IsTrue(gp.ObtenerDisponibilidadRecurso(recurso, fechaInicio, fechaFin));
+        Assert.IsTrue(gp.ObtenerDisponibilidadRecurso(recurso, fechaInicio, fechaFin, 3));
     }
-    
+
     [TestMethod]
     public void ObtenerDisponibilidadRecursoEntreFechasConTareasQueAfectan()
     {
@@ -601,12 +627,12 @@ public class PruebasGestorProyectos
         var p = new Proyecto { Administrador = admin };
         gp.AgregarProyecto(p, admin);
         var t = new Tarea("A", "", DateTime.Today.AddDays(1), 24);
-        
+
         var fechaInicio = DateTime.Today;
         var fechaFin = DateTime.Today.AddDays(3);
         p.AgregarTarea(t, admin);
         p.AsignarRecursoATarea(admin, t, recurso, 3);
-        Assert.IsFalse(gp.ObtenerDisponibilidadRecurso(recurso, fechaInicio, fechaFin));
+        Assert.IsFalse(gp.ObtenerDisponibilidadRecurso(recurso, fechaInicio, fechaFin, 1));
     }
 
     [TestMethod]
@@ -618,12 +644,12 @@ public class PruebasGestorProyectos
         var p = new Proyecto { Administrador = admin };
         gp.AgregarProyecto(p, admin);
         var t = new Tarea("A", "", DateTime.Today.AddDays(5), 24);
-        
+
         var fechaInicio = DateTime.Today;
         var fechaFin = DateTime.Today.AddDays(3);
         p.AgregarTarea(t, admin);
         p.AsignarRecursoATarea(admin, t, recurso, 3);
-        Assert.IsTrue(gp.ObtenerDisponibilidadRecurso(recurso, fechaInicio, fechaFin));
+        Assert.IsTrue(gp.ObtenerDisponibilidadRecurso(recurso, fechaInicio, fechaFin, 3));
     }
 
     [TestMethod]
@@ -647,7 +673,7 @@ public class PruebasGestorProyectos
         p.AsignarRecursoATarea(admin, t, recurso, 3);
         Assert.AreEqual(DateTime.Today.AddDays(1), gp.EncontrarFechaDisponible(recurso, 1, 3));
     }
-    
+
     [TestMethod]
     [ExpectedException(typeof(RecursoIndisponibleException))]
     public void EncontrarFechaDisponibleTiraExcepcionSiNoSePuedeEncontrarFecha()
@@ -902,7 +928,7 @@ public class PruebasGestorProyectos
         
         gp.EliminarTarea(tarea, admin, proyecto);
     }
-    
+
     [TestMethod]
     public void EliminarTareaDelegaEnProyectoCorrectamente()
     {
@@ -910,12 +936,132 @@ public class PruebasGestorProyectos
         var proyecto = new Proyecto();
         var tarea = new Tarea();
         var admin = new Usuario() { EsAdminSistema = true };
-        
+
         proyecto.Tareas.Add(tarea);
         gp.AgregarProyecto(proyecto, admin);
-        
+
         gp.EliminarTarea(tarea, admin, proyecto);
-        
+
         Assert.IsTrue(!proyecto.Tareas.Contains(tarea));
+    }
+
+    [TestMethod]
+    public void ExportarProyectosLideradosPorDevuelveSoloProyectosDondeElUsuarioEsLider()
+    {
+        var hoy = DateTime.Today;
+        var usuarioLider = new Usuario { Email = "lider@example.com" };
+        var otroUsuario = new Usuario { Email = "otro@example.com" };
+
+        var proyectoLiderado = new Proyecto("Proyecto A", "desc", hoy) { Lider = usuarioLider };
+        var proyectoNoLiderado = new Proyecto("Proyecto B", "desc", hoy) { Lider = otroUsuario };
+
+        var gestor = new GestorProyectos();
+        gestor.AgregarProyecto(proyectoLiderado, new Usuario() { EsAdminSistema = true });
+        gestor.AgregarProyecto(proyectoNoLiderado, new Usuario() { EsAdminSistema = true });
+        var exportador = new ExportadorProyectosJSON();
+
+        var resultado = gestor.ExportarProyectosLideradosPor(usuarioLider, exportador);
+
+        Assert.IsTrue(resultado.Contains("Proyecto A"));
+        Assert.IsTrue(resultado.Contains("Nombre"));
+        Assert.IsFalse(resultado.Contains("Proyecto B"));
+    }
+
+    [TestMethod]
+    public void ProyectosLideradosPorDevuelveSoloProyectosDelUsuario()
+    {
+        var hoy = DateTime.Today;
+        var usuarioLider = new Usuario { Email = "lider@example.com" };
+        var otroUsuario = new Usuario { Email = "otro@example.com" };
+
+        var proyecto1 = new Proyecto("P1", "desc", hoy) { Lider = usuarioLider };
+        var proyecto2 = new Proyecto("P2", "desc", hoy) { Lider = otroUsuario };
+
+
+        var gestor = new GestorProyectos();
+        gestor.AgregarProyecto(proyecto1, new Usuario { EsAdminSistema = true });
+        gestor.AgregarProyecto(proyecto2, new Usuario { EsAdminSistema = true });
+
+        var resultado = gestor.ProyectosLideradosPor(usuarioLider);
+
+        Assert.AreEqual(1, resultado.Count);
+        Assert.AreSame(proyecto1, resultado[0]);
+    }
+
+    [TestMethod]
+    public void ModificarLiderDeProyectoConUsuarioAdmin()
+    {
+        var hoy = DateTime.Today;
+        var antiguoLider = new Usuario { Email = "lider@example.com" };
+        var nuevoLider = new Usuario { Email = "otro@example.com" };
+        var admin = new Usuario { EsAdminSistema = true };
+
+        var proyecto1 = new Proyecto("P1", "desc", hoy, admin, antiguoLider);
+
+        var gestor = new GestorProyectos();
+        gestor.AgregarProyecto(proyecto1, admin);
+
+        gestor.ModificarLiderDeProyecto(proyecto1, nuevoLider, admin);
+
+        Assert.AreEqual(nuevoLider, proyecto1.Lider);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(NoAutorizadoException))]
+    public void ModificarLiderDeProyectoConUsuarioNoAdmin()
+    {
+        var hoy = DateTime.Today;
+        var antiguoLider = new Usuario { Email = "lider@example.com" };
+        var nuevoLider = new Usuario { Email = "otro@example.com" };
+        var admin = new Usuario { EsAdminSistema = true };
+
+        var proyecto1 = new Proyecto("P1", "desc", hoy, admin, antiguoLider);
+
+        var gestor = new GestorProyectos();
+        gestor.AgregarProyecto(proyecto1, admin);
+
+        gestor.ModificarLiderDeProyecto(proyecto1, nuevoLider, antiguoLider);
+    }
+
+    [TestMethod]
+    public void ObtenerDisponibilidadDeRecursoPorFechaHayClavePorCadaFecha()
+    {
+        var gp = new GestorProyectos();
+        var r = new Recurso();
+        var dic = gp.DisponibilidadRecursoPorFechas(r, DateTime.Today, DateTime.Today.AddDays(2));
+        var fechas = new List<DateTime>
+        {
+            DateTime.Today,
+            DateTime.Today.AddDays(1),
+            DateTime.Today.AddDays(2),
+        };
+        CollectionAssert.AreEquivalent(fechas, dic.Keys);
+    }
+
+    [TestMethod]
+    public void ObtenerDisponibilidadDeRecursoPorFechaPorDefectoEsCantiadDeRecurso()
+    {
+        var gp = new GestorProyectos();
+        var recurso = new Recurso { CantidadDisponible = 3 };
+        var dic = gp.DisponibilidadRecursoPorFechas(recurso, DateTime.Today, DateTime.Today.AddDays(3));
+        Assert.IsTrue(dic.All(t => t.Value == 3));
+    }
+
+    [TestMethod]
+    public void ObtenerDisponibilidadDeRecursoPorFechasCuandoElRecursoEsUtilizado()
+    {
+        var gp = new GestorProyectos();
+        var recurso = new Recurso { CantidadDisponible = 3 };
+        var admin = new Usuario { EsAdminSistema = true };
+        var p = new Proyecto { Administrador = admin };
+        var t = new Tarea {FechaInicio = DateTime.Today, Duracion = 24};
+        gp.AgregarProyecto(p, admin);
+        p.AgregarTarea(t, admin);
+        p.AsignarRecursoATarea(admin, t, recurso, 2);
+
+        var dic = gp.DisponibilidadRecursoPorFechas(recurso, DateTime.Today, DateTime.Today.AddDays(4));
+        
+        Assert.AreEqual(1, dic[DateTime.Today]);
+        Assert.AreEqual(3, dic[DateTime.Today.AddDays(1)]);
     }
 }

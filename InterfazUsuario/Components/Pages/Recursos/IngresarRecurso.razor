@@ -33,7 +33,7 @@
         
         <div class="form group">
             <label for="cantidad" class="form-label">Cantidad</label>
-            <input id="cantidad" class="form-control" @bind="_cantidad" />
+            <input id="cantidad" class="form-control" type="number" min="0" @bind="_cantidad" />
         </div>
 
         <button type="button" class="btn btn-primary" @onclick="Guardar">Guardar</button>
@@ -52,6 +52,9 @@
     public int? ProyectoId { get; set; }
     [SupplyParameterFromQuery(Name = "origen")]
     public string? Origen { get; set; }
+    
+    [CascadingParameter]
+    public UsuarioDTO? UsuarioLogueado { get; set; }
     
     private string? _mensajeError;
 
@@ -85,7 +88,7 @@
                 proyectoParticipantes = (ProyectoParticipantesDTO)_proyecto;
             }
 
-            Gr.AgregarRecurso((UsuarioVerificarPermisosDTO)LogicaSesion.ObtenerUsuarioLogeado(), _nombre, _tipo, _cantidad, _descripcion, proyectoParticipantes);
+            Gr.AgregarRecurso((UsuarioVerificarPermisosDTO) UsuarioLogueado, _nombre, _tipo, _cantidad, _descripcion, proyectoParticipantes);
             _mensajeError = null;
             Navigation.NavigateTo(Origen ?? "/");
         }

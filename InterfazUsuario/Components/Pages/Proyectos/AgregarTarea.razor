@@ -1,13 +1,12 @@
 ﻿@page "/tareas/agregar-tarea/{IdProyecto:int}"
 @using Controllers
 @using DTO
-@using InterfazUsuario.Data
-@rendermode InteractiveServer
 
-@inject LogicaSesion LogicaSesion
 @inject NavigationManager NavigationManager
 @inject ControllerGestorProyectos Gp
 @inject ControllerGestorUsuarios Gu
+
+@rendermode InteractiveServer
 
 <PageTitle>Agregar Tarea</PageTitle>
 
@@ -52,6 +51,9 @@
     </div>
 </div>
 @code {
+    [CascadingParameter]
+    public UsuarioDTO? UsuarioLogueado { get; set; }
+    
     [Parameter] public int IdProyecto { get; set; }
     private string _nuevoTitulo;
     private string _nuevaDescripcion;
@@ -68,8 +70,8 @@
     protected override void OnInitialized()
     {
         _proyecto = Gp.ObtenerProyectoPorId(IdProyecto);
-        _usuarioLogueado = LogicaSesion.ObtenerUsuarioLogeado();
     }
+    
     private void OnMiembrosSeleccionadosChanged(ChangeEventArgs e)
     {
         var selectedOptions = ((IEnumerable<string>)e.Value).Select(int.Parse).ToList();

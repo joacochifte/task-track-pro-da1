@@ -515,4 +515,15 @@ public class Proyecto : EntidadBase
 
         return false;
     }
+    
+    public HashSet<Recurso> RecursosUsadosPorProyecto()
+    {
+        var recursos = new HashSet<Recurso>();
+        foreach (var tarea in Tareas)
+        {
+            tarea.RecursosUsadosPorTarea().ForEach(recurso => recursos.Add(recurso));
+        }
+        
+        return recursos;
+    }
 }

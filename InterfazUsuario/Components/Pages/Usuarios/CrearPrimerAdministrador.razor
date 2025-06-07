@@ -51,7 +51,7 @@
         try
         {
             Gu.AgregarAdministrador(_nombre, _apellido, _email, _fechaNacimiento, _contrasena, null);
-            Navigation.NavigateTo("/");
+            Navigation.NavigateTo("/", forceLoad: true);
         }
         catch (Exception e)
         {
