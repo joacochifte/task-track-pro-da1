@@ -13,8 +13,9 @@ public class Mapper :  Profile
         CreateMap<Usuario, UsuarioDTO>();
         CreateMap<UsuarioDTO, Usuario>();
         CreateMap<Usuario, UsuarioResumenDTO>();
-        
-        CreateMap<ProyectoDTO, Proyecto>();
+
+        CreateMap<ProyectoDTO, Proyecto>()
+            .ForMember(dest => dest.Id, opt => opt.Ignore());
         CreateMap<Proyecto, ProyectoDTO>();
         CreateMap<Proyecto, ProyectoResumenDTO>();
         CreateMap<ProyectoResumenDTO, Proyecto>();
