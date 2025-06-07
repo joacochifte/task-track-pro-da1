@@ -72,4 +72,6 @@ public interface IGestorProyectos
     public string ExportarProyectosLideradosPor(Usuario usuario, IExportadorProyectos exportador);
     public Dictionary<DateTime, int> DisponibilidadRecursoPorFechas(Recurso recurso, DateTime fechaInicio,
         DateTime fechaFin);
+
+    void EliminarLiderDeProyecto(ProyectoDTO proyecto, UsuarioVerificarPermisosDTO usuarioQueIntentaAsignar);
 }

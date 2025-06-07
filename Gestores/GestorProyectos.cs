@@ -490,4 +490,20 @@ public class GestorProyectos : IGestorProyectos
 
         return dic;
     }
+
+    public void EliminarLiderDeProyecto(ProyectoDTO proyectoDTO, UsuarioVerificarPermisosDTO usuarioQueIntentaEliminar)
+    {
+        var proyecto = ObtenerProyectoPorId(proyectoDTO.Id);
+        Usuario usuario = _mapper.Map<Usuario>(usuarioQueIntentaEliminar);
+        EliminarLiderDeProyecto(proyecto, usuario);
+    }
+
+    public void EliminarLiderDeProyecto(Proyecto proyecto, Usuario usuarioQueIntentaEliminar)
+    {
+        ValidarPermisosDeModificacionDeProyecto(usuarioQueIntentaEliminar, proyecto);
+        ValidarProyectoPerteneceAListaDeProyectos(proyecto);
+        proyecto.Lider = null;
+    }
+    
+    
 }

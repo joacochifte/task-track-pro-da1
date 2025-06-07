@@ -140,6 +140,11 @@ public class ControllerGestorProyectos
         _gestorProyectos.ModificarLiderDeProyecto(proyectoDTO, nuevoLiderDTO, UsuarioQueRealizaAccion);
     }
     
+    public void EliminarLiderDeProyecto(ProyectoDTO proyecto, UsuarioVerificarPermisosDTO usuarioQueIntentaAsignar)
+    {
+        _gestorProyectos.EliminarLiderDeProyecto(proyecto, usuarioQueIntentaAsignar);
+    }
+    
     public List<RecursoDTO> RecursosUsadosPorProyecto(ProyectoDTO proyectoDto)
     {
         throw new NotImplementedException();
@@ -150,4 +155,6 @@ public class ControllerGestorProyectos
     {
         throw new NotImplementedException();
     }
+
+    
 }
