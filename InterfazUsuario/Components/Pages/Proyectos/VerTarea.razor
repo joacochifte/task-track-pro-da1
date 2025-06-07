@@ -51,7 +51,7 @@ else
 }
 else
 {
-    <span><strong>Fecha de inicio: </strong> @_tarea.FechaInicio.ToShortDateString()</span>
+    <span><strong>Fecha de inicio: </strong> @_tarea.FechaInicio.ToString("dd/MM/yyyy")</span>
     <button @onclick="() => { _modificarFechaInicio = true; _nuevaFechaInicio = _tarea.FechaInicio; }" class="btn btn-primary btn-sm">Modificar</button>
 }
 <p>
