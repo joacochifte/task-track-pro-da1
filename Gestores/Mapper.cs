@@ -17,6 +17,7 @@ public class Mapper :  Profile
         CreateMap<ProyectoDTO, Proyecto>();
         CreateMap<Proyecto, ProyectoDTO>();
         CreateMap<Proyecto, ProyectoResumenDTO>();
+        CreateMap<ProyectoResumenDTO, Proyecto>();
         CreateMap<ProyectoParticipantesDTO, Proyecto>();
         
         CreateMap<RecursoDTO, Recurso>();
@@ -58,5 +59,12 @@ public class Mapper :  Profile
         CreateMap<Tarea, TareaIdTituloDTO>();
         
         CreateMap<DependenciaDTO, Dependencia>();
+        CreateMap<Dependencia, DependenciaDTO>();
+
+        CreateMap<SucesorDTO, Sucesor>();
+        CreateMap<Sucesor, SucesorDTO>();
+
+        CreateMap<Alerta, AlertaDTO>();
+        CreateMap<AlertaDTO, Alerta>();
     }
 }

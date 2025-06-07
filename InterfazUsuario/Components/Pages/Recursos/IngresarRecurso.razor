@@ -76,14 +76,16 @@
             _mensajeError = "Todos los campos son obligatorios.";
             return;
         }
+
         try
         {
             ProyectoParticipantesDTO proyectoParticipantes = null;
             if (_proyecto != null)
             {
-                proyectoParticipantes = (ProyectoParticipantesDTO) _proyecto;
+                proyectoParticipantes = (ProyectoParticipantesDTO)_proyecto;
             }
-            Gr.AgregarRecurso((UsuarioVerificarPermisosDTO) LogicaSesion.ObtenerUsuarioLogeado(), _nombre, _tipo, _cantidad, _descripcion, proyectoParticipantes);
+
+            Gr.AgregarRecurso((UsuarioVerificarPermisosDTO)LogicaSesion.ObtenerUsuarioLogeado(), _nombre, _tipo, _cantidad, _descripcion, proyectoParticipantes);
             _mensajeError = null;
             Navigation.NavigateTo(Origen ?? "/");
         }
@@ -92,6 +94,10 @@
             _mensajeError = e.Message;
         }
         catch (NoAutorizadoException e)
+        {
+            _mensajeError = e.Message;
+        }
+        catch (ArgumentException e)
         {
             _mensajeError = e.Message;
         }

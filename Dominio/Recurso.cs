@@ -30,7 +30,19 @@ public class Recurso : EntidadBase
         }
     }
 
-    public int CantidadDisponible { get; set; } = 1;
+    private int _cantidadDisponible = 1;
+
+    public int CantidadDisponible
+    {
+        get => _cantidadDisponible;
+        set
+        {
+            if (value < 0)
+                throw new ArgumentException("La cantidad disponible debe ser mayor a cero.");
+            _cantidadDisponible = value;
+        }
+    }
+
     public string Descripcion { get; set; } = "";
     public Recurso()
     {
