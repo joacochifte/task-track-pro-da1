@@ -165,4 +165,13 @@ public class PruebasRecurso
         r1.CantidadDisponible = nuevoValor;
         Assert.AreEqual(nuevoValor, r1.CantidadDisponible);
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void EstablecerCantidadDeRecursosNoPuedeSerMenorACero()
+    {
+        var r1 = new Recurso();
+        const int nuevoValor = -1;
+        r1.CantidadDisponible = nuevoValor;
+    }
 }
