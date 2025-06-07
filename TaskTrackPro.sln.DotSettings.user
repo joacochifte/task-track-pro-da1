@@ -15,72 +15,26 @@
 	<s:String x:Key="/Default/CodeInspection/ExcludedFiles/FilesAndFoldersToSkip2/=7020124F_002D9FFC_002D4AC3_002D8F3D_002DAAB8E0240759_002Ff_003AThrowHelper_002Ecs_002Fl_003A_002E_002E_003F_002E_002E_003F_002Econfig_003FJetBrains_003FRider2024_002E3_003Fresharper_002Dhost_003FDecompilerCache_003Fdecompiler_003F1bfed006d68e48c9bb05e4184a51e09b64c00_003F99_003Ff0c1cdd2_003FThrowHelper_002Ecs/@EntryIndexedValue">ForceIncluded</s:String>
 	<s:String x:Key="/Default/CodeInspection/ExcludedFiles/FilesAndFoldersToSkip2/=7020124F_002D9FFC_002D4AC3_002D8F3D_002DAAB8E0240759_002Ff_003AUnitTestRunner_002Ecs_002Fl_003A_002E_002E_003F_002E_002E_003F_002Econfig_003FJetBrains_003FRider2024_002E3_003Fresharper_002Dhost_003FDecompilerCache_003Fdecompiler_003F7a68ce0a7f004fd29a39e7e22579b7e627dc0_003F02_003F7d0a3a81_003FUnitTestRunner_002Ecs/@EntryIndexedValue">ForceIncluded</s:String>
 	<s:String x:Key="/Default/Environment/Highlighting/HighlightingSourceSnapshotLocation/@EntryValue">C:\Users\USUARIO\AppData\Local\JetBrains\Rider2025.1\resharper-host\temp\Rider\vAny\CoverageData\_TaskTrackPro.1393888143\Snapshot\snapshot.utdcvr</s:String>
-	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=07da9f9f_002D5ea6_002D4b23_002D95dc_002D079d77c464eb/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="ModificarContrasenaDelegaEnElGestorCorrectamente" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
-  &lt;TestAncestor&gt;&#xD;
-    &lt;TestId&gt;MSTest::0CC60FB1-5BC4-47A7-A6BA-7FB15EBE1E93::net8.0::Aplicacion.Test.PruebasControllerGestorUsuarios.ModificarContrasenaDelegaEnElGestorCorrectamente&lt;/TestId&gt;&#xD;
-    &lt;TestId&gt;MSTest::0CC60FB1-5BC4-47A7-A6BA-7FB15EBE1E93::net8.0::Aplicacion.Test.PruebasControllerGestorUsuarios.AgregarUsuarioDelegaEnElGestorCorrectamente&lt;/TestId&gt;&#xD;
-    &lt;TestId&gt;MSTest::0CC60FB1-5BC4-47A7-A6BA-7FB15EBE1E93::net8.0::Aplicacion.Test.PruebasControllerGestorUsuarios.AgregarAdministradorDelegaEnElGestorCorrectamente&lt;/TestId&gt;&#xD;
-    &lt;TestId&gt;MSTest::0CC60FB1-5BC4-47A7-A6BA-7FB15EBE1E93::net8.0::Aplicacion.Test.PruebasControllerGestorUsuarios.EliminarUsuarioDelegaEnElGestorCorrectamente&lt;/TestId&gt;&#xD;
-    &lt;TestId&gt;MSTest::0CC60FB1-5BC4-47A7-A6BA-7FB15EBE1E93::net8.0::Aplicacion.Test.PruebasControllerGestorUsuarios.ModificarNombreDelegaEnElGestorCorrectamente&lt;/TestId&gt;&#xD;
-    &lt;TestId&gt;MSTest::0CC60FB1-5BC4-47A7-A6BA-7FB15EBE1E93::net8.0::Aplicacion.Test.PruebasControllerGestorUsuarios.ModificarApellidoDelegaEnElGestorCorrectamente&lt;/TestId&gt;&#xD;
-    &lt;TestId&gt;MSTest::0CC60FB1-5BC4-47A7-A6BA-7FB15EBE1E93::net8.0::Aplicacion.Test.PruebasControllerGestorUsuarios.ModificarEmailDelegaEnElGestorCorrectamente&lt;/TestId&gt;&#xD;
-    &lt;TestId&gt;MSTest::0CC60FB1-5BC4-47A7-A6BA-7FB15EBE1E93::net8.0::Aplicacion.Test.PruebasControllerGestorUsuarios.ResetearContrasenaDelegaEnElGestorCorrectamente&lt;/TestId&gt;&#xD;
-    &lt;TestId&gt;MSTest::0CC60FB1-5BC4-47A7-A6BA-7FB15EBE1E93::net8.0::Aplicacion.Test.PruebasControllerGestorUsuarios.RestablecerContrasenaPorDefectoDelegaEnElGestorCorrectamente&lt;/TestId&gt;&#xD;
-  &lt;/TestAncestor&gt;&#xD;
-&lt;/SessionState&gt;</s:String>
+	
 	
 	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=0a801450_002Dbcdd_002D44ed_002D92b2_002De8a9fcc423d9/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="ExportarProyectosJSONConUnProyectoSinTareas" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
   &lt;TestAncestor&gt;&#xD;
     &lt;TestId&gt;MSTest::E22FFCB5-A1D5-4A11-93AA-17D982089A6A::net8.0::Dominio.Test.PruebasExportadorProyectosJSON&lt;/TestId&gt;&#xD;
   &lt;/TestAncestor&gt;&#xD;
 &lt;/SessionState&gt;</s:String>
-	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=1eb1a464_002D3eaa_002D404d_002D92e5_002D45043cc3590a/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="All tests from Solution" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
-  &lt;Solution /&gt;&#xD;
-&lt;/SessionState&gt;</s:String>
-	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=1f79e23f_002Df0f0_002D4f9a_002Dba4e_002D21ffe1204ce3/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="ObtenerTareaPorIdDelegaEnProyectoCorrectamente" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
-  &lt;TestAncestor&gt;&#xD;
-    &lt;TestId&gt;MSTest::592539E9-EB53-440A-98BB-7E284BE4BF09::net8.0::Gestores.Test.PruebasGestorProyectos.ObtenerTareaPorIdDelegaEnProyectoCorrectamente&lt;/TestId&gt;&#xD;
-    &lt;TestId&gt;MSTest::592539E9-EB53-440A-98BB-7E284BE4BF09::net8.0::Gestores.Test.PruebasGestorProyectos.ObtenerTareaPorIdDevuelveErrorSiProyectoNoPertenece&lt;/TestId&gt;&#xD;
-    &lt;TestId&gt;MSTest::0CC60FB1-5BC4-47A7-A6BA-7FB15EBE1E93::net8.0::Aplicacion.Test.PruebasControllerGestorProyectos.ObtenerTareaPorIdDelegaEnElGestorCorrectamente&lt;/TestId&gt;&#xD;
-    &lt;TestId&gt;MSTest::592539E9-EB53-440A-98BB-7E284BE4BF09::net8.0::Gestores.Test.PruebasGestorProyectos.TareasDisponiblesParaAsignarDevuelveErrorSiProyectoNoPertenece&lt;/TestId&gt;&#xD;
-    &lt;TestId&gt;MSTest::592539E9-EB53-440A-98BB-7E284BE4BF09::net8.0::Gestores.Test.PruebasGestorProyectos.TareasDisponiblesParaAsignarDelegaEnProyectoCorrectamente&lt;/TestId&gt;&#xD;
-    &lt;TestId&gt;MSTest::0CC60FB1-5BC4-47A7-A6BA-7FB15EBE1E93::net8.0::Aplicacion.Test.PruebasControllerGestorProyectos.TareasDisponiblesParaAsignarDelegaEnElGestorCorrectamente&lt;/TestId&gt;&#xD;
-  &lt;/TestAncestor&gt;&#xD;
-&lt;/SessionState&gt;</s:String>
+	
+	
 	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=302c9219_002D4f7a_002D4a5e_002Da60b_002Dc585d66baa89/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="ModificarCantidadTiraExcepcionSiEsMenorACero" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
   &lt;Solution /&gt;&#xD;
 &lt;/SessionState&gt;</s:String>
-	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=3e6e6ad9_002D8184_002D4663_002Da4ba_002D8af72119d444/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="AgregarProyectoConParamsDelegaEnElGestorCorrectamente" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
-  &lt;TestAncestor&gt;&#xD;
-    &lt;TestId&gt;MSTest::0CC60FB1-5BC4-47A7-A6BA-7FB15EBE1E93::net8.0::Aplicacion.Test.PruebasControllerGestorProyectos.AgregarProyectoConParamsDelegaEnElGestorCorrectamente&lt;/TestId&gt;&#xD;
-  &lt;/TestAncestor&gt;&#xD;
-&lt;/SessionState&gt;</s:String>
-	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=453b4e83_002D469e_002D4ec1_002D8082_002D1cb6ee6c7616/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="All tests from PruebasProyecto.cs" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
-  &lt;Solution /&gt;&#xD;
-&lt;/SessionState&gt;</s:String>
-	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=4e94f5a4_002D6dac_002D4239_002Db27e_002D2a307e6823e5/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="ExportarProyectosCSVListaVaciaRetornaStringVacio" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
-  &lt;TestAncestor&gt;&#xD;
-    &lt;TestId&gt;MSTest::E22FFCB5-A1D5-4A11-93AA-17D982089A6A::net8.0::Dominio.Test.PruebasExportadorProyectosCSV&lt;/TestId&gt;&#xD;
-    &lt;TestId&gt;MSTest::E22FFCB5-A1D5-4A11-93AA-17D982089A6A::net8.0::Dominio.Test.PruebasExportadorProyectosJSON&lt;/TestId&gt;&#xD;
-  &lt;/TestAncestor&gt;&#xD;
-&lt;/SessionState&gt;</s:String>
-	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=50350c94_002Dc1b9_002D4adf_002D95e8_002D01b71959e49e/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="All tests from Solution" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
-  &lt;Solution /&gt;&#xD;
-&lt;/SessionState&gt;</s:String>
-	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=545755da_002Dc1c2_002D4990_002D935d_002D4c12bdf07404/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="All tests from Solution #2" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
-  &lt;Solution /&gt;&#xD;
-&lt;/SessionState&gt;</s:String>
 	
-	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=1809343b_002Da674_002D4a75_002D95c2_002D327fefe6fc01/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="CrearProyectoResumenDTO" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
-  &lt;TestAncestor&gt;&#xD;
-    &lt;TestId&gt;MSTest::ECF0AE92-FD7C-4155-8D13-3EB56E109657::net8.0::Aplicacion.Test.PruebasProyectoResumenDTO.CrearProyectoResumenDTO&lt;/TestId&gt;&#xD;
-  &lt;/TestAncestor&gt;&#xD;
-&lt;/SessionState&gt;</s:String>
-	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=272ce2a4_002Dc0fc_002D42d0_002D9f4e_002D931394a10a6c/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="PruebasTareaResumenDTO" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
-  &lt;TestAncestor&gt;&#xD;
-    &lt;TestId&gt;MSTest::ECF0AE92-FD7C-4155-8D13-3EB56E109657::net8.0::Aplicacion.Test.PruebasTareaResumenDTO&lt;/TestId&gt;&#xD;
-  &lt;/TestAncestor&gt;&#xD;
-&lt;/SessionState&gt;</s:String>
+	
+	
+	
+	
+	
+	
+	
 	
 	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=3e175fea_002D574c_002D4840_002Da011_002D0a25b25f7e66/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="EliminarUsuarioLoBorraDeProyecto" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
   &lt;TestAncestor&gt;&#xD;
@@ -88,70 +42,9 @@
     &lt;TestId&gt;MSTest::592539E9-EB53-440A-98BB-7E284BE4BF09::net8.0::Gestores.Test.PruebasGestorUsuarios.EliminarUsuarioLoBorraDeTareasAsignadas&lt;/TestId&gt;&#xD;
   &lt;/TestAncestor&gt;&#xD;
 	
-	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=83372d8d_002D9846_002D4f95_002D8677_002Da8bc61c72b05/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="All tests from Solution" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
+	</s:String>
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=9369fdaf_002Dc41f_002D4372_002Db260_002De1e35d20644c/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="All tests from Solution" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
   &lt;Solution /&gt;&#xD;
 &lt;/SessionState&gt;</s:String>
-
-	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=6f916cea_002D53d3_002D436d_002Dba5f_002D55a721c092e1/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="CrearProyectoResumenDTO #2" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
-  &lt;TestAncestor&gt;&#xD;
-    &lt;TestId&gt;MSTest::ECF0AE92-FD7C-4155-8D13-3EB56E109657::net8.0::Aplicacion.Test.PruebasProyectoResumenDTO.CrearProyectoResumenDTO&lt;/TestId&gt;&#xD;
-  &lt;/TestAncestor&gt;&#xD;
-&lt;/SessionState&gt;</s:String>
-	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=9a644ea9_002D4f74_002D4512_002Da31c_002D96e7c3a37e35/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="PruebasGestorTareas" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
-  &lt;TestAncestor&gt;&#xD;
-    &lt;TestId&gt;MSTest::592539E9-EB53-440A-98BB-7E284BE4BF09::net8.0::Gestores.Test.PruebasGestorTareas&lt;/TestId&gt;&#xD;
-    &lt;TestId&gt;MSTest::0CC60FB1-5BC4-47A7-A6BA-7FB15EBE1E93::net8.0::Aplicacion.Test.PruebasControllerGestorTareas.CrearControllerGestorRecursos&lt;/TestId&gt;&#xD;
-    &lt;TestId&gt;MSTest::0CC60FB1-5BC4-47A7-A6BA-7FB15EBE1E93::net8.0::Aplicacion.Test.PruebasControllerGestorTareas.RecursosSinCantidadesDelegaEnElGestorCorrectamente&lt;/TestId&gt;&#xD;
-    &lt;TestId&gt;MSTest::0CC60FB1-5BC4-47A7-A6BA-7FB15EBE1E93::net8.0::Aplicacion.Test.PruebasControllerGestorTareas&lt;/TestId&gt;&#xD;
-    &lt;TestId&gt;MSTest::0CC60FB1-5BC4-47A7-A6BA-7FB15EBE1E93::net8.0::Aplicacion.Test.PruebasControllerGestorUsuarios&lt;/TestId&gt;&#xD;
-    &lt;TestId&gt;MSTest::0CC60FB1-5BC4-47A7-A6BA-7FB15EBE1E93::net8.0::Aplicacion.Test.PruebasControllerGestorRecursos&lt;/TestId&gt;&#xD;
-    &lt;TestId&gt;MSTest::592539E9-EB53-440A-98BB-7E284BE4BF09::net8.0::Gestores.Test.PruebasGestorUsuarios.AsignarMiembroATareaDelegaEnUsuarioCorrectamente&lt;/TestId&gt;&#xD;
-    &lt;TestId&gt;MSTest::592539E9-EB53-440A-98BB-7E284BE4BF09::net8.0::Gestores.Test.PruebasGestorUsuarios.ModificarContrasenaDelegaEnUsuarioCorrectamente&lt;/TestId&gt;&#xD;
-  &lt;/TestAncestor&gt;&#xD;
-&lt;/SessionState&gt;</s:String>
-	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=a0596f1b_002Dce9c_002D4657_002D99c6_002D971efd83ce67/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="DesasignarRecursoDeTareaDeTareaDevuelveErrorSiProyectoNoPertenece" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
-  &lt;TestAncestor&gt;&#xD;
-    &lt;TestId&gt;MSTest::592539E9-EB53-440A-98BB-7E284BE4BF09::net8.0::Gestores.Test.PruebasGestorProyectos.DesasignarRecursoDeTareaDeTareaDevuelveErrorSiProyectoNoPertenece&lt;/TestId&gt;&#xD;
-    &lt;TestId&gt;MSTest::592539E9-EB53-440A-98BB-7E284BE4BF09::net8.0::Gestores.Test.PruebasGestorProyectos.DesasignarRecursoDeTareaDelegaEnProyectoCorrectamente&lt;/TestId&gt;&#xD;
-    &lt;TestId&gt;MSTest::0CC60FB1-5BC4-47A7-A6BA-7FB15EBE1E93::net8.0::Aplicacion.Test.PruebasControllerGestorProyectos.DesasignarRecursoDeTareaDelegaEnElGestorCorrectamente&lt;/TestId&gt;&#xD;
-    &lt;TestId&gt;MSTest::592539E9-EB53-440A-98BB-7E284BE4BF09::net8.0::Gestores.Test.PruebasGestorProyectos.EliminarTareaDevuelveErrorSiProyectoNoPertenece&lt;/TestId&gt;&#xD;
-    &lt;TestId&gt;MSTest::592539E9-EB53-440A-98BB-7E284BE4BF09::net8.0::Gestores.Test.PruebasGestorProyectos.EliminarTareaDelegaEnProyectoCorrectamente&lt;/TestId&gt;&#xD;
-    &lt;TestId&gt;MSTest::0CC60FB1-5BC4-47A7-A6BA-7FB15EBE1E93::net8.0::Aplicacion.Test.PruebasControllerGestorProyectos.EliminarTareaDelegaEnElGestorCorrectamente&lt;/TestId&gt;&#xD;
-  &lt;/TestAncestor&gt;&#xD;
-&lt;/SessionState&gt;</s:String>
-	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=aa709f30_002D9e56_002D4d1a_002Db471_002D5536cc9627af/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="PruebasControllerGestorProyectos #2" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
-  &lt;TestAncestor&gt;&#xD;
-    &lt;TestId&gt;MSTest::0CC60FB1-5BC4-47A7-A6BA-7FB15EBE1E93::net8.0::Aplicacion.Test.PruebasControllerGestorProyectos&lt;/TestId&gt;&#xD;
-  &lt;/TestAncestor&gt;&#xD;
-&lt;/SessionState&gt;</s:String>
-	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=c905349d_002D458f_002D4e47_002D8e8a_002D44814ac499fc/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="PruebasControllerGestorProyectos" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
-  &lt;TestAncestor&gt;&#xD;
-    &lt;TestId&gt;MSTest::0CC60FB1-5BC4-47A7-A6BA-7FB15EBE1E93::net8.0::Aplicacion.Test.PruebasControllerGestorProyectos&lt;/TestId&gt;&#xD;
-  &lt;/TestAncestor&gt;&#xD;
-&lt;/SessionState&gt;</s:String>
-	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=cda87100_002D440d_002D4f8f_002D8bb7_002D4eb176a6ca57/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="ObtenerTareasNoCompletadasDevuelveListaVaciaSiNoHayTarea" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
-  &lt;TestAncestor&gt;&#xD;
-    &lt;TestId&gt;MSTest::592539E9-EB53-440A-98BB-7E284BE4BF09::net8.0::Gestores.Test.PruebasGestorProyectos.ObtenerTareasNoCompletadasDevuelveListaVaciaSiNoHayTarea&lt;/TestId&gt;&#xD;
-    &lt;TestId&gt;MSTest::592539E9-EB53-440A-98BB-7E284BE4BF09::net8.0::Gestores.Test.PruebasGestorProyectos.ObtenerTareasNoCompletadasDevuelveErrorSiProyectoNoPertenece&lt;/TestId&gt;&#xD;
-    &lt;TestId&gt;MSTest::592539E9-EB53-440A-98BB-7E284BE4BF09::net8.0::Gestores.Test.PruebasGestorProyectos.ObtenerTareasNoCompletadasDevuelveLasTareasNoCompletadas&lt;/TestId&gt;&#xD;
-    &lt;TestId&gt;MSTest::0CC60FB1-5BC4-47A7-A6BA-7FB15EBE1E93::net8.0::Aplicacion.Test.PruebasControllerGestorProyectos.TareasNoCompletadasDelegaEnElGestorCorrectamente&lt;/TestId&gt;&#xD;
-    &lt;TestId&gt;MSTest::0CC60FB1-5BC4-47A7-A6BA-7FB15EBE1E93::net8.0::Aplicacion.Test.PruebasControllerGestorUsuarios.MiembrosDisponiblesParaAgregarAProyectoDelegaEnElGestorCorrectamente&lt;/TestId&gt;&#xD;
-    &lt;TestId&gt;MSTest::0CC60FB1-5BC4-47A7-A6BA-7FB15EBE1E93::net8.0::Aplicacion.Test.PruebasControllerGestorUsuarios.IniciarSesionDelegaEnElGestorCorrectamente&lt;/TestId&gt;&#xD;
-    &lt;TestId&gt;MSTest::0CC60FB1-5BC4-47A7-A6BA-7FB15EBE1E93::net8.0::Aplicacion.Test.PruebasControllerGestorUsuarios.HayUsuariosDelegaEnElGestorCorrectamente&lt;/TestId&gt;&#xD;
-    &lt;TestId&gt;MSTest::0CC60FB1-5BC4-47A7-A6BA-7FB15EBE1E93::net8.0::Aplicacion.Test.PruebasControllerGestorUsuarios.ObtenerUsuarioPorIdDelegaEnElGestorCorrectamente&lt;/TestId&gt;&#xD;
-    &lt;TestId&gt;MSTest::592539E9-EB53-440A-98BB-7E284BE4BF09::net8.0::Gestores.Test.PruebasGestorProyectos.ObtenerTareaPorIdDevuelveErrorSiProyectoNoPertenece&lt;/TestId&gt;&#xD;
-    &lt;TestId&gt;MSTest::592539E9-EB53-440A-98BB-7E284BE4BF09::net8.0::Gestores.Test.PruebasGestorProyectos.ObtenerTareaPorIdDelegaEnProyectoCorrectamente&lt;/TestId&gt;&#xD;
-  &lt;/TestAncestor&gt;&#xD;
-&lt;/SessionState&gt;</s:String></s:String>
-	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=5fbfd778_002D2eb7_002D4db7_002Da0b8_002D3b89e0a360a9/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="ModificarDuracionDeTareaDelegaEnElGestorCorrectamente" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
-  &lt;TestAncestor&gt;&#xD;
-    &lt;TestId&gt;MSTest::0CC60FB1-5BC4-47A7-A6BA-7FB15EBE1E93::net8.0::Aplicacion.Test.PruebasControllerGestorTareas.ModificarDuracionDeTareaDelegaEnElGestorCorrectamente&lt;/TestId&gt;&#xD;
-  &lt;/TestAncestor&gt;&#xD;
-&lt;/SessionState&gt;</s:String>
-	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=63f7c392_002D45ad_002D4f72_002D9079_002D1654935a7d9d/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="AsignarMiembroATareaDevuelveErrorSiProyectoNoPertenece" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
-  &lt;TestAncestor&gt;&#xD;
-    &lt;TestId&gt;MSTest::592539E9-EB53-440A-98BB-7E284BE4BF09::net8.0::Gestores.Test.PruebasGestorProyectos.AsignarMiembroATareaDevuelveErrorSiProyectoNoPertenece&lt;/TestId&gt;&#xD;
-    &lt;TestId&gt;MSTest::592539E9-EB53-440A-98BB-7E284BE4BF09::net8.0::Gestores.Test.PruebasGestorProyectos.TareasDisponiblesParaAsignarDevuelveErrorSiProyectoNoPertenece&lt;/TestId&gt;&#xD;
-    &lt;TestId&gt;MSTest::592539E9-EB53-440A-98BB-7E284BE4BF09::net8.0::Gestores.Test.PruebasGestorProyectos.AsignarMiembroATareaDelegaEnProyectoCorrectamente&lt;/TestId&gt;&#xD;
-  &lt;/TestAncestor&gt;&#xD;
-&lt;/SessionState&gt;</s:String></wpf:ResourceDictionary>
+	
+	</wpf:ResourceDictionary>

@@ -38,6 +38,24 @@ public class PruebasGestorProyectos
         Assert.IsTrue(gestorProyecto.Proyectos.Any(proyecto =>
             proyecto.Nombre == nombre && proyecto.Descripcion == descripcion && proyecto.FechaInicio == fechaInicio));
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void AgregarProyectoConMismoNombreTiraError()
+    {
+        var nombre = "Nombre";
+        var descripcion = "descripción";
+        var fechaInicio = DateTime.Today;
+        var adminProyecto = new Usuario();
+        var usuarioQueIntentaAgregar = new Usuario();
+        usuarioQueIntentaAgregar.EsAdminSistema = true;
+        GestorProyectos gestorProyecto = new GestorProyectos();
+        gestorProyecto.AgregarProyecto(nombre, descripcion, fechaInicio, adminProyecto, usuarioQueIntentaAgregar);
+        gestorProyecto.AgregarProyecto(nombre, "descripcion2", fechaInicio, adminProyecto, usuarioQueIntentaAgregar);
+
+        Assert.IsTrue(gestorProyecto.Proyectos.Any(proyecto =>
+            proyecto.Nombre == nombre && proyecto.Descripcion == descripcion && proyecto.FechaInicio == fechaInicio));
+    }
 
     [TestMethod]
     public void EliminarProyecto()
