@@ -114,6 +114,7 @@ public class GestorUsuarios : IGestorUsuarios
     {
         var u = Usuarios.Find(u => u.Email == email) ?? throw new ArgumentException("No existe un usuario asociado con ese correo");
         var nuevaContrasena = u.ResetearContrasena();
+        _repositorio.Guardar();
         return nuevaContrasena;
     }
 
@@ -152,6 +153,7 @@ public class GestorUsuarios : IGestorUsuarios
         
         var u = Usuarios.Find(u => u.Email == email) ?? throw new ArgumentException("No existe un usuario asociado con ese correo");
         u.RestablecerContrasenaPorDefecto();
+        _repositorio.Guardar();
     }
 
     public UsuarioDTO ObtenerUsuarioDTOPorId(int id)
@@ -182,6 +184,7 @@ public class GestorUsuarios : IGestorUsuarios
         var usuario = Usuarios.FirstOrDefault(u => u.Email == email) ??
                       throw new ArgumentException($"No existe un usuario asociado con el email {email}");
         usuario.Nombre = nuevoNombre;
+        _repositorio.Guardar();
     }
 
     public void ModificarApellido(string email, string nuevoApellido,
@@ -201,6 +204,7 @@ public class GestorUsuarios : IGestorUsuarios
         var usuario = Usuarios.FirstOrDefault(u => u.Email == email) ??
                       throw new ArgumentException($"No existe un usuario asociado con el email {email}");
         usuario.Apellido = nuevoApellido;
+        _repositorio.Guardar();
     }
 
     public void ModificarEmail(string antiguoEmail, string nuevoEmail,
@@ -220,6 +224,7 @@ public class GestorUsuarios : IGestorUsuarios
         var usuario = Usuarios.FirstOrDefault(u => u.Email == antiguoEmail) ??
                       throw new ArgumentException($"No existe un usuario asociado con el email {antiguoEmail}");
         usuario.Email = nuevoEmail;
+        _repositorio.Guardar();
     }
 
     public bool HayUsuarios()
@@ -261,6 +266,7 @@ public class GestorUsuarios : IGestorUsuarios
     public void ModificarContrasena(Usuario usuario, string antiguaContrasena, string nuevaContrasena)
     {
         usuario.ModificarContrasena(antiguaContrasena, nuevaContrasena);
+        _repositorio.Guardar();
     }
 
     public List<AlertaDTO> ObtenerAlertasDeUsuario(int idUsuario)
@@ -274,5 +280,6 @@ public class GestorUsuarios : IGestorUsuarios
         var usuario = ObtenerUsuarioPorId(idUsuario);
         var alerta = usuario.Alertas.First(a => a.Titulo == tituloAlerta);
         alerta.Vista = true;
+        _repositorio.Guardar();
     }
 }

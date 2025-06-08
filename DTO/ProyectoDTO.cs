@@ -7,7 +7,7 @@ public class ProyectoDTO
     public string Descripcion { get; set; }
     public DateTime FechaInicio { get; set; }
     public List<UsuarioDTO> MiembrosDelProyecto { get; set; } = [];
-    public List<TareaDTO> Tareas { get; } = [];
+    public List<TareaDTO> Tareas { get; set; } = [];
     public UsuarioDTO Administrador { get; set; }
     public UsuarioDTO? Lider { get; set; }
     public int DuracionEnHoras { get; set; } = 0;

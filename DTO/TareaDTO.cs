@@ -17,7 +17,7 @@ public class TareaDTO
     public DateTime FechaFin { get; set; }
     public DateTime FechaCompletada { get; set; }
     public bool Atrasada { get; set; }
-    public Dictionary<RecursoDTO, int> Recursos { get; set; } = new();
+    public ICollection<RecursoTareaDTO> Recursos { get; set; } = [];
     public List<SucesorDTO> Sucesores { get; set; } = [];
     public List<DependenciaDTO> Dependencias { get; set; } = [];
     public EstadoTarea Estado { get; set; } = EstadoTarea.Pendiente;

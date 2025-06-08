@@ -259,7 +259,6 @@ else
     private List<TareaDTO> _sucesores;
     private List<UsuarioDTO> _miembros;
     private List<UsuarioResumenDTO> _miembrosDisponiblesParaAsignar;
-    private List<KeyValuePair<RecursoDTO, int>> _recursosAsignadosATarea;
     private int _cantidadRecursos;
     private List<RecursoResumenDTO> _recursosDisponiblesParaAsignar;
 
@@ -305,7 +304,6 @@ else
         var primerMiembro = _miembrosDisponiblesParaAsignar.FirstOrDefault();
         _idMiembroAAsignar = primerMiembro != null ? primerMiembro.Id : -1;
 
-        _recursosAsignadosATarea = _tarea.Recursos.ToList();
         _recursosDisponiblesParaAsignar = Gr.RecursosNoAsignadosATarea((TareaAsignadosDTO) _tarea);
         var primerRecurso = _recursosDisponiblesParaAsignar.FirstOrDefault();
         _idRecursoAAsignar = primerRecurso != null ? primerRecurso.Id : -1;

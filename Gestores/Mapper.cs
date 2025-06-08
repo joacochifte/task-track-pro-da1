@@ -68,5 +68,8 @@ public class Mapper :  Profile
 
         CreateMap<Alerta, AlertaDTO>();
         CreateMap<AlertaDTO, Alerta>();
+
+        CreateMap<RecursoTareaDTO, RecursoTarea>();
+        CreateMap<RecursoTarea, RecursoTareaDTO>();
     }
 }

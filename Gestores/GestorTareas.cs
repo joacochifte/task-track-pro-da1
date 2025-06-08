@@ -93,6 +93,7 @@ public class GestorTareas : IGestorTareas
             Tipo = dependenciaDTO.Tipo
         };
         tarea.AgregarDependencia(dependencia);
+        _repositorio.Guardar();
     }
         
     public void AgregarDependencia(Tarea tarea, Dependencia dependencia)
@@ -105,6 +106,7 @@ public class GestorTareas : IGestorTareas
         var proyecto = _repositorio.ObtenerPorId(tareaDTO.IdProyecto);
         var tarea = proyecto.ObtenerTareaPorId(tareaDTO.Id);
         tarea.EliminarDependencia(dependenciaId);
+        _repositorio.Guardar();
     }
         
     public void EliminarDependencia(Tarea tarea, int dependenciaId)

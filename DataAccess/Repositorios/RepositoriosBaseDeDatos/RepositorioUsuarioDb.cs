@@ -24,7 +24,7 @@ public class RepositorioUsuarioDb : IRepositorio<Usuario>
 
     public Usuario ObtenerPorId(int id)
     {
-        return _sql.Usuarios
+        return ObtenerTodos()
             .FirstOrDefault(u => u.Id == id) ??
                throw new ArgumentException($"No existe usuario con id {id}");
     }

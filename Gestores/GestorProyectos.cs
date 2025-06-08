@@ -133,6 +133,7 @@ public class GestorProyectos : IGestorProyectos
     {
         ValidarPermisosDeEliminacionYAsignacion(usuarioQueIntentaModificar, proyecto);
         proyecto.AgregarMiembro(usuario);
+        _repositorio.Guardar();
     }
 
     public void EliminarUsuarioDeProyecto(UsuarioDTO usuarioAEliminarDTO, int proyectoId,
@@ -392,6 +393,7 @@ public class GestorProyectos : IGestorProyectos
         Usuario usuarioQueIntenta =  _mapper.Map<Usuario>(usuarioQueIntentaAsignarDTO);
         Tarea tarea = ObtenerTareaPorId(tareaId, proyecto);
         AsignarMiembroATarea(usuario, tarea, usuarioQueIntenta, proyecto);
+        _repositorio.Guardar();
     }
         
     public void AsignarMiembroATarea(Usuario miembroDeProyecto, Tarea tarea, Usuario usuarioQueIntentaAsignar, Proyecto proyecto)

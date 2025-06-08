@@ -8,7 +8,6 @@
 
     <ItemGroup>
       <ProjectReference Include="..\DTO\DTO.csproj" />
-      <ProjectReference Include="..\Aplicacion\Aplicacion.csproj" />
       <ProjectReference Include="..\DataAccess\DataAccess.csproj" />
       <ProjectReference Include="..\Dominio\Dominio.csproj" />
     </ItemGroup>
