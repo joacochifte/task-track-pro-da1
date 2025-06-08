@@ -1,11 +1,12 @@
-﻿using AutoMapper;
+using AutoMapper;
 using DTO;
+using DataAccess;
+using DataAccess.InterfacesRepositorios;
+using DataAccess.Repositorios.RepositoriosBaseDeDatos;
 using Dominio;
 using Dominio.Excepciones;
-using Dominio.InterfacesRepositorios;
 using Dominio.InterfacesExportadores;
 using Gestores.Interfaces;
-using Gestores.Repositorios;
 
 namespace Gestores;
 
@@ -18,7 +19,9 @@ public class GestorProyectos : IGestorProyectos
     
     public GestorProyectos()
     {
-        _repositorio = new RepositorioEnMemoria<Proyecto>();
+        var nombreBd = Guid.NewGuid().ToString("N");
+        var opciones = HelperBdEnMemoria.ObtenerContexto(nombreBd);
+        _repositorio = new RepositorioProyectoDb(opciones);
     }
 
     public GestorProyectos(IRepositorio<Proyecto> repositorio)
@@ -129,7 +132,6 @@ public class GestorProyectos : IGestorProyectos
     public void AsignarUsuarioAProyecto(Usuario usuario, Proyecto proyecto, Usuario usuarioQueIntentaModificar)
     {
         ValidarPermisosDeEliminacionYAsignacion(usuarioQueIntentaModificar, proyecto);
-        usuario.AsignarAProyecto(proyecto);
         proyecto.AgregarMiembro(usuario);
     }
 
@@ -326,16 +328,20 @@ public class GestorProyectos : IGestorProyectos
         var usuario = _mapper.Map<Usuario>(usuarioVerificarPermisosDto);
         
         var proyecto = _repositorio.ObtenerPorId(proyectoDto.Id);
-        
+
+        AgregarTareaAProyecto(proyecto, tarea, usuario);
+
+        tareaDto.Id = tarea.Id;
+    }
+
+    public void AgregarTareaAProyecto(Proyecto proyecto, Tarea tarea, Usuario usuario)
+    {
         ValidarProyectoPerteneceAListaDeProyectos(proyecto);
 
         proyecto.AgregarTarea(tarea, usuario);
         
         _repositorio.Actualizar(proyecto);
-
-        tareaDto.Id = tarea.Id;
     }
-
 
     public List<TareaDTO> TareasNoCompletadas(ProyectoDTO proyectoDto)
     {

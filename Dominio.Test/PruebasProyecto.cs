@@ -691,8 +691,8 @@ public class PruebasProyecto
 
         proyecto.AsignarRecursoATarea(usuario, tarea, recurso, 3);
         
-        Assert.IsTrue(tarea.Recursos.ContainsKey(recurso));
-        Assert.AreEqual(3, tarea.Recursos[recurso]);
+        Assert.IsTrue(tarea.RecursoPerteneceATarea(recurso));
+        Assert.AreEqual(3, tarea.UsoTotalDeRecurso(recurso));
     }
 
     [TestMethod]
@@ -708,7 +708,7 @@ public class PruebasProyecto
         proyecto.MiembrosDelProyecto.Add(usuario);
         proyecto.AsignarRecursoATarea(usuario, tarea, recurso, 3);
         
-        Assert.IsFalse(tarea.Recursos.ContainsKey(recurso));
+        Assert.IsFalse(tarea.RecursoPerteneceATarea(recurso));
     }
 
     [TestMethod]
@@ -724,7 +724,7 @@ public class PruebasProyecto
         proyecto.Administrador = usuario;
         proyecto.AsignarRecursoATarea(usuario, tarea, recurso, 3);
         
-        Assert.IsFalse(tarea.Recursos.ContainsKey(recurso));
+        Assert.IsFalse(tarea.RecursoPerteneceATarea(recurso));
     }
     [TestMethod]
     [ExpectedException(typeof(InvalidOperationException))]
@@ -751,14 +751,14 @@ public class PruebasProyecto
         Tarea tarea = new Tarea("T", "", 20);
         Recurso recurso = new Recurso();
         
-        tarea.Recursos.Add(recurso, 2);
+        tarea.AgregarRecurso(recurso, 2);
         proyecto.Tareas.Add(tarea);
         proyecto.MiembrosDelProyecto.Add(usuario);
         proyecto.Administrador = usuario;
         
         proyecto.DesasignarRecursoDeTarea(usuario, tarea, recurso);
         
-        Assert.IsTrue(!tarea.Recursos.ContainsKey(recurso) && tarea.Recursos.Count == 0);
+        Assert.IsTrue(!tarea.RecursoPerteneceATarea(recurso) && tarea.Recursos.Count == 0);
     }
     
     [TestMethod]
@@ -771,7 +771,7 @@ public class PruebasProyecto
         Tarea tarea = new Tarea("T", "", 20);
         Recurso recurso = new Recurso();
         
-        tarea.Recursos.Add(recurso, 2);
+        tarea.AgregarRecurso(recurso, 2);
         proyecto.Tareas.Add(tarea);
         proyecto.MiembrosDelProyecto.Add(usuario);
         proyecto.Administrador = admin;
@@ -789,7 +789,7 @@ public class PruebasProyecto
         Recurso recurso = new Recurso();
         proyecto.Administrador = admin;
         
-        tarea.Recursos.Add(recurso, 2);
+        tarea.AgregarRecurso(recurso, 2);
         proyecto.MiembrosDelProyecto.Add(admin);
         
         
@@ -804,12 +804,12 @@ public class PruebasProyecto
         Tarea tarea = new Tarea("T", "", 20);
         Recurso recurso = new Recurso();
         
-        tarea.Recursos.Add(recurso, 2);
+        tarea.AgregarRecurso(recurso, 2);
         proyecto.Tareas.Add(tarea);
         
         proyecto.DesasignarRecursoDeTarea(admin, tarea, recurso);
         
-        Assert.IsTrue(!tarea.Recursos.ContainsKey(recurso) && tarea.Recursos.Count == 0);
+        Assert.IsTrue(tarea.UsoTotalDeRecurso(recurso) == 0 && tarea.Recursos.Count == 0);
     }
     
     [TestMethod]
@@ -820,14 +820,14 @@ public class PruebasProyecto
         Tarea tarea = new Tarea("T", "", 20);
         Recurso recurso = new Recurso();
         
-        tarea.Recursos.Add(recurso, 2);
+        tarea.AgregarRecurso(recurso, 2);
         proyecto.Tareas.Add(tarea);
 
-        var nuevaCantidad = 5;
+        const int NuevaCantidad = 5;
         
-        proyecto.ModificarCantidadRecursoDeTarea(admin, tarea, recurso, nuevaCantidad);
+        proyecto.ModificarCantidadRecursoDeTarea(admin, tarea, recurso, NuevaCantidad);
         
-        Assert.IsTrue(tarea.Recursos.ContainsValue(5));
+        Assert.AreEqual(NuevaCantidad, tarea.UsoTotalDeRecurso(recurso));
     }
     
     [TestMethod]
@@ -840,7 +840,7 @@ public class PruebasProyecto
         Tarea tarea = new Tarea("T", "", 20);
         Recurso recurso = new Recurso();
         
-        tarea.Recursos.Add(recurso, 2);
+        tarea.AgregarRecurso(recurso, 2);
         proyecto.Tareas.Add(tarea);
 
         var nuevaCantidad = 5;
@@ -857,14 +857,14 @@ public class PruebasProyecto
         Tarea tarea = new Tarea("T", "", 20);
         Recurso recurso = new Recurso();
         
-        tarea.Recursos.Add(recurso, 2);
+        tarea.AgregarRecurso(recurso, 2);
         proyecto.Tareas.Add(tarea);
 
-        var nuevaCantidad = 5;
+        const int nuevaCantidad = 5;
         
         proyecto.ModificarCantidadRecursoDeTarea(adminSistemas, tarea, recurso, nuevaCantidad);
         
-        Assert.IsTrue(tarea.Recursos.ContainsValue(5));
+        Assert.AreEqual(nuevaCantidad, tarea.UsoTotalDeRecurso(recurso));
     }
     
     [TestMethod]
@@ -892,7 +892,7 @@ public class PruebasProyecto
         Tarea tarea = new Tarea("T", "", 20);
         Recurso recurso = new Recurso();
         
-        tarea.Recursos.Add(recurso, 2);
+        tarea.AgregarRecurso(recurso, 2);
 
         var nuevaCantidad = 5;
         
@@ -1125,45 +1125,6 @@ public class PruebasProyecto
         Assert.AreEqual(0, t2.Holgura);
     }
     
-    [TestMethod]
-    public void Tarea_IdsSonUnicos()
-    {
-        Proyecto proyecto = new Proyecto();
-        for (int i = 0; i < 7; i++)
-        {
-            proyecto.Tareas.Add(new Tarea());
-        }
-        bool hayIguales = false;
-        foreach (Tarea tarea in proyecto.Tareas)
-        {
-            int idTarea = tarea.Id;
-            int contador = 0;
-            foreach (Tarea tarea2 in proyecto.Tareas)
-            {
-                int idTarea2 = tarea2.Id;
-                if (idTarea == idTarea2)
-                {
-                    contador++;
-                }
-            }
-
-            if (contador > 1)
-            {
-                hayIguales = true;
-            }
-        }
-        Assert.IsFalse(hayIguales);
-    }
-    
-    [TestMethod]
-    public void ProyectosConIdDiferenciadosPorUnaUnidad()
-    {
-        var p1 = new Proyecto();
-        var p2 = new Proyecto();
-    
-        Assert.AreEqual(p1.Id + 1, p2.Id);
-    }
-
     [TestMethod]
     public void AsignarProyectoDeTareaAlAgregarTareaAProyecto()
     {

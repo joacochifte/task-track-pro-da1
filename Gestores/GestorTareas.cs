@@ -1,6 +1,6 @@
 ﻿using AutoMapper;
+using DataAccess.InterfacesRepositorios;
 using Dominio;
-using Dominio.InterfacesRepositorios;
 using DTO;
 using Gestores.Interfaces;
 

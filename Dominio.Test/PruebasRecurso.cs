@@ -142,15 +142,6 @@ public class PruebasRecurso
     }
     
     [TestMethod]
-    public void RecursosConIdDiferenciadosPorUnaUnidad()
-    {
-        var r1 = new Recurso();
-        var r2 = new Recurso();
-    
-        Assert.AreEqual(r1.Id + 1, r2.Id);
-    }
-
-    [TestMethod]
     public void ObtenerCantidadDeRecursoPorDefectoEn1()
     {
         var r1 = new Recurso();

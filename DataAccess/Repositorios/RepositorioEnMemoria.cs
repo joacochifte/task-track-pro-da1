@@ -1,10 +1,12 @@
-﻿using Dominio;
-using Dominio.InterfacesRepositorios;
+﻿using DataAccess.InterfacesRepositorios;
+using Dominio;
 
-namespace Gestores.Repositorios;
+namespace DataAccess.Repositorios;
 
 public class RepositorioEnMemoria<T> : IRepositorio<T> where T : EntidadBase
 {
+    private int _contadorIds = 1;
+    
     private readonly List<T> _entidades = [];
     
     public IEnumerable<T> ObtenerTodos()
@@ -12,14 +14,12 @@ public class RepositorioEnMemoria<T> : IRepositorio<T> where T : EntidadBase
         return _entidades;
     }
 
-    public void Insertar(T entidad)
+    public T Insertar(T entidad)
     {
-        if (_entidades.Any(x => x.Id == entidad.Id))
-        {
-            throw new InvalidOperationException($"Ya existe un registro con el id {entidad.Id}");
-            
-        }
+        entidad.Id = _contadorIds++;
         _entidades.Add(entidad);
+
+        return entidad;
     }
 
     public T ObtenerPorId(int id)

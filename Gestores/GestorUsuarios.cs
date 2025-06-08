@@ -1,10 +1,11 @@
 using AutoMapper;
 using DTO;
+using DataAccess;
+using DataAccess.InterfacesRepositorios;
+using DataAccess.Repositorios.RepositoriosBaseDeDatos;
 using Dominio;
 using Dominio.Excepciones;
-using Dominio.InterfacesRepositorios;
 using Gestores.Interfaces;
-using Gestores.Repositorios;
 
 namespace Gestores;
 
@@ -17,7 +18,9 @@ public class GestorUsuarios : IGestorUsuarios
 
     public GestorUsuarios()
     {
-        _repositorio = new RepositorioEnMemoria<Usuario>();
+        var nombreBd = Guid.NewGuid().ToString("N");
+        var opciones = HelperBdEnMemoria.ObtenerContexto(nombreBd);
+        _repositorio = new RepositorioUsuarioDb(opciones);
     }
 
     public GestorUsuarios(IRepositorio<Usuario> repositorio)

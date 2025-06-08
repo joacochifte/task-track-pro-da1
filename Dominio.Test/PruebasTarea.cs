@@ -64,8 +64,8 @@ public class PruebasTarea
         t.AgregarRecurso(r, 2);
         
         Assert.AreEqual(1, t.Recursos.Count);
-        Assert.IsTrue(t.Recursos.ContainsKey(r));
-        Assert.AreEqual(2, t.Recursos[r]);
+        Assert.IsTrue(t.RecursoPerteneceATarea(r));
+        Assert.AreEqual(2, t.UsoTotalDeRecurso(r));
     }
     
     [TestMethod]
@@ -76,12 +76,12 @@ public class PruebasTarea
         Recurso recurso2 = new Recurso() { Nombre = "NombreRecurso2", Tipo = "Tipo" };
         
 
-        tarea.Recursos.Add(recurso1, 2);
-        tarea.Recursos.Add(recurso2, 2);
+        tarea.AgregarRecurso(recurso1, 2);
+        tarea.AgregarRecurso(recurso2, 2);
 
         tarea.DesasignarRecurso(recurso2);
         
-        Assert.IsTrue(tarea.Recursos.ContainsKey(recurso1) && tarea.Recursos.Count == 1);
+        Assert.IsTrue(tarea.RecursoPerteneceATarea(recurso1) && !tarea.RecursoPerteneceATarea(recurso2));
 
     }
     
@@ -520,15 +520,6 @@ public class PruebasTarea
     }
   
     [TestMethod]
-    public void TareasConIdDiferenciadosPorUnaUnidad()
-    {
-        Tarea t1 = new Tarea();
-        Tarea t2 = new Tarea();
-        
-        Assert.AreEqual(t1.Id + 1, t2.Id);
-    }
-
-    [TestMethod]
     public void ObtenerProyectoPorDefectoNull()
     {
         Tarea t1 = new Tarea();
@@ -608,10 +599,10 @@ public class PruebasTarea
         var recurso2 = new Recurso() { Nombre = "NombreRecurso2", Tipo = "Tipo" };
         var recurso3 = new Recurso() { Nombre = "NombreRecurso3", Tipo = "Tipo" };
         var recurso4 = new Recurso() { Nombre = "NombreRecurso4", Tipo = "Tipo" };
-        tarea.Recursos.Add(recurso1, 1);
-        tarea.Recursos.Add(recurso2, 1);
-        tarea.Recursos.Add(recurso3, 1);
-        tarea.Recursos.Add(recurso4, 1);
+        tarea.AgregarRecurso(recurso1, 1);
+        tarea.AgregarRecurso(recurso2, 1);
+        tarea.AgregarRecurso(recurso3, 1);
+        tarea.AgregarRecurso(recurso4, 1);
         
         List<Recurso> listaEsperada = new List<Recurso>();
         listaEsperada.Add(recurso1);
@@ -682,5 +673,49 @@ public class PruebasTarea
     {
         var t = new Tarea { FechaInicio = DateTime.Today, Duracion = 24 };
         Assert.AreEqual(DateTime.Today.AddDays(1), t.FechaFin);
+    }
+
+    [TestMethod]
+    public void AsignarDependenciaATareaSeAsignaASiMismaComoSucesor()
+    {
+        var t1 = new Tarea
+        {
+            Titulo = "A"
+        };
+
+        var t2 = new Tarea
+        {
+            Titulo = "B"
+        };
+
+        var a_b = new Dependencia
+        {
+            Tarea = t1
+        };
+        t2.AgregarDependencia(a_b);
+        
+        Assert.AreEqual(t2, a_b.TareaSucesora);
+    }
+
+    [TestMethod]
+    public void AsignarSUcesorATareaSeAsignaASiMismaComoPredecesor()
+    {
+        var t1 = new Tarea
+        {
+            Titulo = "A"
+        };
+
+        var t2 = new Tarea
+        {
+            Titulo = "B"
+        };
+
+        var a_b = new Sucesor
+        {
+            Tarea = t2
+        };
+        t1.AgregarSucesor(a_b);
+        
+        Assert.AreEqual(t1, a_b.TareaPredecesora);
     }
 }

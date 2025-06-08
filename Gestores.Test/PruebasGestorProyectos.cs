@@ -1,7 +1,7 @@
-﻿using System.Text.Json;
+using DataAccess.Repositorios;
+using System.Text.Json;
 using Dominio;
 using Dominio.Excepciones;
-using Gestores.Repositorios;
 using Gestores.Exportadores;
 
 namespace Gestores.Test;
@@ -841,7 +841,7 @@ public class PruebasGestorProyectos
 
         gp.AsignarRecursoATarea(usuario, tarea, recurso, 3, proyecto);
         
-        Assert.IsTrue(tarea.Recursos.ContainsKey(recurso) && tarea.Recursos[recurso] == 3);
+        Assert.IsTrue(tarea.RecursoPerteneceATarea(recurso) && tarea.UsoTotalDeRecurso(recurso) == 3);
     }
     
     [TestMethod]
@@ -913,7 +913,7 @@ public class PruebasGestorProyectos
         
         gp.DesasignarRecursoDeTarea(admin, tarea, recurso, proyecto);
         
-        Assert.IsTrue(!tarea.Recursos.ContainsKey(recurso));
+        Assert.IsTrue(!tarea.RecursoPerteneceATarea(recurso));
     }
     
     [TestMethod]

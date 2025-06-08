@@ -1,10 +1,11 @@
 using AutoMapper;
 using DTO;
+using DataAccess;
+using DataAccess.InterfacesRepositorios;
+using DataAccess.Repositorios.RepositoriosBaseDeDatos;
 using Dominio;
 using Dominio.Excepciones;
-using Dominio.InterfacesRepositorios;
 using Gestores.Interfaces;
-using Gestores.Repositorios;
 
 namespace Gestores;
 
@@ -16,7 +17,9 @@ public class GestorRecursos : IGestorRecursos
 
     public GestorRecursos()
     {
-        _repositorio = new RepositorioEnMemoria<Recurso>();
+        var nombreBd = Guid.NewGuid().ToString("N");
+        var opciones = HelperBdEnMemoria.ObtenerContexto(nombreBd);
+        _repositorio = new RepositorioRecursoDb(opciones);
     }
     
     public GestorRecursos(IRepositorio<Recurso> repositorio)
@@ -197,6 +200,6 @@ public class GestorRecursos : IGestorRecursos
 
     public List<Recurso> RecursosNoAsignadosATarea(Tarea tarea)
     {
-        return Recursos.Where(r => !tarea.Recursos.Any(par => par.Key.Equals(r))).ToList();
+        return Recursos.Where(r => tarea.UsoTotalDeRecurso(r) == 0).ToList();
     }
 }

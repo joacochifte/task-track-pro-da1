@@ -20,8 +20,8 @@ public class PruebasGestorTareas
         var recurso1 =  new Recurso() {Nombre = "Recurso1"};
         var recurso2 =  new Recurso() {Nombre = "Recurso2"};
         
-        tarea.Recursos.Add(recurso1, 3);
-        tarea.Recursos.Add(recurso2, 2);
+        tarea.AgregarRecurso(recurso1, 3);
+        tarea.AgregarRecurso(recurso2, 2);
         
         var res = gestorTareas.RecursosSinCantidades(tarea);
         
@@ -77,10 +77,17 @@ public class PruebasGestorTareas
     [TestMethod]
     public void EliminarDependenciaDelegaEnLaTareaCorrectamente()
     {
+        var gestorProyectos = new GestorProyectos();
+        var proyecto = new Proyecto();
+        var admin = new Usuario { EsAdminSistema = true };
+        gestorProyectos.AgregarProyecto(proyecto, admin);
         var gestorTareas = new GestorTareas();
         var tarea = new Tarea();
         var tareaDependencia1 = new Tarea();
         var tareaDependencia2 = new Tarea();
+        gestorProyectos.AgregarTareaAProyecto(proyecto, tarea, admin);
+        gestorProyectos.AgregarTareaAProyecto(proyecto, tareaDependencia1, admin);
+        gestorProyectos.AgregarTareaAProyecto(proyecto, tareaDependencia2, admin);
         var dependencia1 = new Dependencia() {Tarea = tareaDependencia1};
         var dependencia2 = new Dependencia() {Tarea = tareaDependencia2};
         

@@ -18,7 +18,6 @@ public class Proyecto : EntidadBase
             _nombre = value;
         }
     }
-    private static int _contadorIds = 1;
     private string _descripcion = "";
     public string Descripcion {
         get => _descripcion;
@@ -49,12 +48,11 @@ public class Proyecto : EntidadBase
     public List<Usuario> MiembrosDelProyecto { get; set; } = [];
     
     public List<Tarea> Tareas { get; } = [];
-    public Usuario Administrador { get; set; }
+    public Usuario? Administrador { get; set; }
     public Usuario? Lider { get; set; }
     public int DuracionEnHoras { get; private set; } = 0;
     public Proyecto()
     {
-        Id = _contadorIds++;
     }
 
     public Proyecto(string nombre, string descripcion, DateTime fechaInicio) : this()
@@ -88,7 +86,8 @@ public class Proyecto : EntidadBase
     {
         if (!MiembrosDelProyecto.Contains(usuario))
         {
-            MiembrosDelProyecto.Add(usuario); 
+            MiembrosDelProyecto.Add(usuario);
+            usuario.AsignarAProyecto(this);
         }
     }
 
@@ -424,12 +423,12 @@ public class Proyecto : EntidadBase
         ValidarPermisosDeAdministradores(usuario);
         ValidarTareaPerteneceAlProyecto(tarea);
         ValidarRecursoPerteneceATarea(recurso, tarea);
-        tarea.Recursos[recurso] = nuevaCantidad;
+        tarea.ModificarCantidadRecurso(recurso, nuevaCantidad);
     }
 
     private void ValidarRecursoPerteneceATarea(Recurso recurso, Tarea tarea)
     {
-        if (!tarea.Recursos.ContainsKey(recurso))
+        if (!tarea.RecursoPerteneceATarea(recurso))
         {
             throw new InvalidOperationException("El recurso no se encuentra en la lista de recursos asignados");
         }
@@ -444,9 +443,9 @@ public class Proyecto : EntidadBase
         var recursos = new List<Recurso>();
         foreach (var tarea in Tareas)
         {
-            foreach (var recurso in tarea.Recursos.Keys)
+            foreach (var recurso in tarea.RecursosUsadosPorTarea())
             {
-                if (tarea.Recursos[recurso] > 0) recursos.Add(recurso);
+                recursos.Add(recurso);
             }
         }
         

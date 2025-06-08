@@ -18,6 +18,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Controllers.Test", "Control
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Controllers", "Controllers\Controllers.csproj", "{15085304-637C-449E-BC6F-D192697EA7CC}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DataAccess", "DataAccess\DataAccess.csproj", "{DC1EE496-A9DB-4893-9E9C-01CD337999F2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DataAccess.Test", "DataAccess.Test\DataAccess.Test.csproj", "{872B9835-4693-4BCF-8D52-EA59F03477B8}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -60,5 +64,13 @@ Global
 		{15085304-637C-449E-BC6F-D192697EA7CC}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{15085304-637C-449E-BC6F-D192697EA7CC}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{15085304-637C-449E-BC6F-D192697EA7CC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DC1EE496-A9DB-4893-9E9C-01CD337999F2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DC1EE496-A9DB-4893-9E9C-01CD337999F2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DC1EE496-A9DB-4893-9E9C-01CD337999F2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DC1EE496-A9DB-4893-9E9C-01CD337999F2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{872B9835-4693-4BCF-8D52-EA59F03477B8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{872B9835-4693-4BCF-8D52-EA59F03477B8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{872B9835-4693-4BCF-8D52-EA59F03477B8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{872B9835-4693-4BCF-8D52-EA59F03477B8}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

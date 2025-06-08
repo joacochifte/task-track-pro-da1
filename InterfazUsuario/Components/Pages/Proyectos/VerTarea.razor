@@ -7,7 +7,6 @@
 @rendermode InteractiveServer
 
 @inject NavigationManager Navigation
-@inject NavigationManager NavigationManager
 @inject ControllerGestorProyectos Gp
 @inject ControllerGestorUsuarios Gu
 @inject ControllerGestorRecursos Gr
@@ -110,7 +109,7 @@ else
 
 <h2>Recursos:</h2>
 <ul>
-    @if (!_recursosAsignadosATarea.Any())
+    @if (!Gt.RecursosUsadosPorTarea(_tarea).Any())
     {
         <p>No hay recursos asignados a esta tarea.</p>
     }
@@ -121,7 +120,7 @@ else
         {
             <li>
                 @recurso.Nombre
-                <button @onclick="() => VerRecurso(recurso.Id, _tarea.Recursos[recurso])" class="btn btn-primary btn-sm">Ver</button>
+                <button @onclick="() => VerRecurso(recurso.Id, Gt.UsoTotalDeRecurso(_tarea, recurso))" class="btn btn-primary btn-sm">Ver</button>
                 @if (Gp.EsAdminDeAlgunProyecto((UsuarioVerificarPermisosDTO) UsuarioLogueado) || UsuarioLogueado.EsAdminSistema) 
                     { 
                         <button class="btn btn-secondary btn-sm ms-2" @onclick="() => DesasignarRecurso(recurso.Id)">Desasignar</button> 
@@ -286,8 +285,6 @@ else
         _sucesores = new List<TareaDTO>();
         
         _miembros = new List<UsuarioDTO>();
-
-        _recursosAsignadosATarea = new List<KeyValuePair<RecursoDTO, int>>();
 
         _dependenciasDisponiblesParaAsignar = Gp.TareasDisponiblesParaAsignar(_tarea, _proyecto);
         _miembrosDisponiblesParaAsignar = new List<UsuarioResumenDTO>();
