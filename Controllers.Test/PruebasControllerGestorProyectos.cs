@@ -370,4 +370,31 @@ public class PruebasControllerGestorProyectos
         
         mockGestor.Verify(g => g.ExportarProyectosLideradosPor(lider, "CSV"), Times.Once);
     }
+
+    [TestMethod]
+    public void RecursosUsadosPorProyectoDelegaCorrectamente()
+    {
+        var mockGestor = new Mock<IGestorProyectos>();
+        var controllerGp = new ControllerGestorProyectos(mockGestor.Object);
+        var proyecto = new ProyectoDTO();
+
+        controllerGp.RecursosUsadosPorProyecto(proyecto);
+        
+        mockGestor.Verify(g => g.RecursosUsadosPorProyecto(proyecto), Times.Once);
+    }
+
+    [TestMethod]
+    public void DisponibilidadRecursoPorFechasDelegaCorrectamente()
+    {
+        var mockGestor = new Mock<IGestorProyectos>();
+        var controllerGp = new ControllerGestorProyectos(mockGestor.Object);
+
+        var recurso = new RecursoCantidadDisponibleDTO();
+        var fechaInicio = DateTime.Today;
+        var fechaFin = DateTime.Today.AddDays(3);
+
+        controllerGp.DisponibilidadRecursoPorFechas(recurso, fechaInicio, fechaFin);
+        
+        mockGestor.Verify(g => g.DisponibilidadRecursoPorFechas(recurso, fechaInicio, fechaFin), Times.Once);
+    }
 }

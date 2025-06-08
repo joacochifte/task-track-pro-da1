@@ -1,8 +1,4 @@
-using Dominio;
-using DateTime = System.DateTime;
-
 using DTO;
-using Dominio.InterfacesExportadores;
 
 namespace Gestores.Interfaces;
 
@@ -61,17 +57,13 @@ public interface IGestorProyectos
     public void EliminarTarea(int tareaId, UsuarioVerificarPermisosDTO usuarioQueIntentaEliminarDTO,
         ProyectoDTO proyectoDTO);
     
-    // TODO: Estos métodos cambiarlos por DTOs
-    public bool ObtenerDisponibilidadRecurso(Recurso recurso, DateTime fechaInicio, DateTime fechaFin, int cantidad);
-
-    public DateTime EncontrarFechaDisponible(Recurso recurso, int cantidadNecesaria, int duracionEnHoras);
-
     public void ModificarLiderDeProyecto(ProyectoDTO proyectoDTO, UsuarioDTO nuevoLiderDTO,
         UsuarioVerificarPermisosDTO usuarioQueIntentaModificar);
-    public List<Proyecto> ProyectosLideradosPor(Usuario usuario);
+    public List<ProyectoDTO> ProyectosLideradosPor(UsuarioDTO usuarioDto);
     public string ExportarProyectosLideradosPor(UsuarioDTO usuarioDTO, string exportador);
-    public Dictionary<DateTime, int> DisponibilidadRecursoPorFechas(Recurso recurso, DateTime fechaInicio,
+    public Dictionary<DateTime, int> DisponibilidadRecursoPorFechas(RecursoCantidadDisponibleDTO recursoDto, DateTime fechaInicio,
         DateTime fechaFin);
 
+    public HashSet<RecursoCantidadDisponibleDTO> RecursosUsadosPorProyecto(ProyectoDTO proyectoDto);
     void EliminarLiderDeProyecto(ProyectoDTO proyecto, UsuarioVerificarPermisosDTO usuarioQueIntentaAsignar);
 }

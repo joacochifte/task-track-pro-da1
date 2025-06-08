@@ -108,7 +108,7 @@ else
         }
     }
 
-    private List<DatoPunto> ObtenerInformacionDatoPunto(RecursoDTO recurso)
+    private List<DatoPunto> ObtenerInformacionDatoPunto(RecursoCantidadDisponibleDTO recurso)
     {
         Dictionary<DateTime, int> diccionario = Gp.DisponibilidadRecursoPorFechas(recurso, FechaInicio, FechaFin);
         var datos = diccionario.Select(kv => new DatoPunto(kv.Key, kv.Value));

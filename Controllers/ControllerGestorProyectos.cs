@@ -145,15 +145,15 @@ public class ControllerGestorProyectos
         _gestorProyectos.EliminarLiderDeProyecto(proyecto, usuarioQueIntentaAsignar);
     }
     
-    public List<RecursoDTO> RecursosUsadosPorProyecto(ProyectoDTO proyectoDto)
+    public HashSet<RecursoCantidadDisponibleDTO> RecursosUsadosPorProyecto(ProyectoDTO proyectoDto)
     {
-        throw new NotImplementedException();
+        return _gestorProyectos.RecursosUsadosPorProyecto(proyectoDto);
     }
     
-    public Dictionary<DateTime, int> DisponibilidadRecursoPorFechas(RecursoDTO recursoDto, DateTime fechaInicio,
+    public Dictionary<DateTime, int> DisponibilidadRecursoPorFechas(RecursoCantidadDisponibleDTO recursoDto, DateTime fechaInicio,
         DateTime fechaFin)
     {
-        throw new NotImplementedException();
+        return _gestorProyectos.DisponibilidadRecursoPorFechas(recursoDto, fechaInicio, fechaFin);
     }
 
     

@@ -448,14 +448,44 @@ public class GestorProyectos : IGestorProyectos
         ValidarProyectoPerteneceAListaDeProyectos(proyecto);
         proyecto.EliminarTarea(tarea, usuarioQueIntentaEliminar);
     }
-    
+
+    public List<ProyectoDTO> ProyectosLideradosPor(UsuarioDTO usuarioDto)
+    {
+        var usuario = _repositorioUsuarios.ObtenerPorId(usuarioDto.Id);
+        var proyectosQueLidera = _repositorio
+            .ObtenerTodos()
+            .Where(p => p.Lider.Equals(usuario))
+            .ToList();
+
+        var proyectosDtoQueLidera = _mapper.Map<List<ProyectoDTO>>(proyectosQueLidera);
+        
+        return proyectosDtoQueLidera;
+    }
+
     public string ExportarProyectosLideradosPor(UsuarioDTO usuarioDTO, string tipoExportador)
     {
         var usuario =  _mapper.Map<Usuario>(usuarioDTO);
         var proyectosDelLider = ProyectosLideradosPor(usuario);
         var exportador = ExportadorProyectosFactory.Crear(tipoExportador);
         return ExportarProyectosLideradosPor(usuario, exportador);
-    }   
+    }
+
+    public Dictionary<DateTime, int> DisponibilidadRecursoPorFechas(RecursoCantidadDisponibleDTO recursoDto, DateTime fechaInicio,
+        DateTime fechaFin)
+    {
+        var recurso = _mapper.Map<Recurso>(recursoDto);
+        return DisponibilidadRecursoPorFechas(recurso, fechaInicio, fechaFin);
+    }
+
+    public HashSet<RecursoCantidadDisponibleDTO> RecursosUsadosPorProyecto(ProyectoDTO proyectoDto)
+    {
+        var proyecto = _repositorio.ObtenerPorId(proyectoDto.Id);
+        var recursosUsados = proyecto.RecursosUsadosPorProyecto();
+        var recursosDtoUsados = _mapper.Map<HashSet<RecursoCantidadDisponibleDTO>>(recursosUsados);
+
+        return recursosDtoUsados;
+    }
+
     public string ExportarProyectosLideradosPor(Usuario usuario, IExportadorProyectos exportador)
     {
         var proyectosDelLider = ProyectosLideradosPor(usuario);
