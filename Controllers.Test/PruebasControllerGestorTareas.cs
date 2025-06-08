@@ -1,10 +1,8 @@
-﻿using Moq;
+﻿using DTO;
 using Gestores.Interfaces;
-using Controllers;
-using Dominio;
-using DTO;
+using Moq;
 
-namespace Aplicacion.Test;
+namespace Controllers.Test;
 
 [TestClass]
 public class PruebasControllerGestorTareas
@@ -135,4 +133,30 @@ public class PruebasControllerGestorTareas
         mockGestor.Verify(g => g.MarcarTareaComoNoAtrasada(tareaDto), Times.Once);
     }
 
+    [TestMethod]
+    public void UsoTotalDeRecursoDelegaCorrectamente()
+    {
+        var mockGestor = new Mock<IGestorTareas>();
+        var controllerGt = new ControllerGestorTareas(mockGestor.Object);
+
+        var tareaDto = new TareaDTO();
+        var recursoDto = new RecursoDTO();
+        
+        controllerGt.UsoTotalDeRecurso(tareaDto, recursoDto);
+        
+        mockGestor.Verify(g => g.UsoTotalDeRecurso(tareaDto, recursoDto), Times.Once);
+    }
+
+    [TestMethod]
+    public void RecursosUsadosPorTareaDelegaCorrectamente()
+    {
+        var mockGestor = new Mock<IGestorTareas>();
+        var controllerGt = new ControllerGestorTareas(mockGestor.Object);
+
+        var tareaDto = new TareaDTO();
+
+        controllerGt.RecursosUsadosPorTarea(tareaDto);
+        
+        mockGestor.Verify(g => g.RecursosUsadosPorTarea(tareaDto), Times.Once);
+    }
 }

@@ -18,4 +18,6 @@ public interface IGestorTareas
     void ModificarDuracion(TareaDTO tareaDto, int duracionEnHoras);
     void MarcarTareaComoAtrasada(TareaDTO tareaDto);
     void MarcarTareaComoNoAtrasada(TareaDTO tareaDto);
+    public int UsoTotalDeRecurso(TareaDTO tareaDto, RecursoDTO recursoDto);
+    public List<RecursoDTO> RecursosUsadosPorTarea(TareaDTO tareaDto);
 }

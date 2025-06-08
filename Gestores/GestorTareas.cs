@@ -136,4 +136,22 @@ public class GestorTareas : IGestorTareas
         tarea.Atrasada = false;
         _repositorio.Actualizar(proyecto); 
     }
+
+    public int UsoTotalDeRecurso(TareaDTO tareaDto, RecursoDTO recursoDto)
+    {
+        var proyecto = _repositorio.ObtenerPorId(tareaDto.IdProyecto);
+        var tarea = proyecto.ObtenerTareaPorId(tareaDto.Id);
+        var recurso = _mapper.Map<Recurso>(recursoDto);
+        return tarea.UsoTotalDeRecurso(recurso);
+    }
+
+    public List<RecursoDTO> RecursosUsadosPorTarea(TareaDTO tareaDto)
+    {
+        var proyecto = _repositorio.ObtenerPorId(tareaDto.IdProyecto);
+        var tarea = proyecto.ObtenerTareaPorId(tareaDto.Id);
+        var recursosUsadosPorTarea = tarea.RecursosUsadosPorTarea();
+        var recursosDtoUsadosPorTarea = _mapper.Map<List<RecursoDTO>>(recursosUsadosPorTarea);
+
+        return recursosDtoUsadosPorTarea;
+    }
 }

@@ -1,10 +1,8 @@
-﻿using Moq;
+﻿using DTO;
 using Gestores.Interfaces;
-using Controllers;
-using Dominio;
-using DTO;
+using Moq;
 
-namespace Aplicacion.Test;
+namespace Controllers.Test;
 
 [TestClass]
 public class PruebasControllerGestorRecursos

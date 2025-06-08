@@ -57,13 +57,13 @@ public class ControllerGestorTareas
         _gestorTareas.MarcarTareaComoNoAtrasada(tareaDto);
     }
 
-    public int UsoTotalDeRecurso(TareaDTO tareDto, RecursoDTO recursoDTO)
+    public int UsoTotalDeRecurso(TareaDTO tareDto, RecursoDTO recursoDto)
     {
-        throw new NotImplementedException();
+        return _gestorTareas.UsoTotalDeRecurso(tareDto, recursoDto);
     }
 
     public List<RecursoDTO> RecursosUsadosPorTarea(TareaDTO tareaDto)
     {
-        throw new NotImplementedException();
+        return _gestorTareas.RecursosUsadosPorTarea(tareaDto);
     }
 }
