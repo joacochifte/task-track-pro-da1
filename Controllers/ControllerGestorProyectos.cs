@@ -131,7 +131,7 @@ public class ControllerGestorProyectos
 
     public string ExportarProyectosLideradosPor(UsuarioDTO usuario, string tipoExportacion)
     {
-        throw new NotImplementedException();
+        return _gestorProyectos.ExportarProyectosLideradosPor(usuario, tipoExportacion);
     }
 
     public void ModificarLiderDeProyecto(ProyectoDTO proyectoDTO, UsuarioDTO nuevoLiderDTO,

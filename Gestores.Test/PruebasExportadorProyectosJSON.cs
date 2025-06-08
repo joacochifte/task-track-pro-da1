@@ -1,6 +1,8 @@
 ﻿using System.Text.Json;
+using Gestores.Exportadores;
+using Dominio;
 
-namespace Dominio.Test;
+namespace Gestores.Test;
 
 [TestClass]
 public class PruebasExportadorProyectosJSON 

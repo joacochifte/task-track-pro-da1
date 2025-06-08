@@ -69,7 +69,7 @@ public interface IGestorProyectos
     public void ModificarLiderDeProyecto(ProyectoDTO proyectoDTO, UsuarioDTO nuevoLiderDTO,
         UsuarioVerificarPermisosDTO usuarioQueIntentaModificar);
     public List<Proyecto> ProyectosLideradosPor(Usuario usuario);
-    public string ExportarProyectosLideradosPor(Usuario usuario, IExportadorProyectos exportador);
+    public string ExportarProyectosLideradosPor(UsuarioDTO usuarioDTO, string exportador);
     public Dictionary<DateTime, int> DisponibilidadRecursoPorFechas(Recurso recurso, DateTime fechaInicio,
         DateTime fechaFin);
 

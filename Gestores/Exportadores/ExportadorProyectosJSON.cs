@@ -1,7 +1,9 @@
 ﻿using System.Text.Json;
+using Dominio;
 using Dominio.InterfacesExportadores;
 
-namespace Dominio;
+
+namespace Gestores.Exportadores;
 
 public class ExportadorProyectosJSON : IExportadorProyectos
 {

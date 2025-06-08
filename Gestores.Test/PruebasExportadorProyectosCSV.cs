@@ -1,6 +1,7 @@
-﻿using Dominio;
+﻿using Gestores.Exportadores;
+using Dominio;
 
-namespace Dominio.Test;
+namespace Gestores.Test;
 
 [TestClass]
 public class PruebasExportadorProyectosCSV

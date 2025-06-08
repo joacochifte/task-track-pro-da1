@@ -2,6 +2,7 @@
 using Dominio;
 using Dominio.Excepciones;
 using Gestores.Repositorios;
+using Gestores.Exportadores;
 
 namespace Gestores.Test;
 

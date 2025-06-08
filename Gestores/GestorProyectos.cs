@@ -448,7 +448,14 @@ public class GestorProyectos : IGestorProyectos
         ValidarProyectoPerteneceAListaDeProyectos(proyecto);
         proyecto.EliminarTarea(tarea, usuarioQueIntentaEliminar);
     }
-
+    
+    public string ExportarProyectosLideradosPor(UsuarioDTO usuarioDTO, string tipoExportador)
+    {
+        var usuario =  _mapper.Map<Usuario>(usuarioDTO);
+        var proyectosDelLider = ProyectosLideradosPor(usuario);
+        var exportador = ExportadorProyectosFactory.Crear(tipoExportador);
+        return ExportarProyectosLideradosPor(usuario, exportador);
+    }   
     public string ExportarProyectosLideradosPor(Usuario usuario, IExportadorProyectos exportador)
     {
         var proyectosDelLider = ProyectosLideradosPor(usuario);

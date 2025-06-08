@@ -1,7 +1,9 @@
 ﻿using System.Text;
+using Dominio;
 using Dominio.InterfacesExportadores;
 
-namespace Dominio;
+
+namespace Gestores.Exportadores;
 
 public class ExportadorProyectosCSV : IExportadorProyectos
 {
