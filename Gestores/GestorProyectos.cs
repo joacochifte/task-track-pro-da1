@@ -73,7 +73,14 @@ public class GestorProyectos : IGestorProyectos
     public void AgregarProyecto(Proyecto p, Usuario usuarioQueIntentaAgregar)
     {
         ValidarPermisosDeAgregarProyecto(usuarioQueIntentaAgregar);
-        _repositorio.Insertar(p);
+        if (!Proyectos.Contains(p))
+        {
+            _repositorio.Insertar(p);
+        }
+        else
+        {
+            throw new InvalidOperationException("Ya existe un proyecto con este nombre");
+        }
     }
 
     public void EliminarProyecto(int proyectoId, UsuarioVerificarPermisosDTO usuarioQueIntentaEliminarDTO)
