@@ -65,7 +65,6 @@
     private List<int> _idsUsuariosSeleccionados;
 
     private ProyectoDTO _proyecto;
-    private UsuarioDTO? _usuarioLogueado;
 
     protected override void OnInitialized()
     {
@@ -88,7 +87,7 @@
         try
         {
             var tarea = new TareaDTO(_nuevoTitulo, _nuevaDescripcion, _nuevaFechaInicio, _nuevaDuracion);
-            Gp.AgregarTareaAProyecto(_proyecto, tarea, (UsuarioVerificarPermisosDTO) _usuarioLogueado);
+            Gp.AgregarTareaAProyecto(_proyecto, tarea, (UsuarioVerificarPermisosDTO) UsuarioLogueado);
             AgregarUsuariosATarea(tarea);
             Volver();
         }
@@ -104,7 +103,7 @@
         foreach (int idUsuario in _idsUsuariosSeleccionados)
         {
             var usuario = Gu.ObtenerUsuarioPorId(idUsuario);
-            Gp.AsignarMiembroATarea(usuario, tarea.Id, (UsuarioVerificarPermisosDTO) _usuarioLogueado, _proyecto);
+            Gp.AsignarMiembroATarea(usuario, tarea.Id, (UsuarioVerificarPermisosDTO) UsuarioLogueado, _proyecto);
         }
     }
 }

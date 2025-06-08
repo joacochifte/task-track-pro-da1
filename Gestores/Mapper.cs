@@ -24,6 +24,7 @@ public class Mapper :  Profile
         CreateMap<RecursoDTO, Recurso>();
         CreateMap<Recurso, RecursoDTO>();
         CreateMap<RecursoCantidadDisponibleDTO, Recurso>();
+        CreateMap<Recurso, RecursoCantidadDisponibleDTO>();
         CreateMap<Recurso, RecursoResumenDTO>();
         
         CreateMap<TareaDTO, Tarea>()

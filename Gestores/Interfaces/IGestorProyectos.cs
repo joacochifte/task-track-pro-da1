@@ -57,7 +57,7 @@ public interface IGestorProyectos
     public void EliminarTarea(int tareaId, UsuarioVerificarPermisosDTO usuarioQueIntentaEliminarDTO,
         ProyectoDTO proyectoDTO);
     
-    public void ModificarLiderDeProyecto(ProyectoDTO proyectoDTO, UsuarioDTO nuevoLiderDTO,
+    public void ModificarLiderDeProyecto(ProyectoDTO proyectoDTO, UsuarioDTO? nuevoLiderDTO,
         UsuarioVerificarPermisosDTO usuarioQueIntentaModificar);
     public List<ProyectoDTO> ProyectosLideradosPor(UsuarioDTO usuarioDto);
     public string ExportarProyectosLideradosPor(UsuarioDTO usuarioDTO, string exportador);

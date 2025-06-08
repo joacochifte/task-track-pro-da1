@@ -58,6 +58,11 @@ public class GestorProyectos : IGestorProyectos
     public void AgregarProyecto(ProyectoDTO proyectoDto, UsuarioVerificarPermisosDTO usuarioQueIntentaAgregarDTO)
     {
         Proyecto proyecto = _mapper.Map<Proyecto>(proyectoDto);
+        var adminProyecto = _repositorioUsuarios.ObtenerPorId(proyectoDto.Administrador.Id);
+        Usuario? liderProyecto;
+        liderProyecto = proyecto.Lider is null ? null : _repositorioUsuarios.ObtenerPorId(proyecto.Lider.Id);
+        proyecto.Administrador = adminProyecto;
+        proyecto.Lider = liderProyecto;
         Usuario usuarioQueIntenta = _mapper.Map<Usuario>(usuarioQueIntentaAgregarDTO);
         AgregarProyecto(proyecto, usuarioQueIntenta);
     }
@@ -156,7 +161,7 @@ public class GestorProyectos : IGestorProyectos
         UsuarioVerificarPermisosDTO administradorDeSistemaDTO)
     {
         Proyecto _proyecto = ObtenerProyectoPorId(proyectoId);
-        Usuario _nuevoAdministradorDeProyecto = _mapper.Map<Usuario>(nuevoAdministradorDeProyectoDTO);
+        Usuario _nuevoAdministradorDeProyecto = _repositorioUsuarios.ObtenerPorId(nuevoAdministradorDeProyectoDTO.Id);
         Usuario _administradorDeSistema =  _mapper.Map<Usuario>(administradorDeSistemaDTO);
         ModificarAdministradorDeProyecto(_proyecto, _nuevoAdministradorDeProyecto, _administradorDeSistema);
     }
@@ -500,14 +505,15 @@ public class GestorProyectos : IGestorProyectos
             .ToList();
     }
     
-    public void ModificarLiderDeProyecto(ProyectoDTO proyectoDTO, UsuarioDTO nuevoLiderDTO, UsuarioVerificarPermisosDTO usuarioQueIntentaModificar)
+    public void ModificarLiderDeProyecto(ProyectoDTO proyectoDTO, UsuarioDTO? nuevoLiderDTO, UsuarioVerificarPermisosDTO usuarioQueIntentaModificar)
     {
         var proyecto = ObtenerProyectoPorId(proyectoDTO.Id);
-        Usuario nuevoLider = _mapper.Map<Usuario>(nuevoLiderDTO);
+        Usuario? nuevoLider;
+        nuevoLider = nuevoLiderDTO is null ? null : _repositorioUsuarios.ObtenerPorId(nuevoLiderDTO.Id);
         Usuario usuario = _mapper.Map<Usuario>(usuarioQueIntentaModificar);
         ModificarLiderDeProyecto(proyecto, nuevoLider, usuario);
     }
-    public void ModificarLiderDeProyecto(Proyecto proyecto, Usuario nuevoLider, Usuario usuarioQueIntentaModificar)
+    public void ModificarLiderDeProyecto(Proyecto proyecto, Usuario? nuevoLider, Usuario usuarioQueIntentaModificar)
     {
         ValidarPermisosDeModificacionDeProyecto(usuarioQueIntentaModificar, proyecto);
         ValidarProyectoPerteneceAListaDeProyectos(proyecto);

@@ -134,7 +134,7 @@ public class ControllerGestorProyectos
         return _gestorProyectos.ExportarProyectosLideradosPor(usuario, tipoExportacion);
     }
 
-    public void ModificarLiderDeProyecto(ProyectoDTO proyectoDTO, UsuarioDTO nuevoLiderDTO,
+    public void ModificarLiderDeProyecto(ProyectoDTO proyectoDTO, UsuarioDTO? nuevoLiderDTO,
         UsuarioVerificarPermisosDTO UsuarioQueRealizaAccion)
     {
         _gestorProyectos.ModificarLiderDeProyecto(proyectoDTO, nuevoLiderDTO, UsuarioQueRealizaAccion);
