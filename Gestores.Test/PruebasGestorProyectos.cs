@@ -533,6 +533,23 @@ public class PruebasGestorProyectos
         GestorProyectos gestorProyecto = new GestorProyectos();
         gestorProyecto.AgregarProyecto(proyecto, usuario);
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void AgregarProyectoQueYaEstaTiraError()
+    {
+        var nombre = "Nombre";
+        var descripcion = "descripción";
+        var fechaInicio = DateTime.Today;
+        var administradorDeSistema = new Usuario();
+        administradorDeSistema.EsAdminSistema = true;
+        Proyecto proyecto1 = new Proyecto(nombre, descripcion, fechaInicio, administradorDeSistema);
+        Proyecto proyecto2 = new Proyecto(nombre, "descripcion2", fechaInicio, administradorDeSistema);
+
+        GestorProyectos gestorProyecto = new GestorProyectos();
+        gestorProyecto.AgregarProyecto(proyecto1, administradorDeSistema);
+        gestorProyecto.AgregarProyecto(proyecto2, administradorDeSistema);
+    }
 
     [TestMethod]
     public void ObtenerProyectosVisiblesParaAdminSistema()
