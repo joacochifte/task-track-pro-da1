@@ -14,7 +14,7 @@ public class RepositorioTareaDb : IRepositorio<Tarea>
 
     public IEnumerable<Tarea> ObtenerTodos()
     {
-        throw new NotImplementedException();
+        return _sql.Tareas;
     }
 
     public Tarea ObtenerPorId(int id)
