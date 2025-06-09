@@ -31,7 +31,8 @@ public class RepositorioTareaDb : IRepositorio<Tarea>
 
     public void Borrar(int id)
     {
-        throw new NotImplementedException();
+        var tarea = ObtenerPorId(id);
+        _sql.Tareas.Remove(tarea);
     }
 
     public void Actualizar(Tarea entidad)
