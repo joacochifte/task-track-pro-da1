@@ -1,5 +1,6 @@
 ﻿using DataAccess.Repositorios.RepositoriosBaseDeDatos;
 using Dominio;
+using Dominio.Enums;
 
 namespace DataAccess.Test.PruebasRepositorio.PruebasRepositoriosBaseDeDatos;
 
@@ -115,5 +116,26 @@ public class PruebasRepositorioTareaDb
         var recuperada = _repositorio.ObtenerPorId(tarea.Id);
         Assert.IsTrue(recuperada.UsuariosAsignados.Any(u => u.Email == "prueba@gmail.com"));
     }
+    
+    [TestMethod]
+    public void TareaIncluyeDependenciasYSucesores()
+    {
+        var t1 = new Tarea("T1", "desc", DateTime.Today, 1);
+        var t2 = new Tarea("T2", "desc", DateTime.Today, 2);
 
-}
+        var dependencia = new Dependencia { Tarea = t1, Tipo = TipoDependencia.FinalAInicio };
+        t2.AgregarDependencia(dependencia);
+
+        _repositorio.Insertar(t1);
+        _repositorio.Insertar(t2);
+        _repositorio.Guardar();
+
+        var t2Recuperada = _repositorio.ObtenerPorId(t2.Id);
+        Assert.IsTrue(t2Recuperada.Dependencias.Any(d => d.Tarea.Titulo == "T1"));
+
+        var t1Recuperada = _repositorio.ObtenerPorId(t1.Id);
+        Assert.IsTrue(t1Recuperada.Sucesores.Any(s => s.Tarea.Titulo == "T2"));
+    }
+
+
+}   
