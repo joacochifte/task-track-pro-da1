@@ -1,5 +1,6 @@
 ﻿using DataAccess.InterfacesRepositorios;
 using Dominio;
+using Microsoft.EntityFrameworkCore;
 
 namespace DataAccess.Repositorios.RepositoriosBaseDeDatos;
 
@@ -14,13 +15,21 @@ public class RepositorioTareaDb : IRepositorio<Tarea>
 
     public IEnumerable<Tarea> ObtenerTodos()
     {
-        return _sql.Tareas;
+        return _sql.Tareas
+            .Include(t => t.Recursos)
+            .ThenInclude(rt => rt.Recurso)
+            .Include(t => t.Sucesores)
+            .ThenInclude(s => s.Tarea)
+            .Include(t => t.Dependencias)
+            .ThenInclude(d => d.Tarea)
+            .Include(t => t.UsuariosAsignados)
+            .Include(t => t.Proyecto);
     }
 
     public Tarea ObtenerPorId(int id)
     {
         return ObtenerTodos().FirstOrDefault(t => t.Id == id)
-            ?? throw new ArgumentException($"No existe tarea con id {id}");
+               ?? throw new ArgumentException($"No existe tarea con id {id}");
     }
 
     public Tarea Insertar(Tarea entidad)
