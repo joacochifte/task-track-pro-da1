@@ -36,7 +36,7 @@ public class RepositorioTareaDb : IRepositorio<Tarea>
 
     public void Actualizar(Tarea entidad)
     {
-        throw new NotImplementedException();
+        _sql.Tareas.Update(entidad);
     }
 
     public void Guardar()
