@@ -88,5 +88,18 @@ public class PruebasRepositorioTareaDb
         _repositorio.Borrar(992399);
     }
 
+    [TestMethod]
+    public void TareaIncluyeSusRecursos()
+    {
+        var recurso = new Recurso(){Nombre = "Recurso 1"};
+        var tarea = new Tarea("T1", "desc", DateTime.Today, 2);
+        tarea.AgregarRecurso(recurso, 1);
+
+        _repositorio.Insertar(tarea);
+        _repositorio.Guardar();
+
+        var recuperada = _repositorio.ObtenerPorId(tarea.Id);
+        Assert.IsTrue(recuperada.Recursos.Any(rt => rt.Recurso.Nombre.Equals("Recurso 1")));
+    }
 
 }
