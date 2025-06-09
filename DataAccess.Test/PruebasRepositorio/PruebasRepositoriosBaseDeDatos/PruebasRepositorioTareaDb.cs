@@ -26,6 +26,15 @@ public class PruebasRepositorioTareaDb
     {
         Assert.AreEqual(0, _repositorio.ObtenerTodos().Count());
     }
+    
+    [TestMethod]
+    public void InsertarTarea()
+    {
+        var tarea = new Tarea("Tarea 1", "Descripcion", DateTime.Today, 4);
+        _repositorio.Insertar(tarea);
+        _repositorio.Guardar();
+        Assert.IsTrue(_repositorio.ObtenerTodos().Contains(tarea));
+    }
 
 
 }
