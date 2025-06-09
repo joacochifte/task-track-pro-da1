@@ -101,7 +101,33 @@ public class Mapper :  Profile
         }
         catch (Exception e)
         {
-            return _autoMapper.Map<Proyecto>(dto);
+            var administrador = _repositorioUsuarios.ObtenerPorId(dto.Administrador.Id);
+            var proyecto = new Proyecto(
+                dto.Nombre,
+                dto.Descripcion,
+                dto.FechaInicio,
+                administrador
+            );
+            
+            foreach (var miembroDto in dto.MiembrosDelProyecto)
+            {
+                var miembro = _repositorioUsuarios.ObtenerPorId(miembroDto.Id);
+                proyecto.MiembrosDelProyecto.Add(miembro);;
+            }
+
+            if (dto.Lider is not null)
+            {
+                var lider = _repositorioUsuarios.ObtenerPorId(dto.Lider.Id);
+                proyecto.Lider = lider;
+            }
+            
+            foreach (var tareaDto in dto.Tareas)
+            {
+                var tarea = MapTarea(tareaDto);
+                proyecto.Tareas.Add(tarea);
+            }
+
+            return proyecto;
         }
     }
     
@@ -193,6 +219,19 @@ public class Mapper :  Profile
         catch (Exception e)
         {
             return _autoMapper.Map<Recurso>(dto);
+        }
+    }
+    
+    public Tarea MapTarea(TareaDTO dto)
+    {
+        try
+        {
+            Tarea tarea = _repositorioTareas.ObtenerPorId(dto.Id);
+            return tarea;
+        }
+        catch (Exception e)
+        {
+            return _autoMapper.Map<Tarea>(dto);
         }
     }
     
