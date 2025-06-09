@@ -22,12 +22,13 @@
     &lt;TestId&gt;MSTest::E22FFCB5-A1D5-4A11-93AA-17D982089A6A::net8.0::Dominio.Test.PruebasExportadorProyectosJSON&lt;/TestId&gt;&#xD;
   &lt;/TestAncestor&gt;&#xD;
 &lt;/SessionState&gt;</s:String>
-	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=99399b50_002D3864_002D4d19_002Db340_002Dd678335502d7/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="ModificarLiderDeProyectoDelegaCorrectamente #2" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=99399b50_002D3864_002D4d19_002Db340_002Dd678335502d7/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="ModificarLiderDeProyectoDelegaCorrectamente #2" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
   &lt;Solution /&gt;&#xD;
 &lt;/SessionState&gt;</s:String>
-	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=d3a1742e_002D597e_002D4989_002Da855_002Dcca43de36e78/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="ModificarLiderDeProyectoDelegaCorrectamente" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=d3a1742e_002D597e_002D4989_002Da855_002Dcca43de36e78/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="ModificarLiderDeProyectoDelegaCorrectamente" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
   &lt;TestAncestor&gt;&#xD;
     &lt;TestId&gt;MSTest::0CC60FB1-5BC4-47A7-A6BA-7FB15EBE1E93::net8.0::Aplicacion.Test.PruebasControllerGestorProyectos.ModificarLiderDeProyectoDelegaCorrectamente&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;MSTest::872B9835-4693-4BCF-8D52-EA59F03477B8::net8.0::DataAccess.Test.PruebasRepositorio.PruebasRepositoriosBaseDeDatos.PruebasRepositorioTareaDb.InstanciarRepositorioTareaDbEnMemoria&lt;/TestId&gt;&#xD;
   &lt;/TestAncestor&gt;&#xD;
 &lt;/SessionState&gt;</s:String>
 	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=ea718b38_002D2a45_002D497d_002Da8b5_002Dc834d0ee4432/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="ModificarLiderDeProyectoDelegaCorrectamente #3" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
