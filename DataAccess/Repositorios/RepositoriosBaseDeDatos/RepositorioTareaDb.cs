@@ -19,7 +19,7 @@ public class RepositorioTareaDb : IRepositorio<Tarea>
 
     public Tarea ObtenerPorId(int id)
     {
-        throw new NotImplementedException();
+        return ObtenerTodos().FirstOrDefault(t => t.Id == id);
     }
 
     public Tarea Insertar(Tarea entidad)
