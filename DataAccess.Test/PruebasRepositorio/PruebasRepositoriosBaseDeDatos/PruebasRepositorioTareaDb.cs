@@ -101,5 +101,19 @@ public class PruebasRepositorioTareaDb
         var recuperada = _repositorio.ObtenerPorId(tarea.Id);
         Assert.IsTrue(recuperada.Recursos.Any(rt => rt.Recurso.Nombre.Equals("Recurso 1")));
     }
+    
+    [TestMethod]
+    public void TareaIncluyeUsuariosAsignados()
+    {
+        var usuario = new Usuario { Email = "prueba@gmail.com" };
+        var tarea = new Tarea("Tarea", "desc", DateTime.Today, 1);
+        tarea.UsuariosAsignados.Add(usuario);
+
+        _repositorio.Insertar(tarea);
+        _repositorio.Guardar();
+
+        var recuperada = _repositorio.ObtenerPorId(tarea.Id);
+        Assert.IsTrue(recuperada.UsuariosAsignados.Any(u => u.Email == "prueba@gmail.com"));
+    }
 
 }
