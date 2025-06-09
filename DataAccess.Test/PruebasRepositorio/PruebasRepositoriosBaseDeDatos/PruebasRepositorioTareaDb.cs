@@ -47,7 +47,7 @@ public class PruebasRepositorioTareaDb
     
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
-    public void ObtenerTareaPorIdQueNoExiste()
+    public void ObtenerTareaPorIdQueNoExisteTiraExcepcion()
     {
         _repositorio.ObtenerPorId(9939339);
     }
