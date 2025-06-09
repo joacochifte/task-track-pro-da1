@@ -20,5 +20,12 @@ public class PruebasRepositorioTareaDb
     {
         Assert.IsInstanceOfType<RepositorioTareaDb>(_repositorio);
     }
+    
+    [TestMethod]
+    public void ObtenerTodosPorDefectoEsVacio()
+    {
+        Assert.AreEqual(0, _repositorio.ObtenerTodos().Count());
+    }
+
 
 }
