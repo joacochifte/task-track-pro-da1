@@ -35,6 +35,15 @@ public class PruebasRepositorioTareaDb
         _repositorio.Guardar();
         Assert.IsTrue(_repositorio.ObtenerTodos().Contains(tarea));
     }
+    
+    [TestMethod]
+    public void ObtenerTareaPorId()
+    {
+        var tarea = new Tarea("Tarea 2", "Otra", DateTime.Today, 2);
+        _repositorio.Insertar(tarea);
+        _repositorio.Guardar();
+        Assert.AreEqual(tarea, _repositorio.ObtenerPorId(tarea.Id));
+    }
 
 
 }
