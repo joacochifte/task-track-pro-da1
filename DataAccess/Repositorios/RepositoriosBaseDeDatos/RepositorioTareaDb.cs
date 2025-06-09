@@ -24,7 +24,8 @@ public class RepositorioTareaDb : IRepositorio<Tarea>
 
     public Tarea Insertar(Tarea entidad)
     {
-        throw new NotImplementedException();
+        var entrada = _sql.Tareas.Add(entidad);
+        return entrada.Entity;
     }
 
     public void Borrar(int id)
@@ -39,6 +40,6 @@ public class RepositorioTareaDb : IRepositorio<Tarea>
 
     public void Guardar()
     {
-        throw new NotImplementedException();
+        _sql.SaveChanges();
     }
 }
