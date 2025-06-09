@@ -19,7 +19,8 @@ public class RepositorioTareaDb : IRepositorio<Tarea>
 
     public Tarea ObtenerPorId(int id)
     {
-        return ObtenerTodos().FirstOrDefault(t => t.Id == id);
+        return ObtenerTodos().FirstOrDefault(t => t.Id == id)
+            ?? throw new ArgumentException($"No existe tarea con id {id}");
     }
 
     public Tarea Insertar(Tarea entidad)
