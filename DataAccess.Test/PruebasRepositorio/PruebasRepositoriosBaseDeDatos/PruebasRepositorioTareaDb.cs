@@ -44,6 +44,13 @@ public class PruebasRepositorioTareaDb
         _repositorio.Guardar();
         Assert.AreEqual(tarea, _repositorio.ObtenerPorId(tarea.Id));
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void ObtenerTareaPorIdQueNoExiste()
+    {
+        _repositorio.ObtenerPorId(9939339);
+    }
 
 
 }
