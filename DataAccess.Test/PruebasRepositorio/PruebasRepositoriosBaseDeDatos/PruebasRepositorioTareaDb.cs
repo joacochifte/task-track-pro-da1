@@ -51,6 +51,23 @@ public class PruebasRepositorioTareaDb
     {
         _repositorio.ObtenerPorId(9939339);
     }
+    
+    [TestMethod]
+    public void ActualizarTarea()
+    {
+        var tarea = new Tarea("Original", "Desc", DateTime.Today, 2);
+        _repositorio.Insertar(tarea);
+        _repositorio.Guardar();
+
+        var id = tarea.Id;
+        const string nuevoTitulo = "Modificada";
+        tarea.Titulo = nuevoTitulo;
+
+        _repositorio.Actualizar(tarea);
+        _repositorio.Guardar();
+
+        Assert.AreEqual(nuevoTitulo, _repositorio.ObtenerPorId(id).Titulo);
+    }
 
 
 }
