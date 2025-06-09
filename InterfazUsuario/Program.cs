@@ -47,6 +47,7 @@ builder.Services.AddScoped<LogicaSesion>();
 builder.Services.AddApexCharts();
 
 builder.Services.AddAutoMapper(typeof(Mapper).Assembly);
+builder.Services.AddScoped<Mapper>();
 
 builder.Logging.AddFilter("Microsoft.AspNetCore.Components.Server.Circuits.RemoteNavigationManager", LogLevel.Critical);
 builder.Logging.AddFilter("Microsoft.AspNetCore.Components.Server.Circuits.CircuitHost", LogLevel.Critical);

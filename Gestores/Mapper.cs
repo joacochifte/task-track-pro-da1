@@ -1,11 +1,27 @@
 ﻿using AutoMapper;
 using Dominio;
 using DTO;
+using DataAccess.Repositorios.RepositoriosBaseDeDatos;
+using DataAccess.InterfacesRepositorios;
 
 namespace Gestores;
 
 public class Mapper :  Profile
 {
+    private IRepositorio<Proyecto> _repositorioProyectos;
+    private IRepositorio<Usuario> _repositorioUsuarios;
+    private IRepositorio<Recurso> _repositorioRecursos;
+    private IRepositorio<Tarea> _repositorioTareas;
+    private readonly IMapper _autoMapper;
+
+    public Mapper(IRepositorio<Proyecto> repositorioProyectos, IRepositorio<Usuario> repositorioUsuarios, IRepositorio<Recurso> repositorioRecursos, IMapper autoMapper)
+    {
+        _repositorioProyectos = repositorioProyectos;
+        _repositorioUsuarios =  repositorioUsuarios;
+        _repositorioRecursos = repositorioRecursos;
+        _autoMapper = autoMapper;
+    }
+    
     public Mapper()
     {
         CreateMap<UsuarioVerificarPermisosDTO, Usuario>();
@@ -54,8 +70,6 @@ public class Mapper :  Profile
                 }
             });
 
-
-
         CreateMap<Tarea, TareaDTO>();
         CreateMap<TareaAsignadosDTO, Tarea>();
         CreateMap<Tarea, TareaIdTituloDTO>();
@@ -71,5 +85,127 @@ public class Mapper :  Profile
 
         CreateMap<RecursoTareaDTO, RecursoTarea>();
         CreateMap<RecursoTarea, RecursoTareaDTO>();
+    }
+    
+    public TDestino Map<TDestino>(object source)
+    {
+        return _autoMapper.Map<TDestino>(source); // método genérico expuesto
+    }
+
+    public Proyecto MapProyecto(ProyectoDTO dto)
+    {
+        try
+        {
+            Proyecto proyecto = _repositorioProyectos.ObtenerPorId(dto.Id);
+            return proyecto;
+        }
+        catch (Exception e)
+        {
+            return _autoMapper.Map<Proyecto>(dto);
+        }
+    }
+    
+    public Proyecto MapProyectoParticipantes(ProyectoParticipantesDTO dto)
+    {
+        try
+        {
+            Proyecto proyecto = _repositorioProyectos.ObtenerPorId(dto.Id);
+            return proyecto;
+        }
+        catch (Exception e)
+        {
+            return _autoMapper.Map<Proyecto>(dto);
+        }
+    }
+    
+    public Proyecto MapProyectoResumen(ProyectoResumenDTO dto)
+    {
+        try
+        {
+            Proyecto proyecto = _repositorioProyectos.ObtenerPorId(dto.Id);
+            return proyecto;
+        }
+        catch (Exception e)
+        {
+            return _autoMapper.Map<Proyecto>(dto);
+        }
+    }
+    
+    public Usuario MapUsuario(UsuarioDTO dto)
+    {
+        try
+        {
+            Usuario usuario = _repositorioUsuarios.ObtenerPorId(dto.Id);
+            return usuario;
+        }
+        catch (Exception e)
+        {
+            return _autoMapper.Map<Usuario>(dto);
+        }
+    }
+    
+    public Usuario MapUsuarioResumen(UsuarioResumenDTO dto)
+    {
+        try
+        {
+            Usuario usuario = _repositorioUsuarios.ObtenerPorId(dto.Id);
+            return usuario;
+        }
+        catch (Exception e)
+        {
+            return _autoMapper.Map<Usuario>(dto);
+        }
+    }
+    
+    public Usuario MapUsuarioVerificarPermisos(UsuarioVerificarPermisosDTO dto)
+    {
+        try
+        {
+            Usuario usuario = _repositorioUsuarios.ObtenerPorId(dto.Id);
+            return usuario;
+        }
+        catch (Exception e)
+        {
+            return _autoMapper.Map<Usuario>(dto);
+        }
+    }
+    
+    public Recurso MapRecurso(RecursoDTO dto)
+    {
+        try
+        {
+            Recurso recurso = _repositorioRecursos.ObtenerPorId(dto.Id);
+            return recurso;
+        }
+        catch (Exception e)
+        {
+            return _autoMapper.Map<Recurso>(dto);
+        }
+    }
+    
+    public Recurso MapRecursoCantidadDisponible(RecursoCantidadDisponibleDTO dto)
+    {
+        try
+        {
+            Recurso recurso = _repositorioRecursos.ObtenerPorId(dto.Id);
+            return recurso;
+        }
+        catch (Exception e)
+        {
+            return _autoMapper.Map<Recurso>(dto);
+        }
+    }
+    
+    public Tarea MapTareaAsignados(TareaAsignadosDTO dto)
+    {
+        try
+        {
+            Tarea tarea = _repositorioTareas.ObtenerPorId(dto.Id);
+            return tarea;
+        }
+        catch (Exception e)
+        {
+            return _autoMapper.Map<Tarea>(dto);
+        }
     }
 }

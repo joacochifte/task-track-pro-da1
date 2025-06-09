@@ -11,7 +11,7 @@ namespace Gestores;
 
 public class GestorRecursos : IGestorRecursos
 {
-    private readonly IMapper _mapper;
+    private readonly Mapper _mapper;
     private IRepositorio<Recurso> _repositorio;
     public List<Recurso> Recursos => _repositorio.ObtenerTodos().ToList();
 
@@ -27,7 +27,7 @@ public class GestorRecursos : IGestorRecursos
         _repositorio = repositorio;
     }
     
-    public GestorRecursos(IRepositorio<Recurso> repositorio, IMapper mapper)
+    public GestorRecursos(IRepositorio<Recurso> repositorio, Mapper mapper)
     {
         _repositorio = repositorio;
         _mapper = mapper;
@@ -40,8 +40,8 @@ public class GestorRecursos : IGestorRecursos
 
     public void AgregarRecurso(UsuarioVerificarPermisosDTO usuarioDTO, RecursoDTO recursoDTO)
     {
-        Usuario _usuarioQueIntenta = _mapper.Map<Usuario>(usuarioDTO);
-        Recurso _recurso = _mapper.Map<Recurso>(recursoDTO);
+        Usuario _usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioDTO);
+        Recurso _recurso = _mapper.MapRecurso(recursoDTO);
         AgregarRecurso(_usuarioQueIntenta, _recurso);
     }
 
@@ -59,11 +59,11 @@ public class GestorRecursos : IGestorRecursos
         string? descripcion = null,
         ProyectoParticipantesDTO? proyectoDTO = null)
     {
-        Usuario _usuarioQueIntenta = _mapper.Map<Usuario>(usuarioDTO);
+        Usuario _usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioDTO);
         Proyecto _proyecto = null;
         if (proyectoDTO != null)
         {
-            _proyecto = _mapper.Map<Proyecto>(proyectoDTO);
+            _proyecto = _mapper.MapProyectoParticipantes(proyectoDTO);
         }
         AgregarRecurso(_usuarioQueIntenta, nombre, tipo, cantidad, descripcion, _proyecto);
     }
@@ -88,7 +88,7 @@ public class GestorRecursos : IGestorRecursos
 
     public void EliminarRecurso(UsuarioVerificarPermisosDTO usuarioDTO, string nombre)
     {
-        Usuario _usuarioQueIntenta = _mapper.Map<Usuario>(usuarioDTO);
+        Usuario _usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioDTO);
         EliminarRecurso(_usuarioQueIntenta, nombre);
     }
 
@@ -118,7 +118,7 @@ public class GestorRecursos : IGestorRecursos
 
     public void ModificarNombre(UsuarioVerificarPermisosDTO usuarioDTO, string antiguoNombre, string nuevoNombre)
     {
-        Usuario _usuarioQueIntenta = _mapper.Map<Usuario>(usuarioDTO);
+        Usuario _usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioDTO);
         ModificarNombre(_usuarioQueIntenta, antiguoNombre, nuevoNombre);
     }
 
@@ -137,7 +137,7 @@ public class GestorRecursos : IGestorRecursos
 
     public void ModificarTipo(UsuarioVerificarPermisosDTO usuarioDTO, string nombre, string nuevoTipo)
     {
-        Usuario _usuarioQueIntenta = _mapper.Map<Usuario>(usuarioDTO);
+        Usuario _usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioDTO);
         ModificarTipo(_usuarioQueIntenta, nombre, nuevoTipo);
     }
 
@@ -151,7 +151,7 @@ public class GestorRecursos : IGestorRecursos
 
     public void ModificarDescripcion(UsuarioVerificarPermisosDTO usuarioDTO, string nombre, string nuevaDescripcion)
     {
-        Usuario _usuarioQueIntenta = _mapper.Map<Usuario>(usuarioDTO);
+        Usuario _usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioDTO);
         ModificarDescripcion(_usuarioQueIntenta, nombre, nuevaDescripcion);
     }
 
@@ -166,7 +166,7 @@ public class GestorRecursos : IGestorRecursos
 
     public void ModificarCantidad(UsuarioVerificarPermisosDTO usuarioDTO, string nombre, int nuevaCantidad)
     {
-        Usuario _usuarioQueIntenta = _mapper.Map<Usuario>(usuarioDTO);
+        Usuario _usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioDTO);
         ModificarCantidad(_usuarioQueIntenta,  nombre, nuevaCantidad);
     }
 
@@ -192,7 +192,7 @@ public class GestorRecursos : IGestorRecursos
 
     public List<RecursoResumenDTO> RecursosNoAsignadosATarea(TareaAsignadosDTO tareaDTO)
     {
-        Tarea _tarea = _mapper.Map<Tarea>(tareaDTO);
+        Tarea _tarea = _mapper.MapTareaAsignados(tareaDTO);
         List<Recurso> _recursos = RecursosNoAsignadosATarea(_tarea);
         List<RecursoResumenDTO> _recursosDTO = _mapper.Map<List<RecursoResumenDTO>>(_recursos);
         return  _recursosDTO;

@@ -11,7 +11,7 @@ namespace Gestores;
 
 public class GestorUsuarios : IGestorUsuarios
 {
-    private readonly IMapper _mapper;
+    private readonly Mapper _mapper;
     private IRepositorio<Usuario> _repositorio;
     public List<Usuario> Usuarios => _repositorio.ObtenerTodos().ToList();
     public List<UsuarioDTO> UsuariosDTO => Usuarios.Select(u => _mapper.Map<UsuarioDTO>(u)).ToList();
@@ -28,7 +28,7 @@ public class GestorUsuarios : IGestorUsuarios
         _repositorio = repositorio;
     }
     
-    public GestorUsuarios(IRepositorio<Usuario> repositorio, IMapper mapper)
+    public GestorUsuarios(IRepositorio<Usuario> repositorio, Mapper mapper)
     {
         _repositorio = repositorio;
         _mapper = mapper;
@@ -37,7 +37,7 @@ public class GestorUsuarios : IGestorUsuarios
     public void AgregarUsuario(string nombre, string apellido, string email, DateTime fechaNacimiento,
         string contrasena, UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDTO)
     {
-        Usuario _usuarioQueIntenta = _mapper.Map<Usuario>(usuarioQueRealizaOperacionDTO);
+        Usuario _usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioQueRealizaOperacionDTO);
         AgregarUsuario(nombre, apellido, email, fechaNacimiento, contrasena, _usuarioQueIntenta);
     }
 
@@ -79,7 +79,7 @@ public class GestorUsuarios : IGestorUsuarios
         Usuario _usuario = null;
         if (usuarioQueRealizaOperacionDTO != null)
         {
-            _usuario = _mapper.Map<Usuario>(usuarioQueRealizaOperacionDTO);
+            _usuario = _mapper.MapUsuarioVerificarPermisos(usuarioQueRealizaOperacionDTO);
         }
         AgregarAdministrador(nombre, apellido, email, fechaNacimiento, contrasena, _usuario);
     }
@@ -106,7 +106,7 @@ public class GestorUsuarios : IGestorUsuarios
 
     public string ResetearContrasena(string email, UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDTO)
     {
-        Usuario _usuarioQueIntenta = _mapper.Map<Usuario>(usuarioQueRealizaOperacionDTO);
+        Usuario _usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioQueRealizaOperacionDTO);
         return ResetearContrasena(email, _usuarioQueIntenta);
     }
 
@@ -120,7 +120,7 @@ public class GestorUsuarios : IGestorUsuarios
 
     public void EliminarUsuario(string email, UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDTO)
     {
-        Usuario _usuarioQueIntenta = _mapper.Map<Usuario>(usuarioQueRealizaOperacionDTO);
+        Usuario _usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioQueRealizaOperacionDTO);
         EliminarUsuario(email, _usuarioQueIntenta);
     }
 
@@ -140,7 +140,7 @@ public class GestorUsuarios : IGestorUsuarios
 
     public void RestablecerContrasenaPorDefecto(string email, UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDTO)
     {
-        Usuario _usuarioQueIntenta = _mapper.Map<Usuario>(usuarioQueRealizaOperacionDTO);
+        Usuario _usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioQueRealizaOperacionDTO);
         RestablecerContrasenaPorDefecto(email, _usuarioQueIntenta);
     }
 
@@ -170,7 +170,7 @@ public class GestorUsuarios : IGestorUsuarios
     public void ModificarNombre(string email, string nuevoNombre,
         UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDTO)
     {
-        Usuario _usuarioQueIntenta = _mapper.Map<Usuario>(usuarioQueRealizaOperacionDTO);
+        Usuario _usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioQueRealizaOperacionDTO);
         ModificarNombre(email, nuevoNombre, _usuarioQueIntenta);
     }
 
@@ -190,7 +190,7 @@ public class GestorUsuarios : IGestorUsuarios
     public void ModificarApellido(string email, string nuevoApellido,
         UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDTO)
     {
-        Usuario _usuarioQueIntenta = _mapper.Map<Usuario>(usuarioQueRealizaOperacionDTO);
+        Usuario _usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioQueRealizaOperacionDTO);
         ModificarApellido(email, nuevoApellido, _usuarioQueIntenta);
     }
 
@@ -210,7 +210,7 @@ public class GestorUsuarios : IGestorUsuarios
     public void ModificarEmail(string antiguoEmail, string nuevoEmail,
         UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDTO)
     {
-        Usuario _usuarioQueIntenta = _mapper.Map<Usuario>(usuarioQueRealizaOperacionDTO);
+        Usuario _usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioQueRealizaOperacionDTO);
         ModificarEmail(antiguoEmail, nuevoEmail, _usuarioQueIntenta);
     }
 
@@ -234,7 +234,7 @@ public class GestorUsuarios : IGestorUsuarios
 
     public List<UsuarioResumenDTO> MiembrosDisponiblesParaAgregarAProyecto(ProyectoParticipantesDTO proyectoDTO)
     {
-        Proyecto _proyecto = _mapper.Map<Proyecto>(proyectoDTO);
+        Proyecto _proyecto = _mapper.MapProyectoParticipantes(proyectoDTO);
         List<Usuario> _usuarios = MiembrosDisponiblesParaAgregarAProyecto(_proyecto);
         return _mapper.Map<List<UsuarioResumenDTO>>(_usuarios);
     }
@@ -247,8 +247,8 @@ public class GestorUsuarios : IGestorUsuarios
     public List<UsuarioResumenDTO> MiembrosDelProyectoNoAsignadosATarea(ProyectoParticipantesDTO proyectoDTO,
         TareaAsignadosDTO tareaDTO)
     {
-        Proyecto _proyecto = _mapper.Map<Proyecto>(proyectoDTO);
-        Tarea _tarea = _mapper.Map<Tarea>(tareaDTO);
+        Proyecto _proyecto = _mapper.MapProyectoParticipantes(proyectoDTO);
+        Tarea _tarea = _mapper.MapTareaAsignados(tareaDTO);
         List<Usuario> _usuarios = MiembrosDelProyectoNoAsignadosATarea(_proyecto, _tarea);
         return _mapper.Map<List<UsuarioResumenDTO>>(_usuarios);
     }

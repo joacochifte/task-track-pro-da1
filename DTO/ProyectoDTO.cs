@@ -51,6 +51,7 @@ public class ProyectoDTO
     {
         return new ProyectoParticipantesDTO
         {
+            Id = proyectoDto.Id,
             Administrador = proyectoDto.Administrador,
             MiembrosDelProyecto =  proyectoDto.MiembrosDelProyecto
         };

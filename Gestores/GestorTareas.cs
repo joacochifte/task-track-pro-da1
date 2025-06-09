@@ -8,14 +8,14 @@ namespace Gestores;
 
 public class GestorTareas : IGestorTareas
 {
-    private readonly IMapper _mapper;
+    private readonly Mapper _mapper;
     private readonly IRepositorio<Proyecto> _repositorio;
     public GestorTareas()
     {
         
     }
 
-    public GestorTareas(IRepositorio<Proyecto> repo, IMapper mapper)
+    public GestorTareas(IRepositorio<Proyecto> repo, Mapper mapper)
     {
         _repositorio = repo;
         _mapper = mapper;
@@ -23,7 +23,7 @@ public class GestorTareas : IGestorTareas
     
     public List<RecursoDTO> RecursosSinCantidades(TareaAsignadosDTO tareaDTO)
     {
-        Tarea tarea = _mapper.Map<Tarea>(tareaDTO);
+        Tarea tarea = _mapper.MapTareaAsignados(tareaDTO);
         List<Recurso> recursos = RecursosSinCantidades(tarea);
         return _mapper.Map<List<RecursoDTO>>(recursos);
     }
@@ -143,7 +143,7 @@ public class GestorTareas : IGestorTareas
     {
         var proyecto = _repositorio.ObtenerPorId(tareaDto.IdProyecto);
         var tarea = proyecto.ObtenerTareaPorId(tareaDto.Id);
-        var recurso = _mapper.Map<Recurso>(recursoDto);
+        var recurso = _mapper.MapRecurso(recursoDto);
         return tarea.UsoTotalDeRecurso(recurso);
     }
 

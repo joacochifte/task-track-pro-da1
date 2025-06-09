@@ -16,6 +16,7 @@ public class UsuarioDTO
     {
         return new UsuarioVerificarPermisosDTO
         {
+            Id = usuarioDto.Id,
             Email = usuarioDto.Email,
             Nombre = usuarioDto.Nombre,
             EsAdminSistema = usuarioDto.EsAdminSistema,

@@ -42,6 +42,7 @@ public class TareaDTO
     {
         return new TareaAsignadosDTO
         {
+            Id = tareaDto.Id,
             Recursos = tareaDto.Recursos,
             UsuariosAsignados = tareaDto.UsuariosAsignados
         };
