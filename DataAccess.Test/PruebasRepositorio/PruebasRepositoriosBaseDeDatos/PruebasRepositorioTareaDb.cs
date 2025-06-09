@@ -80,6 +80,13 @@ public class PruebasRepositorioTareaDb
 
         Assert.IsFalse(_repositorio.ObtenerTodos().Contains(tarea));
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void BorrarPorIdNoExistenteTiraExcepcion()
+    {
+        _repositorio.Borrar(992399);
+    }
 
 
 }

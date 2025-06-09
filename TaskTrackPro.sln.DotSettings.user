@@ -35,6 +35,7 @@
     &lt;TestId&gt;MSTest::872B9835-4693-4BCF-8D52-EA59F03477B8::net8.0::DataAccess.Test.PruebasRepositorio.PruebasRepositoriosBaseDeDatos.PruebasRepositorioTareaDb.ObtenerTareaPorIdQueNoExiste&lt;/TestId&gt;&#xD;
     &lt;TestId&gt;MSTest::872B9835-4693-4BCF-8D52-EA59F03477B8::net8.0::DataAccess.Test.PruebasRepositorio.PruebasRepositoriosBaseDeDatos.PruebasRepositorioTareaDb.ActualizarTarea&lt;/TestId&gt;&#xD;
     &lt;TestId&gt;MSTest::872B9835-4693-4BCF-8D52-EA59F03477B8::net8.0::DataAccess.Test.PruebasRepositorio.PruebasRepositoriosBaseDeDatos.PruebasRepositorioTareaDb.BorrarTarea&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;MSTest::872B9835-4693-4BCF-8D52-EA59F03477B8::net8.0::DataAccess.Test.PruebasRepositorio.PruebasRepositoriosBaseDeDatos.PruebasRepositorioTareaDb.BorrarPorIdNoExistenteTiraExcepcion&lt;/TestId&gt;&#xD;
   &lt;/TestAncestor&gt;&#xD;
 &lt;/SessionState&gt;</s:String>
 	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=ea718b38_002D2a45_002D497d_002Da8b5_002Dc834d0ee4432/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="ModificarLiderDeProyectoDelegaCorrectamente #3" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
