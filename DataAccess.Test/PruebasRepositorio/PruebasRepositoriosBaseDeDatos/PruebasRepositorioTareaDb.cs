@@ -68,6 +68,18 @@ public class PruebasRepositorioTareaDb
 
         Assert.AreEqual(nuevoTitulo, _repositorio.ObtenerPorId(id).Titulo);
     }
+    
+    [TestMethod]
+    public void BorrarTarea()
+    {
+        var tarea = new Tarea("Eliminar", "Desc", DateTime.Today, 1);
+        _repositorio.Insertar(tarea);
+        _repositorio.Guardar();
+        _repositorio.Borrar(tarea.Id);
+        _repositorio.Guardar();
+
+        Assert.IsFalse(_repositorio.ObtenerTodos().Contains(tarea));
+    }
 
 
 }
