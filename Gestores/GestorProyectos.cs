@@ -467,6 +467,7 @@ public class GestorProyectos : IGestorProyectos
     {
         ValidarProyectoPerteneceAListaDeProyectos(proyecto);
         proyecto.EliminarTarea(tarea, usuarioQueIntentaEliminar);
+        _repositorio.Guardar();
     }
 
     public List<ProyectoDTO> ProyectosLideradosPor(UsuarioDTO usuarioDto)

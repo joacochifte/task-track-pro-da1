@@ -315,7 +315,7 @@ else
 
     private void Volver()
     {
-        Navigation.NavigateTo($"/proyectos/{IdProyecto}");
+        Navigation.NavigateTo($"/proyectos/{IdProyecto}", forceLoad: true);
     }
     
     private void AsignarMiembro()
@@ -452,7 +452,7 @@ else
     {
         try
         {
-            Gp.EliminarTarea(_tarea.Id,(UsuarioVerificarPermisosDTO) UsuarioLogueado, _proyecto);
+            Gp.EliminarTarea(IdTarea,(UsuarioVerificarPermisosDTO) UsuarioLogueado, _proyecto);
             Volver();
         }
         catch (Exception e)
