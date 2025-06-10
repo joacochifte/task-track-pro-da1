@@ -14,7 +14,6 @@ public class GestorProyectos : IGestorProyectos
 {
     private readonly Mapper _mapper;
     private IRepositorio<Proyecto> _repositorio;
-    private IRepositorio<Usuario> _repositorioUsuarios;
     public List<Proyecto> Proyectos => _repositorio.ObtenerTodos().ToList();
     
     public GestorProyectos()
@@ -29,10 +28,9 @@ public class GestorProyectos : IGestorProyectos
         _repositorio = repositorio;
     }
 
-    public GestorProyectos(IRepositorio<Proyecto> repositorio, IRepositorio<Usuario> repositorioUsuarios, Mapper mapper)
+    public GestorProyectos(IRepositorio<Proyecto> repositorio, Mapper mapper)
     {
         _repositorio = repositorio;
-        _repositorioUsuarios = repositorioUsuarios;
         _mapper = mapper;
     }
 
@@ -130,7 +128,7 @@ public class GestorProyectos : IGestorProyectos
 
     public void AsignarUsuarioAProyecto(UsuarioDTO usuarioDTO, int proyectoId, UsuarioVerificarPermisosDTO usuarioQueIntentaModificarDTO)
     {
-        Usuario _usuario = _repositorioUsuarios.ObtenerPorId(usuarioDTO.Id);
+        Usuario _usuario = _mapper.MapUsuario(usuarioDTO);
         Proyecto _proyecto = ObtenerProyectoPorId(proyectoId);
         Usuario _usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioQueIntentaModificarDTO);
         AsignarUsuarioAProyecto(_usuario, _proyecto, _usuarioQueIntenta);
@@ -171,7 +169,7 @@ public class GestorProyectos : IGestorProyectos
         UsuarioVerificarPermisosDTO administradorDeSistemaDTO)
     {
         Proyecto _proyecto = ObtenerProyectoPorId(proyectoId);
-        Usuario _nuevoAdministradorDeProyecto = _repositorioUsuarios.ObtenerPorId(nuevoAdministradorDeProyectoDTO.Id);
+        Usuario _nuevoAdministradorDeProyecto = _mapper.MapUsuario(nuevoAdministradorDeProyectoDTO);
         Usuario _administradorDeSistema =  _mapper.MapUsuarioVerificarPermisos(administradorDeSistemaDTO);
         ModificarAdministradorDeProyecto(_proyecto, _nuevoAdministradorDeProyecto, _administradorDeSistema);
     }

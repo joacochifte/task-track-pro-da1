@@ -66,7 +66,7 @@ public class Tarea
                 }
             }
 
-            Proyecto?.CaminoCritico();
+            RecalcularCaminoCriticoDeProyecto();
         }
     }
 
@@ -234,7 +234,7 @@ public class Tarea
         sucesor.Tarea = this;
         sucesor.Tipo = d.Tipo;
         d.Tarea.AgregarSucesor(sucesor);
-        Proyecto?.CaminoCritico();
+        RecalcularCaminoCriticoDeProyecto();
     }
 
     public void BloquearTarea()
@@ -261,7 +261,7 @@ public class Tarea
         ValidarSePuedeCompletarTarea();
         Estado = EstadoTarea.Completado;
         FechaCompletada = DateTime.Today;
-        Proyecto?.CaminoCritico();
+        RecalcularCaminoCriticoDeProyecto();
         foreach (var recurso in RecursosUsadosPorTarea())
         {
             recurso.DecrementarTareas();
@@ -312,19 +312,7 @@ public class Tarea
     {
         return Recursos.Select(rt => rt.Recurso).ToList();
     }
-
-    public void EliminarDependencia(int idTarea)
-    {
-        foreach (var tarea in Dependencias.Where(d => d.Tarea.Id == idTarea).Select(d => d.Tarea))
-        {
-            tarea.Sucesores.RemoveAll(s => s.Tarea.Equals(this));
-        }
-        
-        Dependencias.RemoveAll(d => d.Tarea.Id == idTarea);
-                        
-        Proyecto?.CaminoCritico();
-    }
-
+    
     public void DesasignarUsuario(Usuario usuario)
     {
         UsuariosAsignados.RemoveAll(u => u.Id == usuario.Id);
@@ -347,5 +335,10 @@ public class Tarea
     public bool RecursoPerteneceATarea(Recurso recurso)
     {
         return Recursos.Any(rt => rt.Recurso.Equals(recurso));
+    }
+
+    public void RecalcularCaminoCriticoDeProyecto()
+    {
+        Proyecto?.CaminoCritico();
     }
 }

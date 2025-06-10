@@ -616,59 +616,6 @@ public class PruebasTarea
     }
 
     [TestMethod]
-    public void EliminarDependencia()
-    {
-        var t1 = new Tarea();
-        var t2 = new Tarea();
-        var dep = new Dependencia()
-        {
-            Tarea = t1
-        };
-        t2.AgregarDependencia(dep);
-
-        t2.EliminarDependencia(t1.Id);
-        
-        CollectionAssert.DoesNotContain(t2.Dependencias, dep);
-    }
-
-    [TestMethod]
-    public void EliminarDependenciaTambienEliminaSucesorDeLaOtraTarea()
-    {
-        var t1 = new Tarea();
-        var t2 = new Tarea();
-        var dep = new Dependencia
-        {
-            Tarea = t1
-        };
-        
-        t2.AgregarDependencia(dep);
-        
-        t2.EliminarDependencia(t1.Id);
-        
-        Assert.IsFalse(t1.Sucesores.Any(s => s.Tarea.Equals(t2)));
-    }
-    
-    [TestMethod]
-    public void EliminarDependenciaEjecutaCaminoCritico()
-    {
-        var administrador = new Usuario() { EsAdminSistema = true };
-        var proyecto = new Proyecto();
-        var tarea1 = new Tarea("Tarea 1", "desc", 2) { Proyecto = proyecto, ComienzoMasTemprano = 1};
-        var tarea2 = new Tarea("Tarea 2", "desc", 7) { Proyecto = proyecto, ComienzoMasTemprano = 9};
-        proyecto.AgregarTarea(tarea1, administrador);
-        proyecto.AgregarTarea(tarea2, administrador);
-        
-        var dependencia = new Dependencia { Tarea = tarea2, Tipo = TipoDependencia.FinalAInicio };
-        tarea1.AgregarDependencia(dependencia);
-
-        var comienzoMasTempranoAntes = tarea1.ComienzoMasTemprano;
-        
-        tarea1.EliminarDependencia(tarea2.Id);
-        
-        Assert.AreNotEqual(comienzoMasTempranoAntes, tarea1.ComienzoMasTemprano);
-    }
-
-    [TestMethod]
     public void FechaFinTareaSeDeterminaSegunFechaInicioYDuracion()
     {
         var t = new Tarea { FechaInicio = DateTime.Today, Duracion = 24 };

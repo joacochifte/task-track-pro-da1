@@ -1,21 +1,46 @@
-﻿using Dominio;
+﻿using AutoMapper;
+using DataAccess;
+using DataAccess.Repositorios.RepositoriosBaseDeDatos;
+using Dominio;
+using DTO;
 
 namespace Gestores.Test;
 
 [TestClass]
 public class PruebasGestorTareas
 {
+    private GestorProyectos _gp;
+    private GestorTareas _gt;
+
+    [TestInitialize]
+    public void Setup()
+    {
+        var nombreBd = Guid.NewGuid().ToString("N");
+        var context = HelperBdEnMemoria.ObtenerContexto(nombreBd);
+        var repositorioProyecto = new RepositorioProyectoDb(context);
+        var repositorioTarea = new RepositorioTareaDb(context);
+        var repositorioRecurso = new RepositorioRecursoDb(context);
+        var repositorioUsuario = new RepositorioUsuarioDb(context);
+        var mapperConfig = new MapperConfiguration(cfg =>
+        {
+            cfg.AddProfile<Mapper>();
+        });
+        var mapperSinRepos = mapperConfig.CreateMapper();
+        var mapper = new Mapper(repositorioProyecto, repositorioUsuario, repositorioRecurso, repositorioTarea, mapperSinRepos);
+        _gp = new GestorProyectos(repositorioProyecto, mapper);
+        _gt = new GestorTareas(repositorioTarea, mapper);
+    }
+    
+    
     [TestMethod]
     public void CrearGestorTareas()
     {
-        GestorTareas gestorTareas = new GestorTareas();
-        Assert.IsInstanceOfType<GestorTareas>(gestorTareas);
+        Assert.IsInstanceOfType<GestorTareas>(_gt);
     }
     
     [TestMethod]
     public void RecursosSinCantidadesDelegaEnLaTareaCorrectamente()
     {
-        var gestorTareas = new GestorTareas();
         var tarea = new Tarea();
         var recurso1 =  new Recurso() {Nombre = "Recurso1"};
         var recurso2 =  new Recurso() {Nombre = "Recurso2"};
@@ -23,7 +48,7 @@ public class PruebasGestorTareas
         tarea.AgregarRecurso(recurso1, 3);
         tarea.AgregarRecurso(recurso2, 2);
         
-        var res = gestorTareas.RecursosSinCantidades(tarea);
+        var res = _gt.RecursosSinCantidades(tarea);
         
         CollectionAssert.AreEqual(new List<Recurso> { recurso1, recurso2 }, res);
     }
@@ -31,10 +56,9 @@ public class PruebasGestorTareas
     [TestMethod]
     public void BloquearTareaDelegaEnLaTareaCorrectamente()
     {
-        var gestorTareas = new GestorTareas();
         var tarea = new Tarea();
         
-        gestorTareas.BloquearTarea(tarea);
+        _gt.BloquearTarea(tarea);
         
         Assert.IsTrue(tarea.Estado == EstadoTarea.Bloqueado);
     }
@@ -42,10 +66,9 @@ public class PruebasGestorTareas
     [TestMethod]
     public void EstablecerTareaPendienteDelegaEnLaTareaCorrectamente()
     {
-        var gestorTareas = new GestorTareas();
         var tarea = new Tarea();
         
-        gestorTareas.EstablecerTareaPendiente(tarea);
+        _gt.EstablecerTareaPendiente(tarea);
         
         Assert.IsTrue(tarea.Estado == EstadoTarea.Pendiente);
     }
@@ -53,10 +76,9 @@ public class PruebasGestorTareas
     [TestMethod]
     public void CompletarTareaDelegaEnLaTareaCorrectamente()
     {
-        var gestorTareas = new GestorTareas();
         var tarea = new Tarea();
         
-        gestorTareas.CompletarTarea(tarea);
+        _gt.CompletarTarea(tarea);
         
         Assert.IsTrue(tarea.Estado == EstadoTarea.Completado);
     }
@@ -64,38 +86,83 @@ public class PruebasGestorTareas
     [TestMethod]
     public void AgregarDependenciaDelegaEnLaTareaCorrectamente()
     {
-        var gestorTareas = new GestorTareas();
         var tarea = new Tarea();
         var tareaDependencia = new Tarea();
         var dependencia = new Dependencia() {Tarea = tareaDependencia};
         
-        gestorTareas.AgregarDependencia(tarea, dependencia);
+        _gt.AgregarDependencia(tarea, dependencia);
         
         CollectionAssert.AreEqual(new List<Dependencia> { dependencia }, tarea.Dependencias);
     }
     
     [TestMethod]
-    public void EliminarDependenciaDelegaEnLaTareaCorrectamente()
+    public void EliminarDependencia()
     {
-        var gestorProyectos = new GestorProyectos();
         var proyecto = new Proyecto();
         var admin = new Usuario { EsAdminSistema = true };
-        gestorProyectos.AgregarProyecto(proyecto, admin);
-        var gestorTareas = new GestorTareas();
-        var tarea = new Tarea();
-        var tareaDependencia1 = new Tarea();
-        var tareaDependencia2 = new Tarea();
-        gestorProyectos.AgregarTareaAProyecto(proyecto, tarea, admin);
-        gestorProyectos.AgregarTareaAProyecto(proyecto, tareaDependencia1, admin);
-        gestorProyectos.AgregarTareaAProyecto(proyecto, tareaDependencia2, admin);
-        var dependencia1 = new Dependencia() {Tarea = tareaDependencia1};
-        var dependencia2 = new Dependencia() {Tarea = tareaDependencia2};
+        _gp.AgregarProyecto(proyecto, admin);
         
-        tarea.Dependencias.Add(dependencia1);
-        tarea.Dependencias.Add(dependencia2);
+        var t1 = new Tarea();
+        var t2 = new Tarea();
+        _gp.AgregarTareaAProyecto(proyecto, t1, admin);
+        _gp.AgregarTareaAProyecto(proyecto, t2, admin);
+        var dep = new Dependencia()
+        {
+            Tarea = t1
+        }; 
+        _gt.AgregarDependencia(t2, dep);
+
+        var t2Dto = new TareaDTO { Id = t2.Id };
+        _gt.EliminarDependencia(t2Dto, t1.Id);
         
-        gestorTareas.EliminarDependencia(tarea, tareaDependencia1.Id);
-        
-        CollectionAssert.AreEqual(new List<Dependencia> {dependencia2}, tarea.Dependencias);
+        CollectionAssert.DoesNotContain(t2.Dependencias, dep);
     }
+
+    [TestMethod]
+    public void EliminarDependenciaTambienEliminaSucesorDeLaOtraTarea()
+    {
+        var admin = new Usuario { EsAdminSistema = true };
+        var proyecto = new Proyecto();
+        _gp.AgregarProyecto(proyecto, admin);
+        
+        var t1 = new Tarea();
+        var t2 = new Tarea();
+        var dep = new Dependencia
+        {
+            Tarea = t1
+        };
+        
+        _gp.AgregarTareaAProyecto(proyecto, t1, admin);
+        _gp.AgregarTareaAProyecto(proyecto, t2, admin);
+        
+        _gt.AgregarDependencia(t2, dep);
+        
+        var t2Dto = new TareaDTO { Id = t2.Id };
+        _gt.EliminarDependencia(t2Dto, t1.Id);
+        
+        Assert.IsFalse(t1.Sucesores.Any(s => s.Tarea.Equals(t2)));
+    }
+    
+    [TestMethod]
+    public void EliminarDependenciaEjecutaCaminoCritico()
+    {
+        var administrador = new Usuario() { EsAdminSistema = true };
+        var proyecto = new Proyecto();
+        _gp.AgregarProyecto(proyecto, administrador);
+        var tarea1 = new Tarea("Tarea 1", "desc", 2) { Proyecto = proyecto, ComienzoMasTemprano = 1};
+        var tarea2 = new Tarea("Tarea 2", "desc", 7) { Proyecto = proyecto, ComienzoMasTemprano = 9};
+        _gp.AgregarTareaAProyecto(proyecto, tarea1, administrador);
+        _gp.AgregarTareaAProyecto(proyecto, tarea2, administrador);
+        
+        var dependencia = new Dependencia { Tarea = tarea2 };
+        _gt.AgregarDependencia(tarea1, dependencia);
+
+        var comienzoMasTempranoAntes = tarea1.ComienzoMasTemprano;
+        
+        var tarea1Dto = new TareaDTO { Id = tarea1.Id };
+        _gt.EliminarDependencia(tarea1Dto, tarea2.Id);
+        
+        Assert.AreNotEqual(comienzoMasTempranoAntes, tarea1.ComienzoMasTemprano);
+    }
+    
 }

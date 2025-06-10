@@ -14,11 +14,12 @@ public class Mapper :  Profile
     private IRepositorio<Tarea> _repositorioTareas;
     private readonly IMapper _autoMapper;
 
-    public Mapper(IRepositorio<Proyecto> repositorioProyectos, IRepositorio<Usuario> repositorioUsuarios, IRepositorio<Recurso> repositorioRecursos, IMapper autoMapper)
+    public Mapper(IRepositorio<Proyecto> repositorioProyectos, IRepositorio<Usuario> repositorioUsuarios, IRepositorio<Recurso> repositorioRecursos, IRepositorio<Tarea> repositorioTareas, IMapper autoMapper)
     {
         _repositorioProyectos = repositorioProyectos;
         _repositorioUsuarios =  repositorioUsuarios;
         _repositorioRecursos = repositorioRecursos;
+        _repositorioTareas = repositorioTareas;
         _autoMapper = autoMapper;
     }
     
