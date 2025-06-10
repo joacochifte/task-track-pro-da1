@@ -108,7 +108,6 @@ public class Mapper :  Profile
                 dto.FechaInicio,
                 administrador
             );
-            proyecto.Id = dto.Id;
             
             foreach (var miembroDto in dto.MiembrosDelProyecto)
             {
@@ -194,7 +193,6 @@ public class Mapper :  Profile
         catch (Exception e)
         {
             var usuario = new Usuario();
-            usuario.Id = dto.Id;
             usuario.EsAdminSistema = dto.EsAdminSistema;
             
             foreach (var proyectoDTO in dto.ProyectosEnLosQueEsMiembro)
@@ -246,7 +244,6 @@ public class Mapper :  Profile
         catch (Exception e)
         {
             var tarea = new Tarea(dto.Titulo, dto.Descripcion, dto.FechaInicio, dto.Duracion); 
-            tarea.Id = dto.Id;
             tarea.Holgura = dto.Holgura;
             
             foreach (var recursoTareaDTO in dto.Recursos)
@@ -293,7 +290,6 @@ public class Mapper :  Profile
         catch (Exception e)
         {
             var tarea = new Tarea();
-            tarea.Id = dto.Id;
             
             foreach (var recursoTareaDTO in dto.Recursos)
             {
