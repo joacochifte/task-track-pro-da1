@@ -89,7 +89,7 @@ public class Mapper :  Profile
     
     public TDestino Map<TDestino>(object source)
     {
-        return _autoMapper.Map<TDestino>(source); // método genérico expuesto
+        return _autoMapper.Map<TDestino>(source);
     }
 
     public Proyecto MapProyecto(ProyectoDTO dto)
@@ -108,6 +108,7 @@ public class Mapper :  Profile
                 dto.FechaInicio,
                 administrador
             );
+            proyecto.Id = dto.Id;
             
             foreach (var miembroDto in dto.MiembrosDelProyecto)
             {
@@ -192,7 +193,20 @@ public class Mapper :  Profile
         }
         catch (Exception e)
         {
-            return _autoMapper.Map<Usuario>(dto);
+            var usuario = new Usuario();
+            usuario.Id = dto.Id;
+            usuario.EsAdminSistema = dto.EsAdminSistema;
+            
+            foreach (var proyectoDTO in dto.ProyectosEnLosQueEsMiembro)
+            {
+                var proyecto = MapProyectoResumen(proyectoDTO);
+                usuario.ProyectosEnLosQueEsMiembro.Add(proyecto);
+            }
+            
+            usuario.Email = dto.Email;
+            usuario.Nombre = dto.Nombre;
+            
+            return usuario;
         }
     }
     
@@ -231,7 +245,41 @@ public class Mapper :  Profile
         }
         catch (Exception e)
         {
-            return _autoMapper.Map<Tarea>(dto);
+            var tarea = new Tarea(dto.Titulo, dto.Descripcion, dto.FechaInicio, dto.Duracion); 
+            tarea.Id = dto.Id;
+            tarea.Holgura = dto.Holgura;
+            
+            foreach (var recursoTareaDTO in dto.Recursos)
+            {
+                var recurso = _autoMapper.Map<RecursoTarea>(recursoTareaDTO);
+                tarea.Recursos.Add(recurso);
+            }
+            
+            foreach (var sucesorDTO in dto.Sucesores)
+            {
+                var sucesor = _autoMapper.Map<Sucesor>(sucesorDTO);
+                tarea.Sucesores.Add(sucesor);
+            }
+            
+            foreach (var dependeciaDTO in dto.Dependencias)
+            {
+                var dependecia = _autoMapper.Map<Dependencia>(dependeciaDTO);
+                tarea.Dependencias.Add(dependecia);
+            }
+            
+            tarea.FechaCompletada = dto.FechaCompletada;
+            
+            foreach (var usuarioDto in dto.UsuariosAsignados)
+            {
+                var usuario = _repositorioUsuarios.ObtenerPorId(usuarioDto.Id);
+                tarea.UsuariosAsignados.Add(usuario);
+            }
+            
+            tarea.ComienzoMasTemprano = dto.ComienzoMasTemprano;
+            tarea.FinMasTardio = dto.FinMasTardio;
+            tarea.Atrasada = dto.Atrasada;
+
+            return tarea;
         }
     }
     
@@ -244,7 +292,22 @@ public class Mapper :  Profile
         }
         catch (Exception e)
         {
-            return _autoMapper.Map<Tarea>(dto);
+            var tarea = new Tarea();
+            tarea.Id = dto.Id;
+            
+            foreach (var recursoTareaDTO in dto.Recursos)
+            {
+                var recurso = _autoMapper.Map<RecursoTarea>(recursoTareaDTO);
+                tarea.Recursos.Add(recurso);
+            }
+            
+            foreach (var usuarioDto in dto.UsuariosAsignados)
+            {
+                var usuario = _repositorioUsuarios.ObtenerPorId(usuarioDto.Id);
+                tarea.UsuariosAsignados.Add(usuario);
+            }
+            
+            return tarea;
         }
     }
 }

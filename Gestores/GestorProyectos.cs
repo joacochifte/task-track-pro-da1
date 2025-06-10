@@ -192,7 +192,7 @@ public class GestorProyectos : IGestorProyectos
 
     public bool EsAdminDeAlgunProyecto(Usuario usuario)
     {
-        return Proyectos.Any(p => p.Administrador.Equals(usuario));
+        return Proyectos.Any(p => p.Administrador != null && p.Administrador.Equals(usuario));
     }
     
     private void ValidarProyectoPerteneceAListaDeProyectos(Proyecto proyecto)
