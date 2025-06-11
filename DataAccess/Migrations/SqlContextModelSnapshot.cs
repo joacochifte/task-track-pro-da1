@@ -339,7 +339,7 @@ namespace DataAccess.Migrations
                     b.HasOne("Dominio.Tarea", "TareaSucesora")
                         .WithMany("Dependencias")
                         .HasForeignKey("TareaSucesoraId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.ClientCascade)
                         .IsRequired();
 
                     b.Navigation("Tarea");
@@ -375,7 +375,7 @@ namespace DataAccess.Migrations
                     b.HasOne("Dominio.Tarea", "Tarea")
                         .WithMany("Recursos")
                         .HasForeignKey("TareaId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.ClientCascade)
                         .IsRequired();
 
                     b.Navigation("Recurso");
@@ -394,7 +394,7 @@ namespace DataAccess.Migrations
                     b.HasOne("Dominio.Tarea", "TareaPredecesora")
                         .WithMany("Sucesores")
                         .HasForeignKey("TareaPredecesoraId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.ClientCascade)
                         .IsRequired();
 
                     b.Navigation("Tarea");
@@ -407,7 +407,7 @@ namespace DataAccess.Migrations
                     b.HasOne("Dominio.Proyecto", "Proyecto")
                         .WithMany("Tareas")
                         .HasForeignKey("ProyectoId")
-                        .OnDelete(DeleteBehavior.Restrict);
+                        .OnDelete(DeleteBehavior.ClientCascade);
 
                     b.Navigation("Proyecto");
                 });

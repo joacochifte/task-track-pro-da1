@@ -65,7 +65,7 @@ public class SqlContext : DbContext
         modelBuilder.Entity<Tarea>()
             .HasOne(t => t.Proyecto)
             .WithMany(p => p.Tareas)
-            .OnDelete(DeleteBehavior.Restrict);
+            .OnDelete(DeleteBehavior.ClientCascade);
         
 
         modelBuilder.Entity<Tarea>()
@@ -76,13 +76,13 @@ public class SqlContext : DbContext
             .HasMany(t => t.Dependencias)
             .WithOne(d => d.TareaSucesora)
             .HasForeignKey(d => d.TareaSucesoraId)
-            .OnDelete(DeleteBehavior.Restrict);
+            .OnDelete(DeleteBehavior.ClientCascade);
 
         modelBuilder.Entity<Tarea>()
             .HasMany(t => t.Sucesores)
             .WithOne(d => d.TareaPredecesora)
             .HasForeignKey(d => d.TareaPredecesoraId)
-            .OnDelete(DeleteBehavior.Restrict);
+            .OnDelete(DeleteBehavior.ClientCascade);
 
     }
 
@@ -92,7 +92,7 @@ public class SqlContext : DbContext
             .HasOne(rt => rt.Tarea)
             .WithMany(t => t.Recursos)
             .HasForeignKey("TareaId")
-            .OnDelete(DeleteBehavior.Cascade);
+            .OnDelete(DeleteBehavior.ClientCascade);
         
         modelBuilder.Entity<RecursoTarea>()
             .HasOne(rt => rt.Recurso)
