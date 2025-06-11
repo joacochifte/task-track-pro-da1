@@ -236,6 +236,21 @@ public class PruebasProyecto
     }
     
     [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void NoAgregaTareasConElMismoTitulo()
+    {
+        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var proyecto = new Proyecto("Nombre", "Descripción", DateTime.Today, administrador);
+        Tarea tarea1 = new Tarea() {Titulo = "T1"};
+        Tarea tarea2 = new Tarea() { Titulo = "T1"};
+
+        proyecto.AgregarTarea(tarea1, administrador);
+        proyecto.AgregarTarea(tarea2, administrador);
+        
+        Assert.AreEqual(1, proyecto.Tareas.Count);
+    }
+    
+    [TestMethod]
     public void AdministradorDeProyectoEliminaTareas()
     {
         var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
