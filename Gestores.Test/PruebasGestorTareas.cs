@@ -102,8 +102,8 @@ public class PruebasGestorTareas
         var admin = new Usuario { EsAdminSistema = true };
         _gp.AgregarProyecto(proyecto, admin);
         
-        var t1 = new Tarea();
-        var t2 = new Tarea();
+        var t1 = new Tarea() { Titulo = "T1" };
+        var t2 = new Tarea() { Titulo = "T2" };
         _gp.AgregarTareaAProyecto(proyecto, t1, admin);
         _gp.AgregarTareaAProyecto(proyecto, t2, admin);
         var dep = new Dependencia()
@@ -125,8 +125,8 @@ public class PruebasGestorTareas
         var proyecto = new Proyecto();
         _gp.AgregarProyecto(proyecto, admin);
         
-        var t1 = new Tarea();
-        var t2 = new Tarea();
+        var t1 = new Tarea() { Titulo = "T1" };
+        var t2 = new Tarea() { Titulo = "T2" };
         var dep = new Dependencia
         {
             Tarea = t1

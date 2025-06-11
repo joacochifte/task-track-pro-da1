@@ -103,6 +103,10 @@ public class Proyecto : EntidadBase
     public void AgregarTarea(Tarea tarea, Usuario usuarioQueIntentaAgregar)
     {
         ValidarPermisosDeLideres(usuarioQueIntentaAgregar);
+        if (Tareas.Any(t => t.Titulo == tarea.Titulo))
+        {
+            throw new InvalidOperationException("Ya existe una tarea con ese título.");
+        }
         if (!Tareas.Contains(tarea))
         {
             Tareas.Add(tarea);

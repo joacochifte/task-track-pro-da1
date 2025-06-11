@@ -222,6 +222,7 @@ public class PruebasProyecto
     }
     
     [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
     public void NoAgregaTareasRepetidas()
     {
         var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");

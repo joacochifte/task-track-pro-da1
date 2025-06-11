@@ -560,11 +560,13 @@ public class PruebasTarea
         var admin = new Usuario { EsAdminSistema = true };
         var t1 = new Tarea()
         {
+            Titulo = "T1",
             Duracion = 10
         };
         p.AgregarTarea(t1, admin);
         var t2 = new Tarea()
         {
+            Titulo = "T2",
             Duracion = 20
         };
         p.AgregarTarea(t2, admin);
