@@ -23,7 +23,8 @@ public class RepositorioProyectoDb : IRepositorio<Proyecto>
             .Include(p => p.Tareas)
             .ThenInclude(t => t.Sucesores)
             .Include(p => p.Tareas)
-            .ThenInclude(t => t.Recursos);
+            .ThenInclude(t => t.Recursos)
+            .ThenInclude(rt => rt.Recurso);
     }
 
     public Proyecto ObtenerPorId(int id)

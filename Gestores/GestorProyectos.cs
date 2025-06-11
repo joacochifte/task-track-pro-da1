@@ -414,6 +414,7 @@ public class GestorProyectos : IGestorProyectos
         Recurso recurso = _mapper.MapRecurso(recursoDTO);
         Tarea tarea = ObtenerTareaPorId(tareaId, proyecto);
         AsignarRecursoATarea(usuarioQueIntenta, tarea, recurso, cantidad, proyecto);
+        _repositorio.Guardar();
     }
     
     public void AsignarRecursoATarea(Usuario usuario, Tarea tarea, Recurso recurso, int cantidad, Proyecto proyecto)
@@ -445,6 +446,7 @@ public class GestorProyectos : IGestorProyectos
         Recurso recurso = _mapper.MapRecurso(recursoDTO);
         Tarea tarea = ObtenerTareaPorId(tareaId, proyecto);
         DesasignarRecursoDeTarea(usuarioQueIntenta, tarea, recurso, proyecto);
+        _repositorio.Guardar();
     } 
     
     public void DesasignarRecursoDeTarea(Usuario usuario, Tarea tarea, Recurso recurso, Proyecto proyecto)

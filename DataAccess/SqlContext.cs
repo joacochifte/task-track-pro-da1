@@ -92,7 +92,7 @@ public class SqlContext : DbContext
             .HasOne(rt => rt.Tarea)
             .WithMany(t => t.Recursos)
             .HasForeignKey("TareaId")
-            .OnDelete(DeleteBehavior.Restrict);
+            .OnDelete(DeleteBehavior.Cascade);
         
         modelBuilder.Entity<RecursoTarea>()
             .HasOne(rt => rt.Recurso)
