@@ -235,21 +235,18 @@ public class PruebasProyecto
     }
     
     [TestMethod]
-    public void AdministradorDeProyectoEliminaTareas()
+    public void AdministradorDeProyectoTienePermisoParaEliminarTarea()
     {
         var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
         var proyecto = new Proyecto("Nombre", "Descripción", DateTime.Today, administrador);
         Tarea tarea = new Tarea();
         proyecto.Tareas.Add(tarea);
         
-        proyecto.EliminarTarea(tarea, administrador);
-        
-        Assert.IsFalse(proyecto.Tareas.Contains(tarea));
+        Assert.IsTrue(proyecto.UsuarioTienePermisosDeLider(administrador));
     }
     
     [TestMethod]
-    [ExpectedException(typeof(NoAutorizadoException))]
-    public void NoAdministradorDeProyectoNoEliminaTareas()
+    public void NoAdministradorDeProyectoNoTienePermisosDeLIder()
     {
         var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
         var falsoAdmin = new Usuario("Marcos", "González", "marcos@mail.com", new DateTime(2000, 1, 1),  "Abcd1234*");
@@ -257,22 +254,18 @@ public class PruebasProyecto
         Tarea tarea = new Tarea();
         proyecto.Tareas.Add(tarea);
         
-        proyecto.EliminarTarea(tarea, falsoAdmin);
+        Assert.IsFalse(proyecto.UsuarioTienePermisosDeLider(falsoAdmin));
     }
     
     [TestMethod]
-    public void AdministradorDeSistemasEliminaTareas()
+    public void AdministradorDeSistemasTienePermisosDeLider()
     {
         var administradorDeProyecto = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
         var administradorDeSistema = new Usuario("Marcos", "González", "marcos@mail.com", new DateTime(2000, 1, 1),  "Abcd1234*");
         var proyecto = new Proyecto("Nombre", "Descripción", DateTime.Today, administradorDeProyecto);
-        Tarea tarea = new Tarea();
         administradorDeSistema.EsAdminSistema = true;
-        proyecto.Tareas.Add(tarea);
         
-        proyecto.EliminarTarea(tarea, administradorDeSistema);
-        
-        Assert.IsFalse(proyecto.Tareas.Contains(tarea));
+        Assert.IsTrue(proyecto.UsuarioTienePermisosDeLider(administradorDeSistema));
     }
     
     [TestMethod]
@@ -295,41 +288,10 @@ public class PruebasProyecto
         var admin = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
         var lider = new Usuario("Joaco", "Lopez", "joaco@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
         var proyecto = new Proyecto("Nombre", "Descripción", DateTime.Today, admin);
-        Tarea tarea = new Tarea();
 
         proyecto.Lider = lider;
-        proyecto.Tareas.Add(tarea);
-        proyecto.EliminarTarea(tarea, lider);
         
-        Assert.IsFalse(proyecto.Tareas.Contains(tarea));
-    }
-    
-    [TestMethod]
-    public void EliminarTareaEliminaAsignacionesMiembrosATarea()
-    {
-        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
-        var usuarioAsignado1 = new Usuario("Marcos", "González", "marcos@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
-        var usuarioAsignado2 = new Usuario("Felipe", "Rodríguez", "felipe@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
-        var usuarioAsignado3 = new Usuario("Germán", "López", "german@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
-        var proyecto = new Proyecto("Proyecto", "Descripción", DateTime.Today, administrador);
-        var tarea = new Tarea();
-
-    
-        proyecto.MiembrosDelProyecto.Add(usuarioAsignado1);
-        proyecto.MiembrosDelProyecto.Add(usuarioAsignado2);
-        proyecto.MiembrosDelProyecto.Add(usuarioAsignado3);
-        proyecto.Tareas.Add(tarea);
-        
-        tarea.UsuariosAsignados.Add(usuarioAsignado1);
-        usuarioAsignado1.TareasAsignadas.Add(tarea);
-        tarea.UsuariosAsignados.Add(usuarioAsignado2);
-        usuarioAsignado2.TareasAsignadas.Add(tarea);
-        tarea.UsuariosAsignados.Add(usuarioAsignado3);
-        usuarioAsignado3.TareasAsignadas.Add(tarea);
-
-        proyecto.EliminarTarea(tarea, administrador);
-
-        Assert.IsFalse(usuarioAsignado1.TareasAsignadas.Contains(tarea) && usuarioAsignado1.TareasAsignadas.Contains(tarea) && usuarioAsignado1.TareasAsignadas.Contains(tarea));
+        Assert.IsTrue(proyecto.UsuarioTienePermisosDeLider(lider));
     }
     
     [TestMethod]

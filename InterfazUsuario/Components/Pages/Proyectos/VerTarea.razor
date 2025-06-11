@@ -452,7 +452,7 @@ else
     {
         try
         {
-            Gp.EliminarTarea(IdTarea,(UsuarioVerificarPermisosDTO) UsuarioLogueado, _proyecto);
+            Gt.EliminarTarea(IdTarea, _proyecto, (UsuarioVerificarPermisosDTO) UsuarioLogueado);
             Volver();
         }
         catch (Exception e)

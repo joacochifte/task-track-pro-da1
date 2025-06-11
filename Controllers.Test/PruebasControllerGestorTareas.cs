@@ -159,4 +159,20 @@ public class PruebasControllerGestorTareas
         
         mockGestor.Verify(g => g.RecursosUsadosPorTarea(tareaDto), Times.Once);
     }
+    
+    [TestMethod]
+    public void EliminarTareaDelegaEnElGestorCorrectamente()
+    {
+        var mockGestor = new Mock<IGestorTareas>();
+        ControllerGestorTareas gestorProyectoContoller = new ControllerGestorTareas(mockGestor.Object);
+
+        var proyecto = new ProyectoDTO();
+        var tareaDto = new TareaDTO();
+        var recurso = new RecursoDTO();
+        var usuarioQueIntentaAsignar =  new UsuarioVerificarPermisosDTO();
+        
+        gestorProyectoContoller.EliminarTarea(tareaDto.Id, proyecto, usuarioQueIntentaAsignar);
+        
+        mockGestor.Verify(g => g.EliminarTarea(tareaDto.Id, proyecto, usuarioQueIntentaAsignar), Times.Once);
+    }
 }

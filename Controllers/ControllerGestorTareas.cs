@@ -66,4 +66,10 @@ public class ControllerGestorTareas
     {
         return _gestorTareas.RecursosUsadosPorTarea(tareaDto);
     }
+
+    public void EliminarTarea(int idTarea, ProyectoDTO proyectoDto,
+        UsuarioVerificarPermisosDTO usuarioQueIntentaEliminar)
+    {
+        _gestorTareas.EliminarTarea(idTarea, proyectoDto, usuarioQueIntentaEliminar);
+    }
 }

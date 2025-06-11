@@ -122,12 +122,13 @@ public class PruebasRepositorioTareaDb
     {
         var t1 = new Tarea("T1", "desc", DateTime.Today, 1);
         var t2 = new Tarea("T2", "desc", DateTime.Today, 2);
+        
+        _repositorio.Insertar(t1);
+        _repositorio.Insertar(t2);
 
         var dependencia = new Dependencia { Tarea = t1, Tipo = TipoDependencia.FinalAInicio };
         t2.AgregarDependencia(dependencia);
 
-        _repositorio.Insertar(t1);
-        _repositorio.Insertar(t2);
         _repositorio.Guardar();
 
         var t2Recuperada = _repositorio.ObtenerPorId(t2.Id);

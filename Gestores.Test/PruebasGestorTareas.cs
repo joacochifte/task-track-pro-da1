@@ -11,6 +11,7 @@ public class PruebasGestorTareas
 {
     private GestorProyectos _gp;
     private GestorTareas _gt;
+    private GestorUsuarios _gu;
 
     [TestInitialize]
     public void Setup()
@@ -29,6 +30,7 @@ public class PruebasGestorTareas
         var mapper = new Mapper(repositorioProyecto, repositorioUsuario, repositorioRecurso, repositorioTarea, mapperSinRepos);
         _gp = new GestorProyectos(repositorioProyecto, mapper);
         _gt = new GestorTareas(repositorioTarea, mapper);
+        _gu = new GestorUsuarios(repositorioUsuario, mapper);
     }
     
     
@@ -163,6 +165,67 @@ public class PruebasGestorTareas
         _gt.EliminarDependencia(tarea1Dto, tarea2.Id);
         
         Assert.AreNotEqual(comienzoMasTempranoAntes, tarea1.ComienzoMasTemprano);
+    }
+    
+    [TestMethod]
+    public void EliminarTareaEliminaCorrectamente()
+    {
+        var proyecto = new Proyecto();
+        var tarea = new Tarea();
+        
+        _gu.AgregarAdministrador("Admin", "Admin", "admin@mail.com", DateTime.Today.AddYears(-20), "Pass_Admin1", (Usuario?) null);
+        var admin = _gu.Usuarios.Single(u => u.Email == "admin@mail.com");
+        
+        _gp.AgregarProyecto(proyecto, admin);
+        _gp.AgregarTareaAProyecto(proyecto, tarea, admin);
+
+        var proyectoDto = new ProyectoDTO { Id = proyecto.Id };
+        var adminDto = new UsuarioVerificarPermisosDTO { Id = admin.Id };
+        
+        _gt.EliminarTarea(tarea.Id, proyectoDto, adminDto);
+
+        var proyectoObtenido = _gp.ObtenerProyectoPorId(proyecto.Id);
+        
+        Assert.IsFalse(proyectoObtenido.Tareas.Contains(tarea));
+    }
+    
+    [TestMethod]
+    public void EliminarTareaEliminaAsignacionesMiembrosATarea()
+    {
+        _gu.AgregarAdministrador("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Pass_Juan1", (Usuario?) null);
+
+        var administrador = _gu.Usuarios.First();
+        _gu.AgregarUsuario("Marcos", "González", "marcos@mail.com", new DateTime(2000, 1, 1), "Abcd1234*", administrador);
+        var usuarioAsignado1 = _gu.Usuarios.First(u => u.Email == "marcos@mail.com");
+        _gu.AgregarUsuario("Felipe", "Rodríguez", "felipe@mail.com", new DateTime(2000, 1, 1), "Abcd1234*", administrador);
+        var usuarioAsignado2 = _gu.Usuarios.First(u => u.Email == "felipe@mail.com");
+        _gu.AgregarUsuario("Germán", "López", "german@mail.com", new DateTime(2000, 1, 1), "Abcd1234*", administrador);
+        var usuarioAsignado3 = _gu.Usuarios.First(u => u.Email == "german@mail.com");
+        
+        var proyecto = new Proyecto("Proyecto", "Descripción", DateTime.Today, administrador);
+        _gp.AgregarProyecto(proyecto, administrador);
+        
+        var tarea = new Tarea();
+
+        proyecto.AgregarMiembro(usuarioAsignado1);
+        proyecto.AgregarMiembro(usuarioAsignado2);
+        proyecto.AgregarMiembro(usuarioAsignado3);
+        _gp.AgregarTareaAProyecto(proyecto, tarea, administrador);
+        
+        _gp.AsignarMiembroATarea(usuarioAsignado1, tarea, administrador, proyecto);
+        _gp.AsignarMiembroATarea(usuarioAsignado2, tarea, administrador, proyecto);
+        _gp.AsignarMiembroATarea(usuarioAsignado3, tarea, administrador, proyecto);
+        
+        var proyectoDto = new ProyectoDTO { Id = proyecto.Id };
+        var adminDto = new UsuarioVerificarPermisosDTO { Id = administrador.Id };
+        
+        _gt.EliminarTarea(tarea.Id, proyectoDto, adminDto);
+
+        var usuarioAsignado1Obtenido = _gu.ObtenerUsuarioPorId(usuarioAsignado1.Id);
+        var usuarioAsignado2Obtenido = _gu.ObtenerUsuarioPorId(usuarioAsignado2.Id);
+        var usuarioAsignado3Obtenido = _gu.ObtenerUsuarioPorId(usuarioAsignado3.Id);
+        
+        Assert.IsFalse(usuarioAsignado1Obtenido.TareasAsignadas.Contains(tarea) || usuarioAsignado2Obtenido.TareasAsignadas.Contains(tarea) || usuarioAsignado3Obtenido.TareasAsignadas.Contains(tarea));
     }
     
 }

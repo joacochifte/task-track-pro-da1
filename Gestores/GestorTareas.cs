@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using DataAccess.InterfacesRepositorios;
 using Dominio;
+using Dominio.Excepciones;
 using DTO;
 using Gestores.Interfaces;
 
@@ -141,5 +142,21 @@ public class GestorTareas : IGestorTareas
         var recursosDtoUsadosPorTarea = _mapper.Map<List<RecursoDTO>>(recursosUsadosPorTarea);
 
         return recursosDtoUsadosPorTarea;
+    }
+
+    public void EliminarTarea(int idTarea, ProyectoDTO proyectoDto,
+        UsuarioVerificarPermisosDTO usuarioVerificarPermisosDto)
+    {
+        var proyecto = _mapper.MapProyecto(proyectoDto);
+        var usuario = _mapper.MapUsuarioVerificarPermisos(usuarioVerificarPermisosDto);
+        
+        var tienePermisos = proyecto.UsuarioTienePermisosDeLider(usuario);
+
+        if (!tienePermisos)
+        {
+            throw new NoAutorizadoException("Solo los líderes o administradores pueden realizar esta acción.");
+        }
+        
+        _repositorio.Borrar(idTarea);
     }
 }

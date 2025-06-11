@@ -20,4 +20,6 @@ public interface IGestorTareas
     void MarcarTareaComoNoAtrasada(TareaDTO tareaDto);
     public int UsoTotalDeRecurso(TareaDTO tareaDto, RecursoDTO recursoDto);
     public List<RecursoDTO> RecursosUsadosPorTarea(TareaDTO tareaDto);
+    public void EliminarTarea(int idTarea, ProyectoDTO proyectoDto,
+        UsuarioVerificarPermisosDTO usuarioQueIntentaEliminar);
 }

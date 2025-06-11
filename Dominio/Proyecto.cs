@@ -111,17 +111,6 @@ public class Proyecto : EntidadBase
         }
     }
 
-    public void EliminarTarea(Tarea tarea, Usuario usuarioQueIntentaEliminar)
-    {
-        ValidarPermisosDeLideres(usuarioQueIntentaEliminar);
-        foreach (var miembro in MiembrosDelProyecto)
-        {
-            miembro.TareasAsignadas.Remove(tarea);
-        }
-        
-        Tareas.Remove(tarea);
-    }
-
     public void AsignarMiembroATarea(Usuario miembroDeProyecto, Tarea tarea, Usuario usuarioQueIntentaAsignar)
     {
         ValidarPermisosDeLideres(usuarioQueIntentaAsignar);
@@ -165,10 +154,15 @@ public class Proyecto : EntidadBase
         
     private void ValidarPermisosDeLideres(Usuario usuario)
     {
-        if (!usuario.Equals(Lider) && !usuario.Equals(Administrador) && !usuario.EsAdminSistema)
+        if (!UsuarioTienePermisosDeLider(usuario))
         {
             throw new NoAutorizadoException("Solo los líderes o administradores pueden realizar esta acción.");
         }
+    }
+
+    public bool UsuarioTienePermisosDeLider(Usuario usuario)
+    {
+        return usuario.Equals(Lider) || usuario.Equals(Administrador) || usuario.EsAdminSistema;
     }
     
     private void ValidarTareaSeAsignaAMiembroDeProyecto(Usuario usuario)

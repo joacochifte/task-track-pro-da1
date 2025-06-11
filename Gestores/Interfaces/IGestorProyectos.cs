@@ -54,9 +54,6 @@ public interface IGestorProyectos
     public void DesasignarRecursoDeTarea(UsuarioVerificarPermisosDTO usuarioQueIntentaDesasignarDTO, int tareaId,
         RecursoDTO recursoDTO, ProyectoDTO proyectoDTO);
 
-    public void EliminarTarea(int tareaId, UsuarioVerificarPermisosDTO usuarioQueIntentaEliminarDTO,
-        ProyectoDTO proyectoDTO);
-    
     public void ModificarLiderDeProyecto(ProyectoDTO proyectoDTO, UsuarioDTO? nuevoLiderDTO,
         UsuarioVerificarPermisosDTO usuarioQueIntentaModificar);
     public List<ProyectoDTO> ProyectosLideradosPor(UsuarioDTO usuarioDto);

@@ -35,6 +35,7 @@ public class RepositorioTareaDb : IRepositorioTareas
     public Tarea Insertar(Tarea entidad)
     {
         var entrada = _sql.Tareas.Add(entidad);
+        Guardar();
         return entrada.Entity;
     }
 
@@ -42,11 +43,13 @@ public class RepositorioTareaDb : IRepositorioTareas
     {
         var tarea = ObtenerPorId(id);
         _sql.Tareas.Remove(tarea);
+        Guardar();
     }
 
     public void Actualizar(Tarea entidad)
     {
         _sql.Tareas.Update(entidad);
+        Guardar();
     }
 
     public void Guardar()

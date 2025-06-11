@@ -123,12 +123,6 @@ public class ControllerGestorProyectos
         _gestorProyectos.DesasignarRecursoDeTarea(usuarioQueIntentaDesasignarDTO, tareaId, recursoDTO, proyectoDTO);
     }
     
-    public void EliminarTarea(int tareaId, UsuarioVerificarPermisosDTO usuarioQueIntentaEliminarDTO,
-        ProyectoDTO proyectoDTO)
-    {
-        _gestorProyectos.EliminarTarea(tareaId, usuarioQueIntentaEliminarDTO, proyectoDTO);
-    }
-
     public string ExportarProyectosLideradosPor(UsuarioDTO usuario, string tipoExportacion)
     {
         return _gestorProyectos.ExportarProyectosLideradosPor(usuario, tipoExportacion);

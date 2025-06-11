@@ -453,21 +453,6 @@ public class GestorProyectos : IGestorProyectos
         proyecto.DesasignarRecursoDeTarea(usuario, tarea, recurso);
     }
 
-    public void EliminarTarea(int tareaId, UsuarioVerificarPermisosDTO usuarioQueIntentaEliminarDTO, ProyectoDTO proyectoDTO)
-    {
-        var proyecto = _mapper.MapProyecto(proyectoDTO);
-        var usuarioQueIntenta =  _mapper.MapUsuarioVerificarPermisos(usuarioQueIntentaEliminarDTO);
-        var tarea = ObtenerTareaPorId(tareaId, proyecto);
-        EliminarTarea(tarea, usuarioQueIntenta, proyecto);
-    }
-
-    public void EliminarTarea(Tarea tarea, Usuario usuarioQueIntentaEliminar, Proyecto proyecto)
-    {
-        ValidarProyectoPerteneceAListaDeProyectos(proyecto);
-        proyecto.EliminarTarea(tarea, usuarioQueIntentaEliminar);
-        _repositorio.Guardar();
-    }
-
     public List<ProyectoDTO> ProyectosLideradosPor(UsuarioDTO usuarioDto)
     {
         var usuario = _mapper.MapUsuario(usuarioDto);
