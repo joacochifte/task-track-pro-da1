@@ -49,7 +49,7 @@ public class SqlContext : DbContext
             .HasOne(p => p.Administrador)
             .WithMany()
             .HasForeignKey("AdminId")
-            .IsRequired(false)
+            .IsRequired()
             .OnDelete(DeleteBehavior.Restrict);
         
         modelBuilder.Entity<Proyecto>()

@@ -163,6 +163,8 @@ public class GestorProyectos : IGestorProyectos
         
         proyecto.MiembrosDelProyecto.Remove(usuarioAEliminar);
         usuarioAEliminar.ProyectosEnLosQueEsMiembro.Remove(proyecto);
+        
+        _repositorio.Guardar();
     }
 
     public void ModificarAdministradorDeProyecto(int proyectoId, UsuarioDTO nuevoAdministradorDeProyectoDTO,
@@ -437,6 +439,7 @@ public class GestorProyectos : IGestorProyectos
     {
         ValidarProyectoPerteneceAListaDeProyectos(proyecto);
         proyecto.EliminarAsignacionDeTarea(miembroDeProyecto, tarea, usuarioQueIntentaDesasignar);
+        _repositorio.Guardar();
     }
 
     public void DesasignarRecursoDeTarea(UsuarioVerificarPermisosDTO usuarioQueIntentaDesasignarDTO, int tareaId, RecursoDTO recursoDTO, ProyectoDTO proyectoDTO)

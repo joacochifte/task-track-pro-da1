@@ -118,15 +118,19 @@
 
     private void Volver()
     {
-        Navigation.NavigateTo("/usuarios");
+        Navigation.NavigateTo("/usuarios", forceLoad: true);
     }
 
     private void EliminarUsuario()
     {
         try
         {
-            Gu.EliminarUsuario(_usuario.Email,(UsuarioVerificarPermisosDTO) UsuarioLogueado);
+            Gu.EliminarUsuario(_usuario.Email, (UsuarioVerificarPermisosDTO)UsuarioLogueado);
             Volver();
+        }
+        catch (InvalidOperationException e) when (e.Message.Contains("severed"))
+        {
+            _mensajeError = "No se puede eliminar el usuario ya que es administrador de algún proyecto.";
         }
         catch (Exception e)
         {

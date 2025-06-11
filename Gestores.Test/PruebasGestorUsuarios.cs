@@ -410,16 +410,19 @@ public class PruebasGestorUsuarios
     public void EliminarUsuarioLoBorraDeTareasAsignadas()
     {
         _gu.AgregarAdministrador("Admin", "Admin", "admin@mail.com", _fechaEjemplo, "Pass_Admin1", (Usuario?) null);
-        var usuario = _gu.Usuarios.First();
-        var proyecto = new Proyecto("Nombre", "Descripción", DateTime.Today, usuario);
-        proyecto.AgregarMiembro(usuario);
+        var admin = _gu.Usuarios.First();
+        
+        _gu.AgregarUsuario("Usuario", "Usuario", "usuario@mail.com", _fechaEjemplo, "Pass_User1", admin);
+        var adminProyecto = _gu.Usuarios.First(u => u.Email == "usuario@mail.com");
+        var proyecto = new Proyecto("Nombre", "Descripción", DateTime.Today, adminProyecto);
+        proyecto.AgregarMiembro(admin);
         var t = new Tarea();
-        proyecto.AgregarTarea(t, usuario);
-        proyecto.AsignarMiembroATarea(usuario, t, usuario);
+        proyecto.AgregarTarea(t, admin);
+        proyecto.AsignarMiembroATarea(admin, t, admin);
         
-        _gu.EliminarUsuario("admin@mail.com", usuario);
+        _gu.EliminarUsuario("admin@mail.com", admin);
         
-        CollectionAssert.DoesNotContain(t.UsuariosAsignados, usuario);
+        CollectionAssert.DoesNotContain(t.UsuariosAsignados, admin);
     }
     
     [TestMethod]
@@ -430,5 +433,22 @@ public class PruebasGestorUsuarios
         _gu.ModificarContrasena(usuario, "Test123!",  "Test124!");
         
         Assert.IsTrue(usuario.ComprobarContrasena("Test124!"));
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void NoSePermiteBorrarUsuarioQueEsAdministradorDeUnProyecto()
+    {
+        _gu.AgregarAdministrador("Admin", "Admin", "admin@mail.com", _fechaEjemplo, "Pass_Admin1", (Usuario?) null);
+        var admin = _gu.Usuarios.First();
+
+        var proyecto = new Proyecto("A", "A", DateTime.Today, admin);
+        proyecto.AgregarMiembro(admin);
+        // Se modifica usuario para retrigerear un saveChanges de la database y que se agregue al proyecto a pesar de
+        // no tener gestor de proyectos.
+        _gu.ModificarNombre("admin@mail.com", "NuevoNombre", admin);
+        
+        _gu.EliminarUsuario("admin@mail.com", admin);
+        
     }
 }
