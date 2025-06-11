@@ -17,6 +17,8 @@ public class RepositorioProyectoDb : IRepositorio<Proyecto>
     public IEnumerable<Proyecto> ObtenerTodos()
     {
         return _sql.Proyectos
+            .Include(p => p.Administrador)
+            .Include(p => p.Lider)
             .Include(p => p.MiembrosDelProyecto)
             .Include(p => p.Tareas)
             .ThenInclude(t => t.Dependencias)
