@@ -31,6 +31,14 @@ builder.Services.AddScoped<IRepositorio<Usuario>, RepositorioUsuarioDb>();
 builder.Services.AddScoped<IRepositorio<Recurso>, RepositorioRecursoDb>();
 builder.Services.AddScoped<IRepositorio<Proyecto>, RepositorioProyectoDb>();
 
+builder.Services.AddScoped<RepositorioTareaDb>();
+builder.Services.AddScoped<IRepositorioTareas>(
+    sp => sp.GetRequiredService<RepositorioTareaDb>()
+    );
+builder.Services.AddScoped <IRepositorio<Tarea>>(
+    sp => sp.GetRequiredService<RepositorioTareaDb>()
+    );
+
 builder.Services.AddScoped<IGestorRecursos, GestorRecursos>();
 builder.Services.AddScoped<IGestorProyectos, GestorProyectos>();
 builder.Services.AddScoped<IGestorTareas, GestorTareas>();

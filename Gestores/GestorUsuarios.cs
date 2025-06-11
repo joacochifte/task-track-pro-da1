@@ -59,12 +59,8 @@ public class GestorUsuarios : IGestorUsuarios
     
     public Usuario IniciarSesion(string email, string contrasena)
     {
-        if (Usuarios.All(u => u.Email != email))
-        {
-            throw new CredencialesInvalidasException();
-        }
-
-        var usuario = Usuarios.Find(u => u.Email == email);
+        var usuario = _repositorio.ObtenerTodos()
+            .SingleOrDefault(u => u.Email == email) ?? throw new CredencialesInvalidasException();
         if (!usuario.ComprobarContrasena(contrasena))
         {
             throw new CredencialesInvalidasException();
@@ -229,7 +225,7 @@ public class GestorUsuarios : IGestorUsuarios
 
     public bool HayUsuarios()
     {
-        return Usuarios.Count != 0;
+        return _repositorio.ObtenerTodos().Any();
     }
 
     public List<UsuarioResumenDTO> MiembrosDisponiblesParaAgregarAProyecto(ProyectoParticipantesDTO proyectoDTO)

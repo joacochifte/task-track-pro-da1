@@ -247,7 +247,7 @@ namespace DataAccess.Migrations
 
                     b.HasIndex("ProyectoId");
 
-                    b.ToTable("Tarea");
+                    b.ToTable("Tareas");
                 });
 
             modelBuilder.Entity("Dominio.Usuario", b =>

@@ -287,7 +287,7 @@ public class Tarea
 
     private bool ExisteDependenciaConMismaTarea(Tarea t)
     {
-        return Dependencias.Any(d => d.Tarea == t);
+        return Dependencias.Any(d => d.Tarea.Id == t.Id);
     }
     
     private void ValidarSePuedeCompletarTarea()

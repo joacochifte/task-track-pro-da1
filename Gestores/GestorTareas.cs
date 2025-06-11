@@ -85,7 +85,7 @@ public class GestorTareas : IGestorTareas
             Tarea = tareaPredecesora,
             Tipo = dependenciaDTO.Tipo
         };
-        tarea.AgregarDependencia(dependencia);
+        AgregarDependencia(tarea, dependencia);
     }
         
     public void AgregarDependencia(Tarea tarea, Dependencia dependencia)
