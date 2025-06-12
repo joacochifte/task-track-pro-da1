@@ -159,4 +159,9 @@ public class Usuario : EntidadBase
         var nuevaAlerta = new Alerta() { Titulo = titulo, Mensaje = mensaje };
         if (!Alertas.Contains(nuevaAlerta)) Alertas.Add(nuevaAlerta);
     }
+
+    public void MarcarAlertaComoVista(string tituloAlerta)
+    {
+        Alertas.First(a => a.Titulo == tituloAlerta).Vista = true;
+    }
 }
