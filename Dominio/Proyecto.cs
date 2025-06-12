@@ -523,4 +523,8 @@ public class Proyecto : EntidadBase
         
         return recursos;
     }
+    public List<Usuario> ObtenerMiembrosNoAsignadosATarea(Tarea tarea)
+    {
+        return MiembrosDelProyecto.Where(u => !tarea.UsuariosAsignados.Contains(u)).ToList();
+    }
 }
