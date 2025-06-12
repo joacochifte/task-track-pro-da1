@@ -21,10 +21,7 @@ public class Tarea
         get => _titulo;
         set
         {
-            if (!EsTituloValido(value))
-            {
-                throw new ArgumentException("El título no puede ser vacio.");
-            }
+            ValidarTitulo(value);
             _titulo = value;
         }
     }
@@ -255,6 +252,14 @@ public class Tarea
     private static bool EsTituloValido(string input)
     {
         return !string.IsNullOrEmpty(input) && !string.IsNullOrWhiteSpace(input);
+    }
+    
+    private void ValidarTitulo(string titulo)
+    {
+        if (!EsTituloValido(titulo))
+        {
+            throw new ArgumentException("El título no puede ser vacio.");
+        }
     }
 
     public void CompletarTarea()
