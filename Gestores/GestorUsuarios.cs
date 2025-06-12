@@ -83,8 +83,8 @@ public class GestorUsuarios : IGestorUsuarios
         {
             throw new NoAutorizadoException("Debe ser un administrador de sistema para agregar nuevos administradores");
         }
-        var u = new Usuario(nombre, apellido, email, fechaNac, contrasena);
-        AgregarUsuarioHelper(u, true);
+        var nuevoAdmin = new Usuario(nombre, apellido, email, fechaNac, contrasena);
+        AgregarUsuarioHelper(nuevoAdmin, true);
     }
 
     private void AgregarUsuarioHelper(Usuario u, bool esAdminSistema)
