@@ -1,4 +1,6 @@
-﻿namespace Dominio;
+﻿using Dominio.Helpers;
+
+namespace Dominio;
 
 public class Tarea
 {
@@ -87,7 +89,7 @@ public class Tarea
             {
                 foreach (var u in UsuariosAsignados)
                 {
-                    u.AgregarAlerta($"Cambio duración tarea {Titulo}", $"La nueva duración de la tarea {Titulo} es {value}");
+                    u.AgregarAlerta(CreadorAlertas.CrearAlertaModificacionDuracion(Titulo, value));
                 }
             }
 
@@ -176,7 +178,7 @@ public class Tarea
             {
                 foreach (var u in UsuariosAsignados)
                 {
-                    u.AgregarAlerta($"Atraso tarea {Titulo}", $"La tarea crítica {Titulo} a sufrido un atraso.");
+                    u.AgregarAlerta(CreadorAlertas.CrearAlertaAtraso(Titulo));
                 }
             }
         }
