@@ -91,10 +91,7 @@ public class Usuario : EntidadBase
 
     public void ModificarContrasena(string antiguaContrasena, string nuevaContrasena)
     {
-        if (!EsContrasenaValida(nuevaContrasena))
-        {
-            throw new ArgumentException("Contrasena invalida");
-        }
+        ValidarContrasena(nuevaContrasena);
         if (!ComprobarContrasena(antiguaContrasena))
         {
             throw new ArgumentException("Contrasena incorrecta");
