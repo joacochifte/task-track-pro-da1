@@ -252,6 +252,18 @@ public class PruebasUsuario
         _usuario.AgregarAlerta("Título", "Mensaje");
         CollectionAssert.Contains(_usuario.Alertas, new Alerta() {Titulo = "Título"});
     }
+    
+    [TestMethod]
+    public void MarcarAlertaComoVista()
+    {
+        _usuario.AgregarAlerta("Título", "Mensaje");
+        
+        _usuario.MarcarAlertaComoVista("Título");
+        var alerta = _usuario.Alertas.FirstOrDefault(a => a.Titulo == "Título");
+        
+        Assert.IsNotNull(alerta);
+        Assert.IsTrue(alerta.Vista);
+    }
 
     [TestMethod]
     public void NoAgregarAlertaRepetida()
