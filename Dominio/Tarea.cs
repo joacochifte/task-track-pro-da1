@@ -25,25 +25,52 @@ public class Tarea
             _titulo = value;
         }
     }
+    
+    private void ValidarTitulo(string titulo)
+    {
+        if (!EsTituloValido(titulo))
+        {
+            throw new ArgumentException("El título no puede ser vacio.");
+        }
+    }
+    
+    private static bool EsTituloValido(string input)
+    {
+        return !string.IsNullOrEmpty(input) && !string.IsNullOrWhiteSpace(input);
+    }
 
     public string Descripcion {
         get => _descripcion;
         set
         {
-            ValidarDescripcion(_descripcion);
+            ValidarDescripcion(value);
             _descripcion = value;
         } 
     }
+    
+    public void ValidarDescripcion(string descripcion)
+    {
+        if (descripcion == null)
+        {
+            throw new ArgumentException("La descripción debe de ser una cadena de caracteres.");
+        }
+    }
+    
     public DateTime FechaInicio
     {
         get => _fechaInicio;
         set
         {
-            if (value.CompareTo(DateTime.Today) < 0)
-            {
-                throw new ArgumentException("La fecha de inicio no puede ser anterior a hoy.");
-            }
+            ValidarFechaInicio(value);
             _fechaInicio = value;
+        }
+    }
+    
+    public void ValidarFechaInicio(DateTime fecha)
+    {
+        if (fecha.CompareTo(DateTime.Today) < 0)
+        {
+            throw new ArgumentException("La fecha de inicio no puede ser anterior a hoy.");
         }
     }
 
@@ -54,8 +81,7 @@ public class Tarea
         get => _duracion;
         set
         {
-            if (!EsMayorOIgualACero(value))
-                throw new ArgumentException("La duración no puede ser negativa.");
+            ValidarDuracion(value);
             _duracion = value;
             if (Holgura == HolguraMinima)
             {
@@ -69,17 +95,39 @@ public class Tarea
         }
     }
 
+    public void ValidarDuracion(int duracion)
+    {
+        if (!EsMayorOIgualACero(duracion))
+        {
+            throw new ArgumentException("La duración no puede ser negativa.");
+        }
+    }
+    
+    private bool EsMayorOIgualACero(int n)
+    {
+        return n >= 0;
+    }
+    
     public float Holgura
     {
         get => _holgura;
         set
         {
             int valor = (int)value;
-            if (!EsMayorOIgualACero(valor))
-                throw new ArgumentException("La holgura no puede ser negativa.");
+            ValidarHolgura(valor);
             _holgura = value;
         }
     }
+    
+    public void ValidarHolgura(int holgura)
+    {
+        if (!EsMayorOIgualACero(holgura))
+        {
+            throw new ArgumentException("La holgura no puede ser negativa.");
+        }
+    }
+
+    
     // public Dictionary<Recurso, int> Recursos { get; set; } = new();
     public ICollection<RecursoTarea> Recursos { get; } = [];
     public List<Sucesor> Sucesores { get; set; } = new List<Sucesor>();
@@ -95,7 +143,7 @@ public class Tarea
         {
             _comienzoMasTemprano = value;
             FinMasTemprano = ComienzoMasTemprano + Duracion;
-            if (ComienzoMasTardio != -ValorComienzoPorDefecto)
+            if (ComienzoMasTardio != ValorComienzoPorDefecto)
             {
                 Holgura = ComienzoMasTardio - ComienzoMasTemprano;
             }
@@ -240,33 +288,7 @@ public class Tarea
         }
         Estado = EstadoTarea.Bloqueado;
     }
-
-    private bool EsMayorOIgualACero(int n)
-    {
-        return n >= 0;
-    }
-
-    private static bool EsTituloValido(string input)
-    {
-        return !string.IsNullOrEmpty(input) && !string.IsNullOrWhiteSpace(input);
-    }
     
-    private void ValidarTitulo(string titulo)
-    {
-        if (!EsTituloValido(titulo))
-        {
-            throw new ArgumentException("El título no puede ser vacio.");
-        }
-    }
-
-    public void ValidarDescripcion(string descripcion)
-    {
-        if (descripcion == null)
-        {
-            throw new ArgumentException("La descripción debe de ser una cadena de caracteres.");
-        }
-    }
-
     public void CompletarTarea()
     {
         ValidarSePuedeCompletarTarea();
