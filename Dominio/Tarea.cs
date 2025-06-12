@@ -158,10 +158,7 @@ public class Tarea
     
     public void AgregarRecurso(Recurso recurso, int cantidad)
     {
-        if (recurso == null)
-        {
-            throw new ArgumentNullException();
-        }
+        ValidarRecursoNoNulo(recurso);
         ValidarCantidadRecursosValida(cantidad);
 
         if (!ExisteRecurso(recurso))
@@ -307,6 +304,14 @@ public class Tarea
         if (!EsCantidadDeRecursosValida(cantidad))
         {
             throw new ArgumentException("La cantidad debe ser mayor a cero.");
+        }
+    }
+    
+    private void ValidarRecursoNoNulo(Recurso recurso)
+    {
+        if (recurso == null)
+        {
+            throw new ArgumentNullException();
         }
     }
 
