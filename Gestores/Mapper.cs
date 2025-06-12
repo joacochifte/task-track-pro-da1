@@ -52,7 +52,7 @@ public class Mapper :  Profile
             .ForMember(dest => dest.FinMasTemprano, opt => opt.Ignore())
             .AfterMap((dto, tarea) =>
             {
-                tarea.Duracion = dto.Duracion;
+                tarea.DuracionEnHoras = dto.Duracion;
                 tarea.FechaInicio = dto.FechaInicio;
 
                 if (dto.ComienzoMasTemprano >= 0)

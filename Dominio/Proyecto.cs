@@ -143,6 +143,14 @@ public class Proyecto : EntidadBase
         tarea.CompletarTarea();
     }
     
+    private void ValidarPermisosDeAdministradorProyecto(Usuario usuario)
+    {
+        if (!usuario.Equals(Administrador))
+        {
+            throw new NoAutorizadoException("Solo los administradores de proyecto pueden realizar esta acción.");
+        }
+    }
+    
     private void ValidarPermisosDeAdministradores(Usuario usuario)
     {
         if (!usuario.Equals(Administrador) && !usuario.EsAdminSistema)
