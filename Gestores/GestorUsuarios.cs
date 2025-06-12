@@ -43,10 +43,7 @@ public class GestorUsuarios : IGestorUsuarios
 
     public void AgregarUsuario(string nombre, string apellido, string email, DateTime fechaNac, string contrasena, Usuario usuarioQueRealizaOperacion)
     {
-        if (!usuarioQueRealizaOperacion.EsAdminSistema)
-        {
-            throw new NoAutorizadoException("Solo los administradores de sistema pueden crear nuevos usuarios");
-        }
+        ValidarPermisosParaAgregarUsuario(usuarioQueRealizaOperacion);
         var usuario = new Usuario(nombre, apellido, email, fechaNac, contrasena);
         AgregarUsuarioHelper(usuario, false);
     }
@@ -277,5 +274,13 @@ public class GestorUsuarios : IGestorUsuarios
         var alerta = usuario.Alertas.First(a => a.Titulo == tituloAlerta);
         alerta.Vista = true;
         _repositorio.Guardar();
+    }
+    
+    private void ValidarPermisosParaAgregarUsuario(Usuario usuario)
+    {
+        if (!usuario.EsAdminSistema)
+        {
+            throw new NoAutorizadoException("Solo los administradores de sistema pueden crear nuevos usuarios");
+        }
     }
 }
