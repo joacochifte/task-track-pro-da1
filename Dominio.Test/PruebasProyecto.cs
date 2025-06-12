@@ -1287,4 +1287,15 @@ public class PruebasProyecto
 
         Assert.IsNull(proyecto.Lider);
     }
+
+    [TestMethod]
+    public void FechaDeFinalizacionDelProyectoSeAjustaAutomaticamenteAlCalcularCaminoCritico()
+    {
+        var admin = new Usuario { EsAdminSistema = true };
+        var proyecto = new Proyecto { FechaInicio = DateTime.Today };
+        var tarea = new Tarea("A", "", 24);
+        proyecto.AgregarTarea(tarea, admin);
+        
+        Assert.AreEqual(DateTime.Today.AddDays(1), proyecto.FechaFinalizacion);
+    }
 }
