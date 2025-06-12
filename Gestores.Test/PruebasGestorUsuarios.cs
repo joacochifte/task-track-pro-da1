@@ -449,6 +449,15 @@ public class PruebasGestorUsuarios
         _gu.ModificarNombre("admin@mail.com", "NuevoNombre", admin);
         
         _gu.EliminarUsuario("admin@mail.com", admin);
+    }
+
+    [TestMethod]
+    public void ObtenerUsuarioPorEmail()
+    {
+        _gu.AgregarAdministrador("Admin", "Admin", "admin@mail.com", _fechaEjemplo, "Pass_Admin1", (Usuario?) null);
+        var admin = _gu.Usuarios.First();
         
+        var resultado = _gu.ObtenerUsuarioPorEmail(admin.Email);
+        Assert.Equals(admin, resultado);
     }
 }

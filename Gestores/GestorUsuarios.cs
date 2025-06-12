@@ -262,4 +262,10 @@ public class GestorUsuarios : IGestorUsuarios
             throw new NoAutorizadoException("Solo los administradores de sistema pueden realizar esta acción.");
         }
     }
+    
+    private Usuario BuscarUsuarioPorEmail(string email)
+    {
+        return Usuarios.SingleOrDefault(u => u.Email == email)
+               ?? throw new CredencialesInvalidasException();
+    }
 }
