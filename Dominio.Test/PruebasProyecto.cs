@@ -1128,7 +1128,7 @@ public class PruebasProyecto
         var admin = new Usuario { EsAdminSistema = true };
         var t = new Tarea()
         {
-            Duracion = 10
+            DuracionEnHoras = 10
         };
         p.AgregarTarea(t, admin);
         p.CaminoCritico();
@@ -1142,7 +1142,7 @@ public class PruebasProyecto
         var admin = new Usuario { EsAdminSistema = true };
         var t = new Tarea()
         {
-            Duracion = 10
+            DuracionEnHoras = 10
         };
         p.AgregarTarea(t, admin);
         

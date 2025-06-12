@@ -109,7 +109,7 @@ public class GestorTareas : IGestorTareas
     public void ModificarDuracion(TareaDTO tareaDTO, int duracion)
     {
         var tarea = _mapper.MapTarea(tareaDTO);
-        tarea.Duracion = duracion;
+        tarea.DuracionEnHoras = duracion;
 
         _repositorio.Guardar(); 
     }

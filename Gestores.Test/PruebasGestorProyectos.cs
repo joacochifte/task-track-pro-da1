@@ -1043,7 +1043,7 @@ public class PruebasGestorProyectos
         var recurso = new Recurso { CantidadDisponible = 3 };
         var admin = new Usuario { EsAdminSistema = true };
         var p = new Proyecto { Administrador = admin };
-        var t = new Tarea {FechaInicio = DateTime.Today, Duracion = 24};
+        var t = new Tarea {FechaInicio = DateTime.Today, DuracionEnHoras = 24};
         gp.AgregarProyecto(p, admin);
         p.AgregarTarea(t, admin);
         p.AsignarRecursoATarea(admin, t, recurso, 2);

@@ -308,7 +308,7 @@ public class Proyecto : EntidadBase
                     }
                     else
                     {
-                        valorLimite = tareaSucesora.ComienzoMasTardio + tareaActual.Duracion;
+                        valorLimite = tareaSucesora.ComienzoMasTardio + tareaActual.DuracionEnHoras;
                     }
 
                     if (valorLimite < finMasTardioCalculadorParaTareaActual)

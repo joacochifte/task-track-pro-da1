@@ -42,8 +42,8 @@ public class PruebasTarea
     public void AsignarDuracionTarea()
     {
         Tarea t = new Tarea();
-        t.Duracion = 99 ;
-        Assert.AreEqual(t.Duracion,  99);
+        t.DuracionEnHoras = 99 ;
+        Assert.AreEqual(t.DuracionEnHoras,  99);
     }
     
     [TestMethod]
@@ -145,7 +145,7 @@ public class PruebasTarea
         Assert.AreEqual(t.Titulo, "Limpiar");
         Assert.AreEqual(t.Descripcion, "Hay que limpiar la cocina");
         Assert.AreEqual(t.FechaInicio, new DateTime(2025, 9, 9));
-        Assert.AreEqual(t.Duracion, 5);
+        Assert.AreEqual(t.DuracionEnHoras, 5);
     }
     
     [TestMethod]
@@ -154,7 +154,7 @@ public class PruebasTarea
         Tarea t = new Tarea("Limpiar", "Hay que limpiar la cocina", 5);
         Assert.AreEqual(t.Titulo, "Limpiar");
         Assert.AreEqual(t.Descripcion, "Hay que limpiar la cocina");
-        Assert.AreEqual(t.Duracion, 5);
+        Assert.AreEqual(t.DuracionEnHoras, 5);
     }
 
     [TestMethod]
@@ -170,7 +170,7 @@ public class PruebasTarea
     public void NoCrearTareaConDuracionNegativa()
     {
         Tarea t = new Tarea();
-        t.Duracion = -1;
+        t.DuracionEnHoras = -1;
     }
     
     [TestMethod]
@@ -282,7 +282,7 @@ public class PruebasTarea
     public void CalcularFinMasTempranoAutomaticamente()
     {
         Tarea t = new Tarea();
-        t.Duracion = 100;
+        t.DuracionEnHoras = 100;
         t.ComienzoMasTemprano = 0;
         Assert.AreEqual(100, t.FinMasTemprano);
     }
@@ -313,7 +313,7 @@ public class PruebasTarea
     public void CalcularInicioMasTardioAutomaticamente()
     {
         Tarea t = new Tarea();
-        t.Duracion = 100;
+        t.DuracionEnHoras = 100;
         t.FinMasTardio = 120;
         Assert.AreEqual(20, t.ComienzoMasTardio);
     }
@@ -322,7 +322,7 @@ public class PruebasTarea
     public void CalcularHolguraAutomaticamente()
     {
         Tarea t = new Tarea();
-        t.Duracion = 100;
+        t.DuracionEnHoras = 100;
         t.ComienzoMasTemprano = 0;
         t.FinMasTardio = 150;
         Assert.AreEqual(50, t.Holgura);
@@ -501,7 +501,7 @@ public class PruebasTarea
         t.UsuariosAsignados.Add(u);
 
         t.Holgura = 0;
-        t.Duracion = 20;
+        t.DuracionEnHoras = 20;
         
         CollectionAssert.Contains(u.Alertas, new Alerta() { Titulo = $"Cambio duración tarea {t.Titulo}"});
     }
@@ -514,7 +514,7 @@ public class PruebasTarea
         t.UsuariosAsignados.Add(u);
         
         t.Holgura = 10;
-        t.Duracion = 20;
+        t.DuracionEnHoras = 20;
         
         CollectionAssert.DoesNotContain(u.Alertas, new Alerta() { Titulo = $"Cambio duración tarea {t.Titulo}"});
     }
@@ -544,12 +544,12 @@ public class PruebasTarea
         var p = new Proyecto();
         var t = new Tarea()
         {
-            Duracion = 10
+            DuracionEnHoras = 10
         };
         
         var admin = new Usuario { EsAdminSistema = true };
         p.AgregarTarea(t, admin);
-        t.Duracion = 20;
+        t.DuracionEnHoras = 20;
         Assert.AreEqual(20, p.DuracionEnHoras);
     }
 
@@ -561,13 +561,13 @@ public class PruebasTarea
         var t1 = new Tarea()
         {
             Titulo = "T1",
-            Duracion = 10
+            DuracionEnHoras = 10
         };
         p.AgregarTarea(t1, admin);
         var t2 = new Tarea()
         {
             Titulo = "T2",
-            Duracion = 20
+            DuracionEnHoras = 20
         };
         p.AgregarTarea(t2, admin);
         var dep = new Dependencia()
@@ -585,7 +585,7 @@ public class PruebasTarea
         var p = new Proyecto();
         var t = new Tarea()
         {
-            Duracion = 10
+            DuracionEnHoras = 10
         };
         var admin = new Usuario { EsAdminSistema = true };
         p.AgregarTarea(t, admin);
@@ -620,7 +620,7 @@ public class PruebasTarea
     [TestMethod]
     public void FechaFinTareaSeDeterminaSegunFechaInicioYDuracion()
     {
-        var t = new Tarea { FechaInicio = DateTime.Today, Duracion = 24 };
+        var t = new Tarea { FechaInicio = DateTime.Today, DuracionEnHoras = 24 };
         Assert.AreEqual(DateTime.Today.AddDays(1), t.FechaFin);
     }
 

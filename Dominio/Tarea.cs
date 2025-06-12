@@ -5,7 +5,7 @@ public class Tarea
     public const int CantidadRecursosInvalida = 0;
     public const int ValorComienzoPorDefecto = -1;
     public const int ValorFinPorDefecto = -1;
-    public const int HolguraMinima = 0;
+    public const int HolguraCritica = 0;
     
     private string _titulo = "Sin título";
     private string _descripcion = "Sin descripcion";
@@ -74,16 +74,16 @@ public class Tarea
         }
     }
 
-    public DateTime FechaFin => FechaInicio.AddHours(Duracion);
+    public DateTime FechaFin => FechaInicio.AddHours(DuracionEnHoras);
 
-    public int Duracion // Duración en horas
+    public int DuracionEnHoras
     {
         get => _duracion;
         set
         {
             ValidarDuracion(value);
             _duracion = value;
-            if (Holgura == HolguraMinima)
+            if (Holgura == HolguraCritica)
             {
                 foreach (var u in UsuariosAsignados)
                 {
@@ -126,9 +126,7 @@ public class Tarea
             throw new ArgumentException("La holgura no puede ser negativa.");
         }
     }
-
     
-    // public Dictionary<Recurso, int> Recursos { get; set; } = new();
     public ICollection<RecursoTarea> Recursos { get; } = [];
     public List<Sucesor> Sucesores { get; set; } = new List<Sucesor>();
     public List<Dependencia> Dependencias { get; } = [];
@@ -142,7 +140,7 @@ public class Tarea
         set
         {
             _comienzoMasTemprano = value;
-            FinMasTemprano = ComienzoMasTemprano + Duracion;
+            FinMasTemprano = ComienzoMasTemprano + DuracionEnHoras;
             if (ComienzoMasTardio != ValorComienzoPorDefecto)
             {
                 Holgura = ComienzoMasTardio - ComienzoMasTemprano;
@@ -158,7 +156,7 @@ public class Tarea
         set
         {
             _finMasTardio = value;
-            ComienzoMasTardio = FinMasTardio - Duracion;
+            ComienzoMasTardio = FinMasTardio - DuracionEnHoras;
             if (ComienzoMasTemprano != ValorComienzoPorDefecto)
             {
                 Holgura = ComienzoMasTardio - ComienzoMasTemprano;
@@ -174,7 +172,7 @@ public class Tarea
         set
         {
             _atrasada = value;
-            if (value && Holgura == HolguraMinima)
+            if (value && Holgura == HolguraCritica)
             {
                 foreach (var u in UsuariosAsignados)
                 {
@@ -187,10 +185,13 @@ public class Tarea
     public Proyecto? Proyecto { get; set; }
     
     private TareaGestorRecursos _tareaGestorRecursos;
+    
+    private TareaGestorDependencias _tareaGestorDependencias;
 
     public Tarea()
     {
         _tareaGestorRecursos = new TareaGestorRecursos(Recursos);
+        _tareaGestorDependencias = new TareaGestorDependencias(Sucesores, Dependencias);
     }
 
     public Tarea(string unTitulo, string unaDescripcion, DateTime unaFechaInicio, int unaDuracion) : this()
@@ -198,7 +199,7 @@ public class Tarea
         Titulo = unTitulo;
         Descripcion = unaDescripcion;
         FechaInicio = unaFechaInicio;
-        Duracion = unaDuracion;
+        DuracionEnHoras = unaDuracion;
     }
     
     public Tarea(string unTitulo, string unaDescripcion, int unaDuracion) : this(unTitulo, unaDescripcion, DateTime.Today, unaDuracion)
@@ -223,32 +224,12 @@ public class Tarea
 
     public void AgregarSucesor(Sucesor d)
     {
-        if (d == null)
-        {
-            throw new ArgumentNullException();
-        }
-
-        if (!ExisteSucesorConMismaTarea(d.Tarea))
-        {
-            d.TareaPredecesora = this;
-            Sucesores.Add(d);
-            var dependencia = new Dependencia();
-            dependencia.Tarea = this;
-            dependencia.Tipo = d.Tipo;
-            d.Tarea?.AgregarDependencia(dependencia);
-        }
+        _tareaGestorDependencias.AgregarSucesor(d, this);
     }
 
     public void AgregarDependencia(Dependencia d)
     {
-        if (ExisteDependenciaConMismaTarea(d.Tarea)) return;
-        d.TareaSucesora = this;
-        Dependencias.Add(d);
-        var sucesor = new Sucesor();
-        sucesor.Tarea = this;
-        sucesor.Tipo = d.Tipo;
-        d.Tarea.AgregarSucesor(sucesor);
-        RecalcularCaminoCriticoDeProyecto();
+        _tareaGestorDependencias.AgregarDependencia(d, this);
     }
 
     public void BloquearTarea()
@@ -275,23 +256,6 @@ public class Tarea
     public void EstablecerTareaPendiente()
     {
         Estado = EstadoTarea.Pendiente;
-    }
-
-    private bool ExisteSucesorConMismaTarea(Tarea t)
-    {
-        foreach (var d in Sucesores)
-        {
-            if (d.Tarea == t)
-            {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    private bool ExisteDependenciaConMismaTarea(Tarea t)
-    {
-        return Dependencias.Any(d => d.Tarea.Id == t.Id);
     }
     
     private void ValidarSePuedeCompletarTarea()
