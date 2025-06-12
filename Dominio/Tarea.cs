@@ -2,6 +2,8 @@
 
 public class Tarea
 {
+    public const int CantidadRecursosInvalida = 0;
+    
     private string _titulo = "Sin título";
     private string _descripcion = "Sin descripcion";
     private int _duracion;
@@ -296,7 +298,7 @@ public class Tarea
 
     private static bool EsCantidadDeRecursosValida(int cantidad)
     {
-        return cantidad > 0;
+        return cantidad > CantidadRecursosInvalida;
     }
 
     private void ValidarCantidadRecursosValida(int cantidad)
@@ -333,13 +335,13 @@ public class Tarea
     public int UsoTotalDeRecurso(Recurso recurso)
     {
         var recursoTarea = Recursos.FirstOrDefault(rt => rt.Recurso.Equals(recurso));
-        return recursoTarea?.Cantidad ?? 0;
+        return recursoTarea?.Cantidad ?? CantidadRecursosInvalida;
     }
 
     public List<Recurso> RecursosUsadosPorTarea()
     {
         return Recursos
-            .Where(rt => rt.Cantidad != 0)
+            .Where(rt => rt.Cantidad != CantidadRecursosInvalida)
             .Select(rt => rt.Recurso)
             .ToList();
     }
