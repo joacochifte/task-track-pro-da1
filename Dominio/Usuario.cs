@@ -211,9 +211,8 @@ public class Usuario : EntidadBase
         return edad >= 18;
     }
 
-    public void AgregarAlerta(string titulo, string mensaje)
+    public void AgregarAlerta(Alerta alerta)
     {
-        var a = new Alerta() { Titulo = titulo, Mensaje = mensaje };
-        if (!Alertas.Contains(a)) Alertas.Add(a);
+        if (!Alertas.Contains(alerta)) Alertas.Add(alerta);
     }
 }

@@ -144,8 +144,14 @@ public class PruebasRepositorioUsuarioDb
         };
 
         const string tituloAlerta = "Título";
+
+        var alerta = new Alerta
+        {
+            Titulo = tituloAlerta,
+            Mensaje = ""
+        };
         
-        usuario.AgregarAlerta(tituloAlerta, "");
+        usuario.AgregarAlerta(alerta);
         
         _repositorio.Insertar(usuario);
 

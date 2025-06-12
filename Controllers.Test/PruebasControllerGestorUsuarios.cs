@@ -242,7 +242,12 @@ public class PruebasControllerGestorUsuarios
 
         var usuario = new Usuario();
         const string tituloAlerta = "titulo";
-        usuario.AgregarAlerta(tituloAlerta, "");
+        var alerta = new Alerta
+        {
+            Titulo = tituloAlerta,
+            Mensaje = ""
+        };
+        usuario.AgregarAlerta(alerta);
         controllerGu.MarcarAlertaComoVista(usuario.Id, tituloAlerta);
         
         mockGestor.Verify(g => g.MarcarAlertaComoVista(usuario.Id, tituloAlerta), Times.Once);
