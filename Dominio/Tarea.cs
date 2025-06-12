@@ -30,10 +30,7 @@ public class Tarea
         get => _descripcion;
         set
         {
-            if (value == null)
-            {
-                throw new ArgumentException("La descripción debe de ser una cadena de caracteres.");
-            }
+            ValidarDescripcion(_descripcion);
             _descripcion = value;
         } 
     }
@@ -259,6 +256,14 @@ public class Tarea
         if (!EsTituloValido(titulo))
         {
             throw new ArgumentException("El título no puede ser vacio.");
+        }
+    }
+
+    public void ValidarDescripcion(string descripcion)
+    {
+        if (descripcion == null)
+        {
+            throw new ArgumentException("La descripción debe de ser una cadena de caracteres.");
         }
     }
 
