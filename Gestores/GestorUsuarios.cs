@@ -270,8 +270,7 @@ public class GestorUsuarios : IGestorUsuarios
     public void MarcarAlertaComoVista(int idUsuario, string tituloAlerta)
     {
         var usuario = ObtenerUsuarioPorId(idUsuario);
-        var alerta = usuario.Alertas.First(a => a.Titulo == tituloAlerta);
-        alerta.Vista = true;
+        usuario.MarcarAlertaComoVista(tituloAlerta);
         _repositorio.Guardar();
     }
     

@@ -279,6 +279,7 @@ public class PruebasUsuario
     {
         _usuario.MarcarAlertaComoVista("Esta alerta no existe");
     }
+    
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
     public void NombreUsuarioNoPuedeSerVacio()

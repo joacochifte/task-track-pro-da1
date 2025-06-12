@@ -168,4 +168,6 @@ public class Usuario : EntidadBase
         }
         Alertas.First(a => a.Titulo == tituloAlerta).Vista = true;
     }
+    
+    
 }
