@@ -26,6 +26,13 @@
 {
     <td>
         <input @bind="_nuevaDuracion" type="number"/>
+        <span
+            class="ms-1"
+            data-bs-toggle="tooltip"
+            data-bs-placement="top"
+            title="Modificar la duración de una tarea puede generar conflictos con el uso de recursos asignados a la tarea.">
+            ⚠️
+        </span>
         <button @onclick="ModificarDuracion" class="btn btn-primary btn-sm">Confirmar</button>
         <button @onclick="() => _modificarDuracion = false" class="btn btn-secondary btn-sm">Cancelar</button>
     </td>
@@ -46,7 +53,7 @@ else
             class="ms-1"
             data-bs-toggle="tooltip"
             data-bs-placement="top"
-            title="Modificar la fecha de inicio de una tarea puede generar conflictos con el uso de recursos.">
+            title="Modificar la fecha de inicio de una tarea puede generar conflictos con el uso de recursos asignados a la tarea.">
             ⚠️
         </span>
         <button @onclick="ModificarFechaInicio" class="btn btn-primary btn-sm">Confirmar</button>
