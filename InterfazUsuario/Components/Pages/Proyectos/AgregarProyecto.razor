@@ -1,11 +1,13 @@
 ﻿@page "/proyectos/agregar-proyecto"
-@using Gestores.Interfaces
-@using Dominio
-@rendermode InteractiveServer
+@using Controllers
+@using DTO
+@using Gestores
 
-@inject IGestorProyectos GestorProyectos
-@inject IGestorUsuarios Gu;
 @inject NavigationManager NavigationManager
+@inject ControllerGestorUsuarios Gu
+@inject ControllerGestorProyectos Gp
+
+@rendermode InteractiveServer
 
 <PageTitle>Agregar Proyecto</PageTitle>
 
@@ -60,7 +62,7 @@
 </div>
 @code {
     [CascadingParameter]
-    public Usuario UsuarioLogueado { get; set; }
+    public UsuarioDTO? UsuarioLogueado { get; set; }
     
     private string _nuevoNombre = "";
     private string _nuevaDescripcion = "";
@@ -69,7 +71,7 @@
     private int? _idDelLider;
     private string? _mensajeError;
 
-    private List<Usuario> _usuariosDisponibles;
+    private List<UsuarioDTO> _usuariosDisponibles;
 
     protected override void OnInitialized()
     {
@@ -80,19 +82,19 @@
     {
         try
         {
-            Usuario admin = Gu.ObtenerUsuarioPorId(_idDelAdministrador);
-            Proyecto proyecto;
+            var admin = Gu.ObtenerUsuarioPorId(_idDelAdministrador);
+            ProyectoDTO proyecto;
             if (_idDelLider != null)
             {
-                Usuario lider = Gu.ObtenerUsuarioPorId(_idDelLider.Value);
-                proyecto = new Proyecto(_nuevoNombre, _nuevaDescripcion, _nuevaFechaInicio, admin, lider);
+                UsuarioDTO lider = Gu.ObtenerUsuarioPorId(_idDelLider.Value);
+                proyecto = new ProyectoDTO(_nuevoNombre, _nuevaDescripcion, _nuevaFechaInicio, admin, lider);
             }
             else
             {
-                proyecto = new Proyecto(_nuevoNombre, _nuevaDescripcion, _nuevaFechaInicio, admin);
+                proyecto = new ProyectoDTO(_nuevoNombre, _nuevaDescripcion, _nuevaFechaInicio, admin);
             }
             
-            GestorProyectos.AgregarProyecto(proyecto, UsuarioLogueado);
+            Gp.AgregarProyecto(proyecto, (UsuarioVerificarPermisosDTO) UsuarioLogueado);
             NavigationManager.NavigateTo("/proyectos");
         }
         catch (ArgumentException e) when (e.Message.StartsWith("No existe una entidad asociada con el id"))

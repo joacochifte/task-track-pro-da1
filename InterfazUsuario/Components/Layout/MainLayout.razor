@@ -1,11 +1,11 @@
-﻿@using Dominio
-@using Gestores.Interfaces
+﻿@using Controllers
+@using DTO
 @using InterfazUsuario.Components.Pages.Usuarios
 @using InterfazUsuario.Data
-@inherits LayoutComponentBase
-@inject IGestorUsuarios Gu
+@inherits Microsoft.AspNetCore.Components.LayoutComponentBase
 @inject NavigationManager Navigation
 @inject LogicaSesion LogicaSesion
+@inject ControllerGestorUsuarios Gu
 @rendermode InteractiveServer
 
 @if (!_seInicializo)
@@ -14,7 +14,7 @@
 }
 else
 {
-    <CascadingValue TValue="Usuario?" Value="_usuarioLogeado">
+    <CascadingValue TValue="UsuarioDTO?" Value="_usuarioLogeado">
         <div class="page">
             <div class="sidebar">
                 <NavMenu/>
@@ -43,8 +43,8 @@ else
 </div>
 
 @code {
+    private UsuarioDTO? _usuarioLogeado;
     private bool _seInicializo;
-    private Usuario? _usuarioLogeado;
     
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {

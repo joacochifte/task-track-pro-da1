@@ -1,7 +1,7 @@
 using System.Reflection;
+using DataAccess.Repositorios;
 using Dominio;
 using Dominio.Excepciones;
-using Gestores.Repositorios;
 
 namespace Gestores.Test;
 
@@ -350,8 +350,6 @@ public class PruebasGestorRecursos
     [TestMethod]
     public void ObtenerRecursoPorId()
     {
-        typeof(Recurso).GetField("_contadorIds", BindingFlags.NonPublic | BindingFlags.Static).SetValue(null, 1);
-        
         _gr.AgregarRecurso(new Usuario() { EsAdminSistema = true }, new Recurso() { Nombre = "NombreRecurso", Tipo = "Tipo" });
 
         var recurso = _gr.ObtenerRecursoPorId(1);

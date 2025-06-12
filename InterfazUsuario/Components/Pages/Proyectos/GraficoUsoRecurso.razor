@@ -1,8 +1,8 @@
-﻿@using Dominio
-@using Gestores.Interfaces
-@using ApexCharts
-@inject IGestorProyectos Gp
-@if (Proyecto.RecursosUsadosPorProyecto().Count == 0)
+﻿@using ApexCharts
+@using Controllers
+@using DTO
+@inject ControllerGestorProyectos Gp
+@if (Gp.RecursosUsadosPorProyecto(Proyecto).Count == 0)
 {
     <p>Este proyecto no utiliza ningún recurso.</p>
 }
@@ -14,7 +14,7 @@ else
                @ref="_grafico"
     >
 
-        @foreach (var recurso in Proyecto.RecursosUsadosPorProyecto())
+        @foreach (var recurso in Gp.RecursosUsadosPorProyecto(Proyecto))
         {
             <ApexPointSeries TItem="DatoPunto"
                              Items="ObtenerInformacionDatoPunto(recurso)"
@@ -35,7 +35,7 @@ else
     [Parameter]
     public DateTime FechaFin { get; set; }
     [Parameter]
-    public Proyecto Proyecto { get; set; }
+    public ProyectoDTO Proyecto { get; set; }
 
     private ApexChart<DatoPunto>? _grafico;
     
@@ -108,7 +108,7 @@ else
         }
     }
 
-    private List<DatoPunto> ObtenerInformacionDatoPunto(Recurso recurso)
+    private List<DatoPunto> ObtenerInformacionDatoPunto(RecursoCantidadDisponibleDTO recurso)
     {
         Dictionary<DateTime, int> diccionario = Gp.DisponibilidadRecursoPorFechas(recurso, FechaInicio, FechaFin);
         var datos = diccionario.Select(kv => new DatoPunto(kv.Key, kv.Value));

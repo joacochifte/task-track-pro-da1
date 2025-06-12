@@ -1,24 +1,48 @@
+using AutoMapper;
+using DTO;
+using DataAccess;
+using DataAccess.InterfacesRepositorios;
+using DataAccess.Repositorios.RepositoriosBaseDeDatos;
 using Dominio;
 using Dominio.Excepciones;
-using Dominio.InterfacesRepositorios;
 using Gestores.Interfaces;
-using Gestores.Repositorios;
 
 namespace Gestores;
 
 public class GestorRecursos : IGestorRecursos
 {
+    private readonly Mapper _mapper;
     private IRepositorio<Recurso> _repositorio;
     public List<Recurso> Recursos => _repositorio.ObtenerTodos().ToList();
 
     public GestorRecursos()
     {
-        _repositorio = new RepositorioEnMemoria<Recurso>();
+        var nombreBd = Guid.NewGuid().ToString("N");
+        var opciones = HelperBdEnMemoria.ObtenerContexto(nombreBd);
+        _repositorio = new RepositorioRecursoDb(opciones);
     }
     
     public GestorRecursos(IRepositorio<Recurso> repositorio)
     {
         _repositorio = repositorio;
+    }
+    
+    public GestorRecursos(IRepositorio<Recurso> repositorio, Mapper mapper)
+    {
+        _repositorio = repositorio;
+        _mapper = mapper;
+    }
+
+    public List<RecursoDTO> ObtenerRecursos()
+    {
+        return _mapper.Map<List<RecursoDTO>>((Recursos));
+    }
+
+    public void AgregarRecurso(UsuarioVerificarPermisosDTO usuarioDTO, RecursoDTO recursoDTO)
+    {
+        Usuario _usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioDTO);
+        Recurso _recurso = _mapper.MapRecurso(recursoDTO);
+        AgregarRecurso(_usuarioQueIntenta, _recurso);
     }
 
     public void AgregarRecurso(Usuario usuario, Recurso recurso)
@@ -29,6 +53,19 @@ public class GestorRecursos : IGestorRecursos
             throw new RecursoYaExisteException(recurso.Nombre);
         }
         _repositorio.Insertar(recurso);
+    }
+
+    public void AgregarRecurso(UsuarioVerificarPermisosDTO usuarioDTO, string nombre, string tipo, int cantidad = 1,
+        string? descripcion = null,
+        ProyectoParticipantesDTO? proyectoDTO = null)
+    {
+        Usuario _usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioDTO);
+        Proyecto _proyecto = null;
+        if (proyectoDTO != null)
+        {
+            _proyecto = _mapper.MapProyectoParticipantes(proyectoDTO);
+        }
+        AgregarRecurso(_usuarioQueIntenta, nombre, tipo, cantidad, descripcion, _proyecto);
     }
 
     public void AgregarRecurso(Usuario usuario, string nombre, string tipo, int cantidad = 1, string? descripcion = null, Proyecto? proyecto = null)
@@ -47,6 +84,12 @@ public class GestorRecursos : IGestorRecursos
             recurso.Descripcion = descripcion;
         }
         _repositorio.Insertar(recurso);
+    }
+
+    public void EliminarRecurso(UsuarioVerificarPermisosDTO usuarioDTO, string nombre)
+    {
+        Usuario _usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioDTO);
+        EliminarRecurso(_usuarioQueIntenta, nombre);
     }
 
     public void EliminarRecurso(Usuario usuario, string nombre)
@@ -73,6 +116,12 @@ public class GestorRecursos : IGestorRecursos
         return false;
     }
 
+    public void ModificarNombre(UsuarioVerificarPermisosDTO usuarioDTO, string antiguoNombre, string nuevoNombre)
+    {
+        Usuario _usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioDTO);
+        ModificarNombre(_usuarioQueIntenta, antiguoNombre, nuevoNombre);
+    }
+
     public void ModificarNombre(Usuario usuario, string antiguoNombre, string nuevoNombre)
     {
         var recurso = Recursos.FirstOrDefault(r => r.Nombre == antiguoNombre) ??
@@ -86,12 +135,24 @@ public class GestorRecursos : IGestorRecursos
         recurso.Nombre = nuevoNombre;
     }
 
+    public void ModificarTipo(UsuarioVerificarPermisosDTO usuarioDTO, string nombre, string nuevoTipo)
+    {
+        Usuario _usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioDTO);
+        ModificarTipo(_usuarioQueIntenta, nombre, nuevoTipo);
+    }
+
     public void ModificarTipo(Usuario usuario, string nombre, string nuevoTipo)
     {
         var recurso = Recursos.FirstOrDefault(r => r.Nombre == nombre) ?? throw new ArgumentException(
             $"No existe un recurso con el nombre {nombre}");
         if (!EstaAutorizado(usuario, recurso)) throw new NoAutorizadoException("Solo administradores pueden modificar recursos");
         recurso.Tipo = nuevoTipo;
+    }
+
+    public void ModificarDescripcion(UsuarioVerificarPermisosDTO usuarioDTO, string nombre, string nuevaDescripcion)
+    {
+        Usuario _usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioDTO);
+        ModificarDescripcion(_usuarioQueIntenta, nombre, nuevaDescripcion);
     }
 
     public void ModificarDescripcion(Usuario usuario, string nombre, string nuevaDescripcion)
@@ -103,6 +164,12 @@ public class GestorRecursos : IGestorRecursos
         recurso.Descripcion = nuevaDescripcion;
     }
 
+    public void ModificarCantidad(UsuarioVerificarPermisosDTO usuarioDTO, string nombre, int nuevaCantidad)
+    {
+        Usuario _usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioDTO);
+        ModificarCantidad(_usuarioQueIntenta,  nombre, nuevaCantidad);
+    }
+
     public void ModificarCantidad(Usuario usuario, string nombre, int nuevaCantidad)
     {
         var recurso = Recursos.FirstOrDefault(r => r.Nombre == nombre) ??
@@ -111,14 +178,28 @@ public class GestorRecursos : IGestorRecursos
             throw new NoAutorizadoException("Solo los administradores pueden modificar recursos");
         recurso.CantidadDisponible = nuevaCantidad;
     }
+
+    public RecursoDTO ObtenerRecursoDTOPorId(int id)
+    {
+        Recurso _recurso = ObtenerRecursoPorId(id);
+        return _mapper.Map<RecursoDTO>(_recurso);
+    }
       
     public Recurso ObtenerRecursoPorId(int id)
     {
         return _repositorio.ObtenerPorId(id);
     }
 
+    public List<RecursoResumenDTO> RecursosNoAsignadosATarea(TareaAsignadosDTO tareaDTO)
+    {
+        Tarea _tarea = _mapper.MapTareaAsignados(tareaDTO);
+        List<Recurso> _recursos = RecursosNoAsignadosATarea(_tarea);
+        List<RecursoResumenDTO> _recursosDTO = _mapper.Map<List<RecursoResumenDTO>>(_recursos);
+        return  _recursosDTO;
+    }
+
     public List<Recurso> RecursosNoAsignadosATarea(Tarea tarea)
     {
-        return Recursos.Where(r => !tarea.Recursos.Any(par => par.Key.Equals(r))).ToList();
+        return Recursos.Where(r => tarea.UsoTotalDeRecurso(r) == 0).ToList();
     }
 }

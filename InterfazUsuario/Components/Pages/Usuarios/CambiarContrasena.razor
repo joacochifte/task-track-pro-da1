@@ -1,5 +1,8 @@
 ﻿@page "/CambiarContrasena"
-@using Dominio
+@using Controllers
+@using DTO
+@using InterfazUsuario.Data
+@inject ControllerGestorUsuarios Gu
 @rendermode InteractiveServer
 
 <PageTitle>Cambiar Contrasena</PageTitle>
@@ -32,7 +35,7 @@
 
 @code {
     [CascadingParameter]
-    public Usuario UsuarioLogueado { get; set; }
+    public UsuarioDTO? UsuarioLogueado { get; set; }
     
     private string? _mensajeError;
     private string? _mensajeExito;
@@ -50,7 +53,7 @@
         }
         try
         {
-            UsuarioLogueado.ModificarContrasena(_contrasenaActual, _nuevaContrasena);
+            Gu.ModificarContrasena(UsuarioLogueado.Id, _contrasenaActual, _nuevaContrasena);
             _mensajeError = null;
             _contrasenaActual = "";
             _nuevaContrasena = "";

@@ -142,15 +142,6 @@ public class PruebasRecurso
     }
     
     [TestMethod]
-    public void RecursosConIdDiferenciadosPorUnaUnidad()
-    {
-        var r1 = new Recurso();
-        var r2 = new Recurso();
-    
-        Assert.AreEqual(r1.Id + 1, r2.Id);
-    }
-
-    [TestMethod]
     public void ObtenerCantidadDeRecursoPorDefectoEn1()
     {
         var r1 = new Recurso();
@@ -164,5 +155,14 @@ public class PruebasRecurso
         const int nuevoValor = 4;
         r1.CantidadDisponible = nuevoValor;
         Assert.AreEqual(nuevoValor, r1.CantidadDisponible);
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void EstablecerCantidadDeRecursosNoPuedeSerMenorACero()
+    {
+        var r1 = new Recurso();
+        const int nuevoValor = -1;
+        r1.CantidadDisponible = nuevoValor;
     }
 }

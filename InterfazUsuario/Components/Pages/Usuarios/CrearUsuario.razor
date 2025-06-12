@@ -1,9 +1,9 @@
 @page "/usuarios/crear"
-@using Gestores.Interfaces
-@using Dominio
+@using Controllers
+@using DTO
 @rendermode InteractiveServer
 
-@inject IGestorUsuarios Gu
+@inject ControllerGestorUsuarios Gu
 @inject NavigationManager Navigation
 
 <PageTitle>Crear Usuario</PageTitle>
@@ -46,7 +46,7 @@
 
 @code {
     [CascadingParameter]
-    public Usuario UsuarioLogueado { get; set; }
+    public UsuarioDTO? UsuarioLogueado { get; set; }
     
     private string _nombre = "";
     private string _apellido = "";
@@ -63,11 +63,11 @@
         {
             if (_esAdministrador)
             {
-                Gu.AgregarAdministrador(_nombre, _apellido, _email, _fechaNacimiento, _contrasena, UsuarioLogueado);    
+                Gu.AgregarAdministrador(_nombre, _apellido, _email, _fechaNacimiento, _contrasena,(UsuarioVerificarPermisosDTO) UsuarioLogueado);    
             }
             else
             {
-                Gu.AgregarUsuario(_nombre, _apellido, _email, _fechaNacimiento, _contrasena, UsuarioLogueado);
+                Gu.AgregarUsuario(_nombre, _apellido, _email, _fechaNacimiento, _contrasena,(UsuarioVerificarPermisosDTO) UsuarioLogueado);
             }
             Navigation.NavigateTo("/usuarios");
             _codigoError = null;

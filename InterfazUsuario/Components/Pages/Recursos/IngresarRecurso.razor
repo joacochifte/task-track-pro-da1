@@ -1,10 +1,12 @@
 ﻿@page "/IngresarRecurso"
 @page "/IngresarRecurso/{ProyectoId:int}"
-@using Dominio
-@using Gestores.Interfaces
+@using Controllers
+@using DTO
 @using Dominio.Excepciones
-@inject IGestorRecursos GestorRecursos
-@inject IGestorProyectos GestorProyectos
+@using InterfazUsuario.Data
+@inject ControllerGestorRecursos Gr
+@inject ControllerGestorProyectos Gp
+@inject LogicaSesion LogicaSesion
 @inject NavigationManager Navigation
 @rendermode InteractiveServer
 
@@ -52,11 +54,11 @@
     public string? Origen { get; set; }
     
     [CascadingParameter]
-    public Usuario UsuarioLogueado { get; set; }
+    public UsuarioDTO? UsuarioLogueado { get; set; }
     
     private string? _mensajeError;
 
-    Proyecto? _proyecto;
+    ProyectoDTO? _proyecto;
     private string _nombre = "";
     private string _tipo = "";
     private string _descripcion = "";
@@ -66,7 +68,7 @@
     {
         if (ProyectoId.HasValue)
         {
-            _proyecto = GestorProyectos.ObtenerProyectoPorId(ProyectoId.Value);
+            _proyecto = Gp.ObtenerProyectoPorId(ProyectoId.Value);
         }
     }
     
@@ -77,9 +79,16 @@
             _mensajeError = "Todos los campos son obligatorios.";
             return;
         }
+
         try
         {
-            GestorRecursos.AgregarRecurso(UsuarioLogueado, _nombre, _tipo, _cantidad, _descripcion, _proyecto);
+            ProyectoParticipantesDTO proyectoParticipantes = null;
+            if (_proyecto != null)
+            {
+                proyectoParticipantes = (ProyectoParticipantesDTO)_proyecto;
+            }
+
+            Gr.AgregarRecurso((UsuarioVerificarPermisosDTO) UsuarioLogueado, _nombre, _tipo, _cantidad, _descripcion, proyectoParticipantes);
             _mensajeError = null;
             Navigation.NavigateTo(Origen ?? "/");
         }
@@ -88,6 +97,10 @@
             _mensajeError = e.Message;
         }
         catch (NoAutorizadoException e)
+        {
+            _mensajeError = e.Message;
+        }
+        catch (ArgumentException e)
         {
             _mensajeError = e.Message;
         }

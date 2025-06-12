@@ -1,7 +1,8 @@
-﻿using System.Text.Json;
+using DataAccess.Repositorios;
+using System.Text.Json;
 using Dominio;
 using Dominio.Excepciones;
-using Gestores.Repositorios;
+using Gestores.Exportadores;
 
 namespace Gestores.Test;
 
@@ -30,10 +31,29 @@ public class PruebasGestorProyectos
         var nombre = "Nombre";
         var descripcion = "descripción";
         var fechaInicio = DateTime.Today;
+        var adminProyecto = new Usuario();
         var usuarioQueIntentaAgregar = new Usuario();
         usuarioQueIntentaAgregar.EsAdminSistema = true;
         GestorProyectos gestorProyecto = new GestorProyectos();
-        gestorProyecto.AgregarProyecto(nombre, descripcion, fechaInicio, usuarioQueIntentaAgregar);
+        gestorProyecto.AgregarProyecto(nombre, descripcion, fechaInicio, adminProyecto, usuarioQueIntentaAgregar);
+
+        Assert.IsTrue(gestorProyecto.Proyectos.Any(proyecto =>
+            proyecto.Nombre == nombre && proyecto.Descripcion == descripcion && proyecto.FechaInicio == fechaInicio));
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void AgregarProyectoConMismoNombreTiraError()
+    {
+        var nombre = "Nombre";
+        var descripcion = "descripción";
+        var fechaInicio = DateTime.Today;
+        var adminProyecto = new Usuario();
+        var usuarioQueIntentaAgregar = new Usuario();
+        usuarioQueIntentaAgregar.EsAdminSistema = true;
+        GestorProyectos gestorProyecto = new GestorProyectos();
+        gestorProyecto.AgregarProyecto(nombre, descripcion, fechaInicio, adminProyecto, usuarioQueIntentaAgregar);
+        gestorProyecto.AgregarProyecto(nombre, "descripcion2", fechaInicio, adminProyecto, usuarioQueIntentaAgregar);
 
         Assert.IsTrue(gestorProyecto.Proyectos.Any(proyecto =>
             proyecto.Nombre == nombre && proyecto.Descripcion == descripcion && proyecto.FechaInicio == fechaInicio));
@@ -449,11 +469,12 @@ public class PruebasGestorProyectos
         var nombre = "Nombre";
         var descripcion = "descripción";
         var fechaInicio = DateTime.Today;
+        Usuario adminProyecto = new Usuario();
         Usuario usuarioAdmin = new Usuario();
         usuarioAdmin.EsAdminSistema = true;
 
         GestorProyectos gestorProyecto = new GestorProyectos();
-        gestorProyecto.AgregarProyecto(nombre, descripcion, fechaInicio, usuarioAdmin);
+        gestorProyecto.AgregarProyecto(nombre, descripcion, fechaInicio, adminProyecto, usuarioAdmin);
 
         var proyectoAgregado = gestorProyecto.Proyectos.First();
         int idProyectoAgregado = proyectoAgregado.Id;
@@ -468,11 +489,12 @@ public class PruebasGestorProyectos
         var nombre = "Nombre";
         var descripcion = "descripción";
         var fechaInicio = DateTime.Today;
+        Usuario adminProyecto = new Usuario();
         Usuario usuarioAdmin = new Usuario();
         usuarioAdmin.EsAdminSistema = true;
 
         GestorProyectos gestorProyecto = new GestorProyectos();
-        gestorProyecto.AgregarProyecto(nombre, descripcion, fechaInicio, usuarioAdmin);
+        gestorProyecto.AgregarProyecto(nombre, descripcion, fechaInicio, adminProyecto, usuarioAdmin);
 
         var proyectoAgregado = gestorProyecto.Proyectos.First();
         int idProyectoAgregado = proyectoAgregado.Id;
@@ -510,6 +532,23 @@ public class PruebasGestorProyectos
 
         GestorProyectos gestorProyecto = new GestorProyectos();
         gestorProyecto.AgregarProyecto(proyecto, usuario);
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void AgregarProyectoQueYaEstaTiraError()
+    {
+        var nombre = "Nombre";
+        var descripcion = "descripción";
+        var fechaInicio = DateTime.Today;
+        var administradorDeSistema = new Usuario();
+        administradorDeSistema.EsAdminSistema = true;
+        Proyecto proyecto1 = new Proyecto(nombre, descripcion, fechaInicio, administradorDeSistema);
+        Proyecto proyecto2 = new Proyecto(nombre, "descripcion2", fechaInicio, administradorDeSistema);
+
+        GestorProyectos gestorProyecto = new GestorProyectos();
+        gestorProyecto.AgregarProyecto(proyecto1, administradorDeSistema);
+        gestorProyecto.AgregarProyecto(proyecto2, administradorDeSistema);
     }
 
     [TestMethod]
@@ -663,6 +702,238 @@ public class PruebasGestorProyectos
     }
 
     [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void ObtenerTareasNoCompletadasDevuelveErrorSiProyectoNoPertenece()
+    {
+        var gp = new GestorProyectos();
+        var proyecto = new Proyecto();
+        
+        var res = gp.TareasNoCompletadas(proyecto);
+    }
+    
+    [TestMethod]
+    public void ObtenerTareasNoCompletadasDelegaEnProyectoCorrectamente()
+    {
+        var gp = new GestorProyectos();
+        var proyecto = new Proyecto();
+        var tarea1 = new Tarea("Limpiar", "Cocina", 2);
+        var tarea2 = new Tarea("Barrer", "Cocina", 2);
+        var tarea3 = new Tarea("Cocinar", "Cocina", 2);
+        var admin = new Usuario() { EsAdminSistema = true };
+        
+        proyecto.Tareas.Add(tarea1);
+        proyecto.Tareas.Add(tarea2);
+        proyecto.Tareas.Add(tarea3);
+        tarea2.CompletarTarea();
+        gp.AgregarProyecto(proyecto, admin);
+        
+        var res = gp.TareasNoCompletadas(proyecto);
+        
+        CollectionAssert.AreEqual(new List<Tarea> { tarea1, tarea3 }, res);
+    }
+        
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void ObtenerTareaPorIdDevuelveErrorSiProyectoNoPertenece()
+    {
+        var gp = new GestorProyectos();
+        var proyecto = new Proyecto();
+        var tarea = new Tarea();
+        
+        var res = gp.ObtenerTareaPorId(tarea.Id, proyecto);
+    }
+    
+    [TestMethod]
+    public void ObtenerTareaPorIdDelegaEnProyectoCorrectamente()
+    {
+        var gp = new GestorProyectos();
+        var usuario = new Usuario() { EsAdminSistema = true };
+        var proyecto = new Proyecto();
+        var tarea = new Tarea();
+    
+        proyecto.Tareas.Add(tarea);
+        gp.AgregarProyecto(proyecto, usuario);
+        
+        var resultado = gp.ObtenerTareaPorId(tarea.Id, proyecto);
+        
+        Assert.AreEqual(tarea, resultado);
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void TareasDisponiblesParaAsignarDevuelveErrorSiProyectoNoPertenece()
+    {
+        var gp = new GestorProyectos();
+        var proyecto = new Proyecto();
+        var tarea = new Tarea();
+        proyecto.Tareas.Add(tarea);
+        
+        gp.TareasDisponiblesParaAsignar(tarea, proyecto);
+    }
+    
+    [TestMethod]
+    public void TareasDisponiblesParaAsignarDelegaEnProyectoCorrectamente()
+    {
+        var gp = new GestorProyectos();
+        var usuario = new Usuario() { EsAdminSistema = true };
+        var proyecto = new Proyecto();
+        var tarea = new Tarea("tarea", "descripcion", DateTime.Today, 1);
+        var tareaDisponibles = new List<Tarea>();
+        var tarea1 = new Tarea("tarea1", "descripcion1", DateTime.Today, 1);
+        var  tarea2 = new Tarea("tarea2", "descripcion2", DateTime.Today, 2);
+    
+        proyecto.AgregarTarea(tarea, usuario);
+        proyecto.AgregarTarea(tarea1, usuario);
+        proyecto.AgregarTarea(tarea2, usuario);
+        gp.AgregarProyecto(proyecto, usuario);
+        tareaDisponibles.Add(tarea1);
+        tareaDisponibles.Add(tarea2);
+        
+        var resultado = gp.TareasDisponiblesParaAsignar(tarea, proyecto);
+        
+        CollectionAssert.AreEqual(new List<Tarea> { tarea1, tarea2 }, resultado);
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void AsignarMiembroATareaDevuelveErrorSiProyectoNoPertenece()
+    {
+        var gp = new GestorProyectos();
+        var proyecto = new Proyecto();
+        var tarea = new Tarea();
+        var admin = new Usuario() { EsAdminSistema = true };
+        var usuario = new Usuario();
+        proyecto.Tareas.Add(tarea);
+        
+        gp.AsignarMiembroATarea(usuario, tarea, admin, proyecto);
+    }
+    
+    [TestMethod]
+    public void AsignarMiembroATareaDelegaEnProyectoCorrectamente()
+    {
+        var gp = new GestorProyectos();
+        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var miembroDeProyecto = new Usuario("Ana", "López", "ana@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
+        var adminSistemas = new Usuario() { EsAdminSistema = true };
+        var proyecto = new Proyecto("Nombre", "Descripción", DateTime.Today, administrador);
+        var tarea = new Tarea();
+
+        proyecto.MiembrosDelProyecto.Add(miembroDeProyecto);
+        proyecto.Tareas.Add(tarea);
+        gp.AgregarProyecto(proyecto, adminSistemas);
+
+        gp.AsignarMiembroATarea(miembroDeProyecto, tarea, administrador, proyecto);
+
+        Assert.IsTrue(tarea.UsuariosAsignados.Contains(miembroDeProyecto) && miembroDeProyecto.TareasAsignadas.Contains(tarea));
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void AsignarRecursoATareaDevuelveErrorSiProyectoNoPertenece()
+    {
+        var gp = new GestorProyectos();
+        var proyecto = new Proyecto();
+        var tarea = new Tarea();
+        var admin = new Usuario() { EsAdminSistema = true };
+        var recurso = new Recurso();
+        proyecto.Tareas.Add(tarea);
+        
+        gp.AsignarRecursoATarea(admin, tarea, recurso, 2, proyecto);
+    }
+    
+    [TestMethod]
+    public void AsignarRecursoATareaDelegaEnProyectoCorrectamente()
+    {
+        var gp = new GestorProyectos();
+        Proyecto proyecto = new Proyecto();
+        Usuario usuario = new Usuario();
+        Tarea tarea = new Tarea();
+        Recurso recurso = new Recurso();
+        Usuario adminSistemas = new Usuario() { EsAdminSistema = true };
+        
+        proyecto.Tareas.Add(tarea);
+        proyecto.MiembrosDelProyecto.Add(usuario);
+        proyecto.Administrador = usuario;
+        gp.AgregarProyecto(proyecto, adminSistemas);
+
+        gp.AsignarRecursoATarea(usuario, tarea, recurso, 3, proyecto);
+        
+        Assert.IsTrue(tarea.RecursoPerteneceATarea(recurso) && tarea.UsoTotalDeRecurso(recurso) == 3);
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void EliminarAsignacionDeTareaDevuelveErrorSiProyectoNoPertenece()
+    {
+        var gp = new GestorProyectos();
+        var proyecto = new Proyecto();
+        var tarea = new Tarea();
+        var admin = new Usuario() { EsAdminSistema = true };
+        var usuario = new Usuario();
+        
+        tarea.UsuariosAsignados.Add(usuario);
+        usuario.TareasAsignadas.Add(tarea);
+        proyecto.Tareas.Add(tarea);
+        proyecto.MiembrosDelProyecto.Add(usuario);
+        
+        gp.EliminarAsignacionDeTarea(usuario, tarea, admin, proyecto);
+    }
+    
+    [TestMethod]
+    public void EliminarAsignacionDeTareaDelegaEnProyectoCorrectamente()
+    {
+        var gp = new GestorProyectos();
+        var proyecto = new Proyecto();
+        var tarea = new Tarea();
+        var admin = new Usuario() { EsAdminSistema = true };
+        var usuario = new Usuario();
+        
+        tarea.UsuariosAsignados.Add(usuario);
+        usuario.TareasAsignadas.Add(tarea);
+        proyecto.Tareas.Add(tarea);
+        proyecto.MiembrosDelProyecto.Add(usuario);
+        gp.AgregarProyecto(proyecto, admin);
+        
+        gp.EliminarAsignacionDeTarea(usuario, tarea, admin, proyecto);
+        
+        Assert.IsTrue(!tarea.UsuariosAsignados.Contains(usuario) && !usuario.TareasAsignadas.Contains(tarea));
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void DesasignarRecursoDeTareaDeTareaDevuelveErrorSiProyectoNoPertenece()
+    {
+        var gp = new GestorProyectos();
+        var proyecto = new Proyecto();
+        var tarea = new Tarea();
+        var recurso = new Recurso();
+        var admin = new Usuario() { EsAdminSistema = true };
+        
+        tarea.AgregarRecurso(recurso,2);
+        proyecto.Tareas.Add(tarea);
+        
+        gp.DesasignarRecursoDeTarea(admin, tarea, recurso, proyecto);
+    }
+    
+    [TestMethod]
+    public void DesasignarRecursoDeTareaDelegaEnProyectoCorrectamente()
+    {
+        var gp = new GestorProyectos();
+        var proyecto = new Proyecto();
+        var tarea = new Tarea();
+        var recurso = new Recurso();
+        var admin = new Usuario() { EsAdminSistema = true };
+        
+        tarea.AgregarRecurso(recurso,2);
+        proyecto.Tareas.Add(tarea);
+        gp.AgregarProyecto(proyecto, admin);
+        
+        gp.DesasignarRecursoDeTarea(admin, tarea, recurso, proyecto);
+        
+        Assert.IsTrue(!tarea.RecursoPerteneceATarea(recurso));
+    }
+
+    [TestMethod]
     public void ExportarProyectosLideradosPorDevuelveSoloProyectosDondeElUsuarioEsLider()
     {
         var hoy = DateTime.Today;
@@ -780,5 +1051,22 @@ public class PruebasGestorProyectos
         
         Assert.AreEqual(1, dic[DateTime.Today]);
         Assert.AreEqual(3, dic[DateTime.Today.AddDays(1)]);
+    }
+    
+    [TestMethod]
+    public void EliminarLiderDeProyectoEliminaCorrectamente()
+    {
+        var hoy = DateTime.Today;
+        var antiguoLider = new Usuario { Email = "lider@example.com" };
+        var admin = new Usuario { EsAdminSistema = true };
+
+        var proyecto1 = new Proyecto("P1", "desc", hoy, admin, antiguoLider);
+
+        var gestor = new GestorProyectos();
+        gestor.AgregarProyecto(proyecto1, admin);
+
+        gestor.EliminarLiderDeProyecto(proyecto1, admin);
+
+        Assert.AreEqual(null, proyecto1.Lider);
     }
 }

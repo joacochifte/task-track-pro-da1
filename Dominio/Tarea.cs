@@ -10,8 +10,7 @@ public class Tarea
     private int _finMasTardio = int.MaxValue;
     private DateTime _fechaInicio =  DateTime.Today;
     private bool _atrasada;
-    private static int _contadorIds = 1;
-    public int Id { get; private set; }
+    public int Id { get; set; }
     public string Titulo
     {
         get => _titulo;
@@ -67,7 +66,7 @@ public class Tarea
                 }
             }
 
-            Proyecto?.CaminoCritico();
+            RecalcularCaminoCriticoDeProyecto();
         }
     }
 
@@ -82,7 +81,8 @@ public class Tarea
             _holgura = value;
         }
     }
-    public Dictionary<Recurso, int> Recursos { get; set; } = new();
+    // public Dictionary<Recurso, int> Recursos { get; set; } = new();
+    public ICollection<RecursoTarea> Recursos { get; } = [];
     public List<Sucesor> Sucesores { get; set; } = new List<Sucesor>();
     public List<Dependencia> Dependencias { get; } = [];
     public EstadoTarea Estado { get; private set; } = EstadoTarea.Pendiente;
@@ -141,7 +141,6 @@ public class Tarea
 
     public Tarea()
     {
-        Id = _contadorIds++;
     }
 
     public Tarea(string unTitulo, string unaDescripcion, DateTime unaFechaInicio, int unaDuracion) : this()
@@ -168,25 +167,41 @@ public class Tarea
 
         if (!ExisteRecurso(recurso))
         {
-            Recursos.Add(recurso, cantidad);
+            var RecursoTarea = new RecursoTarea
+            {
+                Cantidad = cantidad,
+                Recurso = recurso,
+                Tarea = this
+            };
+            Recursos.Add(RecursoTarea);
             recurso.IncrementarTareas();
         }
         else
         {
-            Recursos[recurso] += cantidad;
+            Recursos
+                .First(rt => rt.Recurso.Equals(recurso)).Cantidad++;
         }
 
+    }
+
+    public void ModificarCantidadRecurso(Recurso recurso, int nuevaCantidad)
+    {
+        Recursos.First(rt => rt.Recurso.Equals(recurso)).Cantidad = nuevaCantidad;
     }
     
     public void DesasignarRecurso(Recurso recurso)
     {
         ValidarRecursoPerteneceAListaDeRecursos(recurso);
-        Recursos.Remove(recurso);
+        var rtAEliminar = new RecursoTarea
+        {
+            Recurso = recurso
+        };
+        Recursos.Remove(rtAEliminar);
     }
 
     private void ValidarRecursoPerteneceAListaDeRecursos(Recurso recurso)
     {
-        if (!Recursos.ContainsKey(recurso))
+        if (!Recursos.Any(rt => rt.Recurso.Equals(recurso)))
         {
             throw new InvalidOperationException("El recurso no se encuentra en la lista de recursos asignados");
         }
@@ -201,6 +216,7 @@ public class Tarea
 
         if (!ExisteSucesorConMismaTarea(d.Tarea))
         {
+            d.TareaPredecesora = this;
             Sucesores.Add(d);
             var dependencia = new Dependencia();
             dependencia.Tarea = this;
@@ -212,12 +228,13 @@ public class Tarea
     public void AgregarDependencia(Dependencia d)
     {
         if (ExisteDependenciaConMismaTarea(d.Tarea)) return;
+        d.TareaSucesora = this;
         Dependencias.Add(d);
         var sucesor = new Sucesor();
         sucesor.Tarea = this;
         sucesor.Tipo = d.Tipo;
         d.Tarea.AgregarSucesor(sucesor);
-        Proyecto?.CaminoCritico();
+        RecalcularCaminoCriticoDeProyecto();
     }
 
     public void BloquearTarea()
@@ -244,8 +261,8 @@ public class Tarea
         ValidarSePuedeCompletarTarea();
         Estado = EstadoTarea.Completado;
         FechaCompletada = DateTime.Today;
-        Proyecto?.CaminoCritico();
-        foreach (var recurso in Recursos.Keys.Where(recurso => Recursos[recurso] > 0))
+        RecalcularCaminoCriticoDeProyecto();
+        foreach (var recurso in RecursosUsadosPorTarea())
         {
             recurso.DecrementarTareas();
         }
@@ -270,7 +287,7 @@ public class Tarea
 
     private bool ExisteDependenciaConMismaTarea(Tarea t)
     {
-        return Dependencias.Any(d => d.Tarea == t);
+        return Dependencias.Any(d => d.Tarea.Id == t.Id);
     }
     
     private void ValidarSePuedeCompletarTarea()
@@ -288,26 +305,14 @@ public class Tarea
 
     private bool ExisteRecurso(Recurso recurso)
     {
-        return Recursos.ContainsKey(recurso);
+        return Recursos.Any(rt => rt.Recurso.Equals(recurso));
     }
 
     public List<Recurso> RecursosSinCantidades()
     {
-        return Recursos.Select(par => par.Key).ToList();
+        return Recursos.Select(rt => rt.Recurso).ToList();
     }
-
-    public void EliminarDependencia(int idTarea)
-    {
-        foreach (var tarea in Dependencias.Where(d => d.Tarea.Id == idTarea).Select(d => d.Tarea))
-        {
-            tarea.Sucesores.RemoveAll(s => s.Tarea.Equals(this));
-        }
-        
-        Dependencias.RemoveAll(d => d.Tarea.Id == idTarea);
-                        
-        Proyecto?.CaminoCritico();
-    }
-
+    
     public void DesasignarUsuario(Usuario usuario)
     {
         UsuariosAsignados.RemoveAll(u => u.Id == usuario.Id);
@@ -315,14 +320,25 @@ public class Tarea
     
     public int UsoTotalDeRecurso(Recurso recurso)
     {
-        return Recursos.GetValueOrDefault(recurso, 0);
+        var recursoTarea = Recursos.FirstOrDefault(rt => rt.Recurso.Equals(recurso));
+        return recursoTarea?.Cantidad ?? 0;
     }
 
     public List<Recurso> RecursosUsadosPorTarea()
     {
         return Recursos
-            .Where(par => par.Value != 0)
-            .Select(par => par.Key)
+            .Where(rt => rt.Cantidad != 0)
+            .Select(rt => rt.Recurso)
             .ToList();
+    }
+
+    public bool RecursoPerteneceATarea(Recurso recurso)
+    {
+        return Recursos.Any(rt => rt.Recurso.Equals(recurso));
+    }
+
+    public void RecalcularCaminoCriticoDeProyecto()
+    {
+        Proyecto?.CaminoCritico();
     }
 }

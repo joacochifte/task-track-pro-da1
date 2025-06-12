@@ -1,10 +1,11 @@
 ﻿@page "/proyectos"
-@using Gestores.Interfaces
-@using Dominio
-@rendermode InteractiveServer
+@using Controllers
+@using DTO
 
-@inject IGestorProyectos GestorProyectos
 @inject NavigationManager NavigationManager
+@inject ControllerGestorProyectos Gp
+
+@rendermode InteractiveServer
 
 <PageTitle>Proyectos</PageTitle>
 
@@ -72,9 +73,10 @@
 
 @code {
     [CascadingParameter]
-    public Usuario UsuarioLogueado { get; set; }
+    public UsuarioDTO? UsuarioLogueado { get; set; }
+
+    private List<ProyectoResumenDTO> _proyectos = new();
     
-    private List<Proyecto> _proyectos = new();
     private bool mostrarOpcionesExportar;
     private bool mostrarCuadroTexto;
     private string _textoExportado = "";
@@ -83,12 +85,12 @@
 
     protected override void OnInitialized()
     {
-        _proyectos = GestorProyectos.ObtenerProyectosVisibles(UsuarioLogueado);
+        _proyectos = Gp.ObtenerProyectosVisibles((UsuarioVerificarPermisosDTO) UsuarioLogueado);
         mostrarOpcionesExportar = false;
         mostrarCuadroTexto = false;
     }
 
-    public void VerProyecto(Proyecto proyecto)
+    public void VerProyecto(ProyectoResumenDTO proyecto)
     {
         NavigationManager.NavigateTo($"/proyectos/{proyecto.Id}");
     }
@@ -116,8 +118,7 @@
 
     private void ExportarJSON()
     {
-        var exportador = new ExportadorProyectosJSON();
-        _textoExportado = GestorProyectos.ExportarProyectosLideradosPor(UsuarioLogueado, exportador);
+        _textoExportado = Gp.ExportarProyectosLideradosPor(UsuarioLogueado, "JSON");
         _tipoExportacion = "JSON";
         if (string.IsNullOrWhiteSpace(_textoExportado) || _textoExportado == "[]")
         {
@@ -132,8 +133,7 @@
 
     private void ExportarCSV()
     {
-        var exportador = new ExportadorProyectosCSV();
-        _textoExportado = GestorProyectos.ExportarProyectosLideradosPor(UsuarioLogueado, exportador);
+        _textoExportado = Gp.ExportarProyectosLideradosPor(UsuarioLogueado, "CSV");
         _tipoExportacion = "CSV";
         if (string.IsNullOrWhiteSpace(_textoExportado) || _textoExportado == "[]")
         {

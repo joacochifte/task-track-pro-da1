@@ -7,7 +7,6 @@ public class Recurso : EntidadBase
     private Proyecto? _proyecto;
     private string _nombre = "Sin nombre";
     private string _tipo = "Sin tipo";
-    private static int _contadorIds = 1;
     public string Nombre
     {
         get => _nombre;
@@ -30,11 +29,22 @@ public class Recurso : EntidadBase
         }
     }
 
-    public int CantidadDisponible { get; set; } = 1;
+    private int _cantidadDisponible = 1;
+
+    public int CantidadDisponible
+    {
+        get => _cantidadDisponible;
+        set
+        {
+            if (value < 0)
+                throw new ArgumentException("La cantidad disponible debe ser mayor a cero.");
+            _cantidadDisponible = value;
+        }
+    }
+
     public string Descripcion { get; set; } = "";
     public Recurso()
     {
-        Id = _contadorIds++;
     }
     private static bool EsStringValido(string input)
     {

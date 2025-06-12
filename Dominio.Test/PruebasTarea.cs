@@ -64,8 +64,8 @@ public class PruebasTarea
         t.AgregarRecurso(r, 2);
         
         Assert.AreEqual(1, t.Recursos.Count);
-        Assert.IsTrue(t.Recursos.ContainsKey(r));
-        Assert.AreEqual(2, t.Recursos[r]);
+        Assert.IsTrue(t.RecursoPerteneceATarea(r));
+        Assert.AreEqual(2, t.UsoTotalDeRecurso(r));
     }
     
     [TestMethod]
@@ -76,12 +76,12 @@ public class PruebasTarea
         Recurso recurso2 = new Recurso() { Nombre = "NombreRecurso2", Tipo = "Tipo" };
         
 
-        tarea.Recursos.Add(recurso1, 2);
-        tarea.Recursos.Add(recurso2, 2);
+        tarea.AgregarRecurso(recurso1, 2);
+        tarea.AgregarRecurso(recurso2, 2);
 
         tarea.DesasignarRecurso(recurso2);
         
-        Assert.IsTrue(tarea.Recursos.ContainsKey(recurso1) && tarea.Recursos.Count == 1);
+        Assert.IsTrue(tarea.RecursoPerteneceATarea(recurso1) && !tarea.RecursoPerteneceATarea(recurso2));
 
     }
     
@@ -520,15 +520,6 @@ public class PruebasTarea
     }
   
     [TestMethod]
-    public void TareasConIdDiferenciadosPorUnaUnidad()
-    {
-        Tarea t1 = new Tarea();
-        Tarea t2 = new Tarea();
-        
-        Assert.AreEqual(t1.Id + 1, t2.Id);
-    }
-
-    [TestMethod]
     public void ObtenerProyectoPorDefectoNull()
     {
         Tarea t1 = new Tarea();
@@ -569,11 +560,13 @@ public class PruebasTarea
         var admin = new Usuario { EsAdminSistema = true };
         var t1 = new Tarea()
         {
+            Titulo = "T1",
             Duracion = 10
         };
         p.AgregarTarea(t1, admin);
         var t2 = new Tarea()
         {
+            Titulo = "T2",
             Duracion = 20
         };
         p.AgregarTarea(t2, admin);
@@ -608,10 +601,10 @@ public class PruebasTarea
         var recurso2 = new Recurso() { Nombre = "NombreRecurso2", Tipo = "Tipo" };
         var recurso3 = new Recurso() { Nombre = "NombreRecurso3", Tipo = "Tipo" };
         var recurso4 = new Recurso() { Nombre = "NombreRecurso4", Tipo = "Tipo" };
-        tarea.Recursos.Add(recurso1, 1);
-        tarea.Recursos.Add(recurso2, 1);
-        tarea.Recursos.Add(recurso3, 1);
-        tarea.Recursos.Add(recurso4, 1);
+        tarea.AgregarRecurso(recurso1, 1);
+        tarea.AgregarRecurso(recurso2, 1);
+        tarea.AgregarRecurso(recurso3, 1);
+        tarea.AgregarRecurso(recurso4, 1);
         
         List<Recurso> listaEsperada = new List<Recurso>();
         listaEsperada.Add(recurso1);
@@ -625,62 +618,53 @@ public class PruebasTarea
     }
 
     [TestMethod]
-    public void EliminarDependencia()
-    {
-        var t1 = new Tarea();
-        var t2 = new Tarea();
-        var dep = new Dependencia()
-        {
-            Tarea = t1
-        };
-        t2.AgregarDependencia(dep);
-
-        t2.EliminarDependencia(t1.Id);
-        
-        CollectionAssert.DoesNotContain(t2.Dependencias, dep);
-    }
-
-    [TestMethod]
-    public void EliminarDependenciaTambienEliminaSucesorDeLaOtraTarea()
-    {
-        var t1 = new Tarea();
-        var t2 = new Tarea();
-        var dep = new Dependencia
-        {
-            Tarea = t1
-        };
-        
-        t2.AgregarDependencia(dep);
-        
-        t2.EliminarDependencia(t1.Id);
-        
-        Assert.IsFalse(t1.Sucesores.Any(s => s.Tarea.Equals(t2)));
-    }
-    
-    [TestMethod]
-    public void EliminarDependenciaEjecutaCaminoCritico()
-    {
-        var administrador = new Usuario() { EsAdminSistema = true };
-        var proyecto = new Proyecto();
-        var tarea1 = new Tarea("Tarea 1", "desc", 2) { Proyecto = proyecto, ComienzoMasTemprano = 1};
-        var tarea2 = new Tarea("Tarea 2", "desc", 7) { Proyecto = proyecto, ComienzoMasTemprano = 9};
-        proyecto.AgregarTarea(tarea1, administrador);
-        proyecto.AgregarTarea(tarea2, administrador);
-        
-        var dependencia = new Dependencia { Tarea = tarea2, Tipo = TipoDependencia.FinalAInicio };
-        tarea1.AgregarDependencia(dependencia);
-
-        var comienzoMasTempranoAntes = tarea1.ComienzoMasTemprano;
-        
-        tarea1.EliminarDependencia(tarea2.Id);
-        
-        Assert.AreNotEqual(comienzoMasTempranoAntes, tarea1.ComienzoMasTemprano);
-    }
-
-    [TestMethod]
     public void FechaFinTareaSeDeterminaSegunFechaInicioYDuracion()
     {
         var t = new Tarea { FechaInicio = DateTime.Today, Duracion = 24 };
         Assert.AreEqual(DateTime.Today.AddDays(1), t.FechaFin);
+    }
+
+    [TestMethod]
+    public void AsignarDependenciaATareaSeAsignaASiMismaComoSucesor()
+    {
+        var t1 = new Tarea
+        {
+            Titulo = "A"
+        };
+
+        var t2 = new Tarea
+        {
+            Titulo = "B"
+        };
+
+        var a_b = new Dependencia
+        {
+            Tarea = t1
+        };
+        t2.AgregarDependencia(a_b);
+        
+        Assert.AreEqual(t2, a_b.TareaSucesora);
+    }
+
+    [TestMethod]
+    public void AsignarSUcesorATareaSeAsignaASiMismaComoPredecesor()
+    {
+        var t1 = new Tarea
+        {
+            Titulo = "A"
+        };
+
+        var t2 = new Tarea
+        {
+            Titulo = "B"
+        };
+
+        var a_b = new Sucesor
+        {
+            Tarea = t2
+        };
+        t1.AgregarSucesor(a_b);
+        
+        Assert.AreEqual(t1, a_b.TareaPredecesora);
     }
 }

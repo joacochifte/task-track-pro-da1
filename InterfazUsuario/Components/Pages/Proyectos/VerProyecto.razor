@@ -1,12 +1,12 @@
 ﻿@page "/proyectos/{Id:int}"
-@using Gestores.Interfaces
-@using Dominio
+@using Controllers
+@using DTO
 
 @rendermode InteractiveServer
 
 @inject NavigationManager NavigationManager
-@inject IGestorProyectos GestorProyectos
-@inject IGestorUsuarios Gu
+@inject ControllerGestorProyectos Gp
+@inject ControllerGestorUsuarios Gu
 
 
 <PageTitle>Proyecto: @_proyecto.Nombre (@Id)</PageTitle>
@@ -94,7 +94,7 @@
 
         @if (_tareas.Count > 0)
         {
-            <DiagramaGantt Tareas="_proyecto.TareasNoCompletadas()"/>
+            <DiagramaGantt Tareas="Gp.TareasNoCompletadas(_proyecto)"/>
         }
         else
         {
@@ -180,8 +180,8 @@
                         <td>@tarea.Estado</td>
                         <td>@tarea.Duracion</td>
                         <td>@tarea.Holgura</td>
-                        <td>@tarea.ComienzoMasTardio</td>
                         <td>@tarea.ComienzoMasTemprano</td>
+                        <td>@tarea.FinMasTardio</td>
                         <td>@textoAtrasada</td>
                         <td>
                             <button class="btn btn-primary" @onclick="() => VerTarea(tarea.Id)">Ver</button>
@@ -240,16 +240,15 @@
 
 @code {
     [CascadingParameter]
-    public Usuario UsuarioLogueado { get; set; }
+    public UsuarioDTO? UsuarioLogueado { get; set; }
     
     [Parameter]
     public int Id { get; set; }
 
-
-    private Proyecto? _proyecto;
-    private List<Usuario> _usuarios = new();
-    private List<Tarea> _tareas = new();
-    private List<Usuario> _usuariosDisponiblesParaAgregar = new();
+    private ProyectoDTO? _proyecto;
+    private List<UsuarioDTO> _usuarios = new();
+    private List<TareaDTO> _tareas = new();
+    private List<UsuarioResumenDTO> _usuariosDisponiblesParaAgregar = new();
     
     private string _nuevaDescripcion;
     private string? _mensajeError;
@@ -268,16 +267,13 @@
     
     protected override void OnInitialized()
     {
-        _proyecto = GestorProyectos.ObtenerProyectoPorId(Id);
-        _editar = false;
         _mostrarConfirmacionEliminarProyecto = false;
-        ActualizarTareas();
-        ActualizarMiembros();
-        ActualizarUsuariosDisponibles();
+        RefrescarVista();
     }
     
     private void RefrescarVista()
     {
+        _proyecto = Gp.ObtenerProyectoPorId(Id);
         ActualizarTareas();
         ActualizarMiembros();
         ActualizarUsuariosDisponibles();
@@ -303,7 +299,7 @@
     {
         try
         {
-            GestorProyectos.EliminarProyecto(_proyecto, UsuarioLogueado);
+            Gp.EliminarProyecto(_proyecto.Id,(UsuarioVerificarPermisosDTO) UsuarioLogueado);
             Volver();
             _mensajeError = null;
         }
@@ -336,25 +332,25 @@
         {
             if (_nuevaDescripcion != _proyecto.Descripcion)
             {
-                GestorProyectos.ModificarDescripcion(_proyecto, _nuevaDescripcion, UsuarioLogueado);
+                Gp.ModificarDescripcion(_proyecto.Id, _nuevaDescripcion,(UsuarioVerificarPermisosDTO) UsuarioLogueado);
             }
 
             if (_idNuevoAdmin != _proyecto.Administrador.Id)
             {
-                Usuario nuevoAdmin = Gu.ObtenerUsuarioPorId(_idNuevoAdmin);
-                GestorProyectos.ModificarAdministradorDeProyecto(_proyecto, nuevoAdmin, UsuarioLogueado);
+                UsuarioDTO nuevoAdmin = Gu.ObtenerUsuarioPorId(_idNuevoAdmin);
+                Gp.ModificarAdministradorDeProyecto(_proyecto.Id, nuevoAdmin,(UsuarioVerificarPermisosDTO) UsuarioLogueado);
             }
             if (_idNuevoLider.HasValue)
             {
                 var nuevoLider = Gu.ObtenerUsuarioPorId(_idNuevoLider.Value);
                 if (_proyecto.Lider == null || _proyecto.Lider.Id != _idNuevoLider.Value)
                 {
-                    GestorProyectos.ModificarLiderDeProyecto(_proyecto, nuevoLider, UsuarioLogueado);
+                    Gp.ModificarLiderDeProyecto(_proyecto, nuevoLider, (UsuarioVerificarPermisosDTO) UsuarioLogueado);
                 }
             }
             else
             {
-                _proyecto.Lider = null; 
+                Gp.ModificarLiderDeProyecto(_proyecto, null, (UsuarioVerificarPermisosDTO) UsuarioLogueado); 
             }
             _mensajeError = null;
             RefrescarVista();
@@ -385,12 +381,12 @@
         NavigationManager.NavigateTo($"/usuarios/{id}");
     }
 
-    private void EliminarMiembro(int idUsuarioAEliminar, Proyecto proyecto, Usuario usuarioQueIntentaEliminar)
+    private void EliminarMiembro(int idUsuarioAEliminar, ProyectoDTO proyecto, UsuarioDTO usuarioQueIntentaEliminar)
     {
         try
         {
-            Usuario usuarioAEliminar = Gu.ObtenerUsuarioPorId(idUsuarioAEliminar);
-            GestorProyectos.EliminarUsuarioDeProyecto(usuarioAEliminar, proyecto, usuarioQueIntentaEliminar);
+            UsuarioDTO usuarioAEliminar = Gu.ObtenerUsuarioPorId(idUsuarioAEliminar);
+            Gp.EliminarUsuarioDeProyecto(usuarioAEliminar, proyecto.Id,(UsuarioVerificarPermisosDTO) usuarioQueIntentaEliminar);
             _mensajeError = null;
             RefrescarVista();
         }
@@ -401,7 +397,7 @@
     }
     private void ActualizarUsuariosDisponibles()
     {
-        _usuariosDisponiblesParaAgregar = Gu.MiembrosDisponiblesParaAgregarAProyecto(_proyecto);
+        _usuariosDisponiblesParaAgregar = Gu.MiembrosDisponiblesParaAgregarAProyecto((ProyectoParticipantesDTO) _proyecto);
 
         if (_usuariosDisponiblesParaAgregar.Any())
         {
@@ -413,8 +409,8 @@
     {
         try
         {
-            Usuario usuario = Gu.ObtenerUsuarioPorId(_idUsuarioAAgregar);
-            GestorProyectos.AsignarUsuarioAProyecto(usuario, _proyecto, UsuarioLogueado);
+            UsuarioDTO usuario = Gu.ObtenerUsuarioPorId(_idUsuarioAAgregar);
+            Gp.AsignarUsuarioAProyecto(usuario, _proyecto.Id,(UsuarioVerificarPermisosDTO) UsuarioLogueado);
             _mensajeError = null;
             RefrescarVista();
         }

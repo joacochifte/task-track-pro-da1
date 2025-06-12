@@ -1,6 +1,8 @@
 @page "/alertas"
 @rendermode InteractiveServer
-@using Dominio
+@using DTO
+@using Controllers
+@inject ControllerGestorUsuarios Gu
 
 <PageTitle>Alertas</PageTitle>
 
@@ -12,15 +14,15 @@
 }
 else
 {
-    @foreach (var alerta in UsuarioLogueado.Alertas.Where(a => !a.Vista))
+    @foreach (var alerta in _alertas.Where(a => !a.Vista))
     {
         <div class="alert alert-primary" role="alert">
             <h4 class="alert-heading">@alerta.Titulo</h4>
             <p>@alerta.Mensaje</p>
-            <button class="btn btn-primary" @onclick="() => { alerta.Vista = true; }">Marcar como vista</button>
+            <button class="btn btn-primary" @onclick="() => MarcarAlertaComoVista(alerta.Titulo)">Marcar como vista</button>
         </div>
     }
-    @if (UsuarioLogueado.Alertas.All(a => a.Vista))
+    @if (_alertas.All(a => a.Vista))
     {
         <p>No tienes alertas nuevas.</p>
     }
@@ -28,6 +30,23 @@ else
 
 @code {
     [CascadingParameter]
-    public Usuario UsuarioLogueado { get; set; }
+    public UsuarioDTO? UsuarioLogueado { get; set; }
+    
+    List<AlertaDTO> _alertas;
 
+    protected override void OnInitialized()
+    {
+        ObtenerAlertas();
+    }
+    
+    private void ObtenerAlertas()
+    {
+        _alertas = Gu.ObtenerAlertasDeUsuario(UsuarioLogueado.Id);
+    }
+
+    private void MarcarAlertaComoVista(string tituloAlerta)
+    {
+        Gu.MarcarAlertaComoVista(UsuarioLogueado.Id, tituloAlerta);
+        ObtenerAlertas();
+    }
 }

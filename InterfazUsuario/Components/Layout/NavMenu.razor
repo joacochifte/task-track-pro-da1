@@ -1,4 +1,4 @@
-﻿@using Dominio
+﻿@using DTO
 
 <div class="top-row ps-3 navbar navbar-dark">
     <div class="container-fluid">
@@ -70,6 +70,6 @@
 
 @code {
     [CascadingParameter]
-    public Usuario UsuarioLogeado { get; set; }
+    public UsuarioDTO? UsuarioLogeado { get; set; }
     
 }

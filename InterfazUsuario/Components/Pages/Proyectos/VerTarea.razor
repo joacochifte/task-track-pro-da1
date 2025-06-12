@@ -1,15 +1,16 @@
 ﻿@page "/tareas/{IdProyecto:int}/{IdTarea:int}"
-@using Gestores.Interfaces
-@using Dominio
+@using Controllers
+@using DTO
 @using Dominio.Enums
 @using InterfazUsuario.Components.Auxiliares
 
 @rendermode InteractiveServer
 
 @inject NavigationManager Navigation
-@inject IGestorProyectos GestorProyectos
-@inject IGestorUsuarios Gu
-@inject IGestorRecursos GestorRecursos
+@inject ControllerGestorProyectos Gp
+@inject ControllerGestorUsuarios Gu
+@inject ControllerGestorRecursos Gr
+@inject ControllerGestorTareas Gt
 
 <PageTitle>Tarea: @_tarea.Titulo (@_tarea.Id)</PageTitle>
 
@@ -47,12 +48,13 @@ else
 }
 else
 {
-    <span><strong>Fecha de inicio: </strong> @_tarea.FechaInicio.ToShortDateString()</span>
+    <span><strong>Fecha de inicio: </strong> @_tarea.FechaInicio.ToString("dd/MM/yyyy")</span>
     <button @onclick="() => { _modificarFechaInicio = true; _nuevaFechaInicio = _tarea.FechaInicio; }" class="btn btn-primary btn-sm">Modificar</button>
 }
 <p>
     <strong>¿Atrasada?</strong> @(_tarea.Atrasada ? "Sí" : "No")
-    <button class="btn-primary btn btn-sm" @onclick="() => _tarea.Atrasada = !_tarea.Atrasada">@(_tarea.Atrasada ? "Marcar como no atrasada" : "Marcar como atrasada")</button>
+    <button class="btn-primary btn btn-sm" @onclick="() => AtrasarTarea()">Marcar como atrasada</button>
+    <button class="btn-primary btn btn-sm" @onclick="() => NoAtrasarTarea()">Marcar como no atrasada</button>
 </p>
 <p><strong>Estado</strong> @_tarea.Estado</p>
 <p><strong>Id: </strong> @_tarea.Id</p>
@@ -107,19 +109,19 @@ else
 
 <h2>Recursos:</h2>
 <ul>
-    @if (!_recursosAsignadosATarea.Any())
+    @if (!Gt.RecursosUsadosPorTarea(_tarea).Any())
     {
         <p>No hay recursos asignados a esta tarea.</p>
     }
     else
     {
 
-        @foreach (var recurso in _tarea.RecursosSinCantidades())
+        @foreach (var recurso in Gt.RecursosSinCantidades((TareaAsignadosDTO) _tarea))
         {
             <li>
                 @recurso.Nombre
-                <button @onclick="() => VerRecurso(recurso.Id, _tarea.Recursos[recurso])" class="btn btn-primary btn-sm">Ver</button>
-                @if (GestorProyectos.EsAdminDeAlgunProyecto(UsuarioLogueado) || UsuarioLogueado.EsAdminSistema) 
+                <button @onclick="() => VerRecurso(recurso.Id, Gt.UsoTotalDeRecurso(_tarea, recurso))" class="btn btn-primary btn-sm">Ver</button>
+                @if (Gp.EsAdminDeAlgunProyecto((UsuarioVerificarPermisosDTO) UsuarioLogueado) || UsuarioLogueado.EsAdminSistema) 
                     { 
                         <button class="btn btn-secondary btn-sm ms-2" @onclick="() => DesasignarRecurso(recurso.Id)">Desasignar</button> 
                     }
@@ -128,7 +130,7 @@ else
             <hr/>
         }
     }
-    @if (GestorProyectos.EsAdminDeAlgunProyecto(UsuarioLogueado) || UsuarioLogueado.EsAdminSistema)
+    @if (Gp.EsAdminDeAlgunProyecto((UsuarioVerificarPermisosDTO) UsuarioLogueado) || UsuarioLogueado.EsAdminSistema)
     {
         <div class="d-flex align-items-center gap-2 mb-3">
             <label><strong>Recurso:</strong></label>
@@ -144,7 +146,7 @@ else
         </div>
     }
 
-    @if (GestorProyectos.EsAdminDeAlgunProyecto(UsuarioLogueado) || UsuarioLogueado.EsAdminSistema)
+    @if (Gp.EsAdminDeAlgunProyecto((UsuarioVerificarPermisosDTO) UsuarioLogueado) || UsuarioLogueado.EsAdminSistema)
     {
         <button class="btn btn-primary" @onclick="IrAIngresarRecurso">Agregar Recurso</button>
     }
@@ -245,21 +247,20 @@ else
 <button class="btn btn-primary" @onclick="() => Volver()">Volver</button> 
 @code {
     [CascadingParameter]
-    public Usuario UsuarioLogueado { get; set; }
+    public UsuarioDTO? UsuarioLogueado { get; set; }
     
     [Parameter] public int IdProyecto { get; set; }
     [Parameter] public int IdTarea { get; set; }
     
-    private Proyecto? _proyecto;
-    private Tarea _tarea;
+    private ProyectoDTO? _proyecto;
+    private TareaDTO _tarea;
 
-    private List<Tarea> _dependenciasDisponiblesParaAsignar;
-    private List<Tarea> _sucersores;
-    private List<Usuario> _miembros;
-    private List<Usuario> _miembrosDisponiblesParaAsignar;
-    private List<KeyValuePair<Recurso, int>> _recursosAsignadosATarea;
+    private List<TareaIdTituloDTO> _dependenciasDisponiblesParaAsignar;
+    private List<TareaDTO> _sucesores;
+    private List<UsuarioDTO> _miembros;
+    private List<UsuarioResumenDTO> _miembrosDisponiblesParaAsignar;
     private int _cantidadRecursos;
-    private List<Recurso> _recursosDisponiblesParaAsignar;
+    private List<RecursoResumenDTO> _recursosDisponiblesParaAsignar;
 
     private int _idMiembroAAsignar;
     private int _idDependenciaAAsignar;
@@ -277,18 +278,16 @@ else
 
     protected override void OnInitialized()
     {
-        _proyecto = GestorProyectos.ObtenerProyectoPorId(IdProyecto);
-        _tarea = _proyecto.ObtenerTareaPorId(IdTarea);
+        _proyecto = Gp.ObtenerProyectoPorId(IdProyecto);
+        _tarea = Gp.ObtenerTareaPorId(IdTarea, _proyecto);
         
-        _sucersores = new List<Tarea>();
+        _sucesores = new List<TareaDTO>();
         
-        _miembros = new List<Usuario>();
+        _miembros = new List<UsuarioDTO>();
 
-        _recursosAsignadosATarea = new List<KeyValuePair<Recurso, int>>();
-
-        _dependenciasDisponiblesParaAsignar = _proyecto.TareasDisponiblesParaAsignar(_tarea);
-        _miembrosDisponiblesParaAsignar = new List<Usuario>();
-        _recursosDisponiblesParaAsignar = new List<Recurso>();
+        _dependenciasDisponiblesParaAsignar = Gp.TareasDisponiblesParaAsignar(_tarea, _proyecto);
+        _miembrosDisponiblesParaAsignar = new List<UsuarioResumenDTO>();
+        _recursosDisponiblesParaAsignar = new List<RecursoResumenDTO>();
 
         _nuevaDuracion = _tarea.Duracion;
         
@@ -297,24 +296,26 @@ else
     
     private void RefrescarVista()
     {
+        _proyecto = Gp.ObtenerProyectoPorId(IdProyecto);
+        _tarea = Gp.ObtenerTareaPorId(IdTarea, _proyecto);
+        
         _miembros = _tarea.UsuariosAsignados.ToList();
-        _miembrosDisponiblesParaAsignar = Gu.MiembrosDelProyectoNoAsignadosATarea(_proyecto, _tarea);
+        _miembrosDisponiblesParaAsignar = Gu.MiembrosDelProyectoNoAsignadosATarea((ProyectoParticipantesDTO) _proyecto, (TareaAsignadosDTO) _tarea);
         var primerMiembro = _miembrosDisponiblesParaAsignar.FirstOrDefault();
         _idMiembroAAsignar = primerMiembro != null ? primerMiembro.Id : -1;
 
-        _recursosAsignadosATarea = _tarea.Recursos.ToList();
-        _recursosDisponiblesParaAsignar = GestorRecursos.RecursosNoAsignadosATarea(_tarea);
+        _recursosDisponiblesParaAsignar = Gr.RecursosNoAsignadosATarea((TareaAsignadosDTO) _tarea);
         var primerRecurso = _recursosDisponiblesParaAsignar.FirstOrDefault();
         _idRecursoAAsignar = primerRecurso != null ? primerRecurso.Id : -1;
         
-        _dependenciasDisponiblesParaAsignar = _proyecto.TareasDisponiblesParaAsignar(_tarea);
+        _dependenciasDisponiblesParaAsignar = Gp.TareasDisponiblesParaAsignar(_tarea, _proyecto);
         var primerDependencia = _dependenciasDisponiblesParaAsignar.FirstOrDefault();
         _idDependenciaAAsignar = primerDependencia != null ? primerDependencia.Id : -1;
     }
 
     private void Volver()
     {
-        Navigation.NavigateTo($"/proyectos/{IdProyecto}");
+        Navigation.NavigateTo($"/proyectos/{IdProyecto}", forceLoad: true);
     }
     
     private void AsignarMiembro()
@@ -322,7 +323,7 @@ else
         try
         {
             var usuario = Gu.ObtenerUsuarioPorId(_idMiembroAAsignar);
-            _proyecto.AsignarMiembroATarea(usuario, _tarea, UsuarioLogueado);
+            Gp.AsignarMiembroATarea(usuario, _tarea.Id,(UsuarioVerificarPermisosDTO) UsuarioLogueado, _proyecto);
             RefrescarVista();
         }
         catch (Exception e)
@@ -337,7 +338,7 @@ else
         try
         {
             var usuario = Gu.ObtenerUsuarioPorId(idMiembro);
-            _proyecto.EliminarAsignacionDeTarea(usuario, _tarea, UsuarioLogueado);
+            Gp.EliminarAsignacionDeTarea(usuario, _tarea.Id,(UsuarioVerificarPermisosDTO) UsuarioLogueado, _proyecto);
             RefrescarVista();
         }
         catch (Exception e)
@@ -356,10 +357,10 @@ else
     {
         try
         {
-            var recursoAAsignar = GestorRecursos.ObtenerRecursoPorId(_idRecursoAAsignar);
-            if (GestorProyectos.ObtenerDisponibilidadRecurso(recursoAAsignar, _tarea.FechaInicio, _tarea.FechaFin, _cantidadRecursos))
+            var recursoAAsignar = Gr.ObtenerRecursoDTOPorId(_idRecursoAAsignar);
+            if (Gp.ObtenerDisponibilidadRecurso((RecursoCantidadDisponibleDTO)recursoAAsignar, _tarea.FechaInicio, _tarea.FechaFin, _cantidadRecursos))
             {
-                _proyecto.AsignarRecursoATarea(UsuarioLogueado, _tarea, recursoAAsignar, _cantidadRecursos);
+                Gp.AsignarRecursoATarea((UsuarioVerificarPermisosDTO) UsuarioLogueado, _tarea.Id, recursoAAsignar, _cantidadRecursos, _proyecto);
                 RefrescarVista();
             }
             else
@@ -368,10 +369,10 @@ else
                 {
                     AccionAlForzar = () =>
                     {
-                        _proyecto.AsignarRecursoATarea(UsuarioLogueado, _tarea, recursoAAsignar, _cantidadRecursos);
+                        Gp.AsignarRecursoATarea((UsuarioVerificarPermisosDTO) UsuarioLogueado, _tarea.Id, recursoAAsignar, _cantidadRecursos, _proyecto);
                         Navigation.NavigateTo(Navigation.Uri, forceLoad: true);
                     },
-                    Recurso = recursoAAsignar,
+                    Recurso = (RecursoCantidadDisponibleDTO) recursoAAsignar,
                     CantidadNecesaria = _cantidadRecursos,
                     DuracionTarea = _tarea.Duracion,
                     FechaInicio = _tarea.FechaInicio,
@@ -393,8 +394,8 @@ else
     {
         try
         {
-            var recursoAsignado = GestorRecursos.ObtenerRecursoPorId(idRecurso);
-            _proyecto.DesasignarRecursoDeTarea(UsuarioLogueado, _tarea, recursoAsignado);
+            var recursoAsignado = Gr.ObtenerRecursoDTOPorId(idRecurso);
+            Gp.DesasignarRecursoDeTarea((UsuarioVerificarPermisosDTO) UsuarioLogueado, _tarea.Id, recursoAsignado, _proyecto);
             RefrescarVista();
         }
         catch (Exception e)
@@ -412,7 +413,7 @@ else
     {
         try
         {
-            _tarea.BloquearTarea();
+            Gt.BloquearTarea(_tarea);
             RefrescarVista();
         }
         catch (Exception e)
@@ -425,7 +426,7 @@ else
     {
         try
         {
-            _tarea.EstablecerTareaPendiente();
+            Gt.EstablecerTareaPendiente(_tarea);
             RefrescarVista();
         }
         catch (Exception e)
@@ -438,7 +439,7 @@ else
     {
         try
         {
-            _tarea.CompletarTarea();
+            Gt.CompletarTarea(_tarea);
             RefrescarVista();
         }
         catch (Exception e)
@@ -451,7 +452,7 @@ else
     {
         try
         {
-            _proyecto.EliminarTarea(_tarea, UsuarioLogueado);
+            Gt.EliminarTarea(IdTarea, _proyecto, (UsuarioVerificarPermisosDTO) UsuarioLogueado);
             Volver();
         }
         catch (Exception e)
@@ -464,7 +465,14 @@ else
     {
         try
         {
-            _tarea.Duracion = _nuevaDuracion;
+            if (_nuevaDuracion < 0)
+            {
+                _errorModal?.Mostrar("La duración no puede ser negativa.");
+                return;
+            }
+
+            Gt.ModificarDuracionDeTarea(_tarea, _nuevaDuracion);
+            RefrescarVista();
             _modificarDuracion = false;
         }
         catch (Exception e)
@@ -472,6 +480,7 @@ else
             _errorModal?.Mostrar(e.Message);
         }
     }
+
 
     private void ModificarFechaInicio()
     {
@@ -490,21 +499,21 @@ else
     {
         try
         {
-            var tareaDependendencia = _proyecto.ObtenerTareaPorId(_idDependenciaAAsignar);
+            var tareaDependendencia = Gp.ObtenerTareaPorId(_idDependenciaAAsignar, _proyecto);
             var tipoDependencia = TipoDependencia.FinalAInicio;
             if (_tipoDependencia == "inicio_a_inicio")
             {
                 tipoDependencia = TipoDependencia.InicioAInicio;
             }
 
-            var dep = new Dependencia()
+            var dep = new DependenciaDTO()
             {
                 Tarea = tareaDependendencia,
                 Tipo = tipoDependencia
             };
             try
             {
-                _tarea.AgregarDependencia(dep);
+                Gt.AgregarDependencia(_tarea, dep);
                 RefrescarVista();
             }
             catch (ArgumentNullException e)
@@ -513,7 +522,7 @@ else
             }
             catch (InvalidOperationException e)
             {
-                _tarea.EliminarDependencia(tareaDependendencia.Id);
+                Gt.EliminarDependencia(_tarea, tareaDependendencia.Id);
                 _errorModal?.Mostrar(e.Message);
             }
         }
@@ -530,7 +539,20 @@ else
 
     private void EliminarDependencia(int idTarea)
     {
-        _tarea.EliminarDependencia(idTarea);
+        Gt.EliminarDependencia(_tarea, idTarea);
         RefrescarVista();
     }
+
+    private void AtrasarTarea()
+    {
+        Gt.MarcarTareaComoAtrasada(_tarea);
+        RefrescarVista();
+    }
+    
+    private void NoAtrasarTarea()
+    {
+        Gt.MarcarTareaComoNoAtrasada(_tarea);
+        RefrescarVista();
+    }
+    
 }
