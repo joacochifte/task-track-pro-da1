@@ -162,6 +162,10 @@ public class Usuario : EntidadBase
 
     public void MarcarAlertaComoVista(string tituloAlerta)
     {
+        if (Alertas.All(a => a.Titulo != tituloAlerta))
+        {
+            throw new ArgumentException("No existe una alerta con ese titulo.");
+        }
         Alertas.First(a => a.Titulo == tituloAlerta).Vista = true;
     }
 }
