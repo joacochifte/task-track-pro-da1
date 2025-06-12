@@ -100,8 +100,8 @@ public class PruebasGestorTareas
     [TestMethod]
     public void EliminarDependencia()
     {
-        var proyecto = new Proyecto();
         var admin = new Usuario { EsAdminSistema = true };
+        var proyecto = new Proyecto { Administrador = admin };
         _gp.AgregarProyecto(proyecto, admin);
         
         var t1 = new Tarea() { Titulo = "T1" };
@@ -124,7 +124,7 @@ public class PruebasGestorTareas
     public void EliminarDependenciaTambienEliminaSucesorDeLaOtraTarea()
     {
         var admin = new Usuario { EsAdminSistema = true };
-        var proyecto = new Proyecto();
+        var proyecto = new Proyecto { Administrador = admin };
         _gp.AgregarProyecto(proyecto, admin);
         
         var t1 = new Tarea() { Titulo = "T1" };
@@ -149,7 +149,7 @@ public class PruebasGestorTareas
     public void EliminarDependenciaEjecutaCaminoCritico()
     {
         var administrador = new Usuario() { EsAdminSistema = true };
-        var proyecto = new Proyecto();
+        var proyecto = new Proyecto { Administrador = administrador };
         _gp.AgregarProyecto(proyecto, administrador);
         var tarea1 = new Tarea("Tarea 1", "desc", 2) { Proyecto = proyecto, ComienzoMasTemprano = 1};
         var tarea2 = new Tarea("Tarea 2", "desc", 7) { Proyecto = proyecto, ComienzoMasTemprano = 9};
@@ -170,11 +170,12 @@ public class PruebasGestorTareas
     [TestMethod]
     public void EliminarTareaEliminaCorrectamente()
     {
-        var proyecto = new Proyecto();
         var tarea = new Tarea();
         
         _gu.AgregarAdministrador("Admin", "Admin", "admin@mail.com", DateTime.Today.AddYears(-20), "Pass_Admin1", (Usuario?) null);
         var admin = _gu.Usuarios.Single(u => u.Email == "admin@mail.com");
+
+        var proyecto = new Proyecto { Administrador = admin };
         
         _gp.AgregarProyecto(proyecto, admin);
         _gp.AgregarTareaAProyecto(proyecto, tarea, admin);
