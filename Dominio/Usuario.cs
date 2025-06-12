@@ -90,7 +90,7 @@ public class Usuario : EntidadBase
 
     public void ModificarContrasena(string antiguaContrasena, string nuevaContrasena)
     {
-        if (!HelperContrasena.ComprobarContrasena(antiguaContrasena, _sal, _hashContrasena))
+        if (!HelperContrasena.Comparar(antiguaContrasena, _sal, _hashContrasena))
         {
             throw new ArgumentException("Contrasena incorrecta");
         }
@@ -113,20 +113,10 @@ public class Usuario : EntidadBase
     {
         return Regex.IsMatch(email, @"^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$");
     }
-
-    private static bool EsContrasenaValida(string contrasena)
-    {
-        var largoCorrecto = contrasena.Length >= 8;
-        var tieneMayusculas = contrasena.Any(char.IsUpper);
-        var tieneMinusculas = contrasena.Any(char.IsLower);
-        var tieneNumero = contrasena.Any(char.IsDigit);
-        var tieneCaracterEspecial = contrasena.Any(c => !char.IsLetterOrDigit(c) && !char.IsWhiteSpace(c));
-        return largoCorrecto && tieneMayusculas && tieneMinusculas && tieneNumero && tieneCaracterEspecial;
-    }
     
     public bool ComprobarContrasena(string contrasena)
     {
-        return HelperContrasena.ComprobarContrasena(contrasena, _sal, _hashContrasena);
+        return HelperContrasena.Comparar(contrasena, _sal, _hashContrasena);
     }
     
     public void AsignarAProyecto(Proyecto proyecto)
@@ -139,8 +129,8 @@ public class Usuario : EntidadBase
 
     private void SetearContrasena(string nuevaContrasena)
     {
-        HelperContrasena.ValidarContrasena(nuevaContrasena);
-        (_hashContrasena, _sal) = HelperContrasena.HashearContrasena(nuevaContrasena);
+        HelperContrasena.ValidarFormato(nuevaContrasena);
+        (_hashContrasena, _sal) = HelperContrasena.Hashear(nuevaContrasena);
     }
     
     private static bool EsMayorDeEdad(DateTime fechaNacimiento)

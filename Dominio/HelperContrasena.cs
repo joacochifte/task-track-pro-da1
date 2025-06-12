@@ -16,14 +16,14 @@ public static class HelperContrasena
         return largoCorrecto && tieneMayusculas && tieneMinusculas && tieneNumero && tieneCaracterEspecial;
     }
     
-    public static void ValidarContrasena(string contrasena)
+    public static void ValidarFormato(string contrasena)
     {
         if (!EsContrasenaValida(contrasena))
         {
             throw new ArgumentException("Contrasena invalida");
         }
     }
-    public static bool ComprobarContrasena(string contrasena, byte[] sal, byte[] hashEsperado)
+    public static bool Comparar(string contrasena, byte[] sal, byte[] hashEsperado)
     {
         var hasher = new Rfc2898DeriveBytes(contrasena, sal, 100000, HashAlgorithmName.SHA256);
         var hashCalculado = hasher.GetBytes(32);
@@ -31,7 +31,7 @@ public static class HelperContrasena
     }
 
 
-    public static (byte[] hash, byte[] sal) HashearContrasena(string contrasena)
+    public static (byte[] hash, byte[] sal) Hashear(string contrasena)
     {
         var sal = RandomNumberGenerator.GetBytes(16);
         var hasher = new Rfc2898DeriveBytes(contrasena, sal, 100000, HashAlgorithmName.SHA256);

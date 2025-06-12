@@ -36,6 +36,8 @@
   &lt;Or&gt;&#xD;
     &lt;ProjectFile&gt;E22FFCB5-A1D5-4A11-93AA-17D982089A6A/f:PruebasUsuario.cs&lt;/ProjectFile&gt;&#xD;
     &lt;ProjectFile&gt;592539E9-EB53-440A-98BB-7E284BE4BF09/f:PruebasGestorUsuarios.cs&lt;/ProjectFile&gt;&#xD;
+    &lt;Project Location="C:\Users\USUARIO\Desktop\DA\290964_282840_282699\Gestores.Test" Presentation="&amp;lt;Gestores.Test&amp;gt;" /&gt;&#xD;
+    &lt;Project Location="C:\Users\USUARIO\Desktop\DA\290964_282840_282699\Dominio.Test" Presentation="&amp;lt;Dominio.Test&amp;gt;" /&gt;&#xD;
   &lt;/Or&gt;&#xD;
 &lt;/SessionState&gt;</s:String>
 	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=9369fdaf_002Dc41f_002D4372_002Db260_002De1e35d20644c/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="All tests from Solution" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
