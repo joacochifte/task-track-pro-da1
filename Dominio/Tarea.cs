@@ -162,8 +162,7 @@ public class Tarea
         {
             throw new ArgumentNullException();
         }
-        if (!EsCantidadDeRecursosValida(cantidad))
-            throw new ArgumentException("La cantidad debe ser mayor a cero.");
+        ValidarCantidadRecursosValida(cantidad);
 
         if (!ExisteRecurso(recurso))
         {
@@ -301,6 +300,14 @@ public class Tarea
     private static bool EsCantidadDeRecursosValida(int cantidad)
     {
         return cantidad > 0;
+    }
+
+    private void ValidarCantidadRecursosValida(int cantidad)
+    {
+        if (!EsCantidadDeRecursosValida(cantidad))
+        {
+            throw new ArgumentException("La cantidad debe ser mayor a cero.");
+        }
     }
 
     private bool ExisteRecurso(Recurso recurso)
