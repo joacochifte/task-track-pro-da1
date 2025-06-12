@@ -185,9 +185,12 @@ public class Tarea
     }
     
     public Proyecto? Proyecto { get; set; }
+    
+    private TareaGestorRecursos _tareaGestorRecursos;
 
     public Tarea()
     {
+        _tareaGestorRecursos = new TareaGestorRecursos(Recursos);
     }
 
     public Tarea(string unTitulo, string unaDescripcion, DateTime unaFechaInicio, int unaDuracion) : this()
@@ -205,49 +208,17 @@ public class Tarea
     
     public void AgregarRecurso(Recurso recurso, int cantidad)
     {
-        ValidarRecursoNoNulo(recurso);
-        ValidarCantidadRecursosValida(cantidad);
-
-        if (!ExisteRecurso(recurso))
-        {
-            var RecursoTarea = new RecursoTarea
-            {
-                Cantidad = cantidad,
-                Recurso = recurso,
-                Tarea = this
-            };
-            Recursos.Add(RecursoTarea);
-            recurso.IncrementarTareas();
-        }
-        else
-        {
-            Recursos
-                .First(rt => rt.Recurso.Equals(recurso)).Cantidad++;
-        }
-
+        _tareaGestorRecursos.AgregarRecurso(recurso, cantidad, this);
     }
 
     public void ModificarCantidadRecurso(Recurso recurso, int nuevaCantidad)
     {
-        Recursos.First(rt => rt.Recurso.Equals(recurso)).Cantidad = nuevaCantidad;
+        _tareaGestorRecursos.ModificarCantidadRecurso(recurso, nuevaCantidad);
     }
     
     public void DesasignarRecurso(Recurso recurso)
     {
-        ValidarRecursoPerteneceAListaDeRecursos(recurso);
-        var rtAEliminar = new RecursoTarea
-        {
-            Recurso = recurso
-        };
-        Recursos.Remove(rtAEliminar);
-    }
-
-    private void ValidarRecursoPerteneceAListaDeRecursos(Recurso recurso)
-    {
-        if (!Recursos.Any(rt => rt.Recurso.Equals(recurso)))
-        {
-            throw new InvalidOperationException("El recurso no se encuentra en la lista de recursos asignados");
-        }
+        _tareaGestorRecursos.DesasignarRecurso(recurso);
     }
 
     public void AgregarSucesor(Sucesor d)
@@ -331,35 +302,9 @@ public class Tarea
         }
     }
 
-    private static bool EsCantidadDeRecursosValida(int cantidad)
-    {
-        return cantidad > CantidadRecursosInvalida;
-    }
-
-    private void ValidarCantidadRecursosValida(int cantidad)
-    {
-        if (!EsCantidadDeRecursosValida(cantidad))
-        {
-            throw new ArgumentException("La cantidad debe ser mayor a cero.");
-        }
-    }
-    
-    private void ValidarRecursoNoNulo(Recurso recurso)
-    {
-        if (recurso == null)
-        {
-            throw new ArgumentNullException();
-        }
-    }
-
-    private bool ExisteRecurso(Recurso recurso)
-    {
-        return Recursos.Any(rt => rt.Recurso.Equals(recurso));
-    }
-
     public List<Recurso> RecursosSinCantidades()
     {
-        return Recursos.Select(rt => rt.Recurso).ToList();
+        return _tareaGestorRecursos.RecursosSinCantidades();
     }
     
     public void DesasignarUsuario(Usuario usuario)
@@ -369,21 +314,17 @@ public class Tarea
     
     public int UsoTotalDeRecurso(Recurso recurso)
     {
-        var recursoTarea = Recursos.FirstOrDefault(rt => rt.Recurso.Equals(recurso));
-        return recursoTarea?.Cantidad ?? CantidadRecursosInvalida;
+        return _tareaGestorRecursos.UsoTotalDeRecurso(recurso);
     }
 
     public List<Recurso> RecursosUsadosPorTarea()
     {
-        return Recursos
-            .Where(rt => rt.Cantidad != CantidadRecursosInvalida)
-            .Select(rt => rt.Recurso)
-            .ToList();
+        return _tareaGestorRecursos.RecursosUsadosPorTarea();
     }
 
     public bool RecursoPerteneceATarea(Recurso recurso)
     {
-        return Recursos.Any(rt => rt.Recurso.Equals(recurso));
+        return _tareaGestorRecursos.RecursoPerteneceATarea(recurso);
     }
 
     public void RecalcularCaminoCriticoDeProyecto()
