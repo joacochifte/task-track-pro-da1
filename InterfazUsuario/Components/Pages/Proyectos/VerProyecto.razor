@@ -30,6 +30,7 @@
             <p><strong>Nombre:</strong> @_proyecto.Nombre</p>
             <p><strong>Descripción:</strong> @_proyecto.Descripcion</p>
             <p><strong>Fecha de Inicio:</strong> @_proyecto.FechaInicio.ToShortDateString()</p>
+            <p><strong>Fecha de Finalización:</strong> @_proyecto.FechaFinalizacion.ToShortDateString()</p>
             <p><strong>Administrador:</strong> @(_proyecto.Administrador?.Nombre)</p>
             <p><strong>Líder:</strong> @(_proyecto.Lider?.Nombre ?? "Sin líder asignado")</p>
             <p><strong>Id:</strong> @(_proyecto.Id)</p>
@@ -37,7 +38,7 @@
             @if (_proyecto.Administrador.Equals(UsuarioLogueado) || UsuarioLogueado.EsAdminSistema)
             {
                 <div class="d-flex justify-content-between mt-2">
-                    <button class="btn-primary btn me-2"@onclick="() => EditarProyecto()">Editar</button>
+                    <button class="btn-primary btn me-2" @onclick="() => EditarProyecto()">Editar</button>
                 </div>
             }
         }
