@@ -249,15 +249,30 @@ public class PruebasUsuario
     [TestMethod]
     public void AgregarAlerta()
     {
-        _usuario.AgregarAlerta("Título", "Mensaje");
-        CollectionAssert.Contains(_usuario.Alertas, new Alerta() {Titulo = "Título"});
+        var alerta = new Alerta
+        {
+            Titulo = "Título",
+            Mensaje = "Mensaje"
+        };
+        _usuario.AgregarAlerta(alerta);
+        CollectionAssert.Contains(_usuario.Alertas, alerta);
     }
 
     [TestMethod]
     public void NoAgregarAlertaRepetida()
     {
-        _usuario.AgregarAlerta("Título", "Mensaje");
-        _usuario.AgregarAlerta("Título", "Mensaje");
+        var alerta1 = new Alerta
+        {
+            Titulo = "Título",
+            Mensaje = "Mensaje"
+        };
+        var alerta2 = new Alerta
+        {
+            Titulo = "Título",
+            Mensaje = "Mensaje"
+        };
+        _usuario.AgregarAlerta(alerta1);
+        _usuario.AgregarAlerta(alerta2);
         Assert.AreEqual(1, _usuario.Alertas.Count(alerta => alerta.Titulo == "Título"));
     }
     

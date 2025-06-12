@@ -476,8 +476,8 @@ public class PruebasTarea
 
         t.Holgura = 0;
         t.Atrasada = true;
-        
-        CollectionAssert.Contains(u.Alertas, new Alerta() { Titulo = $"Atraso tarea {t.Titulo}"});
+     
+        Assert.IsTrue(u.Alertas.Any(a => a.Titulo.Contains($"Atraso tarea {t.Titulo}")));
     }
 
     [TestMethod]
@@ -502,8 +502,8 @@ public class PruebasTarea
 
         t.Holgura = 0;
         t.Duracion = 20;
-        
-        CollectionAssert.Contains(u.Alertas, new Alerta() { Titulo = $"Cambio duración tarea {t.Titulo}"});
+     
+        Assert.IsTrue(u.Alertas.Any(a => a.Titulo.Contains($"Cambio duración tarea {t.Titulo}")));
     }
         
     [TestMethod]
