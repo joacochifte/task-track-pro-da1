@@ -193,17 +193,27 @@ public class Usuario : EntidadBase
         _sal = sal;
     }
     
-    private bool EsMayorDeEdad(DateTime fechaNacimiento)
+    private static bool EsMayorDeEdad(DateTime fechaNacimiento)
     {
-        var hoy = DateTime.Today;
-        var edad = hoy.Year - fechaNacimiento.Year;
-        if (fechaNacimiento.Date > hoy.AddYears(-edad)) // Caso borde: Aún no cumplió 18 pero lo hace este año.
+        var edadEnAños = CalcularEdadEnAños(fechaNacimiento);
+        var edad = edadEnAños;
+        if (AunNoCumplio18PeroLoHaceEsteAño(fechaNacimiento, edadEnAños))// Caso borde: Aún no cumplió 18 pero lo hace este año.
         {
             edad--;
         }
         return edad >= 18;
     }
 
+    private static int CalcularEdadEnAños(DateTime fechaNacimiento)
+    {
+        var hoy = DateTime.Today;
+        var edad = hoy.Year - fechaNacimiento.Year;
+        return edad;
+    }
+    private static bool AunNoCumplio18PeroLoHaceEsteAño(DateTime fechaNacimiento, int edadEnAños)
+    {
+        return fechaNacimiento.Date > DateTime.Today.AddYears(-edadEnAños);
+    }
     public void AgregarAlerta(string titulo, string mensaje)
     {
         var a = new Alerta() { Titulo = titulo, Mensaje = mensaje };
