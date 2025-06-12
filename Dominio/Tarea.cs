@@ -3,12 +3,14 @@
 public class Tarea
 {
     public const int CantidadRecursosInvalida = 0;
+    public const int ValorComienzoPorDefecto = -1;
+    public const int ValorFinPorDefecto = -1;
     
     private string _titulo = "Sin título";
     private string _descripcion = "Sin descripcion";
     private int _duracion;
     private float _holgura;
-    private int _comienzoMasTemprano = -1;
+    private int _comienzoMasTemprano = ValorComienzoPorDefecto;
     private int _finMasTardio = int.MaxValue;
     private DateTime _fechaInicio =  DateTime.Today;
     private bool _atrasada;
@@ -98,14 +100,14 @@ public class Tarea
         {
             _comienzoMasTemprano = value;
             FinMasTemprano = ComienzoMasTemprano + Duracion;
-            if (ComienzoMasTardio != -1)
+            if (ComienzoMasTardio != -ValorComienzoPorDefecto)
             {
                 Holgura = ComienzoMasTardio - ComienzoMasTemprano;
             }
         }
     }
 
-    public int FinMasTemprano { get; private set; } = -1;
+    public int FinMasTemprano { get; private set; } = ValorFinPorDefecto;
 
     public int FinMasTardio
     {
@@ -114,14 +116,14 @@ public class Tarea
         {
             _finMasTardio = value;
             ComienzoMasTardio = FinMasTardio - Duracion;
-            if (ComienzoMasTemprano != -1)
+            if (ComienzoMasTemprano != ValorComienzoPorDefecto)
             {
                 Holgura = ComienzoMasTardio - ComienzoMasTemprano;
             }
         }
     }
 
-    public int ComienzoMasTardio { get; private set; } = -1;
+    public int ComienzoMasTardio { get; private set; } = ValorComienzoPorDefecto;
 
     public bool Atrasada
     {
