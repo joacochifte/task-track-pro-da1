@@ -5,6 +5,7 @@ public class Tarea
     public const int CantidadRecursosInvalida = 0;
     public const int ValorComienzoPorDefecto = -1;
     public const int ValorFinPorDefecto = -1;
+    public const int HolguraMinima = 0;
     
     private string _titulo = "Sin título";
     private string _descripcion = "Sin descripcion";
@@ -62,7 +63,7 @@ public class Tarea
             if (!EsMayorOIgualACero(value))
                 throw new ArgumentException("La duración no puede ser negativa.");
             _duracion = value;
-            if (Holgura == 0)
+            if (Holgura == HolguraMinima)
             {
                 foreach (var u in UsuariosAsignados)
                 {
@@ -131,7 +132,7 @@ public class Tarea
         set
         {
             _atrasada = value;
-            if (value && Holgura == 0)
+            if (value && Holgura == HolguraMinima)
             {
                 foreach (var u in UsuariosAsignados)
                 {
