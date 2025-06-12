@@ -84,11 +84,11 @@ public class PruebasGestorProyectos
         var nombre = "Nombre";
         var descripcion = "Descripción";
         var fechaInicio = DateTime.Today;
-        Usuario usuario = new Usuario();
+        Usuario usuario = new Usuario { Email = "usuario@normal.com" };
 
-        GestorProyectos gestorProyecto = new GestorProyectos();
-        Proyecto proyecto = new Proyecto(nombre, descripcion, fechaInicio);
         var adminSistema = new Usuario() { EsAdminSistema = true };
+        GestorProyectos gestorProyecto = new GestorProyectos();
+        Proyecto proyecto = new Proyecto(nombre, descripcion, fechaInicio, adminSistema);
         gestorProyecto.AgregarProyecto(proyecto, adminSistema);
 
 
@@ -557,8 +557,8 @@ public class PruebasGestorProyectos
         var gestor = new GestorProyectos();
         var admin = new Usuario("Admin123!");
         admin.EsAdminSistema = true;
-        var p1 = new Proyecto("proyecto 1", "ssss", DateTime.Today);
-        var p2 = new Proyecto("proyecto 2", "ssss", DateTime.Today);
+        var p1 = new Proyecto("proyecto 1", "ssss", DateTime.Today, new Usuario());
+        var p2 = new Proyecto("proyecto 2", "ssss", DateTime.Today, new Usuario());
         gestor.AgregarProyecto(p1, admin);
         gestor.AgregarProyecto(p2, admin);
 
@@ -597,8 +597,8 @@ public class PruebasGestorProyectos
         var admin = new Usuario("Admin123!");
         admin.EsAdminSistema = true;
         var usuario = new Usuario("Usuario123!");
-        var p1 = new Proyecto("proyecto 1", "ssss", DateTime.Today);
-        var p2 = new Proyecto("proyecto 2", "ssss", DateTime.Today);
+        var p1 = new Proyecto("proyecto 1", "ssss", DateTime.Today, new Usuario());
+        var p2 = new Proyecto("proyecto 2", "ssss", DateTime.Today, new Usuario());
         p1.Lider = usuario;
         p2.Administrador = usuario;
         gestor.AgregarProyecto(p1, admin);
@@ -715,7 +715,7 @@ public class PruebasGestorProyectos
     public void ObtenerTareasNoCompletadasDelegaEnProyectoCorrectamente()
     {
         var gp = new GestorProyectos();
-        var proyecto = new Proyecto();
+        var proyecto = new Proyecto { Administrador = new Usuario() };
         var tarea1 = new Tarea("Limpiar", "Cocina", 2);
         var tarea2 = new Tarea("Barrer", "Cocina", 2);
         var tarea3 = new Tarea("Cocinar", "Cocina", 2);
@@ -748,7 +748,7 @@ public class PruebasGestorProyectos
     {
         var gp = new GestorProyectos();
         var usuario = new Usuario() { EsAdminSistema = true };
-        var proyecto = new Proyecto();
+        var proyecto = new Proyecto { Administrador = new Usuario() };
         var tarea = new Tarea();
     
         proyecto.Tareas.Add(tarea);
@@ -776,7 +776,7 @@ public class PruebasGestorProyectos
     {
         var gp = new GestorProyectos();
         var usuario = new Usuario() { EsAdminSistema = true };
-        var proyecto = new Proyecto();
+        var proyecto = new Proyecto { Administrador = new Usuario() };
         var tarea = new Tarea("tarea", "descripcion", DateTime.Today, 1);
         var tareaDisponibles = new List<Tarea>();
         var tarea1 = new Tarea("tarea1", "descripcion1", DateTime.Today, 1);
@@ -882,10 +882,10 @@ public class PruebasGestorProyectos
     [TestMethod]
     public void EliminarAsignacionDeTareaDelegaEnProyectoCorrectamente()
     {
-        var gp = new GestorProyectos();
-        var proyecto = new Proyecto();
-        var tarea = new Tarea();
         var admin = new Usuario() { EsAdminSistema = true };
+        var gp = new GestorProyectos();
+        var proyecto = new Proyecto { Administrador = admin };
+        var tarea = new Tarea();
         var usuario = new Usuario();
         
         tarea.UsuariosAsignados.Add(usuario);
@@ -918,11 +918,11 @@ public class PruebasGestorProyectos
     [TestMethod]
     public void DesasignarRecursoDeTareaDelegaEnProyectoCorrectamente()
     {
+        var admin = new Usuario() { EsAdminSistema = true };
         var gp = new GestorProyectos();
-        var proyecto = new Proyecto();
+        var proyecto = new Proyecto {Administrador = admin};
         var tarea = new Tarea();
         var recurso = new Recurso();
-        var admin = new Usuario() { EsAdminSistema = true };
         
         tarea.AgregarRecurso(recurso,2);
         proyecto.Tareas.Add(tarea);
@@ -937,15 +937,16 @@ public class PruebasGestorProyectos
     public void ExportarProyectosLideradosPorDevuelveSoloProyectosDondeElUsuarioEsLider()
     {
         var hoy = DateTime.Today;
+        var adminSistema = new Usuario { EsAdminSistema = true };
         var usuarioLider = new Usuario { Email = "lider@example.com" };
         var otroUsuario = new Usuario { Email = "otro@example.com" };
 
-        var proyectoLiderado = new Proyecto("Proyecto A", "desc", hoy) { Lider = usuarioLider };
-        var proyectoNoLiderado = new Proyecto("Proyecto B", "desc", hoy) { Lider = otroUsuario };
+        var proyectoLiderado = new Proyecto("Proyecto A", "desc", hoy, adminSistema) { Lider = usuarioLider };
+        var proyectoNoLiderado = new Proyecto("Proyecto B", "desc", hoy, adminSistema) { Lider = otroUsuario };
 
         var gestor = new GestorProyectos();
-        gestor.AgregarProyecto(proyectoLiderado, new Usuario() { EsAdminSistema = true });
-        gestor.AgregarProyecto(proyectoNoLiderado, new Usuario() { EsAdminSistema = true });
+        gestor.AgregarProyecto(proyectoLiderado, adminSistema);
+        gestor.AgregarProyecto(proyectoNoLiderado, adminSistema);
         var exportador = new ExportadorProyectosJSON();
 
         var resultado = gestor.ExportarProyectosLideradosPor(usuarioLider, exportador);
@@ -962,8 +963,8 @@ public class PruebasGestorProyectos
         var usuarioLider = new Usuario { Email = "lider@example.com" };
         var otroUsuario = new Usuario { Email = "otro@example.com" };
 
-        var proyecto1 = new Proyecto("P1", "desc", hoy) { Lider = usuarioLider };
-        var proyecto2 = new Proyecto("P2", "desc", hoy) { Lider = otroUsuario };
+        var proyecto1 = new Proyecto("P1", "desc", hoy, new Usuario()) { Lider = usuarioLider };
+        var proyecto2 = new Proyecto("P2", "desc", hoy, new Usuario()) { Lider = otroUsuario };
 
 
         var gestor = new GestorProyectos();
@@ -1042,7 +1043,7 @@ public class PruebasGestorProyectos
         var recurso = new Recurso { CantidadDisponible = 3 };
         var admin = new Usuario { EsAdminSistema = true };
         var p = new Proyecto { Administrador = admin };
-        var t = new Tarea {FechaInicio = DateTime.Today, Duracion = 24};
+        var t = new Tarea {FechaInicio = DateTime.Today, DuracionEnHoras = 24};
         gp.AgregarProyecto(p, admin);
         p.AgregarTarea(t, admin);
         p.AsignarRecursoATarea(admin, t, recurso, 2);

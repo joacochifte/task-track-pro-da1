@@ -144,6 +144,7 @@ public class Usuario : EntidadBase
         return edad >= 18;
     }
 
+    
     private static int CalcularEdadEnAños(DateTime fechaNacimiento)
     {
         var hoy = DateTime.Today;
@@ -154,10 +155,9 @@ public class Usuario : EntidadBase
     {
         return fechaNacimiento.Date > DateTime.Today.AddYears(-edadEnAños);
     }
-    public void AgregarAlerta(string titulo, string mensaje)
+    public void AgregarAlerta(Alerta alerta)
     {
-        var nuevaAlerta = new Alerta() { Titulo = titulo, Mensaje = mensaje };
-        if (!Alertas.Contains(nuevaAlerta)) Alertas.Add(nuevaAlerta);
+        if (!Alertas.Contains(alerta)) Alertas.Add(alerta);
     }
 
     public void MarcarAlertaComoVista(string tituloAlerta)

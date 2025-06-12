@@ -30,7 +30,8 @@ public class PruebasRepositorioProyectoDb
     [TestMethod]
     public void InsertarProyecto()
     {
-        var proyecto = new Proyecto();
+        var admin = new Usuario { EsAdminSistema = true };
+        var proyecto = new Proyecto("A", "", DateTime.Today, admin);
     
         _repositorio.Insertar(proyecto);
         _repositorio.Guardar();
@@ -41,7 +42,7 @@ public class PruebasRepositorioProyectoDb
     [TestMethod]
     public void ObtenerProyectoPorId()
     {
-        var proyecto = new Proyecto("Proyecto 1", "Desc", DateTime.Today);
+        var proyecto = new Proyecto("Proyecto 1", "Desc", DateTime.Today, new Usuario());
         _repositorio.Insertar(proyecto);
         _repositorio.Guardar();
 
@@ -53,7 +54,7 @@ public class PruebasRepositorioProyectoDb
     [TestMethod]
     public void ActualizarProyecto()
     {
-        var proyecto = new Proyecto("Nombre original", "Desc", DateTime.Today);
+        var proyecto = new Proyecto("Nombre original", "Desc", DateTime.Today, new Usuario());
         _repositorio.Insertar(proyecto);
         _repositorio.Guardar();
 
@@ -73,7 +74,7 @@ public class PruebasRepositorioProyectoDb
     [TestMethod]
     public void BorrarProyecto()
     {
-        var proyecto = new Proyecto("P1", "desc", DateTime.Today);
+        var proyecto = new Proyecto("P1", "desc", DateTime.Today, new Usuario());
         _repositorio.Insertar(proyecto);
         _repositorio.Guardar();
 
@@ -102,7 +103,8 @@ public class PruebasRepositorioProyectoDb
     {
         var proyecto = new Proyecto
         {
-            Nombre = "Nombre proyecto"
+            Nombre = "Nombre proyecto",
+            Administrador = new Usuario()
         };
 
         var usuario = new Usuario
@@ -124,7 +126,8 @@ public class PruebasRepositorioProyectoDb
     {
         var proyecto = new Proyecto
         {
-            Nombre = "Nombre"
+            Nombre = "Nombre",
+            Administrador = new Usuario()
         };
 
         const string tituloTarea = "Título";
@@ -154,7 +157,8 @@ public class PruebasRepositorioProyectoDb
     {
         var proyecto = new Proyecto
         {
-            Nombre = "Nombre_1"
+            Nombre = "Nombre_1",
+            Administrador = new Usuario()
         };
         
         _repositorio.Insertar(proyecto);
@@ -180,7 +184,7 @@ public class PruebasRepositorioProyectoDb
     [TestMethod]
     public void ObtenerProyectoObtieneSucesoresYDependenciasDeTarea()
     {
-        var proyecto = new Proyecto();
+        var proyecto = new Proyecto { Administrador = new Usuario() };
         _repositorio.Insertar(proyecto);
         var t1 = new Tarea
         {
@@ -210,7 +214,7 @@ public class PruebasRepositorioProyectoDb
     [TestMethod]
     public void ObtenerProyectoObtieneRecursosDeTarea()
     {
-        var proyecto = new Proyecto();
+        var proyecto = new Proyecto { Administrador = new Usuario() };
         _repositorio.Insertar(proyecto);
         var t = new Tarea();
         var admin = new Usuario { EsAdminSistema = true };
