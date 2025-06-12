@@ -13,17 +13,11 @@ public class Usuario : EntidadBase
     private byte[] _hashContrasena = [];
     private DateTime _fechaNacimiento;
 
-    public Usuario(): this("Usuario123!")
-    {
-        
-    }
-
+    public Usuario(): this("Usuario123!") { }
+    
     public Usuario(string contrasena)
     {
-        if (!EsContrasenaValida(contrasena))
-        {
-            throw new ArgumentException("Contrasena invalida");
-        }
+        ValidarContrasena(contrasena);
         SetearContrasena(contrasena);
     }
 
@@ -141,6 +135,13 @@ public class Usuario : EntidadBase
         return largoCorrecto && tieneMayusculas && tieneMinusculas && tieneNumero && tieneCaracterEspecial;
     }
 
+    private static void ValidarContrasena(string contrasena)
+    {
+        if (!EsContrasenaValida(contrasena))
+        {
+            throw new ArgumentException("Contrasena invalida");
+        }
+    }
     public bool ComprobarContrasena(string contrasena)
     {
         var hasher = new Rfc2898DeriveBytes(contrasena, _sal, 100000, HashAlgorithmName.SHA256);
