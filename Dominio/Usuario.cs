@@ -216,7 +216,7 @@ public class Usuario : EntidadBase
     }
     public void AgregarAlerta(string titulo, string mensaje)
     {
-        var a = new Alerta() { Titulo = titulo, Mensaje = mensaje };
-        if (!Alertas.Contains(a)) Alertas.Add(a);
+        var nuevaAlerta = new Alerta() { Titulo = titulo, Mensaje = mensaje };
+        if (!Alertas.Contains(nuevaAlerta)) Alertas.Add(nuevaAlerta);
     }
 }
