@@ -297,6 +297,15 @@ public class Tarea
         {
             throw new InvalidOperationException("No se puede completar una tarea bloqueada");
         }
+
+        foreach (var tarea in Dependencias.Select(d => d.Tarea))
+        {
+            if (tarea.Estado != EstadoTarea.Completado)
+            {
+                throw new InvalidOperationException(
+                    "No se puede completar una tarea cuyas dependencias no están completadas.");
+            }
+        }
     }
 
     private static bool EsCantidadDeRecursosValida(int cantidad)
