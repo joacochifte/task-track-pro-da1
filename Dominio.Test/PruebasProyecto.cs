@@ -1298,4 +1298,18 @@ public class PruebasProyecto
         
         Assert.AreEqual(DateTime.Today.AddDays(1), proyecto.FechaFinalizacion);
     }
+
+    [TestMethod]
+    public void ModificarFechaDeInicioDeUnaTareaRecalculaCaminoCritico()
+    {
+        var proyecto = new Proyecto();
+        var tarea = new Tarea("A", "", 2);
+
+        var admin = new Usuario { EsAdminSistema = true };
+        proyecto.AgregarTarea(tarea, admin);
+        
+        tarea.FechaInicio = DateTime.Today.AddHours(16);
+        
+        Assert.AreEqual(18, proyecto.DuracionEnHoras);
+    }
 }

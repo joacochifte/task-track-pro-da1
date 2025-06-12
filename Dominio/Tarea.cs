@@ -45,6 +45,7 @@ public class Tarea
                 throw new ArgumentException("La fecha de inicio no puede ser anterior a hoy.");
             }
             _fechaInicio = value;
+            RecalcularCaminoCriticoDeProyecto();
         }
     }
 
