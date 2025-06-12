@@ -263,7 +263,7 @@ public class GestorUsuarios : IGestorUsuarios
         }
     }
     
-    private Usuario BuscarUsuarioPorEmail(string email)
+    private Usuario ObtenerUsuarioPorEmail(string email)
     {
         return Usuarios.SingleOrDefault(u => u.Email == email)
                ?? throw new CredencialesInvalidasException();
