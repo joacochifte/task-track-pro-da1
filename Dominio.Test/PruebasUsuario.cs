@@ -261,10 +261,11 @@ public class PruebasUsuario
     [TestMethod]
     public void MarcarAlertaComoVista()
     {
-        _usuario.AgregarAlerta("Título", "Mensaje");
+        var alerta = new Alerta()  {Titulo = "Título", Mensaje = "Mensaje"};
+        _usuario.AgregarAlerta(alerta);
         
         _usuario.MarcarAlertaComoVista("Título");
-        var alerta = _usuario.Alertas.FirstOrDefault(a => a.Titulo == "Título");
+        var alertaObtenida = _usuario.Alertas.FirstOrDefault(a => a.Titulo == "Título");
         
         Assert.IsNotNull(alerta);
         Assert.IsTrue(alerta.Vista);
