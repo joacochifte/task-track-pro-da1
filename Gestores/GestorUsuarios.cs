@@ -118,10 +118,7 @@ public class GestorUsuarios : IGestorUsuarios
 
     public void EliminarUsuario(string email, Usuario usuarioQueRealizaOperacion)
     {
-        if (!usuarioQueRealizaOperacion.EsAdminSistema)
-        {
-            throw new NoAutorizadoException("Solo los administradores pueden borrar usuarios");
-        }
+        ValidarEsAdminDeSistema(usuarioQueRealizaOperacion);
         var u = Usuarios.Find(u => u.Email == email) ?? throw new ArgumentException("No existe un usuario asociado con ese correo");
         foreach (var proyecto in u.ProyectosEnLosQueEsMiembro)
         {
@@ -138,11 +135,7 @@ public class GestorUsuarios : IGestorUsuarios
 
     public void RestablecerContrasenaPorDefecto(string email, Usuario usuarioQueRealizaOperacion)
     {
-        if (!usuarioQueRealizaOperacion.EsAdminSistema)
-        {
-            throw new NoAutorizadoException("Solo los administradores pueden resetear la contraseña de usuarios");
-        }
-        
+        ValidarEsAdminDeSistema(usuarioQueRealizaOperacion);
         var usuario = Usuarios.Find(u => u.Email == email) ?? throw new ArgumentException("No existe un usuario asociado con ese correo");
         usuario.RestablecerContrasenaPorDefecto();
         _repositorio.Guardar();
@@ -168,11 +161,7 @@ public class GestorUsuarios : IGestorUsuarios
 
     public void ModificarNombre(string email, string nuevoNombre, Usuario usuarioQueRealizaOperacion)
     {
-        if (!usuarioQueRealizaOperacion.EsAdminSistema)
-        {
-            throw new NoAutorizadoException("Solo los administradores pueden modificar el nombre de un usuario");
-        }
-
+        ValidarEsAdminDeSistema(usuarioQueRealizaOperacion);
         var usuario = Usuarios.FirstOrDefault(u => u.Email == email) ??
                       throw new ArgumentException($"No existe un usuario asociado con el email {email}");
         usuario.Nombre = nuevoNombre;
@@ -188,11 +177,7 @@ public class GestorUsuarios : IGestorUsuarios
 
     public void ModificarApellido(string email, string nuevoApellido, Usuario usuarioQueRealizaOperacion)
     {
-        if (!usuarioQueRealizaOperacion.EsAdminSistema)
-        {
-            throw new NoAutorizadoException("Solo los administradores pueden modificar el nombre de un usuario");
-        }
-        
+        ValidarEsAdminDeSistema(usuarioQueRealizaOperacion);
         var usuario = Usuarios.FirstOrDefault(u => u.Email == email) ??
                       throw new ArgumentException($"No existe un usuario asociado con el email {email}");
         usuario.Apellido = nuevoApellido;
@@ -208,11 +193,7 @@ public class GestorUsuarios : IGestorUsuarios
 
     public void ModificarEmail(string antiguoEmail, string nuevoEmail, Usuario usuarioQueRealizaOperacion)
     {
-        if (!usuarioQueRealizaOperacion.EsAdminSistema)
-        {
-            throw new NoAutorizadoException("Solo los administradores pueden modificar el email de un usuario");
-        }
-        
+        ValidarEsAdminDeSistema(usuarioQueRealizaOperacion);
         var usuario = Usuarios.FirstOrDefault(u => u.Email == antiguoEmail) ??
                       throw new ArgumentException($"No existe un usuario asociado con el email {antiguoEmail}");
         usuario.Email = nuevoEmail;
