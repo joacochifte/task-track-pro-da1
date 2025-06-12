@@ -32,12 +32,7 @@ public class Usuario : EntidadBase
 
     public override bool Equals(object? obj)
     {
-        if (obj is Usuario usuario)
-        {
-            return usuario.Email == this.Email;
-        }
-
-        return false;
+        return obj is Usuario usuario && usuario.Email == Email;
     }
 
     public string Nombre
