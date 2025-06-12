@@ -210,7 +210,7 @@ public class GestorUsuarios : IGestorUsuarios
     {
         if (!usuarioQueRealizaOperacion.EsAdminSistema)
         {
-            throw new NoAutorizadoException("Solo los administradores pueden modificar el nombre de un usuario");
+            throw new NoAutorizadoException("Solo los administradores pueden modificar el email de un usuario");
         }
         
         var usuario = Usuarios.FirstOrDefault(u => u.Email == antiguoEmail) ??
