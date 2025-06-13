@@ -83,9 +83,9 @@ public class GestorProyectos : IGestorProyectos
 
     public void EliminarProyecto(int proyectoId, UsuarioVerificarPermisosDTO usuarioQueIntentaEliminarDto)
     {
-        Proyecto _proyecto = _repositorio.ObtenerPorId(proyectoId);
-        Usuario _usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioQueIntentaEliminarDto);
-        EliminarProyecto(_proyecto, _usuarioQueIntenta);
+        Proyecto proyecto = _repositorio.ObtenerPorId(proyectoId);
+        Usuario usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioQueIntentaEliminarDto);
+        EliminarProyecto(proyecto, usuarioQueIntenta);
     }
     
     public void EliminarProyecto(Proyecto p, Usuario usuarioQueIntentaEliminar)
@@ -98,10 +98,10 @@ public class GestorProyectos : IGestorProyectos
     public void ModificarFechaInicio(int proyectoId, DateTime nuevaFecha,
         UsuarioVerificarPermisosDTO usuarioQueIntentaModificarDto)
     {
-        Proyecto _proyecto = _repositorio.ObtenerPorId(proyectoId);
-        Usuario _usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioQueIntentaModificarDto);
-        ModificarFechaInicio(_proyecto, nuevaFecha,
-            _usuarioQueIntenta);
+        Proyecto proyecto = _repositorio.ObtenerPorId(proyectoId);
+        Usuario usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioQueIntentaModificarDto);
+        ModificarFechaInicio(proyecto, nuevaFecha,
+            usuarioQueIntenta);
     }
     
     public void ModificarFechaInicio(Proyecto p, DateTime nuevaFecha, Usuario usuarioQueIntentaModificar)
@@ -114,9 +114,9 @@ public class GestorProyectos : IGestorProyectos
     public void ModificarDescripcion(int proyectoId, string nuevaDescripcion,
         UsuarioVerificarPermisosDTO usuarioQueIntentaModificarDto)
     {
-        Proyecto _proyecto = _repositorio.ObtenerPorId(proyectoId);
-        Usuario _usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioQueIntentaModificarDto);
-        ModificarDescripcion(_proyecto, nuevaDescripcion, _usuarioQueIntenta);
+        Proyecto proyecto = _repositorio.ObtenerPorId(proyectoId);
+        Usuario usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioQueIntentaModificarDto);
+        ModificarDescripcion(proyecto, nuevaDescripcion, usuarioQueIntenta);
     }
     
     public void ModificarDescripcion(Proyecto p, String nuevaDescripcion, Usuario usuarioQueIntentaModificar)
@@ -126,12 +126,12 @@ public class GestorProyectos : IGestorProyectos
         p.Descripcion = nuevaDescripcion;
     }
 
-    public void AsignarUsuarioAProyecto(UsuarioDTO usuarioDTO, int proyectoId, UsuarioVerificarPermisosDTO usuarioQueIntentaModificarDto)
+    public void AsignarUsuarioAProyecto(UsuarioDTO usuarioDto, int proyectoId, UsuarioVerificarPermisosDTO usuarioQueIntentaModificarDto)
     {
-        Usuario _usuario = _mapper.MapUsuario(usuarioDTO);
-        Proyecto _proyecto = ObtenerProyectoPorId(proyectoId);
-        Usuario _usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioQueIntentaModificarDto);
-        AsignarUsuarioAProyecto(_usuario, _proyecto, _usuarioQueIntenta);
+        Usuario usuario = _mapper.MapUsuario(usuarioDto);
+        Proyecto proyecto = ObtenerProyectoPorId(proyectoId);
+        Usuario usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioQueIntentaModificarDto);
+        AsignarUsuarioAProyecto(usuario, proyecto, usuarioQueIntenta);
     }
 
     public void AsignarUsuarioAProyecto(Usuario usuario, Proyecto proyecto, Usuario usuarioQueIntentaModificar)
@@ -144,10 +144,10 @@ public class GestorProyectos : IGestorProyectos
     public void EliminarUsuarioDeProyecto(UsuarioDTO usuarioAEliminarDto, int proyectoId,
         UsuarioVerificarPermisosDTO usuarioQueIntentaEliminarDto)
     {
-        Usuario _usuarioAEliminar = _mapper.MapUsuario(usuarioAEliminarDto);
-        Usuario _usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioQueIntentaEliminarDto);
-        Proyecto _proyecto = ObtenerProyectoPorId(proyectoId);
-        EliminarUsuarioDeProyecto(_usuarioAEliminar, _proyecto, _usuarioQueIntenta);
+        Usuario usuarioAEliminar = _mapper.MapUsuario(usuarioAEliminarDto);
+        Usuario usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioQueIntentaEliminarDto);
+        Proyecto proyecto = ObtenerProyectoPorId(proyectoId);
+        EliminarUsuarioDeProyecto(usuarioAEliminar, proyecto, usuarioQueIntenta);
     }
 
     public void EliminarUsuarioDeProyecto(Usuario usuarioAEliminar, Proyecto proyecto,
@@ -170,10 +170,10 @@ public class GestorProyectos : IGestorProyectos
     public void ModificarAdministradorDeProyecto(int proyectoId, UsuarioDTO nuevoAdministradorDeProyectoDto,
         UsuarioVerificarPermisosDTO administradorDeSistemaDto)
     {
-        Proyecto _proyecto = ObtenerProyectoPorId(proyectoId);
-        Usuario _nuevoAdministradorDeProyecto = _mapper.MapUsuario(nuevoAdministradorDeProyectoDto);
-        Usuario _administradorDeSistema =  _mapper.MapUsuarioVerificarPermisos(administradorDeSistemaDto);
-        ModificarAdministradorDeProyecto(_proyecto, _nuevoAdministradorDeProyecto, _administradorDeSistema);
+        Proyecto proyecto = ObtenerProyectoPorId(proyectoId);
+        Usuario nuevoAdministradorDeProyecto = _mapper.MapUsuario(nuevoAdministradorDeProyectoDto);
+        Usuario administradorDeSistema =  _mapper.MapUsuarioVerificarPermisos(administradorDeSistemaDto);
+        ModificarAdministradorDeProyecto(proyecto, nuevoAdministradorDeProyecto, administradorDeSistema);
     }
     
     public void ModificarAdministradorDeProyecto(Proyecto proyecto, Usuario nuevoAdministradorDeProyecto,
@@ -186,8 +186,8 @@ public class GestorProyectos : IGestorProyectos
 
     public bool EsAdminDeAlgunProyecto(UsuarioVerificarPermisosDTO usuarioDto)
     {
-        Usuario _usuario = _mapper.MapUsuarioVerificarPermisos(usuarioDto);
-        return EsAdminDeAlgunProyecto(_usuario);
+        Usuario usuario = _mapper.MapUsuarioVerificarPermisos(usuarioDto);
+        return EsAdminDeAlgunProyecto(usuario);
     }
 
     public bool EsAdminDeAlgunProyecto(Usuario usuario)
@@ -262,8 +262,8 @@ public class GestorProyectos : IGestorProyectos
     public List<ProyectoResumenDTO> ObtenerProyectosVisibles(UsuarioVerificarPermisosDTO usuarioDto)
     {
         Usuario usuario = _mapper.MapUsuarioVerificarPermisos(usuarioDto);
-        List<Proyecto> _proyectos = ObtenerProyectosVisibles(usuario);
-        return _mapper.Map<List<ProyectoResumenDTO>>(_proyectos);
+        List<Proyecto> proyectos = ObtenerProyectosVisibles(usuario);
+        return _mapper.Map<List<ProyectoResumenDTO>>(proyectos);
     }
     public List<Proyecto> ObtenerProyectosVisibles(Usuario usuario)
     {
@@ -279,8 +279,8 @@ public class GestorProyectos : IGestorProyectos
     public bool ObtenerDisponibilidadRecurso(RecursoCantidadDisponibleDTO recursoDto, DateTime fechaInicio,
         DateTime fechaFin, int cantidad)
     {
-        Recurso _recurso = _mapper.MapRecursoCantidadDisponible(recursoDto);
-        return ObtenerDisponibilidadRecurso(_recurso, fechaInicio, fechaFin, cantidad);
+        Recurso recurso = _mapper.MapRecursoCantidadDisponible(recursoDto);
+        return ObtenerDisponibilidadRecurso(recurso, fechaInicio, fechaFin, cantidad);
     }
 
     public bool ObtenerDisponibilidadRecurso(Recurso recurso, DateTime fechaInicio, DateTime fechaFin, int cantidad)
@@ -301,8 +301,8 @@ public class GestorProyectos : IGestorProyectos
     public DateTime EncontrarFechaDisponible(RecursoCantidadDisponibleDTO recursoDto, int cantidadNecesaria,
         int duracionEnHoras)
     {
-        Recurso _recurso = _mapper.MapRecursoCantidadDisponible(recursoDto);
-        return EncontrarFechaDisponible(_recurso, cantidadNecesaria, duracionEnHoras);
+        Recurso recurso = _mapper.MapRecursoCantidadDisponible(recursoDto);
+        return EncontrarFechaDisponible(recurso, cantidadNecesaria, duracionEnHoras);
     }
 
     public DateTime EncontrarFechaDisponible(Recurso recurso, int cantidadNecesaria, int duracionEnHoras)
@@ -368,9 +368,9 @@ public class GestorProyectos : IGestorProyectos
     {
         var proyecto = _repositorio.ObtenerPorId(proyectoDto.Id);
         var tarea = proyecto.ObtenerTareaPorId(tareaId);
-        var tareaDTO = _mapper.Map<TareaDTO>(tarea);
-        tareaDTO.IdProyecto = proyecto.Id;
-        return tareaDTO;
+        var tareaDto = _mapper.Map<TareaDTO>(tarea);
+        tareaDto.IdProyecto = proyecto.Id;
+        return tareaDto;
     }
 
     public Tarea ObtenerTareaPorId(int tareaId, Proyecto proyecto)
@@ -512,8 +512,7 @@ public class GestorProyectos : IGestorProyectos
     public void ModificarLiderDeProyecto(ProyectoDTO proyectoDto, UsuarioDTO? nuevoLiderDto, UsuarioVerificarPermisosDTO usuarioQueIntentaModificar)
     {
         var proyecto = ObtenerProyectoPorId(proyectoDto.Id);
-        Usuario? nuevoLider;
-        nuevoLider = nuevoLiderDto is null ? null : _mapper.MapUsuario(nuevoLiderDto);
+        Usuario? nuevoLider = nuevoLiderDto is null ? null : _mapper.MapUsuario(nuevoLiderDto);
         Usuario usuario = _mapper.MapUsuarioVerificarPermisos(usuarioQueIntentaModificar);
         ModificarLiderDeProyecto(proyecto, nuevoLider, usuario);
     }
