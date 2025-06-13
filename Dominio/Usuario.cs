@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using Dominio.Helpers;
 
 namespace Dominio;
 
@@ -29,9 +30,18 @@ public class Usuario : EntidadBase
 
     public override bool Equals(object? obj)
     {
-        return obj is Usuario usuario && usuario.Email == Email;
+        if (obj is Usuario usuario)
+        {
+            return usuario.Email == Email;
+        }
+
+        return false;
     }
 
+    public override int GetHashCode()
+    {
+        return Id.GetHashCode();
+    } 
     public string Nombre
     {
         get => _nombre;
@@ -63,10 +73,7 @@ public class Usuario : EntidadBase
         get => _fechaNacimiento;
         set
         {
-            if (!EsMayorDeEdad(value))
-            {
-                throw new ArgumentException("El usuario debe ser mayor de edad");
-            }
+            Validaciones.ValidarEsMayorDeEdad(value);
             _fechaNacimiento = value;
         }
     }
@@ -78,10 +85,7 @@ public class Usuario : EntidadBase
         get => _email;
         set
         {
-            if (!EsMailValido(value))
-            {
-                throw new ArgumentException("Formato de mail inválido");
-            }
+            Validaciones.ValidarEsMailValido(value);
             _email = value;
         } 
     }
@@ -107,11 +111,6 @@ public class Usuario : EntidadBase
         SetearContrasena("Usuario123!");
     }
     
-    private static bool EsMailValido(string email)
-    {
-        return Regex.IsMatch(email, @"^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$");
-    }
-    
     public bool ComprobarContrasena(string contrasena)
     {
         return HelperContrasena.Comparar(contrasena, _sal, _hashContrasena);
@@ -131,28 +130,6 @@ public class Usuario : EntidadBase
         (_hashContrasena, _sal) = HelperContrasena.Hashear(nuevaContrasena);
     }
     
-    private static bool EsMayorDeEdad(DateTime fechaNacimiento)
-    {
-        var edadEnAños = CalcularEdadEnAños(fechaNacimiento);
-        var edad = edadEnAños;
-        if (AunNoCumplio18PeroLoHaceEsteAño(fechaNacimiento, edadEnAños))// Caso borde: Aún no cumplió 18 pero lo hace este año.
-        {
-            edad--;
-        }
-        return edad >= 18;
-    }
-
-    
-    private static int CalcularEdadEnAños(DateTime fechaNacimiento)
-    {
-        var hoy = DateTime.Today;
-        var edad = hoy.Year - fechaNacimiento.Year;
-        return edad;
-    }
-    private static bool AunNoCumplio18PeroLoHaceEsteAño(DateTime fechaNacimiento, int edadEnAños)
-    {
-        return fechaNacimiento.Date > DateTime.Today.AddYears(-edadEnAños);
-    }
     public void AgregarAlerta(Alerta alerta)
     {
         if (!Alertas.Contains(alerta)) Alertas.Add(alerta);

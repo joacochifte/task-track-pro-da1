@@ -32,11 +32,14 @@ public class PruebasRecursoTarea
     }
 
     [TestMethod]
-    public void EstablecerRecurso()
+    public void EstablecerRecursoEnInicializador()
     {
         var recurso = new Recurso();
-        _recursoTarea.Recurso = recurso;
-        Assert.AreEqual(recurso, _recursoTarea.Recurso);
+        var recursoTarea = new RecursoTarea
+        {
+            Recurso = recurso
+        };
+        Assert.AreEqual(recurso, recursoTarea.Recurso);
     }
 
     [TestMethod]
