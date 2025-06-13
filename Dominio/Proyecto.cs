@@ -107,7 +107,7 @@ public class Proyecto : EntidadBase
     public void AsignarMiembroATarea(Usuario miembroDeProyecto, Tarea tarea, Usuario usuarioQueIntentaAsignar)
     {
         ValidarPermisosDeLider(usuarioQueIntentaAsignar);
-        ValidarTareaSeAsignaAMiembroDeProyecto(miembroDeProyecto);
+        ValidarMiembroPerteneceAProyecto(miembroDeProyecto);
         ValidarTareaPerteneceAlProyecto(tarea);
         
         tarea.UsuariosAsignados.Add(miembroDeProyecto);
@@ -150,7 +150,7 @@ public class Proyecto : EntidadBase
         return usuario.Equals(Lider) || usuario.Equals(Administrador) || usuario.EsAdminSistema;
     }
     
-    private void ValidarTareaSeAsignaAMiembroDeProyecto(Usuario usuario)
+    private void ValidarMiembroPerteneceAProyecto(Usuario usuario)
     {
         if (!MiembrosDelProyecto.Contains(usuario))
         {
