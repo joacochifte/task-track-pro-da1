@@ -91,7 +91,7 @@ public class Proyecto : EntidadBase
      
     public void AgregarTarea(Tarea tarea, Usuario usuarioQueIntentaAgregar)
     {
-        ValidarPermisosDeLideres(usuarioQueIntentaAgregar);
+        ValidarPermisosDeLider(usuarioQueIntentaAgregar);
         if (Tareas.Any(t => t.Titulo == tarea.Titulo))
         {
             throw new InvalidOperationException("Ya existe una tarea con ese título.");
@@ -106,7 +106,7 @@ public class Proyecto : EntidadBase
 
     public void AsignarMiembroATarea(Usuario miembroDeProyecto, Tarea tarea, Usuario usuarioQueIntentaAsignar)
     {
-        ValidarPermisosDeLideres(usuarioQueIntentaAsignar);
+        ValidarPermisosDeLider(usuarioQueIntentaAsignar);
         ValidarTareaSeAsignaAMiembroDeProyecto(miembroDeProyecto);
         ValidarTareaPerteneceAlProyecto(tarea);
         
@@ -116,7 +116,7 @@ public class Proyecto : EntidadBase
     
     public void EliminarAsignacionDeTarea(Usuario miembroDeProyecto, Tarea tarea, Usuario usuarioQueIntentaDesasignar)
     {
-        ValidarPermisosDeLideres(usuarioQueIntentaDesasignar);
+        ValidarPermisosDeLider(usuarioQueIntentaDesasignar);
         ValidarQueExisteLaAsignacionTareaUsuario(tarea, miembroDeProyecto);
         
         tarea.UsuariosAsignados.Remove(miembroDeProyecto);
@@ -137,7 +137,7 @@ public class Proyecto : EntidadBase
         }
     }
         
-    private void ValidarPermisosDeLideres(Usuario usuario)
+    private void ValidarPermisosDeLider(Usuario usuario)
     {
         if (!UsuarioTienePermisosDeLider(usuario))
         {
