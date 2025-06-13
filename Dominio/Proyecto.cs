@@ -262,7 +262,7 @@ public class Proyecto : EntidadBase
         DuracionEnHoras = calculadorRutaCritica.DuracionEnHoras;
         return camino;
     }
-    public List<Usuario> ObtenerMiembrosNoAsignadosATarea(Tarea tarea)
+    public List<Usuario> MiembrosDisponiblesParaTarea(Tarea tarea)
     {
         return MiembrosDelProyecto.Where(u => !tarea.UsuariosAsignados.Contains(u)).ToList();
     }
