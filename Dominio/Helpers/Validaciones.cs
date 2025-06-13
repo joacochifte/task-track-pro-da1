@@ -7,7 +7,7 @@ public static class Validaciones
     
     public static void ValidarQueFechaEsActualOFutura(DateTime fecha)
     {
-        if (FechaActualOFutura(fecha))
+        if (EsFechaPasada(fecha))
         {
             throw new ArgumentException("La fecha de inicio no puede ser anterior a hoy.");
         }
@@ -15,7 +15,7 @@ public static class Validaciones
 
     public static void ValidarQueLargoEsMenorOIgualA400Caracteres(string texto)
     {
-        if (LargoMenorOIgualA400Caracteres(texto))
+        if (LargoMayorA400Caracteres(texto))
         {
             throw new ArgumentException("La descripción del proyecto no puede exceder 400 caracteres");
         }
@@ -50,14 +50,14 @@ public static class Validaciones
         return Regex.IsMatch(email, @"^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$");
     }
     
-    private static bool LargoMenorOIgualA400Caracteres(string texto)
+    private static bool LargoMayorA400Caracteres(string texto)
     {
-        return texto.Length <= 400;
+        return texto.Length > 400;
     }
 
-    private static bool FechaActualOFutura(DateTime fecha)
+    private static bool EsFechaPasada(DateTime fecha)
     {
-        return fecha >= DateTime.Today;
+        return fecha < DateTime.Today;
     }
     
     private static bool EsMayorDeEdad(DateTime fechaNacimiento)

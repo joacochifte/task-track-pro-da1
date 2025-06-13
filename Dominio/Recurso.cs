@@ -23,7 +23,7 @@ public class Recurso : EntidadBase
         get => _tipo;
         set
         {
-            if (!string.IsNullOrWhiteSpace(value))
+            if (string.IsNullOrWhiteSpace(value))
                 throw new ArgumentException("El tipo no puede ser vacío");
             _tipo = value;
         }

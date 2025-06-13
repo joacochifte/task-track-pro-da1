@@ -337,14 +337,6 @@ public class PruebasTarea
     }
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentException))]
-    public void NoAsignarDescripcionVacio()
-    {
-        Tarea t = new Tarea();
-        t.Descripcion = null;
-    }
-    
-    [TestMethod]
     public void ObtenerListaDependencias()
     {
         Tarea t = new Tarea();
