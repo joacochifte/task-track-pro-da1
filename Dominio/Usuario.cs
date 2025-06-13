@@ -1,5 +1,3 @@
-using System.Security.Cryptography;
-using System.Text;
 using System.Text.RegularExpressions;
 
 namespace Dominio;
@@ -13,17 +11,10 @@ public class Usuario : EntidadBase
     private byte[] _hashContrasena = [];
     private DateTime _fechaNacimiento;
 
-    public Usuario(): this("Usuario123!")
-    {
-        
-    }
-
+    public Usuario(): this("Usuario123!") { }
+    
     public Usuario(string contrasena)
     {
-        if (!EsContrasenaValida(contrasena))
-        {
-            throw new ArgumentException("Contrasena invalida");
-        }
         SetearContrasena(contrasena);
     }
 
@@ -38,12 +29,7 @@ public class Usuario : EntidadBase
 
     public override bool Equals(object? obj)
     {
-        if (obj is Usuario usuario)
-        {
-            return usuario.Email == this.Email;
-        }
-
-        return false;
+        return obj is Usuario usuario && usuario.Email == Email;
     }
 
     public string Nombre
@@ -102,11 +88,7 @@ public class Usuario : EntidadBase
 
     public void ModificarContrasena(string antiguaContrasena, string nuevaContrasena)
     {
-        if (!EsContrasenaValida(nuevaContrasena))
-        {
-            throw new ArgumentException("Contrasena invalida");
-        }
-        if (!ComprobarContrasena(antiguaContrasena))
+        if (!HelperContrasena.Comparar(antiguaContrasena, _sal, _hashContrasena))
         {
             throw new ArgumentException("Contrasena incorrecta");
         }
@@ -115,9 +97,8 @@ public class Usuario : EntidadBase
 
     public string ResetearContrasena()
     {
-        string nuevaContrasena = GenerarContrasena();
+        string nuevaContrasena = HelperContrasena.GenerarContrasena();
         SetearContrasena(nuevaContrasena);
-
         return nuevaContrasena;
     }
 
@@ -130,59 +111,10 @@ public class Usuario : EntidadBase
     {
         return Regex.IsMatch(email, @"^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$");
     }
-
-    private static bool EsContrasenaValida(string contrasena)
-    {
-        var largoCorrecto = contrasena.Length >= 8;
-        var tieneMayusculas = contrasena.Any(char.IsUpper);
-        var tieneMinusculas = contrasena.Any(char.IsLower);
-        var tieneNumero = contrasena.Any(char.IsDigit);
-        var tieneCaracterEspecial = contrasena.Any(c => !char.IsLetterOrDigit(c) && !char.IsWhiteSpace(c));
-        return largoCorrecto && tieneMayusculas && tieneMinusculas && tieneNumero && tieneCaracterEspecial;
-    }
-
+    
     public bool ComprobarContrasena(string contrasena)
     {
-        var hasher = new Rfc2898DeriveBytes(contrasena, _sal, 100000, HashAlgorithmName.SHA256);
-        var hash = hasher.GetBytes(32);
-        
-        return hash.SequenceEqual(_hashContrasena);
-    }
-
-    private static (byte[] hash, byte[] sal) HashearContrasena(string contrasena)
-    {
-        var sal = RandomNumberGenerator.GetBytes(16);
-        var hasher = new Rfc2898DeriveBytes(contrasena, sal, 100000, HashAlgorithmName.SHA256);
-
-        var hash = hasher.GetBytes(32);
-        return (hash, sal);
-    }
-    
-    // Método realizado con ayuda de IA
-    private static string GenerarContrasena()
-    {
-        const string mayusculas = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ";
-        const string minusculas = "abcdefghijklmnñopqrstuvwxyz";
-        const string digitos = "0123456789";
-        const string especiales = "!@#$%^&*()-_=+[]{}|;:,.<>?";
-
-        const int largo = 10;
-        
-        var random = new Random();
-        var contrasena = new StringBuilder();
-        
-        contrasena.Append(mayusculas[random.Next(mayusculas.Length)]);
-        contrasena.Append(minusculas[random.Next(minusculas.Length)]);
-        contrasena.Append(digitos[random.Next(digitos.Length)]);
-        contrasena.Append(especiales[random.Next(especiales.Length)]);
-
-        const string todos = mayusculas + minusculas + digitos + especiales;
-        for (int i = contrasena.Length; i < largo; i++)
-        {
-            contrasena.Append(todos[random.Next(todos.Length)]);
-        }
-        
-        return new string(contrasena.ToString().OrderBy(_ => random.Next()).ToArray());
+        return HelperContrasena.Comparar(contrasena, _sal, _hashContrasena);
     }
     
     public void AsignarAProyecto(Proyecto proyecto)
@@ -195,24 +127,45 @@ public class Usuario : EntidadBase
 
     private void SetearContrasena(string nuevaContrasena)
     {
-        var (hash, sal) = HashearContrasena(nuevaContrasena);
-        _hashContrasena = hash;
-        _sal = sal;
+        HelperContrasena.ValidarFormato(nuevaContrasena);
+        (_hashContrasena, _sal) = HelperContrasena.Hashear(nuevaContrasena);
     }
     
-    private bool EsMayorDeEdad(DateTime fechaNacimiento)
+    private static bool EsMayorDeEdad(DateTime fechaNacimiento)
     {
-        var hoy = DateTime.Today;
-        var edad = hoy.Year - fechaNacimiento.Year;
-        if (fechaNacimiento.Date > hoy.AddYears(-edad)) // Caso borde: Aún no cumplió 18 pero lo hace este año.
+        var edadEnAños = CalcularEdadEnAños(fechaNacimiento);
+        var edad = edadEnAños;
+        if (AunNoCumplio18PeroLoHaceEsteAño(fechaNacimiento, edadEnAños))// Caso borde: Aún no cumplió 18 pero lo hace este año.
         {
             edad--;
         }
         return edad >= 18;
     }
 
+    
+    private static int CalcularEdadEnAños(DateTime fechaNacimiento)
+    {
+        var hoy = DateTime.Today;
+        var edad = hoy.Year - fechaNacimiento.Year;
+        return edad;
+    }
+    private static bool AunNoCumplio18PeroLoHaceEsteAño(DateTime fechaNacimiento, int edadEnAños)
+    {
+        return fechaNacimiento.Date > DateTime.Today.AddYears(-edadEnAños);
+    }
     public void AgregarAlerta(Alerta alerta)
     {
         if (!Alertas.Contains(alerta)) Alertas.Add(alerta);
     }
+
+    public void MarcarAlertaComoVista(string tituloAlerta)
+    {
+        if (Alertas.All(a => a.Titulo != tituloAlerta))
+        {
+            throw new ArgumentException("No existe una alerta con ese titulo.");
+        }
+        Alertas.First(a => a.Titulo == tituloAlerta).Vista = true;
+    }
+    
+    
 }

@@ -1287,6 +1287,29 @@ public class PruebasProyecto
 
         Assert.IsNull(proyecto.Lider);
     }
+    
+    [TestMethod]
+    public void MiembrosNoAsignadosATareaDebeRetornarSoloMiembrosNoAsignados()
+    {
+        var admin = new Usuario("Uno", "Apellido", "u1@mail.com", DateTime.Today.AddYears(-20), "Aa123456!") {EsAdminSistema = true};
+        var u2 = new Usuario("Dos", "Apellido", "u2@mail.com", DateTime.Today.AddYears(-20), "Aa123456!");
+        var u3 = new Usuario("Tres", "Apellido", "u3@mail.com", DateTime.Today.AddYears(-20), "Aa123456!");
+    
+        var tarea = new Tarea("Tarea", "Desc", DateTime.Today,2);
+        var proyecto = new Proyecto("P", "desc", DateTime.Today, admin);
+        
+        proyecto.AgregarMiembro(admin);
+        proyecto.AgregarMiembro(u2);
+        proyecto.AgregarMiembro(u3);
+        proyecto.AgregarTarea(tarea, admin);
+        proyecto.AsignarMiembroATarea(admin,tarea,admin);
+        
+        var resultado = proyecto.ObtenerMiembrosNoAsignadosATarea(tarea);
+        
+        Assert.IsTrue(resultado.Contains(u2));
+        Assert.IsTrue(resultado.Contains(u3));
+        Assert.IsFalse(resultado.Contains(admin));
+    }
 
     [TestMethod]
     public void FechaDeFinalizacionDelProyectoSeAjustaAutomaticamenteAlCalcularCaminoCritico()

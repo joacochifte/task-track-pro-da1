@@ -449,6 +449,5 @@ public class PruebasGestorUsuarios
         _gu.ModificarNombre("admin@mail.com", "NuevoNombre", admin);
         
         _gu.EliminarUsuario("admin@mail.com", admin);
-        
     }
 }
