@@ -360,7 +360,6 @@ public class GestorProyectos : IGestorProyectos
     
     public List<Tarea> TareasNoCompletadas(Proyecto proyecto)
     {
-        ValidarProyectoPerteneceAListaDeProyectos(proyecto);
         return proyecto.TareasNoCompletadas();
     }
     
