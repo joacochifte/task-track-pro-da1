@@ -45,6 +45,8 @@ public class Proyecto : EntidadBase
             _fechaInicio = value;
         }
     }
+
+    public DateTime FechaFinalizacion => FechaInicio.AddHours(DuracionEnHoras);
     
     public List<Usuario> MiembrosDelProyecto { get; set; } = [];
     

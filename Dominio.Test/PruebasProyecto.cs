@@ -1311,4 +1311,28 @@ public class PruebasProyecto
         Assert.IsFalse(resultado.Contains(admin));
     }
 
+    [TestMethod]
+    public void FechaDeFinalizacionDelProyectoSeAjustaAutomaticamenteAlCalcularCaminoCritico()
+    {
+        var admin = new Usuario { EsAdminSistema = true };
+        var proyecto = new Proyecto { FechaInicio = DateTime.Today };
+        var tarea = new Tarea("A", "", 24);
+        proyecto.AgregarTarea(tarea, admin);
+        
+        Assert.AreEqual(DateTime.Today.AddDays(1), proyecto.FechaFinalizacion);
+    }
+
+    [TestMethod]
+    public void ModificarFechaDeInicioDeUnaTareaRecalculaCaminoCritico()
+    {
+        var proyecto = new Proyecto();
+        var tarea = new Tarea("A", "", 2);
+
+        var admin = new Usuario { EsAdminSistema = true };
+        proyecto.AgregarTarea(tarea, admin);
+        
+        tarea.FechaInicio = DateTime.Today.AddHours(16);
+        
+        Assert.AreEqual(18, proyecto.DuracionEnHoras);
+    }
 }
