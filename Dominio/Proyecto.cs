@@ -1,5 +1,4 @@
-﻿using Dominio.Enums;
-using Dominio.Excepciones;
+﻿using Dominio.Excepciones;
 using Dominio.Helpers;
 
 namespace Dominio;
@@ -41,9 +40,7 @@ public class Proyecto : EntidadBase
     }
 
     public DateTime FechaFinalizacion => FechaInicio.AddHours(DuracionEnHoras);
-    
     public List<Usuario> MiembrosDelProyecto { get; set; } = [];
-    
     public List<Tarea> Tareas { get; } = [];
     public Usuario? Administrador { get; set; }
     public Usuario? Lider { get; set; }
