@@ -6,6 +6,7 @@ public class ProyectoDTO
     public string Nombre { get; set; }
     public string Descripcion { get; set; }
     public DateTime FechaInicio { get; set; }
+    public DateTime FechaFinalizacion { get; set; }
     public List<UsuarioDTO> MiembrosDelProyecto { get; set; } = [];
     public List<TareaDTO> Tareas { get; set; } = [];
     public UsuarioDTO Administrador { get; set; }

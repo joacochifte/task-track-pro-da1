@@ -39,6 +39,8 @@ public class Proyecto : EntidadBase
             _fechaInicio = value;
         }
     }
+
+    public DateTime FechaFinalizacion => FechaInicio.AddHours(DuracionEnHoras);
     
     public List<Usuario> MiembrosDelProyecto { get; set; } = [];
     
@@ -259,5 +261,9 @@ public class Proyecto : EntidadBase
         var camino = calculadorRutaCritica.CaminoCritico();
         DuracionEnHoras = calculadorRutaCritica.DuracionEnHoras;
         return camino;
+    }
+    public List<Usuario> ObtenerMiembrosNoAsignadosATarea(Tarea tarea)
+    {
+        return MiembrosDelProyecto.Where(u => !tarea.UsuariosAsignados.Contains(u)).ToList();
     }
 }

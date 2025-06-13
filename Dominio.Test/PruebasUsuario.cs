@@ -257,6 +257,19 @@ public class PruebasUsuario
         _usuario.AgregarAlerta(alerta);
         CollectionAssert.Contains(_usuario.Alertas, alerta);
     }
+    
+    [TestMethod]
+    public void MarcarAlertaComoVista()
+    {
+        var alerta = new Alerta()  {Titulo = "Título", Mensaje = "Mensaje"};
+        _usuario.AgregarAlerta(alerta);
+        
+        _usuario.MarcarAlertaComoVista("Título");
+        var alertaObtenida = _usuario.Alertas.FirstOrDefault(a => a.Titulo == "Título");
+        
+        Assert.IsNotNull(alerta);
+        Assert.IsTrue(alerta.Vista);
+    }
 
     [TestMethod]
     public void NoAgregarAlertaRepetida()
@@ -274,6 +287,13 @@ public class PruebasUsuario
         _usuario.AgregarAlerta(alerta1);
         _usuario.AgregarAlerta(alerta2);
         Assert.AreEqual(1, _usuario.Alertas.Count(alerta => alerta.Titulo == "Título"));
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void MarcarAlertaQueNoExisteComoVista()
+    {
+        _usuario.MarcarAlertaComoVista("Esta alerta no existe");
     }
     
     [TestMethod]

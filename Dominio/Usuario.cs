@@ -1,5 +1,3 @@
-using System.Security.Cryptography;
-using System.Text;
 using System.Text.RegularExpressions;
 using Dominio.Helpers;
 
@@ -14,14 +12,10 @@ public class Usuario : EntidadBase
     private byte[] _hashContrasena = [];
     private DateTime _fechaNacimiento;
 
-    public Usuario(): this("Usuario123!")
-    {
-        
-    }
-
+    public Usuario(): this("Usuario123!") { }
+    
     public Usuario(string contrasena)
     {
-        Validaciones.ValidarContrasena(contrasena);
         SetearContrasena(contrasena);
     }
 
@@ -98,8 +92,7 @@ public class Usuario : EntidadBase
 
     public void ModificarContrasena(string antiguaContrasena, string nuevaContrasena)
     {
-        Validaciones.ValidarContrasena(nuevaContrasena);
-        if (!ComprobarContrasena(antiguaContrasena))
+        if (!HelperContrasena.Comparar(antiguaContrasena, _sal, _hashContrasena))
         {
             throw new ArgumentException("Contrasena incorrecta");
         }
@@ -108,9 +101,8 @@ public class Usuario : EntidadBase
 
     public string ResetearContrasena()
     {
-        string nuevaContrasena = GenerarContrasena();
+        string nuevaContrasena = HelperContrasena.GenerarContrasena();
         SetearContrasena(nuevaContrasena);
-
         return nuevaContrasena;
     }
 
@@ -118,49 +110,10 @@ public class Usuario : EntidadBase
     {
         SetearContrasena("Usuario123!");
     }
-
+    
     public bool ComprobarContrasena(string contrasena)
     {
-        var hasher = new Rfc2898DeriveBytes(contrasena, _sal, 100000, HashAlgorithmName.SHA256);
-        var hash = hasher.GetBytes(32);
-        
-        return hash.SequenceEqual(_hashContrasena);
-    }
-
-    private static (byte[] hash, byte[] sal) HashearContrasena(string contrasena)
-    {
-        var sal = RandomNumberGenerator.GetBytes(16);
-        var hasher = new Rfc2898DeriveBytes(contrasena, sal, 100000, HashAlgorithmName.SHA256);
-
-        var hash = hasher.GetBytes(32);
-        return (hash, sal);
-    }
-    
-    // Método realizado con ayuda de IA
-    private static string GenerarContrasena()
-    {
-        const string mayusculas = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ";
-        const string minusculas = "abcdefghijklmnñopqrstuvwxyz";
-        const string digitos = "0123456789";
-        const string especiales = "!@#$%^&*()-_=+[]{}|;:,.<>?";
-
-        const int largo = 10;
-        
-        var random = new Random();
-        var contrasena = new StringBuilder();
-        
-        contrasena.Append(mayusculas[random.Next(mayusculas.Length)]);
-        contrasena.Append(minusculas[random.Next(minusculas.Length)]);
-        contrasena.Append(digitos[random.Next(digitos.Length)]);
-        contrasena.Append(especiales[random.Next(especiales.Length)]);
-
-        const string todos = mayusculas + minusculas + digitos + especiales;
-        for (int i = contrasena.Length; i < largo; i++)
-        {
-            contrasena.Append(todos[random.Next(todos.Length)]);
-        }
-        
-        return new string(contrasena.ToString().OrderBy(_ => random.Next()).ToArray());
+        return HelperContrasena.Comparar(contrasena, _sal, _hashContrasena);
     }
     
     public void AsignarAProyecto(Proyecto proyecto)
@@ -173,13 +126,23 @@ public class Usuario : EntidadBase
 
     private void SetearContrasena(string nuevaContrasena)
     {
-        var (hash, sal) = HashearContrasena(nuevaContrasena);
-        _hashContrasena = hash;
-        _sal = sal;
+        HelperContrasena.ValidarFormato(nuevaContrasena);
+        (_hashContrasena, _sal) = HelperContrasena.Hashear(nuevaContrasena);
     }
-
+    
     public void AgregarAlerta(Alerta alerta)
     {
         if (!Alertas.Contains(alerta)) Alertas.Add(alerta);
     }
+
+    public void MarcarAlertaComoVista(string tituloAlerta)
+    {
+        if (Alertas.All(a => a.Titulo != tituloAlerta))
+        {
+            throw new ArgumentException("No existe una alerta con ese titulo.");
+        }
+        Alertas.First(a => a.Titulo == tituloAlerta).Vista = true;
+    }
+    
+    
 }

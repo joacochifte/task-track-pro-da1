@@ -37,14 +37,6 @@ public static class Validaciones
         }
     }
 
-    public static void ValidarContrasena(string contrasena)
-    {
-        if (!EsContrasenaValida(contrasena))
-        {
-            throw new ArgumentException("Contraseña inválida");
-        }
-    }
-
     public static void ValidarEsMayorDeEdad(DateTime fechaNacimiento)
     {
         if (!EsMayorDeEdad(fechaNacimiento))
@@ -66,16 +58,6 @@ public static class Validaciones
     private static bool FechaActualOFutura(DateTime fecha)
     {
         return fecha >= DateTime.Today;
-    }
-    
-    private static bool EsContrasenaValida(string contrasena)
-    {
-        var largoCorrecto = contrasena.Length >= 8;
-        var tieneMayusculas = contrasena.Any(char.IsUpper);
-        var tieneMinusculas = contrasena.Any(char.IsLower);
-        var tieneNumero = contrasena.Any(char.IsDigit);
-        var tieneCaracterEspecial = contrasena.Any(c => !char.IsLetterOrDigit(c) && !char.IsWhiteSpace(c));
-        return largoCorrecto && tieneMayusculas && tieneMinusculas && tieneNumero && tieneCaracterEspecial;
     }
     
     private static bool EsMayorDeEdad(DateTime fechaNacimiento)

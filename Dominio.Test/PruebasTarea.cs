@@ -658,4 +658,21 @@ public class PruebasTarea
         
         Assert.AreEqual(t1, a_b.TareaPredecesora);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void NoEsPosibleCompletarTareasConDependenciasNoCompletadas()
+    {
+        var t1 = new Tarea("A", "", 3);
+        var t2 = new Tarea("B", "", 3);
+
+        var dependencia = new Dependencia
+        {
+            Tarea = t1
+        };
+
+        t2.AgregarDependencia(dependencia);
+        
+        t2.CompletarTarea();
+    }
 }

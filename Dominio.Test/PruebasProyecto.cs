@@ -1287,4 +1287,52 @@ public class PruebasProyecto
 
         Assert.IsNull(proyecto.Lider);
     }
+    
+    [TestMethod]
+    public void MiembrosNoAsignadosATareaDebeRetornarSoloMiembrosNoAsignados()
+    {
+        var admin = new Usuario("Uno", "Apellido", "u1@mail.com", DateTime.Today.AddYears(-20), "Aa123456!") {EsAdminSistema = true};
+        var u2 = new Usuario("Dos", "Apellido", "u2@mail.com", DateTime.Today.AddYears(-20), "Aa123456!");
+        var u3 = new Usuario("Tres", "Apellido", "u3@mail.com", DateTime.Today.AddYears(-20), "Aa123456!");
+    
+        var tarea = new Tarea("Tarea", "Desc", DateTime.Today,2);
+        var proyecto = new Proyecto("P", "desc", DateTime.Today, admin);
+        
+        proyecto.AgregarMiembro(admin);
+        proyecto.AgregarMiembro(u2);
+        proyecto.AgregarMiembro(u3);
+        proyecto.AgregarTarea(tarea, admin);
+        proyecto.AsignarMiembroATarea(admin,tarea,admin);
+        
+        var resultado = proyecto.ObtenerMiembrosNoAsignadosATarea(tarea);
+        
+        Assert.IsTrue(resultado.Contains(u2));
+        Assert.IsTrue(resultado.Contains(u3));
+        Assert.IsFalse(resultado.Contains(admin));
+    }
+
+    [TestMethod]
+    public void FechaDeFinalizacionDelProyectoSeAjustaAutomaticamenteAlCalcularCaminoCritico()
+    {
+        var admin = new Usuario { EsAdminSistema = true };
+        var proyecto = new Proyecto { FechaInicio = DateTime.Today };
+        var tarea = new Tarea("A", "", 24);
+        proyecto.AgregarTarea(tarea, admin);
+        
+        Assert.AreEqual(DateTime.Today.AddDays(1), proyecto.FechaFinalizacion);
+    }
+
+    [TestMethod]
+    public void ModificarFechaDeInicioDeUnaTareaRecalculaCaminoCritico()
+    {
+        var proyecto = new Proyecto();
+        var tarea = new Tarea("A", "", 2);
+
+        var admin = new Usuario { EsAdminSistema = true };
+        proyecto.AgregarTarea(tarea, admin);
+        
+        tarea.FechaInicio = DateTime.Today.AddHours(16);
+        
+        Assert.AreEqual(18, proyecto.DuracionEnHoras);
+    }
 }
