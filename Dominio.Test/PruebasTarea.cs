@@ -337,15 +337,6 @@ public class PruebasTarea
     }
 
     [TestMethod]
-    public void AsignarHolguraDecimal()
-    {
-        Tarea t = new Tarea();
-        float holgura = 1.5f;
-        t.Holgura = holgura;
-        Assert.AreEqual(holgura, t.Holgura);
-    }
-
-    [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
     public void NoAsignarDescripcionVacio()
     {

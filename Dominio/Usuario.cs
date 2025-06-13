@@ -1,6 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
+using Dominio.Helpers;
 
 namespace Dominio;
 
@@ -20,10 +21,7 @@ public class Usuario : EntidadBase
 
     public Usuario(string contrasena)
     {
-        if (!EsContrasenaValida(contrasena))
-        {
-            throw new ArgumentException("Contrasena invalida");
-        }
+        Validaciones.ValidarContrasena(contrasena);
         SetearContrasena(contrasena);
     }
 
@@ -40,12 +38,16 @@ public class Usuario : EntidadBase
     {
         if (obj is Usuario usuario)
         {
-            return usuario.Email == this.Email;
+            return usuario.Email == Email;
         }
 
         return false;
     }
 
+    public override int GetHashCode()
+    {
+        return Id.GetHashCode();
+    } 
     public string Nombre
     {
         get => _nombre;
@@ -77,10 +79,7 @@ public class Usuario : EntidadBase
         get => _fechaNacimiento;
         set
         {
-            if (!EsMayorDeEdad(value))
-            {
-                throw new ArgumentException("El usuario debe ser mayor de edad");
-            }
+            Validaciones.ValidarEsMayorDeEdad(value);
             _fechaNacimiento = value;
         }
     }
@@ -92,20 +91,14 @@ public class Usuario : EntidadBase
         get => _email;
         set
         {
-            if (!EsMailValido(value))
-            {
-                throw new ArgumentException("Formato de mail inválido");
-            }
+            Validaciones.ValidarEsMailValido(value);
             _email = value;
         } 
     }
 
     public void ModificarContrasena(string antiguaContrasena, string nuevaContrasena)
     {
-        if (!EsContrasenaValida(nuevaContrasena))
-        {
-            throw new ArgumentException("Contrasena invalida");
-        }
+        Validaciones.ValidarContrasena(nuevaContrasena);
         if (!ComprobarContrasena(antiguaContrasena))
         {
             throw new ArgumentException("Contrasena incorrecta");
@@ -124,21 +117,6 @@ public class Usuario : EntidadBase
     public void RestablecerContrasenaPorDefecto()
     {
         SetearContrasena("Usuario123!");
-    }
-    
-    private static bool EsMailValido(string email)
-    {
-        return Regex.IsMatch(email, @"^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$");
-    }
-
-    private static bool EsContrasenaValida(string contrasena)
-    {
-        var largoCorrecto = contrasena.Length >= 8;
-        var tieneMayusculas = contrasena.Any(char.IsUpper);
-        var tieneMinusculas = contrasena.Any(char.IsLower);
-        var tieneNumero = contrasena.Any(char.IsDigit);
-        var tieneCaracterEspecial = contrasena.Any(c => !char.IsLetterOrDigit(c) && !char.IsWhiteSpace(c));
-        return largoCorrecto && tieneMayusculas && tieneMinusculas && tieneNumero && tieneCaracterEspecial;
     }
 
     public bool ComprobarContrasena(string contrasena)
@@ -198,17 +176,6 @@ public class Usuario : EntidadBase
         var (hash, sal) = HashearContrasena(nuevaContrasena);
         _hashContrasena = hash;
         _sal = sal;
-    }
-    
-    private bool EsMayorDeEdad(DateTime fechaNacimiento)
-    {
-        var hoy = DateTime.Today;
-        var edad = hoy.Year - fechaNacimiento.Year;
-        if (fechaNacimiento.Date > hoy.AddYears(-edad)) // Caso borde: Aún no cumplió 18 pero lo hace este año.
-        {
-            edad--;
-        }
-        return edad >= 18;
     }
 
     public void AgregarAlerta(Alerta alerta)

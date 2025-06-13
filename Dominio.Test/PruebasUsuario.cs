@@ -289,4 +289,13 @@ public class PruebasUsuario
     {
         _usuario.Apellido = "   ";
     }
+
+    [TestMethod]
+    public void UsuariosConMismoCorreoTienenHashCodeDiferente()
+    {
+        var usuario1 = new Usuario { Id = 1 };
+        var usuario2 = new Usuario { Id = 2 };
+        
+        Assert.AreNotEqual(usuario1.GetHashCode(), usuario2.GetHashCode());
+    }
 }

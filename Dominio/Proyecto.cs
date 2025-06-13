@@ -24,10 +24,7 @@ public class Proyecto : EntidadBase
         get => _descripcion;
         set
         {
-            if (!descripcionMenorIgual400(value))
-            {
-                throw new ArgumentException("La descripción del proyecto no puede exceder 400 caracteres");
-            }
+            Validaciones.ValidarQueLargoEsMenorOIgualA400Caracteres(value);
             _descripcion = value;
         }
     }
@@ -38,10 +35,7 @@ public class Proyecto : EntidadBase
         get => _fechaInicio;
         set
         {
-            if (!fechaInicioActualOFutura(value))
-            {
-                throw new ArgumentException("La fecha de inicio del proyecto no puede ser anterior a la fecha de hoy");
-            }
+            Validaciones.ValidarQueFechaEsActualOFutura(value);
             _fechaInicio = value;
         }
     }
@@ -73,16 +67,6 @@ public class Proyecto : EntidadBase
     public Proyecto(string nombre, string descripcion, DateTime fechaInicio, Usuario administrador, Usuario lider):this(nombre, descripcion, fechaInicio, administrador)
     {
         Lider = lider;
-    }
-    
-    private bool descripcionMenorIgual400(string descripcion)
-    {
-        return descripcion.Length <= 400;
-    }
-    
-    private bool fechaInicioActualOFutura(DateTime fechaInicio)
-    {
-        return fechaInicio >= DateTime.Today;
     }
 
     public void AgregarMiembro(Usuario usuario)
@@ -141,14 +125,6 @@ public class Proyecto : EntidadBase
     {
         ValidarQueExisteLaAsignacionTareaUsuario(tarea,  miembroDeProyecto);
         tarea.CompletarTarea();
-    }
-    
-    private void ValidarPermisosDeAdministradorProyecto(Usuario usuario)
-    {
-        if (!usuario.Equals(Administrador))
-        {
-            throw new NoAutorizadoException("Solo los administradores de proyecto pueden realizar esta acción.");
-        }
     }
     
     private void ValidarPermisosDeAdministradores(Usuario usuario)
