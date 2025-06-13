@@ -61,7 +61,7 @@ public class GestorProyectos : IGestorProyectos
         Proyecto proyecto = _mapper.MapProyecto(proyectoDto);
         var adminProyecto = _mapper.MapUsuario(proyectoDto.Administrador);
         Usuario? liderProyecto;
-        liderProyecto = proyecto.Lider is null ? null : _mapper.MapUsuario(proyectoDto.Lider);
+        liderProyecto = proyectoDto.Lider is null ? null : _mapper.MapUsuario(proyectoDto.Lider);
         proyecto.Administrador = adminProyecto;
         proyecto.Lider = liderProyecto;
         Usuario usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioQueIntentaAgregarDto);
