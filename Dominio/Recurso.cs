@@ -43,9 +43,6 @@ public class Recurso : EntidadBase
     }
 
     public string Descripcion { get; set; } = "";
-    public Recurso()
-    {
-    }
     
     public override bool Equals(object? obj)
     {
