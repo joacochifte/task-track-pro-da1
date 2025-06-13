@@ -351,9 +351,9 @@ public class GestorProyectos : IGestorProyectos
         _repositorio.Actualizar(proyecto);
     }
 
-    public List<TareaDTO> TareasNoCompletadas(ProyectoDTO proyectoDto)
+    public List<TareaDTO> TareasNoCompletadas(ProyectoDTO proyectoDTO)
     {
-        Proyecto proyecto = _repositorio.ObtenerPorId(proyectoDto.Id);
+        Proyecto proyecto = _mapper.MapProyecto(proyectoDTO);
         List<Tarea> tareas = TareasNoCompletadas(proyecto);
         return _mapper.Map<List<TareaDTO>>(tareas);
     }
@@ -366,7 +366,7 @@ public class GestorProyectos : IGestorProyectos
     
     public TareaDTO ObtenerTareaPorId(int tareaId, ProyectoDTO proyectoDTO)
     {
-        var proyecto = _repositorio.ObtenerPorId(proyectoDTO.Id);
+        var proyecto = _mapper.Map<Proyecto>(proyectoDTO.Id);
         var tarea = proyecto.ObtenerTareaPorId(tareaId);
         var tareaDTO = _mapper.Map<TareaDTO>(tarea);
         tareaDTO.IdProyecto = proyecto.Id;
@@ -381,7 +381,7 @@ public class GestorProyectos : IGestorProyectos
     
     public List<TareaIdTituloDTO> TareasDisponiblesParaAsignar(TareaDTO tareaDTO, ProyectoDTO proyectoDTO)
     {
-        Proyecto proyecto = _repositorio.ObtenerPorId(proyectoDTO.Id);
+        Proyecto proyecto = _mapper.Map<Proyecto>(proyectoDTO.Id);
         Tarea tarea = proyecto.ObtenerTareaPorId(tareaDTO.Id);
         List<Tarea> tareas = TareasDisponiblesParaAsignar(tarea, proyecto);
         return _mapper.Map<List<TareaIdTituloDTO>>(tareas);

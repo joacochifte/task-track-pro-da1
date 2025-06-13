@@ -50,7 +50,7 @@ public class Tarea
         } 
     }
     
-    public void ValidarDescripcion(string descripcion)
+    private void ValidarDescripcion(string descripcion)
     {
         if (descripcion == null)
         {
@@ -68,7 +68,7 @@ public class Tarea
         }
     }
     
-    public void ValidarFechaInicio(DateTime fecha)
+    private void ValidarFechaInicio(DateTime fecha)
     {
         if (fecha.CompareTo(DateTime.Today) < 0)
         {
@@ -97,7 +97,7 @@ public class Tarea
         }
     }
 
-    public void ValidarDuracion(int duracion)
+    private void ValidarDuracion(int duracion)
     {
         if (!EsMayorOIgualACero(duracion))
         {
@@ -121,7 +121,7 @@ public class Tarea
         }
     }
     
-    public void ValidarHolgura(int holgura)
+    private void ValidarHolgura(int holgura)
     {
         if (!EsMayorOIgualACero(holgura))
         {

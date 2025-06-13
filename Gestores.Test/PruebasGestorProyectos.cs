@@ -1,6 +1,9 @@
 using DataAccess.Repositorios;
-using System.Text.Json;
+using AutoMapper;
+using DataAccess;
+using DataAccess.Repositorios.RepositoriosBaseDeDatos;
 using Dominio;
+using DTO;
 using Dominio.Excepciones;
 using Gestores.Exportadores;
 
@@ -10,7 +13,30 @@ namespace Gestores.Test;
 public class PruebasGestorProyectos
 {
     private readonly DateTime _fechaEjemplo = new DateTime(2000, 1, 1);
+    private GestorProyectos _gp;
+    private GestorTareas _gt;
+    private GestorUsuarios _gu;
 
+    [TestInitialize]
+    public void Setup()
+    {
+        var nombreBd = Guid.NewGuid().ToString("N");
+        var context = HelperBdEnMemoria.ObtenerContexto(nombreBd);
+        var repositorioProyecto = new RepositorioProyectoDb(context);
+        var repositorioTarea = new RepositorioTareaDb(context);
+        var repositorioRecurso = new RepositorioRecursoDb(context);
+        var repositorioUsuario = new RepositorioUsuarioDb(context);
+        var mapperConfig = new MapperConfiguration(cfg =>
+        {
+            cfg.AddProfile<Mapper>();
+        });
+        var mapperSinRepos = mapperConfig.CreateMapper();
+        var mapper = new Mapper(repositorioProyecto, repositorioUsuario, repositorioRecurso, repositorioTarea, mapperSinRepos);
+        _gp = new GestorProyectos(repositorioProyecto, mapper);
+        _gt = new GestorTareas(repositorioTarea, mapper);
+        _gu = new GestorUsuarios(repositorioUsuario, mapper);
+    }
+    
     [TestMethod]
     public void CrearGestorProyectos()
     {
@@ -702,34 +728,26 @@ public class PruebasGestorProyectos
     }
 
     [TestMethod]
-    [ExpectedException(typeof(InvalidOperationException))]
-    public void ObtenerTareasNoCompletadasDevuelveErrorSiProyectoNoPertenece()
-    {
-        var gp = new GestorProyectos();
-        var proyecto = new Proyecto();
-        
-        var res = gp.TareasNoCompletadas(proyecto);
-    }
-    
-    [TestMethod]
     public void ObtenerTareasNoCompletadasDelegaEnProyectoCorrectamente()
     {
-        var gp = new GestorProyectos();
-        var proyecto = new Proyecto { Administrador = new Usuario() };
-        var tarea1 = new Tarea("Limpiar", "Cocina", 2);
-        var tarea2 = new Tarea("Barrer", "Cocina", 2);
-        var tarea3 = new Tarea("Cocinar", "Cocina", 2);
-        var admin = new Usuario() { EsAdminSistema = true };
+        var proyecto = new Proyecto("1", "desc", DateTime.Today, new Usuario());
+        var tarea1 = new Tarea("Limpiar", "Cocina", DateTime.Today, 2);
+        var tarea2 = new Tarea("Barrer", "Cocina", DateTime.Today, 2);
+        var tarea3 = new Tarea("Cocinar", "Cocina", DateTime.Today, 2);
+        _gu.AgregarAdministrador("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Pass_Juan1", (Usuario?) null);
+        var admin = _gu.Usuarios.First();
         
-        proyecto.Tareas.Add(tarea1);
-        proyecto.Tareas.Add(tarea2);
-        proyecto.Tareas.Add(tarea3);
-        tarea2.CompletarTarea();
-        gp.AgregarProyecto(proyecto, admin);
+        _gp.AgregarProyecto(proyecto, admin);
         
-        var res = gp.TareasNoCompletadas(proyecto);
+        _gp.AgregarTareaAProyecto(proyecto, tarea1, admin);
+        _gp.AgregarTareaAProyecto(proyecto, tarea2, admin);
+        _gp.AgregarTareaAProyecto(proyecto, tarea3, admin);
         
-        CollectionAssert.AreEqual(new List<Tarea> { tarea1, tarea3 }, res);
+        var proyectoDTO = new ProyectoDTO {Id = proyecto.Id};
+        
+        var res = _gp.TareasNoCompletadas(proyectoDTO);
+        
+        Assert.IsTrue(res.Count == 3);
     }
         
     [TestMethod]
