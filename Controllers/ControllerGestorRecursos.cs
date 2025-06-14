@@ -17,49 +17,49 @@ public class ControllerGestorRecursos
         return _gestorRecursos.ObtenerRecursos();
     }
     
-    public void AgregarRecurso(UsuarioVerificarPermisosDTO usuarioDTO, RecursoDTO recursoDTO)
+    public void AgregarRecurso(UsuarioVerificarPermisosDTO usuarioDto, RecursoDTO recursoDto)
     {
-        _gestorRecursos.AgregarRecurso(usuarioDTO, recursoDTO);
+        _gestorRecursos.AgregarRecurso(usuarioDto, recursoDto);
     }
     
-    public void EliminarRecurso(UsuarioVerificarPermisosDTO usuarioDTO, string nombre)
+    public void EliminarRecurso(UsuarioVerificarPermisosDTO usuarioDto, string nombre)
     {
-        _gestorRecursos.EliminarRecurso(usuarioDTO, nombre);
+        _gestorRecursos.EliminarRecurso(usuarioDto, nombre);
     }
     
-    public void ModificarNombre(UsuarioVerificarPermisosDTO usuarioDTO, string antiguoNombre, string nuevoNombre)
+    public void ModificarNombre(UsuarioVerificarPermisosDTO usuarioDto, string antiguoNombre, string nuevoNombre)
     {
-        _gestorRecursos.ModificarNombre(usuarioDTO, antiguoNombre, nuevoNombre);
+        _gestorRecursos.ModificarNombre(usuarioDto, antiguoNombre, nuevoNombre);
     }
     
-    public void ModificarTipo(UsuarioVerificarPermisosDTO usuarioDTO, string nombre, string nuevoTipo)
+    public void ModificarTipo(UsuarioVerificarPermisosDTO usuarioDto, string nombre, string nuevoTipo)
     {
-        _gestorRecursos.ModificarTipo(usuarioDTO, nombre, nuevoTipo);
+        _gestorRecursos.ModificarTipo(usuarioDto, nombre, nuevoTipo);
     }
     
-    public void ModificarDescripcion(UsuarioVerificarPermisosDTO usuarioDTO, string nombre, string nuevaDescripcion)
+    public void ModificarDescripcion(UsuarioVerificarPermisosDTO usuarioDto, string nombre, string nuevaDescripcion)
     {
-        _gestorRecursos.ModificarDescripcion(usuarioDTO, nombre, nuevaDescripcion);
+        _gestorRecursos.ModificarDescripcion(usuarioDto, nombre, nuevaDescripcion);
     }
     
-    public void ModificarCantidad(UsuarioVerificarPermisosDTO usuarioDTO, string nombre, int nuevaCantidad)
+    public void ModificarCantidad(UsuarioVerificarPermisosDTO usuarioDto, string nombre, int nuevaCantidad)
     {
-        _gestorRecursos.ModificarCantidad(usuarioDTO, nombre, nuevaCantidad);
+        _gestorRecursos.ModificarCantidad(usuarioDto, nombre, nuevaCantidad);
     }
     
-    public List<RecursoResumenDTO> RecursosNoAsignadosATarea(TareaAsignadosDTO tareaDTO)
+    public List<RecursoResumenDTO> RecursosNoAsignadosATarea(TareaAsignadosDTO tareaDto)
     {
-        return _gestorRecursos.RecursosNoAsignadosATarea(tareaDTO);
+        return _gestorRecursos.RecursosNoAsignadosATarea(tareaDto);
     }  
     
-    public RecursoDTO ObtenerRecursoDTOPorId(int id)
+    public RecursoDTO ObtenerRecursoDtoPorId(int id)
     {
         return _gestorRecursos.ObtenerRecursoDTOPorId(id);
     }
     
-    public void AgregarRecurso(UsuarioVerificarPermisosDTO usuarioDTO, string nombre, string tipo, int cantidad = 1, string? descripcion = null, ProyectoParticipantesDTO? proyectoDTO = null)
+    public void AgregarRecurso(UsuarioVerificarPermisosDTO usuarioDto, string nombre, string tipo, int cantidad = 1, string? descripcion = null, ProyectoParticipantesDTO? proyectoDto = null)
     {
-        _gestorRecursos.AgregarRecurso(usuarioDTO, nombre, tipo, cantidad, descripcion, proyectoDTO);
+        _gestorRecursos.AgregarRecurso(usuarioDto, nombre, tipo, cantidad, descripcion, proyectoDto);
     }
 
 }

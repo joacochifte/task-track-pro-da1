@@ -371,7 +371,7 @@ else
     {
         try
         {
-            var recursoAAsignar = Gr.ObtenerRecursoDTOPorId(_idRecursoAAsignar);
+            var recursoAAsignar = Gr.ObtenerRecursoDtoPorId(_idRecursoAAsignar);
             if (Gp.ObtenerDisponibilidadRecurso((RecursoCantidadDisponibleDTO)recursoAAsignar, _tarea.FechaInicio, _tarea.FechaFin, _cantidadRecursos))
             {
                 Gp.AsignarRecursoATarea((UsuarioVerificarPermisosDTO) UsuarioLogueado, _tarea.Id, recursoAAsignar, _cantidadRecursos, _proyecto);
@@ -408,7 +408,7 @@ else
     {
         try
         {
-            var recursoAsignado = Gr.ObtenerRecursoDTOPorId(idRecurso);
+            var recursoAsignado = Gr.ObtenerRecursoDtoPorId(idRecurso);
             Gp.DesasignarRecursoDeTarea((UsuarioVerificarPermisosDTO) UsuarioLogueado, _tarea.Id, recursoAsignado, _proyecto);
             RefrescarVista();
         }

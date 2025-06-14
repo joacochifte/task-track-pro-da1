@@ -159,7 +159,7 @@ public class PruebasControllerGestorRecursos
 
         int id = 1;
 
-        controlador.ObtenerRecursoDTOPorId(id);
+        controlador.ObtenerRecursoDtoPorId(id);
 
         mockGestorRecursos.Verify(g => g.ObtenerRecursoDTOPorId(id), Times.Once);
     }
