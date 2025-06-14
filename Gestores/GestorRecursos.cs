@@ -40,9 +40,9 @@ public class GestorRecursos : IGestorRecursos
 
     public void AgregarRecurso(UsuarioVerificarPermisosDTO usuarioDto, RecursoDTO recursoDto)
     {
-        Usuario _usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioDto);
-        Recurso _recurso = _mapper.MapRecurso(recursoDto);
-        AgregarRecurso(_usuarioQueIntenta, _recurso);
+        Usuario usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioDto);
+        Recurso recurso = _mapper.MapRecurso(recursoDto);
+        AgregarRecurso(usuarioQueIntenta, recurso);
     }
 
     public void AgregarRecurso(Usuario usuario, Recurso recurso)
@@ -59,13 +59,13 @@ public class GestorRecursos : IGestorRecursos
         string? descripcion = null,
         ProyectoParticipantesDTO? proyectoDto = null)
     {
-        Usuario _usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioDto);
-        Proyecto _proyecto = null;
+        Usuario usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioDto);
+        Proyecto proyecto = null;
         if (proyectoDto != null)
         {
-            _proyecto = _mapper.MapProyectoParticipantes(proyectoDto);
+            proyecto = _mapper.MapProyectoParticipantes(proyectoDto);
         }
-        AgregarRecurso(_usuarioQueIntenta, nombre, tipo, cantidad, descripcion, _proyecto);
+        AgregarRecurso(usuarioQueIntenta, nombre, tipo, cantidad, descripcion, proyecto);
     }
 
     public void AgregarRecurso(Usuario usuario, string nombre, string tipo, int cantidad = 1, string? descripcion = null, Proyecto? proyecto = null)
@@ -88,8 +88,8 @@ public class GestorRecursos : IGestorRecursos
 
     public void EliminarRecurso(UsuarioVerificarPermisosDTO usuarioDto, string nombre)
     {
-        Usuario _usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioDto);
-        EliminarRecurso(_usuarioQueIntenta, nombre);
+        Usuario usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioDto);
+        EliminarRecurso(usuarioQueIntenta, nombre);
     }
 
     public void EliminarRecurso(Usuario usuario, string nombre)
@@ -107,10 +107,10 @@ public class GestorRecursos : IGestorRecursos
     {
         if (usuario.EsAdminSistema) return true;
         if (!recurso.EsExclusivo()) return false;
-        var proy = recurso.ObtenerProyectoExclusivo();
-        if (proy != null)
+        var proyecto = recurso.ObtenerProyectoExclusivo();
+        if (proyecto != null)
         {
-            if (proy.Administrador.Equals(usuario)) return true;
+            if (proyecto.Administrador.Equals(usuario)) return true;
         }
 
         return false;
@@ -118,8 +118,8 @@ public class GestorRecursos : IGestorRecursos
 
     public void ModificarNombre(UsuarioVerificarPermisosDTO usuarioDto, string antiguoNombre, string nuevoNombre)
     {
-        Usuario _usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioDto);
-        ModificarNombre(_usuarioQueIntenta, antiguoNombre, nuevoNombre);
+        Usuario usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioDto);
+        ModificarNombre(usuarioQueIntenta, antiguoNombre, nuevoNombre);
     }
 
     public void ModificarNombre(Usuario usuario, string antiguoNombre, string nuevoNombre)
@@ -137,8 +137,8 @@ public class GestorRecursos : IGestorRecursos
 
     public void ModificarTipo(UsuarioVerificarPermisosDTO usuarioDto, string nombre, string nuevoTipo)
     {
-        Usuario _usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioDto);
-        ModificarTipo(_usuarioQueIntenta, nombre, nuevoTipo);
+        Usuario usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioDto);
+        ModificarTipo(usuarioQueIntenta, nombre, nuevoTipo);
     }
 
     public void ModificarTipo(Usuario usuario, string nombre, string nuevoTipo)
@@ -151,8 +151,8 @@ public class GestorRecursos : IGestorRecursos
 
     public void ModificarDescripcion(UsuarioVerificarPermisosDTO usuarioDto, string nombre, string nuevaDescripcion)
     {
-        Usuario _usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioDto);
-        ModificarDescripcion(_usuarioQueIntenta, nombre, nuevaDescripcion);
+        Usuario usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioDto);
+        ModificarDescripcion(usuarioQueIntenta, nombre, nuevaDescripcion);
     }
 
     public void ModificarDescripcion(Usuario usuario, string nombre, string nuevaDescripcion)
@@ -166,8 +166,8 @@ public class GestorRecursos : IGestorRecursos
 
     public void ModificarCantidad(UsuarioVerificarPermisosDTO usuarioDto, string nombre, int nuevaCantidad)
     {
-        Usuario _usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioDto);
-        ModificarCantidad(_usuarioQueIntenta,  nombre, nuevaCantidad);
+        Usuario usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioDto);
+        ModificarCantidad(usuarioQueIntenta,  nombre, nuevaCantidad);
     }
 
     public void ModificarCantidad(Usuario usuario, string nombre, int nuevaCantidad)
@@ -181,8 +181,8 @@ public class GestorRecursos : IGestorRecursos
 
     public RecursoDTO ObtenerRecursoDTOPorId(int id)
     {
-        Recurso _recurso = ObtenerRecursoPorId(id);
-        return _mapper.Map<RecursoDTO>(_recurso);
+        Recurso recurso = ObtenerRecursoPorId(id);
+        return _mapper.Map<RecursoDTO>(recurso);
     }
       
     public Recurso ObtenerRecursoPorId(int id)
@@ -192,10 +192,10 @@ public class GestorRecursos : IGestorRecursos
 
     public List<RecursoResumenDTO> RecursosNoAsignadosATarea(TareaAsignadosDTO tareaDto)
     {
-        Tarea _tarea = _mapper.MapTareaAsignados(tareaDto);
-        List<Recurso> _recursos = RecursosNoAsignadosATarea(_tarea);
-        List<RecursoResumenDTO> _recursosDto = _mapper.Map<List<RecursoResumenDTO>>(_recursos);
-        return  _recursosDto;
+        Tarea tarea = _mapper.MapTareaAsignados(tareaDto);
+        List<Recurso> recursos = RecursosNoAsignadosATarea(tarea);
+        List<RecursoResumenDTO> recursosDto = _mapper.Map<List<RecursoResumenDTO>>(recursos);
+        return recursosDto;
     }
 
     public List<Recurso> RecursosNoAsignadosATarea(Tarea tarea)
