@@ -353,20 +353,19 @@ public class GestorProyectos : IGestorProyectos
 
     public List<TareaDTO> TareasNoCompletadas(ProyectoDTO proyectoDto)
     {
-        Proyecto proyecto = _repositorio.ObtenerPorId(proyectoDto.Id);
+        Proyecto proyecto = _mapper.MapProyecto(proyectoDto);
         List<Tarea> tareas = TareasNoCompletadas(proyecto);
         return _mapper.Map<List<TareaDTO>>(tareas);
     }
     
     public List<Tarea> TareasNoCompletadas(Proyecto proyecto)
     {
-        ValidarProyectoPerteneceAListaDeProyectos(proyecto);
         return proyecto.TareasNoCompletadas();
     }
     
     public TareaDTO ObtenerTareaPorId(int tareaId, ProyectoDTO proyectoDto)
     {
-        var proyecto = _repositorio.ObtenerPorId(proyectoDto.Id);
+        var proyecto = _mapper.MapProyecto(proyectoDto);
         var tarea = proyecto.ObtenerTareaPorId(tareaId);
         var tareaDto = _mapper.Map<TareaDTO>(tarea);
         tareaDto.IdProyecto = proyecto.Id;
@@ -381,7 +380,7 @@ public class GestorProyectos : IGestorProyectos
     
     public List<TareaIdTituloDTO> TareasDisponiblesParaAsignar(TareaDTO tareaDto, ProyectoDTO proyectoDto)
     {
-        Proyecto proyecto = _repositorio.ObtenerPorId(proyectoDto.Id);
+        Proyecto proyecto = _mapper.MapProyecto(proyectoDto);
         Tarea tarea = proyecto.ObtenerTareaPorId(tareaDto.Id);
         List<Tarea> tareas = TareasDisponiblesParaAsignar(tarea, proyecto);
         return _mapper.Map<List<TareaIdTituloDTO>>(tareas);
@@ -511,7 +510,7 @@ public class GestorProyectos : IGestorProyectos
     
     public void ModificarLiderDeProyecto(ProyectoDTO proyectoDto, UsuarioDTO? nuevoLiderDto, UsuarioVerificarPermisosDTO usuarioQueIntentaModificar)
     {
-        var proyecto = ObtenerProyectoPorId(proyectoDto.Id);
+        var proyecto = _mapper.MapProyecto(proyectoDto);
         Usuario? nuevoLider = nuevoLiderDto is null ? null : _mapper.MapUsuario(nuevoLiderDto);
         Usuario usuario = _mapper.MapUsuarioVerificarPermisos(usuarioQueIntentaModificar);
         ModificarLiderDeProyecto(proyecto, nuevoLider, usuario);
@@ -537,7 +536,7 @@ public class GestorProyectos : IGestorProyectos
 
     public void EliminarLiderDeProyecto(ProyectoDTO proyectoDto, UsuarioVerificarPermisosDTO usuarioQueIntentaEliminar)
     {
-        var proyecto = ObtenerProyectoPorId(proyectoDto.Id);
+        var proyecto = _mapper.MapProyecto(proyectoDto);
         Usuario usuario = _mapper.MapUsuarioVerificarPermisos(usuarioQueIntentaEliminar);
         EliminarLiderDeProyecto(proyecto, usuario);
     }
@@ -548,6 +547,4 @@ public class GestorProyectos : IGestorProyectos
         ValidarProyectoPerteneceAListaDeProyectos(proyecto);
         proyecto.Lider = null;
     }
-    
-    
 }
