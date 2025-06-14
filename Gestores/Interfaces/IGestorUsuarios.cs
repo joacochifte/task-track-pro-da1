@@ -1,5 +1,4 @@
 ﻿using DTO;
-using Dominio;
 
 namespace Gestores.Interfaces;
 

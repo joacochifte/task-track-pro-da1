@@ -5,7 +5,7 @@ using DataAccess.InterfacesRepositorios;
 using DataAccess.Repositorios.RepositoriosBaseDeDatos;
 using Dominio;
 using Dominio.Excepciones;
-using Dominio.InterfacesExportadores;
+using Gestores.Exportadores;
 using Gestores.Interfaces;
 
 namespace Gestores;
@@ -473,7 +473,6 @@ public class GestorProyectos : IGestorProyectos
     public string ExportarProyectosLideradosPor(UsuarioDTO usuarioDto, string tipoExportador)
     {
         var usuario =  _mapper.MapUsuario(usuarioDto);
-        var proyectosDelLider = ProyectosLideradosPor(usuario);
         var exportador = ExportadorProyectosFactory.Crear(tipoExportador);
         return ExportarProyectosLideradosPor(usuario, exportador);
     }
