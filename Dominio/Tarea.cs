@@ -10,9 +10,8 @@ public class Tarea
     public const int HolguraCritica = 0;
     
     private string _titulo = "Sin título";
-    private string _descripcion = "Sin descripcion";
     private int _duracion;
-    private float _holgura;
+    private int _holgura;
     private int _comienzoMasTemprano = ValorComienzoPorDefecto;
     private int _finMasTardio = int.MaxValue;
     private DateTime _fechaInicio =  DateTime.Today;
@@ -30,49 +29,22 @@ public class Tarea
     
     private void ValidarTitulo(string titulo)
     {
-        if (!EsTituloValido(titulo))
+        if (string.IsNullOrWhiteSpace(titulo))
         {
             throw new ArgumentException("El título no puede ser vacio.");
         }
     }
     
-    private static bool EsTituloValido(string input)
-    {
-        return !string.IsNullOrEmpty(input) && !string.IsNullOrWhiteSpace(input);
-    }
+    public string Descripcion { get; set; } = "Sin descripcion";
 
-    public string Descripcion {
-        get => _descripcion;
-        set
-        {
-            ValidarDescripcion(value);
-            _descripcion = value;
-        } 
-    }
-    
-    private void ValidarDescripcion(string descripcion)
-    {
-        if (descripcion == null)
-        {
-            throw new ArgumentException("La descripción debe de ser una cadena de caracteres.");
-        }
-    }
-    
     public DateTime FechaInicio
     {
         get => _fechaInicio;
         set
         {
-            ValidarFechaInicio(value);
+            Validaciones.ValidarQueFechaEsActualOFutura(value);
             _fechaInicio = value;
-        }
-    }
-    
-    private void ValidarFechaInicio(DateTime fecha)
-    {
-        if (fecha.CompareTo(DateTime.Today) < 0)
-        {
-            throw new ArgumentException("La fecha de inicio no puede ser anterior a hoy.");
+            RecalcularCaminoCriticoDeProyecto();
         }
     }
 
@@ -83,7 +55,7 @@ public class Tarea
         get => _duracion;
         set
         {
-            ValidarDuracion(value);
+            Validaciones.ValidarEsPositivo(value, "La duración no puede ser negativa");
             _duracion = value;
             if (Holgura == HolguraCritica)
             {
@@ -97,35 +69,13 @@ public class Tarea
         }
     }
 
-    private void ValidarDuracion(int duracion)
-    {
-        if (!EsMayorOIgualACero(duracion))
-        {
-            throw new ArgumentException("La duración no puede ser negativa.");
-        }
-    }
-    
-    private bool EsMayorOIgualACero(int n)
-    {
-        return n >= 0;
-    }
-    
-    public float Holgura
+    public int Holgura
     {
         get => _holgura;
         set
         {
-            int valor = (int)value;
-            ValidarHolgura(valor);
+            Validaciones.ValidarEsPositivo(value, "La holgura no puede ser negativa.");
             _holgura = value;
-        }
-    }
-    
-    private void ValidarHolgura(int holgura)
-    {
-        if (!EsMayorOIgualACero(holgura))
-        {
-            throw new ArgumentException("La holgura no puede ser negativa.");
         }
     }
     
@@ -265,6 +215,15 @@ public class Tarea
         if (Estado == EstadoTarea.Bloqueado)
         {
             throw new InvalidOperationException("No se puede completar una tarea bloqueada");
+        }
+
+        foreach (var tarea in Dependencias.Select(d => d.Tarea))
+        {
+            if (tarea.Estado != EstadoTarea.Completado)
+            {
+                throw new InvalidOperationException(
+                    "No se puede completar una tarea cuyas dependencias no están completadas.");
+            }
         }
     }
 

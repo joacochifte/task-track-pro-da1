@@ -8,7 +8,7 @@ public class TareaDTO
     public string Titulo { get; set; }
     public string Descripcion { get; set; }
     public int Duracion { get; set; }
-    public float Holgura { get; set; }
+    public int Holgura { get; set; }
     public int ComienzoMasTemprano { get; set; }
     public int ComienzoMasTardio { get; set; }
     public int FinMasTemprano { get; set; }

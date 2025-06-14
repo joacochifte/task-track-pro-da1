@@ -257,6 +257,19 @@ public class PruebasUsuario
         _usuario.AgregarAlerta(alerta);
         CollectionAssert.Contains(_usuario.Alertas, alerta);
     }
+    
+    [TestMethod]
+    public void MarcarAlertaComoVista()
+    {
+        var alerta = new Alerta()  {Titulo = "Título", Mensaje = "Mensaje"};
+        _usuario.AgregarAlerta(alerta);
+        
+        _usuario.MarcarAlertaComoVista("Título");
+        var alertaObtenida = _usuario.Alertas.FirstOrDefault(a => a.Titulo == "Título");
+        
+        Assert.IsNotNull(alerta);
+        Assert.IsTrue(alerta.Vista);
+    }
 
     [TestMethod]
     public void NoAgregarAlertaRepetida()
@@ -278,6 +291,13 @@ public class PruebasUsuario
     
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
+    public void MarcarAlertaQueNoExisteComoVista()
+    {
+        _usuario.MarcarAlertaComoVista("Esta alerta no existe");
+    }
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
     public void NombreUsuarioNoPuedeSerVacio()
     {
         _usuario.Nombre = "   ";
@@ -288,5 +308,14 @@ public class PruebasUsuario
     public void ApellidoUsuarioNoPuedeSerVacio()
     {
         _usuario.Apellido = "   ";
+    }
+
+    [TestMethod]
+    public void UsuariosConMismoCorreoTienenHashCodeDiferente()
+    {
+        var usuario1 = new Usuario { Id = 1 };
+        var usuario2 = new Usuario { Id = 2 };
+        
+        Assert.AreNotEqual(usuario1.GetHashCode(), usuario2.GetHashCode());
     }
 }

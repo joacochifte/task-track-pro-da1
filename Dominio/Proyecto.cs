@@ -1,5 +1,4 @@
-﻿using Dominio.Enums;
-using Dominio.Excepciones;
+﻿using Dominio.Excepciones;
 using Dominio.Helpers;
 
 namespace Dominio;
@@ -24,10 +23,7 @@ public class Proyecto : EntidadBase
         get => _descripcion;
         set
         {
-            if (!descripcionMenorIgual400(value))
-            {
-                throw new ArgumentException("La descripción del proyecto no puede exceder 400 caracteres");
-            }
+            Validaciones.ValidarQueLargoEsMenorOIgualA400Caracteres(value);
             _descripcion = value;
         }
     }
@@ -38,20 +34,17 @@ public class Proyecto : EntidadBase
         get => _fechaInicio;
         set
         {
-            if (!fechaInicioActualOFutura(value))
-            {
-                throw new ArgumentException("La fecha de inicio del proyecto no puede ser anterior a la fecha de hoy");
-            }
+            Validaciones.ValidarQueFechaEsActualOFutura(value);
             _fechaInicio = value;
         }
     }
-    
+
+    public DateTime FechaFinalizacion => FechaInicio.AddHours(DuracionEnHoras);
     public List<Usuario> MiembrosDelProyecto { get; set; } = [];
-    
     public List<Tarea> Tareas { get; } = [];
     public Usuario? Administrador { get; set; }
     public Usuario? Lider { get; set; }
-    public int DuracionEnHoras { get; private set; } = 0;
+    public int DuracionEnHoras { get; private set; }
     private CalculadorDisponibilidadDeRecursos _calculadorRecursos;
     public Proyecto()
     {
@@ -74,16 +67,6 @@ public class Proyecto : EntidadBase
     {
         Lider = lider;
     }
-    
-    private bool descripcionMenorIgual400(string descripcion)
-    {
-        return descripcion.Length <= 400;
-    }
-    
-    private bool fechaInicioActualOFutura(DateTime fechaInicio)
-    {
-        return fechaInicio >= DateTime.Today;
-    }
 
     public void AgregarMiembro(Usuario usuario)
     {
@@ -105,7 +88,7 @@ public class Proyecto : EntidadBase
      
     public void AgregarTarea(Tarea tarea, Usuario usuarioQueIntentaAgregar)
     {
-        ValidarPermisosDeLideres(usuarioQueIntentaAgregar);
+        ValidarPermisosDeLider(usuarioQueIntentaAgregar);
         if (Tareas.Any(t => t.Titulo == tarea.Titulo))
         {
             throw new InvalidOperationException("Ya existe una tarea con ese título.");
@@ -120,8 +103,8 @@ public class Proyecto : EntidadBase
 
     public void AsignarMiembroATarea(Usuario miembroDeProyecto, Tarea tarea, Usuario usuarioQueIntentaAsignar)
     {
-        ValidarPermisosDeLideres(usuarioQueIntentaAsignar);
-        ValidarTareaSeAsignaAMiembroDeProyecto(miembroDeProyecto);
+        ValidarPermisosDeLider(usuarioQueIntentaAsignar);
+        ValidarMiembroPerteneceAProyecto(miembroDeProyecto);
         ValidarTareaPerteneceAlProyecto(tarea);
         
         tarea.UsuariosAsignados.Add(miembroDeProyecto);
@@ -130,7 +113,7 @@ public class Proyecto : EntidadBase
     
     public void EliminarAsignacionDeTarea(Usuario miembroDeProyecto, Tarea tarea, Usuario usuarioQueIntentaDesasignar)
     {
-        ValidarPermisosDeLideres(usuarioQueIntentaDesasignar);
+        ValidarPermisosDeLider(usuarioQueIntentaDesasignar);
         ValidarQueExisteLaAsignacionTareaUsuario(tarea, miembroDeProyecto);
         
         tarea.UsuariosAsignados.Remove(miembroDeProyecto);
@@ -143,14 +126,6 @@ public class Proyecto : EntidadBase
         tarea.CompletarTarea();
     }
     
-    private void ValidarPermisosDeAdministradorProyecto(Usuario usuario)
-    {
-        if (!usuario.Equals(Administrador))
-        {
-            throw new NoAutorizadoException("Solo los administradores de proyecto pueden realizar esta acción.");
-        }
-    }
-    
     private void ValidarPermisosDeAdministradores(Usuario usuario)
     {
         if (!usuario.Equals(Administrador) && !usuario.EsAdminSistema)
@@ -159,7 +134,7 @@ public class Proyecto : EntidadBase
         }
     }
         
-    private void ValidarPermisosDeLideres(Usuario usuario)
+    private void ValidarPermisosDeLider(Usuario usuario)
     {
         if (!UsuarioTienePermisosDeLider(usuario))
         {
@@ -172,7 +147,7 @@ public class Proyecto : EntidadBase
         return usuario.Equals(Lider) || usuario.Equals(Administrador) || usuario.EsAdminSistema;
     }
     
-    private void ValidarTareaSeAsignaAMiembroDeProyecto(Usuario usuario)
+    private void ValidarMiembroPerteneceAProyecto(Usuario usuario)
     {
         if (!MiembrosDelProyecto.Contains(usuario))
         {
@@ -283,5 +258,9 @@ public class Proyecto : EntidadBase
         var camino = calculadorRutaCritica.CaminoCritico();
         DuracionEnHoras = calculadorRutaCritica.DuracionEnHoras;
         return camino;
+    }
+    public List<Usuario> MiembrosDisponiblesParaTarea(Tarea tarea)
+    {
+        return MiembrosDelProyecto.Where(u => !tarea.UsuariosAsignados.Contains(u)).ToList();
     }
 }
