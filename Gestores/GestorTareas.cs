@@ -11,20 +11,16 @@ public class GestorTareas : IGestorTareas
 {
     private readonly Mapper _mapper;
     private readonly IRepositorioTareas _repositorio;
-    public GestorTareas()
-    {
-        
-    }
-
+    public GestorTareas() { }
     public GestorTareas(IRepositorioTareas repo, Mapper mapper)
     {
         _repositorio = repo;
         _mapper = mapper;
     }
     
-    public List<RecursoDTO> RecursosSinCantidades(TareaAsignadosDTO tareaDTO)
+    public List<RecursoDTO> RecursosSinCantidades(TareaAsignadosDTO tareaDto)
     {
-        Tarea tarea = _mapper.MapTareaAsignados(tareaDTO);
+        Tarea tarea = _mapper.MapTareaAsignados(tareaDto);
         List<Recurso> recursos = RecursosSinCantidades(tarea);
         return _mapper.Map<List<RecursoDTO>>(recursos);
     }
@@ -34,9 +30,9 @@ public class GestorTareas : IGestorTareas
         return tarea.RecursosSinCantidades();
     }
 
-    public void BloquearTarea(TareaDTO tareaDTO)
+    public void BloquearTarea(TareaDTO tareaDto)
     {
-        var tarea = _mapper.MapTarea(tareaDTO);
+        var tarea = _mapper.MapTarea(tareaDto);
 
         tarea.BloquearTarea();
 
@@ -62,9 +58,9 @@ public class GestorTareas : IGestorTareas
         tarea.EstablecerTareaPendiente();
     }
     
-    public void CompletarTarea(TareaDTO tareaDTO)
+    public void CompletarTarea(TareaDTO tareaDto)
     {
-        var tarea = _mapper.MapTarea(tareaDTO);
+        var tarea = _mapper.MapTarea(tareaDto);
 
         tarea.CompletarTarea();
 
@@ -76,15 +72,15 @@ public class GestorTareas : IGestorTareas
         tarea.CompletarTarea();
     }
 
-    public void AgregarDependencia(TareaDTO tareaDTO, DependenciaDTO dependenciaDTO)
+    public void AgregarDependencia(TareaDTO tareaDto, DependenciaDTO dependenciaDto)
     {
-        var tarea = _mapper.MapTarea(tareaDTO);
-        var tareaPredecesoraDto = dependenciaDTO.Tarea;
+        var tarea = _mapper.MapTarea(tareaDto);
+        var tareaPredecesoraDto = dependenciaDto.Tarea;
         var tareaPredecesora = _mapper.MapTarea(tareaPredecesoraDto);
         Dependencia dependencia = new()
         {
             Tarea = tareaPredecesora,
-            Tipo = dependenciaDTO.Tipo
+            Tipo = dependenciaDto.Tipo
         };
         AgregarDependencia(tarea, dependencia);
     }
@@ -95,9 +91,9 @@ public class GestorTareas : IGestorTareas
         _repositorio.Guardar();
     }
 
-    public void EliminarDependencia(TareaDTO tareaDTO, int dependenciaId)
+    public void EliminarDependencia(TareaDTO tareaDto, int dependenciaId)
     {
-        var tarea = _mapper.MapTarea(tareaDTO);
+        var tarea = _mapper.MapTarea(tareaDto);
         var dependencia = tarea.Dependencias.Single(d => d.Tarea.Id == dependenciaId);
         var sucesor = dependencia.Tarea.Sucesores.Single(d => d.Tarea.Id == tarea.Id);
         _repositorio.EliminarRelacionDependencia(dependencia);
@@ -106,24 +102,24 @@ public class GestorTareas : IGestorTareas
         tarea.RecalcularCaminoCriticoDeProyecto();
     }
         
-    public void ModificarDuracion(TareaDTO tareaDTO, int duracion)
+    public void ModificarDuracion(TareaDTO tareaDto, int duracion)
     {
-        var tarea = _mapper.MapTarea(tareaDTO);
+        var tarea = _mapper.MapTarea(tareaDto);
         tarea.DuracionEnHoras = duracion;
 
         _repositorio.Guardar(); 
     }
 
-    public void MarcarTareaComoAtrasada(TareaDTO tareaDTO)
+    public void MarcarTareaComoAtrasada(TareaDTO tareaDto)
     {
-        var tarea = _mapper.MapTarea(tareaDTO);
+        var tarea = _mapper.MapTarea(tareaDto);
         tarea.Atrasada = true;
         _repositorio.Guardar();
     }
 
-    public void MarcarTareaComoNoAtrasada(TareaDTO tareaDTO)
+    public void MarcarTareaComoNoAtrasada(TareaDTO tareaDto)
     {
-        var tarea = _mapper.MapTarea(tareaDTO);
+        var tarea = _mapper.MapTarea(tareaDto);
         tarea.Atrasada = false;
         _repositorio.Guardar();
     }
