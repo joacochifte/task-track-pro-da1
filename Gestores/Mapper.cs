@@ -218,7 +218,13 @@ public class Mapper :  Profile
         }
         catch (Exception e)
         {
-            return _autoMapper.Map<Recurso>(dto);
+            var recurso = new Recurso();
+            recurso.Nombre = dto.Nombre;
+            recurso.Tipo = dto.Tipo;
+            recurso.Descripcion = dto.Descripcion;
+            recurso.CantidadDisponible = dto.CantidadDisponible;
+
+            return recurso;
         }
     }
     

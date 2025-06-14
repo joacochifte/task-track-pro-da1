@@ -12,6 +12,7 @@ public class PruebasGestorTareas
     private GestorProyectos _gp;
     private GestorTareas _gt;
     private GestorUsuarios _gu;
+    private GestorRecursos _gr;
 
     [TestInitialize]
     public void Setup()
@@ -31,28 +32,41 @@ public class PruebasGestorTareas
         _gp = new GestorProyectos(repositorioProyecto, mapper);
         _gt = new GestorTareas(repositorioTarea, mapper);
         _gu = new GestorUsuarios(repositorioUsuario, mapper);
+        _gr = new GestorRecursos(repositorioRecurso, mapper);
     }
     
     
     [TestMethod]
     public void CrearGestorTareas()
     {
-        Assert.IsInstanceOfType<GestorTareas>(_gt);
+        GestorTareas gestorTareas = new GestorTareas();
+        Assert.IsInstanceOfType<GestorTareas>(gestorTareas);
     }
     
     [TestMethod]
     public void RecursosSinCantidadesDelegaEnLaTareaCorrectamente()
     {
-        var tarea = new Tarea();
-        var recurso1 =  new Recurso() {Nombre = "Recurso1"};
-        var recurso2 =  new Recurso() {Nombre = "Recurso2"};
+        var proyecto = new Proyecto("1", "desc", DateTime.Today, new Usuario());
+        var tarea = new Tarea("Limpiar", "Cocina", DateTime.Today, 2);
+        _gu.AgregarAdministrador("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Pass_Juan1", (Usuario?) null);
+        var admin = _gu.Usuarios.First();
         
-        tarea.AgregarRecurso(recurso1, 3);
-        tarea.AgregarRecurso(recurso2, 2);
+        _gp.AgregarProyecto(proyecto, admin);
+        _gp.AgregarTareaAProyecto(proyecto, tarea, admin);
         
-        var res = _gt.RecursosSinCantidades(tarea);
+        var recurso1 = new Recurso {Nombre = "nombre", Tipo = "tipo", Descripcion = "descripcion"};
+        _gr.AgregarRecurso(admin, recurso1);
+        var recurso2 = new Recurso {Nombre = "nombre2", Tipo = "tipo2", Descripcion = "descripcion2"};
+        _gr.AgregarRecurso(admin, recurso2);
         
-        CollectionAssert.AreEqual(new List<Recurso> { recurso1, recurso2 }, res);
+        _gp.AsignarRecursoATarea(admin, tarea, recurso1, 3, proyecto);
+        _gp.AsignarRecursoATarea(admin, tarea, recurso2, 3, proyecto);
+
+        var tareaDTO = new TareaAsignadosDTO { Id = tarea.Id };
+        
+        var res = _gt.RecursosSinCantidades(tareaDTO);
+        
+        Assert.IsTrue(res.Count() == 2);
     }
     
     [TestMethod]
