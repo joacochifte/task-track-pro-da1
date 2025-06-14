@@ -18,6 +18,9 @@
 	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=32c1d837_002D3f71_002D4f15_002Db090_002Dfa9a69eccd04/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="All tests from Solution" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
   &lt;Solution /&gt;&#xD;
 &lt;/SessionState&gt;</s:String>
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=33cbbaab_002Dc73a_002D4da8_002D9445_002Df2c9745e20c9/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="All tests from Solution" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
+  &lt;Solution /&gt;&#xD;
+&lt;/SessionState&gt;</s:String>
 	
 	
 	
@@ -29,20 +32,7 @@
 	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=b1d8e738_002Dc66e_002D4e03_002D902d_002D1c24dfd48da0/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="All tests from Solution" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
   &lt;Solution /&gt;&#xD;
 &lt;/SessionState&gt;</s:String>
-	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=f01c1ab1_002Dbe65_002D414c_002D946b_002Dfcca92f74bc3/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="CrearGestorRecursos" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
-  &lt;TestAncestor&gt;&#xD;
-    &lt;TestId&gt;MSTest::592539E9-EB53-440A-98BB-7E284BE4BF09::net8.0::Gestores.Test.PruebasGestorRecursos.CrearGestorRecursos&lt;/TestId&gt;&#xD;
-    &lt;TestId&gt;MSTest::592539E9-EB53-440A-98BB-7E284BE4BF09::net8.0::Gestores.Test.PruebasGestorRecursos.AgregarRecursoDelegaCorrectamente&lt;/TestId&gt;&#xD;
-    &lt;TestId&gt;MSTest::592539E9-EB53-440A-98BB-7E284BE4BF09::net8.0::Gestores.Test.PruebasGestorRecursos.EliminarRecursoDelegaCorrectamente&lt;/TestId&gt;&#xD;
-    &lt;TestId&gt;MSTest::592539E9-EB53-440A-98BB-7E284BE4BF09::net8.0::Gestores.Test.PruebasGestorRecursos.ModificarNombreDelegaCorrectamente&lt;/TestId&gt;&#xD;
-    &lt;TestId&gt;MSTest::592539E9-EB53-440A-98BB-7E284BE4BF09::net8.0::Gestores.Test.PruebasGestorRecursos.ModificarTipoDelegaCorrectamente&lt;/TestId&gt;&#xD;
-    &lt;TestId&gt;MSTest::592539E9-EB53-440A-98BB-7E284BE4BF09::net8.0::Gestores.Test.PruebasGestorRecursos.ModificarDescripcionDelegaCorrectamente&lt;/TestId&gt;&#xD;
-    &lt;TestId&gt;MSTest::592539E9-EB53-440A-98BB-7E284BE4BF09::net8.0::Gestores.Test.PruebasGestorRecursos.ModificarCantidadDelegaCorrectamente&lt;/TestId&gt;&#xD;
-    &lt;TestId&gt;MSTest::592539E9-EB53-440A-98BB-7E284BE4BF09::net8.0::Gestores.Test.PruebasGestorRecursos.ObtenerRecursoDTOPorIdDelegaCorrectamente&lt;/TestId&gt;&#xD;
-    &lt;TestId&gt;MSTest::592539E9-EB53-440A-98BB-7E284BE4BF09::net8.0::Gestores.Test.PruebasGestorRecursos.RecursosNoAsignadosATareaDelegaCorrectamente&lt;/TestId&gt;&#xD;
-    &lt;TestId&gt;MSTest::592539E9-EB53-440A-98BB-7E284BE4BF09::net8.0::Gestores.Test.PruebasGestorTareas.RecursosSinCantidadesDelegaEnLaTareaCorrectamente&lt;/TestId&gt;&#xD;
-  &lt;/TestAncestor&gt;&#xD;
-&lt;/SessionState&gt;</s:String>
+	
 	
 	
 	

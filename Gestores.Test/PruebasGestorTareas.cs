@@ -72,9 +72,17 @@ public class PruebasGestorTareas
     [TestMethod]
     public void BloquearTareaDelegaEnLaTareaCorrectamente()
     {
-        var tarea = new Tarea();
+        var proyecto = new Proyecto("1", "desc", DateTime.Today, new Usuario());
+        var tarea = new Tarea("Limpiar", "Cocina", DateTime.Today, 2);
+        _gu.AgregarAdministrador("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Pass_Juan1", (Usuario?) null);
+        var admin = _gu.Usuarios.First();
         
-        _gt.BloquearTarea(tarea);
+        _gp.AgregarProyecto(proyecto, admin);
+        _gp.AgregarTareaAProyecto(proyecto, tarea, admin);
+
+        var tareaDTO = new TareaDTO { Id = tarea.Id };
+        
+        _gt.BloquearTarea(tareaDTO);
         
         Assert.IsTrue(tarea.Estado == EstadoTarea.Bloqueado);
     }
@@ -82,9 +90,17 @@ public class PruebasGestorTareas
     [TestMethod]
     public void EstablecerTareaPendienteDelegaEnLaTareaCorrectamente()
     {
-        var tarea = new Tarea();
+        var proyecto = new Proyecto("1", "desc", DateTime.Today, new Usuario());
+        var tarea = new Tarea("Limpiar", "Cocina", DateTime.Today, 2);
+        _gu.AgregarAdministrador("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Pass_Juan1", (Usuario?) null);
+        var admin = _gu.Usuarios.First();
         
-        _gt.EstablecerTareaPendiente(tarea);
+        _gp.AgregarProyecto(proyecto, admin);
+        _gp.AgregarTareaAProyecto(proyecto, tarea, admin);
+
+        var tareaDTO = new TareaDTO { Id = tarea.Id };
+        
+        _gt.EstablecerTareaPendiente(tareaDTO);
         
         Assert.IsTrue(tarea.Estado == EstadoTarea.Pendiente);
     }
@@ -92,9 +108,17 @@ public class PruebasGestorTareas
     [TestMethod]
     public void CompletarTareaDelegaEnLaTareaCorrectamente()
     {
-        var tarea = new Tarea();
+        var proyecto = new Proyecto("1", "desc", DateTime.Today, new Usuario());
+        var tarea = new Tarea("Limpiar", "Cocina", DateTime.Today, 2);
+        _gu.AgregarAdministrador("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Pass_Juan1", (Usuario?) null);
+        var admin = _gu.Usuarios.First();
         
-        _gt.CompletarTarea(tarea);
+        _gp.AgregarProyecto(proyecto, admin);
+        _gp.AgregarTareaAProyecto(proyecto, tarea, admin);
+
+        var tareaDTO = new TareaDTO { Id = tarea.Id };
+        
+        _gt.CompletarTarea(tareaDTO);
         
         Assert.IsTrue(tarea.Estado == EstadoTarea.Completado);
     }
@@ -102,13 +126,25 @@ public class PruebasGestorTareas
     [TestMethod]
     public void AgregarDependenciaDelegaEnLaTareaCorrectamente()
     {
-        var tarea = new Tarea();
-        var tareaDependencia = new Tarea();
+        var proyecto = new Proyecto("1", "desc", DateTime.Today, new Usuario());
+        var tarea = new Tarea("Limpiar", "Cocina", DateTime.Today, 2);
+        _gu.AgregarAdministrador("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Pass_Juan1", (Usuario?) null);
+        var admin = _gu.Usuarios.First();
+        
+        _gp.AgregarProyecto(proyecto, admin);
+        _gp.AgregarTareaAProyecto(proyecto, tarea, admin);
+        
+        var tareaDependencia = new Tarea("Limpiar2", "Cocina", DateTime.Today, 2);
+        _gp.AgregarTareaAProyecto(proyecto, tareaDependencia, admin);
         var dependencia = new Dependencia() {Tarea = tareaDependencia};
+
+        var tareaDTO = new TareaDTO { Id = tarea.Id };
+        var tareaDependenciaDTO = new TareaDTO { Id = tareaDependencia.Id };
+        var dependenciaDTO = new DependenciaDTO { Tarea = tareaDependenciaDTO, Tipo = dependencia.Tipo };
+
+        _gt.AgregarDependencia(tareaDTO, dependenciaDTO);
         
-        _gt.AgregarDependencia(tarea, dependencia);
-        
-        CollectionAssert.AreEqual(new List<Dependencia> { dependencia }, tarea.Dependencias);
+        Assert.IsTrue(tarea.Dependencias.First().Tipo == dependencia.Tipo && tarea.Dependencias.First().Tarea.Equals(dependencia.Tarea));
     }
     
     [TestMethod]
@@ -243,4 +279,104 @@ public class PruebasGestorTareas
         Assert.IsFalse(usuarioAsignado1Obtenido.TareasAsignadas.Contains(tarea) || usuarioAsignado2Obtenido.TareasAsignadas.Contains(tarea) || usuarioAsignado3Obtenido.TareasAsignadas.Contains(tarea));
     }
     
+    [TestMethod]
+    public void ModificarDuracion()
+    {
+        var proyecto = new Proyecto("1", "desc", DateTime.Today, new Usuario());
+        var tarea = new Tarea("Limpiar", "Cocina", DateTime.Today, 2);
+        _gu.AgregarAdministrador("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Pass_Juan1", (Usuario?) null);
+        var admin = _gu.Usuarios.First();
+        
+        _gp.AgregarProyecto(proyecto, admin);
+        _gp.AgregarTareaAProyecto(proyecto, tarea, admin);
+        
+        var tareaDTO = new TareaDTO { Id = tarea.Id };
+        
+        _gt.ModificarDuracion(tareaDTO, 4);
+        
+        Assert.IsTrue(tarea.DuracionEnHoras == 4);
+    }
+    
+    [TestMethod]
+    public void MarcarTareaComoAtrasada()
+    {
+        var proyecto = new Proyecto("1", "desc", DateTime.Today, new Usuario());
+        var tarea = new Tarea("Limpiar", "Cocina", DateTime.Today, 2);
+        _gu.AgregarAdministrador("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Pass_Juan1", (Usuario?) null);
+        var admin = _gu.Usuarios.First();
+        
+        _gp.AgregarProyecto(proyecto, admin);
+        _gp.AgregarTareaAProyecto(proyecto, tarea, admin);
+        
+        var tareaDTO = new TareaDTO { Id = tarea.Id };
+        
+        _gt.MarcarTareaComoAtrasada(tareaDTO);
+        
+        Assert.IsTrue(tarea.Atrasada);
+    }
+    
+    [TestMethod]
+    public void MarcarTareaComoNoAtrasada()
+    {
+        var proyecto = new Proyecto("1", "desc", DateTime.Today, new Usuario());
+        var tarea = new Tarea("Limpiar", "Cocina", DateTime.Today, 2) {Atrasada = true};
+        _gu.AgregarAdministrador("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Pass_Juan1", (Usuario?) null);
+        var admin = _gu.Usuarios.First();
+        
+        _gp.AgregarProyecto(proyecto, admin);
+        _gp.AgregarTareaAProyecto(proyecto, tarea, admin);
+        
+        var tareaDTO = new TareaDTO { Id = tarea.Id };
+        
+        _gt.MarcarTareaComoNoAtrasada(tareaDTO);
+        
+        Assert.IsFalse(tarea.Atrasada);
+    }
+    
+    [TestMethod]
+    public void UsoTotalDeRecursoDelegaCorrectamente()
+    {
+        var proyecto = new Proyecto("1", "desc", DateTime.Today, new Usuario());
+        var tarea = new Tarea("Limpiar", "Cocina", DateTime.Today, 2) {Atrasada = true};
+        _gu.AgregarAdministrador("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Pass_Juan1", (Usuario?) null);
+        var admin = _gu.Usuarios.First();
+        
+        _gp.AgregarProyecto(proyecto, admin);
+        _gp.AgregarTareaAProyecto(proyecto, tarea, admin);
+        
+        var recurso = new Recurso {Nombre = "nombre", Tipo = "tipo", Descripcion = "descripcion"};
+        _gr.AgregarRecurso(admin, recurso);
+        
+        _gp.AsignarRecursoATarea(admin, tarea, recurso, 3, proyecto);
+        
+        var tareaDTO = new TareaDTO { Id = tarea.Id };
+        var recursoDTO = new RecursoDTO { Id = recurso.Id };
+        
+        var usoTotal = _gt.UsoTotalDeRecurso(tareaDTO, recursoDTO);
+        
+        Assert.IsTrue(usoTotal == 3);
+    }
+    
+    [TestMethod]
+    public void RecursosUsadosPorTareaDelegaCorrectamente()
+    {
+        var proyecto = new Proyecto("1", "desc", DateTime.Today, new Usuario());
+        var tarea = new Tarea("Limpiar", "Cocina", DateTime.Today, 2) {Atrasada = true};
+        _gu.AgregarAdministrador("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Pass_Juan1", (Usuario?) null);
+        var admin = _gu.Usuarios.First();
+        
+        _gp.AgregarProyecto(proyecto, admin);
+        _gp.AgregarTareaAProyecto(proyecto, tarea, admin);
+        
+        var recurso = new Recurso {Nombre = "nombre", Tipo = "tipo", Descripcion = "descripcion"};
+        _gr.AgregarRecurso(admin, recurso);
+        
+        _gp.AsignarRecursoATarea(admin, tarea, recurso, 3, proyecto);
+        
+        var tareaDTO = new TareaDTO { Id = tarea.Id };
+        
+        var res = _gt.RecursosUsadosPorTarea(tareaDTO);
+        
+        Assert.IsTrue(res.Count == 1);
+    }
 }
