@@ -547,6 +547,4 @@ public class GestorProyectos : IGestorProyectos
         ValidarProyectoPerteneceAListaDeProyectos(proyecto);
         proyecto.Lider = null;
     }
-    
-    
 }
