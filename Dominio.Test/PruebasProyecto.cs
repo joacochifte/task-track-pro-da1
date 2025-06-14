@@ -1304,7 +1304,7 @@ public class PruebasProyecto
         proyecto.AgregarTarea(tarea, admin);
         proyecto.AsignarMiembroATarea(admin,tarea,admin);
         
-        var resultado = proyecto.ObtenerMiembrosNoAsignadosATarea(tarea);
+        var resultado = proyecto.MiembrosDisponiblesParaTarea(tarea);
         
         Assert.IsTrue(resultado.Contains(u2));
         Assert.IsTrue(resultado.Contains(u3));

@@ -1,5 +1,4 @@
-﻿using Dominio.Enums;
-using Dominio.Excepciones;
+﻿using Dominio.Excepciones;
 using Dominio.Helpers;
 
 namespace Dominio;
@@ -41,13 +40,11 @@ public class Proyecto : EntidadBase
     }
 
     public DateTime FechaFinalizacion => FechaInicio.AddHours(DuracionEnHoras);
-    
     public List<Usuario> MiembrosDelProyecto { get; set; } = [];
-    
     public List<Tarea> Tareas { get; } = [];
     public Usuario? Administrador { get; set; }
     public Usuario? Lider { get; set; }
-    public int DuracionEnHoras { get; private set; } = 0;
+    public int DuracionEnHoras { get; private set; }
     private CalculadorDisponibilidadDeRecursos _calculadorRecursos;
     public Proyecto()
     {
@@ -91,7 +88,7 @@ public class Proyecto : EntidadBase
      
     public void AgregarTarea(Tarea tarea, Usuario usuarioQueIntentaAgregar)
     {
-        ValidarPermisosDeLideres(usuarioQueIntentaAgregar);
+        ValidarPermisosDeLider(usuarioQueIntentaAgregar);
         if (Tareas.Any(t => t.Titulo == tarea.Titulo))
         {
             throw new InvalidOperationException("Ya existe una tarea con ese título.");
@@ -106,8 +103,8 @@ public class Proyecto : EntidadBase
 
     public void AsignarMiembroATarea(Usuario miembroDeProyecto, Tarea tarea, Usuario usuarioQueIntentaAsignar)
     {
-        ValidarPermisosDeLideres(usuarioQueIntentaAsignar);
-        ValidarTareaSeAsignaAMiembroDeProyecto(miembroDeProyecto);
+        ValidarPermisosDeLider(usuarioQueIntentaAsignar);
+        ValidarMiembroPerteneceAProyecto(miembroDeProyecto);
         ValidarTareaPerteneceAlProyecto(tarea);
         
         tarea.UsuariosAsignados.Add(miembroDeProyecto);
@@ -116,7 +113,7 @@ public class Proyecto : EntidadBase
     
     public void EliminarAsignacionDeTarea(Usuario miembroDeProyecto, Tarea tarea, Usuario usuarioQueIntentaDesasignar)
     {
-        ValidarPermisosDeLideres(usuarioQueIntentaDesasignar);
+        ValidarPermisosDeLider(usuarioQueIntentaDesasignar);
         ValidarQueExisteLaAsignacionTareaUsuario(tarea, miembroDeProyecto);
         
         tarea.UsuariosAsignados.Remove(miembroDeProyecto);
@@ -137,7 +134,7 @@ public class Proyecto : EntidadBase
         }
     }
         
-    private void ValidarPermisosDeLideres(Usuario usuario)
+    private void ValidarPermisosDeLider(Usuario usuario)
     {
         if (!UsuarioTienePermisosDeLider(usuario))
         {
@@ -150,7 +147,7 @@ public class Proyecto : EntidadBase
         return usuario.Equals(Lider) || usuario.Equals(Administrador) || usuario.EsAdminSistema;
     }
     
-    private void ValidarTareaSeAsignaAMiembroDeProyecto(Usuario usuario)
+    private void ValidarMiembroPerteneceAProyecto(Usuario usuario)
     {
         if (!MiembrosDelProyecto.Contains(usuario))
         {
@@ -262,7 +259,7 @@ public class Proyecto : EntidadBase
         DuracionEnHoras = calculadorRutaCritica.DuracionEnHoras;
         return camino;
     }
-    public List<Usuario> ObtenerMiembrosNoAsignadosATarea(Tarea tarea)
+    public List<Usuario> MiembrosDisponiblesParaTarea(Tarea tarea)
     {
         return MiembrosDelProyecto.Where(u => !tarea.UsuariosAsignados.Contains(u)).ToList();
     }

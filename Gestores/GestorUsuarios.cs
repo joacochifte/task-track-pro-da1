@@ -227,7 +227,7 @@ public class GestorUsuarios : IGestorUsuarios
     }
     public List<Usuario> MiembrosDelProyectoNoAsignadosATarea(Proyecto proyecto, Tarea tarea)
     {
-        return proyecto.ObtenerMiembrosNoAsignadosATarea(tarea);
+        return proyecto.MiembrosDisponiblesParaTarea(tarea);
     }
 
     public void ModificarContrasena(int usuarioId, string antiguaContrasena, string nuevaContrasena)
