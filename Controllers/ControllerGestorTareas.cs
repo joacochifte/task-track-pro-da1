@@ -12,39 +12,39 @@ public class ControllerGestorTareas
         _gestorTareas = gestor;
     }
     
-    public List<RecursoDTO> RecursosSinCantidades(TareaAsignadosDTO tareaDTO)
+    public List<RecursoDTO> RecursosSinCantidades(TareaAsignadosDTO tareaDto)
     {
-        return _gestorTareas.RecursosSinCantidades(tareaDTO);
+        return _gestorTareas.RecursosSinCantidades(tareaDto);
     }
 
-    public void BloquearTarea(TareaDTO tareaDTO)
+    public void BloquearTarea(TareaDTO tareaDto)
     {
-        _gestorTareas.BloquearTarea(tareaDTO);
+        _gestorTareas.BloquearTarea(tareaDto);
     }
     
-    public void EstablecerTareaPendiente(TareaDTO tareaDTO)
+    public void EstablecerTareaPendiente(TareaDTO tareaDto)
     {
-        _gestorTareas.EstablecerTareaPendiente(tareaDTO);
+        _gestorTareas.EstablecerTareaPendiente(tareaDto);
     }
     
-    public void CompletarTarea(TareaDTO tareaDTO)
+    public void CompletarTarea(TareaDTO tareaDto)
     {
-        _gestorTareas.CompletarTarea(tareaDTO);
+        _gestorTareas.CompletarTarea(tareaDto);
     }
     
-    public void AgregarDependencia(TareaDTO tareaDTO, DependenciaDTO dependenciaDTO)
+    public void AgregarDependencia(TareaDTO tareaDto, DependenciaDTO dependenciaDto)
     {
-        _gestorTareas.AgregarDependencia(tareaDTO, dependenciaDTO);
+        _gestorTareas.AgregarDependencia(tareaDto, dependenciaDto);
     }
     
-    public void EliminarDependencia(TareaDTO tareaDTO, int dependenciaId)
+    public void EliminarDependencia(TareaDTO tareaDto, int dependenciaId)
     {
-        _gestorTareas.EliminarDependencia(tareaDTO, dependenciaId);
+        _gestorTareas.EliminarDependencia(tareaDto, dependenciaId);
     }
 
-    public void ModificarDuracionDeTarea(TareaDTO tareaDTO, int duracion)
+    public void ModificarDuracionDeTarea(TareaDTO tareaDto, int duracion)
     {
-        _gestorTareas.ModificarDuracion(tareaDTO, duracion);
+        _gestorTareas.ModificarDuracion(tareaDto, duracion);
     }
     
     public void MarcarTareaComoAtrasada(TareaDTO tareaDto)

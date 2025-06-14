@@ -39,15 +39,15 @@ public class ControllerGestorUsuarios
         _gu.MarcarAlertaComoVista(idUsuario, tituloAlerta);
     }
 
-    public List<UsuarioResumenDTO> MiembrosDisponiblesParaAgregarAProyecto(ProyectoParticipantesDTO proyectoDTO)
+    public List<UsuarioResumenDTO> MiembrosDisponiblesParaAgregarAProyecto(ProyectoParticipantesDTO proyectoDto)
     {
-        return _gu.MiembrosDisponiblesParaAgregarAProyecto(proyectoDTO);
+        return _gu.MiembrosDisponiblesParaAgregarAProyecto(proyectoDto);
     }
 
-    public List<UsuarioResumenDTO> MiembrosDelProyectoNoAsignadosATarea(ProyectoParticipantesDTO proyectoDTO,
-        TareaAsignadosDTO tareaDTO)
+    public List<UsuarioResumenDTO> MiembrosDelProyectoNoAsignadosATarea(ProyectoParticipantesDTO proyectoDto,
+        TareaAsignadosDTO tareaDto)
     {
-        return _gu.MiembrosDelProyectoNoAsignadosATarea(proyectoDTO, tareaDTO);
+        return _gu.MiembrosDelProyectoNoAsignadosATarea(proyectoDto, tareaDto);
     }
     
     public void ModificarContrasena(int usuarioId, string antiguaContrasena, string nuevaContrasena)
@@ -56,47 +56,47 @@ public class ControllerGestorUsuarios
     }
     
     public void AgregarUsuario(string nombre, string apellido, string email, DateTime fechaNacimiento,
-        string contrasena, UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDTO)
+        string contrasena, UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDto)
     {
-        _gu.AgregarUsuario(nombre, apellido,  email, fechaNacimiento, contrasena, usuarioQueRealizaOperacionDTO);
+        _gu.AgregarUsuario(nombre, apellido,  email, fechaNacimiento, contrasena, usuarioQueRealizaOperacionDto);
     }
     
     public void AgregarAdministrador(string nombre, string apellido, string email, DateTime fechaNacimiento,
-        string contrasena, UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDTO)
+        string contrasena, UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDto)
     {
-        _gu.AgregarAdministrador(nombre, apellido,  email, fechaNacimiento, contrasena, usuarioQueRealizaOperacionDTO);
+        _gu.AgregarAdministrador(nombre, apellido,  email, fechaNacimiento, contrasena, usuarioQueRealizaOperacionDto);
     }
     
-    public void EliminarUsuario(string email, UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDTO)
+    public void EliminarUsuario(string email, UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDto)
     {
-        _gu.EliminarUsuario(email, usuarioQueRealizaOperacionDTO);
+        _gu.EliminarUsuario(email, usuarioQueRealizaOperacionDto);
     }
     
     public void ModificarNombre(string email, string nuevoNombre,
-        UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDTO)
+        UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDto)
     {
-        _gu.ModificarNombre(email, nuevoNombre, usuarioQueRealizaOperacionDTO);
+        _gu.ModificarNombre(email, nuevoNombre, usuarioQueRealizaOperacionDto);
     }
         
     public void ModificarApellido(string email, string nuevoApellido,
-        UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDTO)
+        UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDto)
     {
-        _gu.ModificarApellido(email, nuevoApellido, usuarioQueRealizaOperacionDTO);
+        _gu.ModificarApellido(email, nuevoApellido, usuarioQueRealizaOperacionDto);
     }
         
     public void ModificarEmail(string email, string nuevoApellido,
-        UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDTO)
+        UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDto)
     {
-        _gu.ModificarEmail(email, nuevoApellido, usuarioQueRealizaOperacionDTO);
+        _gu.ModificarEmail(email, nuevoApellido, usuarioQueRealizaOperacionDto);
     }
     
-    public string ResetearContrasena(string email, UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDTO)
+    public string ResetearContrasena(string email, UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDto)
     {
-        return _gu.ResetearContrasena(email, usuarioQueRealizaOperacionDTO);
+        return _gu.ResetearContrasena(email, usuarioQueRealizaOperacionDto);
     }
     
-    public void RestablecerContrasenaPorDefecto(string email, UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDTO)
+    public void RestablecerContrasenaPorDefecto(string email, UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDto)
     {
-        _gu.RestablecerContrasenaPorDefecto(email, usuarioQueRealizaOperacionDTO);
+        _gu.RestablecerContrasenaPorDefecto(email, usuarioQueRealizaOperacionDto);
     }
 }
