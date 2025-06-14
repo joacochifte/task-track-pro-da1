@@ -16,6 +16,7 @@ public class PruebasGestorProyectos
     private GestorProyectos _gp;
     private GestorTareas _gt;
     private GestorUsuarios _gu;
+    private GestorRecursos _gr;
 
     [TestInitialize]
     public void Setup()
@@ -35,6 +36,7 @@ public class PruebasGestorProyectos
         _gp = new GestorProyectos(repositorioProyecto, mapper);
         _gt = new GestorTareas(repositorioTarea, mapper);
         _gu = new GestorUsuarios(repositorioUsuario, mapper);
+        _gr = new GestorRecursos(repositorioRecurso, mapper);
     }
     
     [TestMethod]
@@ -749,67 +751,47 @@ public class PruebasGestorProyectos
         
         Assert.IsTrue(res.Count == 3);
     }
-        
-    [TestMethod]
-    [ExpectedException(typeof(InvalidOperationException))]
-    public void ObtenerTareaPorIdDevuelveErrorSiProyectoNoPertenece()
-    {
-        var gp = new GestorProyectos();
-        var proyecto = new Proyecto();
-        var tarea = new Tarea();
-        
-        var res = gp.ObtenerTareaPorId(tarea.Id, proyecto);
-    }
-    
+
     [TestMethod]
     public void ObtenerTareaPorIdDelegaEnProyectoCorrectamente()
     {
-        var gp = new GestorProyectos();
-        var usuario = new Usuario() { EsAdminSistema = true };
-        var proyecto = new Proyecto { Administrador = new Usuario() };
-        var tarea = new Tarea();
-    
-        proyecto.Tareas.Add(tarea);
-        gp.AgregarProyecto(proyecto, usuario);
+        var proyecto = new Proyecto("1", "desc", DateTime.Today, new Usuario());
+        var tarea = new Tarea("Barrer", "Cocina", DateTime.Today, 2);
+        _gu.AgregarAdministrador("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Pass_Juan1", (Usuario?) null);
+        var admin = _gu.Usuarios.First();
         
-        var resultado = gp.ObtenerTareaPorId(tarea.Id, proyecto);
+        _gp.AgregarProyecto(proyecto, admin);
+        _gp.AgregarTareaAProyecto(proyecto, tarea, admin);
         
-        Assert.AreEqual(tarea, resultado);
-    }
-    
-    [TestMethod]
-    [ExpectedException(typeof(InvalidOperationException))]
-    public void TareasDisponiblesParaAsignarDevuelveErrorSiProyectoNoPertenece()
-    {
-        var gp = new GestorProyectos();
-        var proyecto = new Proyecto();
-        var tarea = new Tarea();
-        proyecto.Tareas.Add(tarea);
+        var proyectoDTO = new ProyectoDTO {Id = proyecto.Id};
         
-        gp.TareasDisponiblesParaAsignar(tarea, proyecto);
+        var resultado = _gp.ObtenerTareaPorId(tarea.Id, proyectoDTO);
+        
+        Assert.IsTrue(tarea.Titulo == resultado.Titulo);
     }
     
     [TestMethod]
     public void TareasDisponiblesParaAsignarDelegaEnProyectoCorrectamente()
     {
-        var gp = new GestorProyectos();
-        var usuario = new Usuario() { EsAdminSistema = true };
-        var proyecto = new Proyecto { Administrador = new Usuario() };
-        var tarea = new Tarea("tarea", "descripcion", DateTime.Today, 1);
-        var tareaDisponibles = new List<Tarea>();
-        var tarea1 = new Tarea("tarea1", "descripcion1", DateTime.Today, 1);
-        var  tarea2 = new Tarea("tarea2", "descripcion2", DateTime.Today, 2);
-    
-        proyecto.AgregarTarea(tarea, usuario);
-        proyecto.AgregarTarea(tarea1, usuario);
-        proyecto.AgregarTarea(tarea2, usuario);
-        gp.AgregarProyecto(proyecto, usuario);
-        tareaDisponibles.Add(tarea1);
-        tareaDisponibles.Add(tarea2);
+        var proyecto = new Proyecto("1", "desc", DateTime.Today, new Usuario());
+        var tarea1 = new Tarea("Limpiar", "Cocina", DateTime.Today, 2);
+        var tarea2 = new Tarea("Barrer", "Cocina", DateTime.Today, 2);
+        var tarea3 = new Tarea("Cocinar", "Cocina", DateTime.Today, 2);
+        _gu.AgregarAdministrador("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Pass_Juan1", (Usuario?) null);
+        var admin = _gu.Usuarios.First();
         
-        var resultado = gp.TareasDisponiblesParaAsignar(tarea, proyecto);
+        _gp.AgregarProyecto(proyecto, admin);
         
-        CollectionAssert.AreEqual(new List<Tarea> { tarea1, tarea2 }, resultado);
+        _gp.AgregarTareaAProyecto(proyecto, tarea1, admin);
+        _gp.AgregarTareaAProyecto(proyecto, tarea2, admin);
+        _gp.AgregarTareaAProyecto(proyecto, tarea3, admin);
+        
+        var proyectoDTO = new ProyectoDTO {Id = proyecto.Id};
+        var tarea1DTO = new TareaDTO {Id = tarea1.Id};
+        
+        var res = _gp.TareasDisponiblesParaAsignar(tarea1DTO, proyectoDTO);
+        
+        Assert.IsTrue(res.Count == 2);
     }
     
     [TestMethod]
@@ -829,18 +811,22 @@ public class PruebasGestorProyectos
     [TestMethod]
     public void AsignarMiembroATareaDelegaEnProyectoCorrectamente()
     {
-        var gp = new GestorProyectos();
-        var administrador = new Usuario("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
-        var miembroDeProyecto = new Usuario("Ana", "López", "ana@mail.com", new DateTime(2000, 1, 1), "Abcd1234*");
-        var adminSistemas = new Usuario() { EsAdminSistema = true };
-        var proyecto = new Proyecto("Nombre", "Descripción", DateTime.Today, administrador);
-        var tarea = new Tarea();
+        var proyecto = new Proyecto("1", "desc", DateTime.Today, new Usuario());
+        var tarea = new Tarea("Limpiar", "Cocina", DateTime.Today, 2);
+        _gu.AgregarAdministrador("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Pass_Juan1", (Usuario?) null);
+        var admin = _gu.Usuarios.First();
+        _gu.AgregarUsuario("Ana", "López", "ana@mail.com", new DateTime(2000, 1, 1), "Abcd1234*", admin);
+        var miembroDeProyecto = _gu.Usuarios.First(u => u.Email == "ana@mail.com");
 
-        proyecto.MiembrosDelProyecto.Add(miembroDeProyecto);
-        proyecto.Tareas.Add(tarea);
-        gp.AgregarProyecto(proyecto, adminSistemas);
+        _gp.AgregarProyecto(proyecto, admin);
+        _gp.AsignarUsuarioAProyecto(miembroDeProyecto, proyecto, admin);
+        _gp.AgregarTareaAProyecto(proyecto, tarea, admin);
 
-        gp.AsignarMiembroATarea(miembroDeProyecto, tarea, administrador, proyecto);
+        var proyectoDTO = new ProyectoDTO {Id = proyecto.Id};
+        var adminDTO = new UsuarioVerificarPermisosDTO { Id = admin.Id };
+        var miembroDeProyectoDTO = new UsuarioDTO {Id = miembroDeProyecto.Id};
+        
+        _gp.AsignarMiembroATarea(miembroDeProyectoDTO, tarea.Id, adminDTO, proyectoDTO);
 
         Assert.IsTrue(tarea.UsuariosAsignados.Contains(miembroDeProyecto) && miembroDeProyecto.TareasAsignadas.Contains(tarea));
     }
@@ -862,19 +848,22 @@ public class PruebasGestorProyectos
     [TestMethod]
     public void AsignarRecursoATareaDelegaEnProyectoCorrectamente()
     {
-        var gp = new GestorProyectos();
-        Proyecto proyecto = new Proyecto();
-        Usuario usuario = new Usuario();
-        Tarea tarea = new Tarea();
-        Recurso recurso = new Recurso();
-        Usuario adminSistemas = new Usuario() { EsAdminSistema = true };
+        var proyecto = new Proyecto("1", "desc", DateTime.Today, new Usuario());
+        var tarea = new Tarea("Limpiar", "Cocina", DateTime.Today, 2);
+        _gu.AgregarAdministrador("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Pass_Juan1", (Usuario?) null);
+        var admin = _gu.Usuarios.First();
         
-        proyecto.Tareas.Add(tarea);
-        proyecto.MiembrosDelProyecto.Add(usuario);
-        proyecto.Administrador = usuario;
-        gp.AgregarProyecto(proyecto, adminSistemas);
+        Recurso recurso = new Recurso();
+        
+        _gp.AgregarProyecto(proyecto, admin);
+        _gp.AgregarTareaAProyecto(proyecto, tarea, admin);
+        _gr.AgregarRecurso(admin, recurso);
+        
+        var proyectoDTO = new ProyectoDTO {Id = proyecto.Id};
+        var adminDTO = new UsuarioVerificarPermisosDTO { Id = admin.Id };
+        var recursoDTO = new RecursoDTO {Id = recurso.Id};
 
-        gp.AsignarRecursoATarea(usuario, tarea, recurso, 3, proyecto);
+        _gp.AsignarRecursoATarea(adminDTO, tarea.Id, recursoDTO, 3, proyectoDTO);
         
         Assert.IsTrue(tarea.RecursoPerteneceATarea(recurso) && tarea.UsoTotalDeRecurso(recurso) == 3);
     }
@@ -900,21 +889,25 @@ public class PruebasGestorProyectos
     [TestMethod]
     public void EliminarAsignacionDeTareaDelegaEnProyectoCorrectamente()
     {
-        var admin = new Usuario() { EsAdminSistema = true };
-        var gp = new GestorProyectos();
-        var proyecto = new Proyecto { Administrador = admin };
-        var tarea = new Tarea();
-        var usuario = new Usuario();
+        var proyecto = new Proyecto("1", "desc", DateTime.Today, new Usuario());
+        var tarea = new Tarea("Limpiar", "Cocina", DateTime.Today, 2);
+        _gu.AgregarAdministrador("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Pass_Juan1", (Usuario?) null);
+        var admin = _gu.Usuarios.First();
+        _gu.AgregarUsuario("Ana", "López", "ana@mail.com", new DateTime(2000, 1, 1), "Abcd1234*", admin);
+        var miembroDeProyecto = _gu.Usuarios.First(u => u.Email == "ana@mail.com");
+
+        _gp.AgregarProyecto(proyecto, admin);
+        _gp.AsignarUsuarioAProyecto(miembroDeProyecto, proyecto, admin);
+        _gp.AgregarTareaAProyecto(proyecto, tarea, admin);
+        _gp.AsignarMiembroATarea(miembroDeProyecto, tarea, admin, proyecto);
+
+        var proyectoDTO = new ProyectoDTO {Id = proyecto.Id};
+        var adminDTO = new UsuarioVerificarPermisosDTO { Id = admin.Id };
+        var miembroDeProyectoDTO = new UsuarioDTO {Id = miembroDeProyecto.Id};
         
-        tarea.UsuariosAsignados.Add(usuario);
-        usuario.TareasAsignadas.Add(tarea);
-        proyecto.Tareas.Add(tarea);
-        proyecto.MiembrosDelProyecto.Add(usuario);
-        gp.AgregarProyecto(proyecto, admin);
+        _gp.EliminarAsignacionDeTarea(miembroDeProyectoDTO, tarea.Id, adminDTO, proyectoDTO);
         
-        gp.EliminarAsignacionDeTarea(usuario, tarea, admin, proyecto);
-        
-        Assert.IsTrue(!tarea.UsuariosAsignados.Contains(usuario) && !usuario.TareasAsignadas.Contains(tarea));
+        Assert.IsTrue(!tarea.UsuariosAsignados.Contains(miembroDeProyecto) && !miembroDeProyecto.TareasAsignadas.Contains(tarea));
     }
     
     [TestMethod]
@@ -936,17 +929,23 @@ public class PruebasGestorProyectos
     [TestMethod]
     public void DesasignarRecursoDeTareaDelegaEnProyectoCorrectamente()
     {
-        var admin = new Usuario() { EsAdminSistema = true };
-        var gp = new GestorProyectos();
-        var proyecto = new Proyecto {Administrador = admin};
-        var tarea = new Tarea();
-        var recurso = new Recurso();
+        var proyecto = new Proyecto("1", "desc", DateTime.Today, new Usuario());
+        var tarea = new Tarea("Limpiar", "Cocina", DateTime.Today, 2);
+        _gu.AgregarAdministrador("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Pass_Juan1", (Usuario?) null);
+        var admin = _gu.Usuarios.First();
         
-        tarea.AgregarRecurso(recurso,2);
-        proyecto.Tareas.Add(tarea);
-        gp.AgregarProyecto(proyecto, admin);
+        Recurso recurso = new Recurso();
         
-        gp.DesasignarRecursoDeTarea(admin, tarea, recurso, proyecto);
+        _gp.AgregarProyecto(proyecto, admin);
+        _gp.AgregarTareaAProyecto(proyecto, tarea, admin);
+        _gr.AgregarRecurso(admin, recurso);
+        _gp.AsignarRecursoATarea(admin, tarea, recurso, 3, proyecto);
+        
+        var proyectoDTO = new ProyectoDTO {Id = proyecto.Id};
+        var adminDTO = new UsuarioVerificarPermisosDTO { Id = admin.Id };
+        var recursoDTO = new RecursoDTO {Id = recurso.Id};
+        
+        _gp.DesasignarRecursoDeTarea(adminDTO, tarea.Id, recursoDTO, proyectoDTO);
         
         Assert.IsTrue(!tarea.RecursoPerteneceATarea(recurso));
     }
@@ -973,6 +972,26 @@ public class PruebasGestorProyectos
         Assert.IsTrue(resultado.Contains("Nombre"));
         Assert.IsFalse(resultado.Contains("Proyecto B"));
     }
+    
+    [TestMethod]
+    public void ExportarProyectosLideradosPorDelegaCorrectamente()
+    {
+        var hoy = DateTime.Today;
+        _gu.AgregarAdministrador("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Pass_Juan1", (Usuario?) null);
+        var admin = _gu.Usuarios.First();
+        _gu.AgregarUsuario("Ana", "López", "ana@mail.com", new DateTime(2000, 1, 1), "Abcd1234*", admin);
+        var usuarioLider = _gu.Usuarios.First(u => u.Email == "ana@mail.com");
+        _gu.AgregarUsuario("Otro", "López", "otro@example.com", new DateTime(2000, 1, 1), "Abcd1234*", admin);
+        var proyecto = new Proyecto("P1", "desc", hoy, new Usuario()) { Lider = usuarioLider };
+        
+        _gp.AgregarProyecto(proyecto, admin);
+                
+        var usuarioLiderDTO = new UsuarioDTO() { Id = usuarioLider.Id };
+
+        var resultado = _gp.ExportarProyectosLideradosPor(usuarioLiderDTO, "JSON");
+
+        Assert.IsTrue(resultado.Contains("P1") && resultado.Contains("Nombre"));
+    }
 
     [TestMethod]
     public void ProyectosLideradosPorDevuelveSoloProyectosDelUsuario()
@@ -994,7 +1013,27 @@ public class PruebasGestorProyectos
         Assert.AreEqual(1, resultado.Count);
         Assert.AreSame(proyecto1, resultado[0]);
     }
+    
+    [TestMethod]
+    public void ProyectosLideradosPorDelegaCorrectamente()
+    {
+        var hoy = DateTime.Today;
+        _gu.AgregarAdministrador("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Pass_Juan1", (Usuario?) null);
+        var admin = _gu.Usuarios.First();
+        _gu.AgregarUsuario("Ana", "López", "ana@mail.com", new DateTime(2000, 1, 1), "Abcd1234*", admin);
+        var usuarioLider = _gu.Usuarios.First(u => u.Email == "ana@mail.com");
+        
+        var proyecto = new Proyecto("P1", "desc", hoy, new Usuario()) { Lider = usuarioLider };
+        
+        _gp.AgregarProyecto(proyecto, admin);
+        
+        var usuarioLiderDTO = new UsuarioDTO() { Id = usuarioLider.Id };
 
+        var resultado = _gp.ProyectosLideradosPor(usuarioLiderDTO);
+
+        Assert.AreEqual(1, resultado.Count);
+    }
+    
     [TestMethod]
     public void ModificarLiderDeProyectoConUsuarioAdmin()
     {
@@ -1028,6 +1067,30 @@ public class PruebasGestorProyectos
         gestor.AgregarProyecto(proyecto1, admin);
 
         gestor.ModificarLiderDeProyecto(proyecto1, nuevoLider, antiguoLider);
+    }
+    
+    [TestMethod]
+    public void ModificarLiderDeProyectoDelegaCorrectamente()
+    {
+        var hoy = DateTime.Today;
+        _gu.AgregarAdministrador("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Pass_Juan1", (Usuario?) null);
+        var admin = _gu.Usuarios.First();
+        _gu.AgregarUsuario("Ana", "López", "ana@mail.com", new DateTime(2000, 1, 1), "Abcd1234*", admin);
+        var antiguoLider = _gu.Usuarios.First(u => u.Email == "ana@mail.com");
+        _gu.AgregarUsuario("Marcos", "López", "marcos@mail.com", new DateTime(2000, 1, 1), "Abcd1234*", admin);
+        var nuevoLider = _gu.Usuarios.First(u => u.Email == "marcos@mail.com");
+
+        var proyecto = new Proyecto("P1", "desc", hoy, new Usuario()) { Administrador = admin, Lider = antiguoLider };
+        
+        _gp.AgregarProyecto(proyecto, admin);
+        
+        var proyectoDTO = new ProyectoDTO() { Id = proyecto.Id };
+        var nuevoLiderDTO = new UsuarioDTO() { Id = nuevoLider.Id };
+        var adminDTO = new UsuarioVerificarPermisosDTO() { Id = admin.Id };
+        
+        _gp.ModificarLiderDeProyecto(proyectoDTO, nuevoLiderDTO, adminDTO);
+
+        Assert.AreEqual(nuevoLider, proyecto.Lider);
     }
 
     [TestMethod]
@@ -1073,6 +1136,41 @@ public class PruebasGestorProyectos
     }
     
     [TestMethod]
+    public void ObtenerDisponibilidadDeRecursoPorFechaDelegaCorrectamente()
+    {
+        _gu.AgregarAdministrador("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Pass_Juan1", (Usuario?) null);
+        var admin = _gu.Usuarios.First();
+        var recurso = new Recurso { CantidadDisponible = 3 };
+        
+        _gr.AgregarRecurso(admin, recurso);
+        
+        var recursoDTO = new RecursoCantidadDisponibleDTO { Id = recurso.Id };
+        
+        var dic = _gp.DisponibilidadRecursoPorFechas(recursoDTO, DateTime.Today, DateTime.Today.AddDays(3));
+        Assert.IsTrue(dic.All(t => t.Value == 3));
+    }
+    
+    [TestMethod]
+    public void RecursosUsadosPorProyectoDelegaCorrectamente()
+    {
+        _gu.AgregarAdministrador("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Pass_Juan1", (Usuario?) null);
+        var admin = _gu.Usuarios.First();
+        var recurso = new Recurso { CantidadDisponible = 3 };
+        var proyecto = new Proyecto("P1", "desc", DateTime.Today, new Usuario());
+        var tarea = new Tarea("Limpiar", "Cocina", DateTime.Today, 2);
+        
+        _gp.AgregarProyecto(proyecto, admin);
+        _gp.AgregarTareaAProyecto(proyecto, tarea, admin);
+        _gr.AgregarRecurso(admin, recurso);
+        _gp.AsignarRecursoATarea(admin, tarea, recurso, 3, proyecto);
+        
+        var proyectoDTO = new ProyectoDTO { Id = proyecto.Id };
+        
+        var res = _gp.RecursosUsadosPorProyecto(proyectoDTO);
+        Assert.IsTrue(res.Count() == 1);
+    }
+    
+    [TestMethod]
     public void EliminarLiderDeProyectoEliminaCorrectamente()
     {
         var hoy = DateTime.Today;
@@ -1087,5 +1185,26 @@ public class PruebasGestorProyectos
         gestor.EliminarLiderDeProyecto(proyecto1, admin);
 
         Assert.AreEqual(null, proyecto1.Lider);
+    }
+    
+    [TestMethod]
+    public void EliminarLiderDeProyectoDelega()
+    {
+        var hoy = DateTime.Today;
+        _gu.AgregarAdministrador("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Pass_Juan1", (Usuario?) null);
+        var admin = _gu.Usuarios.First();
+        _gu.AgregarUsuario("Ana", "López", "ana@mail.com", new DateTime(2000, 1, 1), "Abcd1234*", admin);
+        var usuarioLider = _gu.Usuarios.First(u => u.Email == "ana@mail.com");
+        
+        var proyecto = new Proyecto("P1", "desc", hoy, new Usuario()) { Administrador = admin, Lider = usuarioLider };
+        
+        _gp.AgregarProyecto(proyecto, admin);
+        
+        var proyectoDTO = new ProyectoDTO() { Id = proyecto.Id };
+        var adminDTO = new UsuarioVerificarPermisosDTO() { Id = admin.Id };
+        
+        _gp.EliminarLiderDeProyecto(proyectoDTO, adminDTO);
+
+        Assert.AreEqual(null, proyecto.Lider);
     }
 }

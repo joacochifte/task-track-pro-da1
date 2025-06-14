@@ -365,7 +365,7 @@ public class GestorProyectos : IGestorProyectos
     
     public TareaDTO ObtenerTareaPorId(int tareaId, ProyectoDTO proyectoDTO)
     {
-        var proyecto = _mapper.Map<Proyecto>(proyectoDTO.Id);
+        var proyecto = _mapper.MapProyecto(proyectoDTO);
         var tarea = proyecto.ObtenerTareaPorId(tareaId);
         var tareaDTO = _mapper.Map<TareaDTO>(tarea);
         tareaDTO.IdProyecto = proyecto.Id;
@@ -380,7 +380,7 @@ public class GestorProyectos : IGestorProyectos
     
     public List<TareaIdTituloDTO> TareasDisponiblesParaAsignar(TareaDTO tareaDTO, ProyectoDTO proyectoDTO)
     {
-        Proyecto proyecto = _mapper.Map<Proyecto>(proyectoDTO.Id);
+        Proyecto proyecto = _mapper.MapProyecto(proyectoDTO);
         Tarea tarea = proyecto.ObtenerTareaPorId(tareaDTO.Id);
         List<Tarea> tareas = TareasDisponiblesParaAsignar(tarea, proyecto);
         return _mapper.Map<List<TareaIdTituloDTO>>(tareas);
