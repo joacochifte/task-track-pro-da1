@@ -383,8 +383,15 @@ else
                 {
                     AccionAlForzar = () =>
                     {
-                        Gp.AsignarRecursoATarea((UsuarioVerificarPermisosDTO) UsuarioLogueado, _tarea.Id, recursoAAsignar, _cantidadRecursos, _proyecto);
-                        Navigation.NavigateTo(Navigation.Uri, forceLoad: true);
+                        try
+                        {
+                            Gp.AsignarRecursoATarea((UsuarioVerificarPermisosDTO)UsuarioLogueado, _tarea.Id, recursoAAsignar, _cantidadRecursos, _proyecto);
+                            Navigation.NavigateTo(Navigation.Uri, forceLoad: true);
+                        }
+                        catch (InvalidOperationException e)
+                        {
+                            _errorModal?.Mostrar(e.Message);
+                        }
                     },
                     Recurso = (RecursoCantidadDisponibleDTO) recursoAAsignar,
                     CantidadNecesaria = _cantidadRecursos,

@@ -215,7 +215,7 @@ namespace DataAccess.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("Duracion")
+                    b.Property<int>("DuracionEnHoras")
                         .HasColumnType("int");
 
                     b.Property<int>("Estado")
@@ -233,8 +233,8 @@ namespace DataAccess.Migrations
                     b.Property<int>("FinMasTemprano")
                         .HasColumnType("int");
 
-                    b.Property<float>("Holgura")
-                        .HasColumnType("real");
+                    b.Property<int>("Holgura")
+                        .HasColumnType("int");
 
                     b.Property<int?>("ProyectoId")
                         .HasColumnType("int");
