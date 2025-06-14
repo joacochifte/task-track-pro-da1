@@ -11,32 +11,32 @@ public class ControllerGestorProyectos
         _gestorProyectos = gestorProyectos;
     }
     
-    public void AgregarProyecto(string nombre, string descripcion, DateTime fechaInicio, UsuarioDTO adminDTO,
-        UsuarioVerificarPermisosDTO usuarioQueIntentaAgregarDTO)
+    public void AgregarProyecto(string nombre, string descripcion, DateTime fechaInicio, UsuarioDTO adminDto,
+        UsuarioVerificarPermisosDTO usuarioQueIntentaAgregarDto)
     {
-        _gestorProyectos.AgregarProyecto(nombre, descripcion, fechaInicio, adminDTO, usuarioQueIntentaAgregarDTO);
+        _gestorProyectos.AgregarProyecto(nombre, descripcion, fechaInicio, adminDto, usuarioQueIntentaAgregarDto);
     }
     
-    public void AgregarProyecto(ProyectoDTO proyecto, UsuarioVerificarPermisosDTO usuarioQueIntentaAgregarDTO)
+    public void AgregarProyecto(ProyectoDTO proyecto, UsuarioVerificarPermisosDTO usuarioQueIntentaAgregarDto)
     {
-        _gestorProyectos.AgregarProyecto(proyecto, usuarioQueIntentaAgregarDTO);
+        _gestorProyectos.AgregarProyecto(proyecto, usuarioQueIntentaAgregarDto);
     }
     
-    public void EliminarProyecto(int proyectoId, UsuarioVerificarPermisosDTO usuarioQueIntentaAgregarDTO)
+    public void EliminarProyecto(int proyectoId, UsuarioVerificarPermisosDTO usuarioQueIntentaAgregarDto)
     {
-        _gestorProyectos.EliminarProyecto(proyectoId, usuarioQueIntentaAgregarDTO);
+        _gestorProyectos.EliminarProyecto(proyectoId, usuarioQueIntentaAgregarDto);
     }
 
     public void ModificarFechaInicio(int proyectoId, DateTime nuevaFecha,
-        UsuarioVerificarPermisosDTO usuarioQueIntentaModificarDTO)
+        UsuarioVerificarPermisosDTO usuarioQueIntentaModificarDto)
     {
-        _gestorProyectos.ModificarFechaInicio(proyectoId, nuevaFecha, usuarioQueIntentaModificarDTO);
+        _gestorProyectos.ModificarFechaInicio(proyectoId, nuevaFecha, usuarioQueIntentaModificarDto);
     }
     
     public void ModificarDescripcion(int proyectoId, string nuevaDescripcion,
-        UsuarioVerificarPermisosDTO usuarioQueIntentaModificarDTO)
+        UsuarioVerificarPermisosDTO usuarioQueIntentaModificarDto)
     {
-        _gestorProyectos.ModificarDescripcion(proyectoId, nuevaDescripcion, usuarioQueIntentaModificarDTO);
+        _gestorProyectos.ModificarDescripcion(proyectoId, nuevaDescripcion, usuarioQueIntentaModificarDto);
     }
     
     public void AsignarUsuarioAProyecto(UsuarioDTO usuarioAAsignar, int proyectoId, UsuarioVerificarPermisosDTO usuarioQueIntentaAsignar)
@@ -94,33 +94,33 @@ public class ControllerGestorProyectos
         return _gestorProyectos.ObtenerTareaPorId(tareaId, proyectoDto);
     }
     
-    public List<TareaIdTituloDTO> TareasDisponiblesParaAsignar(TareaDTO tareaDTO, ProyectoDTO proyectoDTO)
+    public List<TareaIdTituloDTO> TareasDisponiblesParaAsignar(TareaDTO tareaDto, ProyectoDTO proyectoDto)
     {
-        return _gestorProyectos.TareasDisponiblesParaAsignar(tareaDTO, proyectoDTO);
+        return _gestorProyectos.TareasDisponiblesParaAsignar(tareaDto, proyectoDto);
     }
     
-    public void AsignarMiembroATarea(UsuarioDTO usuarioDTO, int tareaId,
-        UsuarioVerificarPermisosDTO usuarioQueIntentaAsignarDTO, ProyectoDTO proyectoDTO)
+    public void AsignarMiembroATarea(UsuarioDTO usuarioDto, int tareaId,
+        UsuarioVerificarPermisosDTO usuarioQueIntentaAsignarDto, ProyectoDTO proyectoDto)
     {
-        _gestorProyectos.AsignarMiembroATarea(usuarioDTO, tareaId, usuarioQueIntentaAsignarDTO, proyectoDTO);
+        _gestorProyectos.AsignarMiembroATarea(usuarioDto, tareaId, usuarioQueIntentaAsignarDto, proyectoDto);
     }
     
-    public void AsignarRecursoATarea(UsuarioVerificarPermisosDTO usuarioQueIntentaDTO, int tareaId,
-        RecursoDTO recursoDTO, int cantidad, ProyectoDTO proyectoDTO)
+    public void AsignarRecursoATarea(UsuarioVerificarPermisosDTO usuarioQueIntentaDto, int tareaId,
+        RecursoDTO recursoDto, int cantidad, ProyectoDTO proyectoDto)
     {
-        _gestorProyectos.AsignarRecursoATarea(usuarioQueIntentaDTO, tareaId, recursoDTO, cantidad, proyectoDTO);
+        _gestorProyectos.AsignarRecursoATarea(usuarioQueIntentaDto, tareaId, recursoDto, cantidad, proyectoDto);
     }
     
-    public void EliminarAsignacionDeTarea(UsuarioDTO usuarioDTO, int tareaId,
-        UsuarioVerificarPermisosDTO usuarioQueIntentaDesasignarDTO, ProyectoDTO proyectoDTO)
+    public void EliminarAsignacionDeTarea(UsuarioDTO usuarioDto, int tareaId,
+        UsuarioVerificarPermisosDTO usuarioQueIntentaDesasignarDto, ProyectoDTO proyectoDto)
     {
-        _gestorProyectos.EliminarAsignacionDeTarea(usuarioDTO, tareaId, usuarioQueIntentaDesasignarDTO, proyectoDTO);
+        _gestorProyectos.EliminarAsignacionDeTarea(usuarioDto, tareaId, usuarioQueIntentaDesasignarDto, proyectoDto);
     }
     
-    public void DesasignarRecursoDeTarea(UsuarioVerificarPermisosDTO usuarioQueIntentaDesasignarDTO, int tareaId,
-        RecursoDTO recursoDTO, ProyectoDTO proyectoDTO)
+    public void DesasignarRecursoDeTarea(UsuarioVerificarPermisosDTO usuarioQueIntentaDesasignarDto, int tareaId,
+        RecursoDTO recursoDto, ProyectoDTO proyectoDto)
     {
-        _gestorProyectos.DesasignarRecursoDeTarea(usuarioQueIntentaDesasignarDTO, tareaId, recursoDTO, proyectoDTO);
+        _gestorProyectos.DesasignarRecursoDeTarea(usuarioQueIntentaDesasignarDto, tareaId, recursoDto, proyectoDto);
     }
     
     public string ExportarProyectosLideradosPor(UsuarioDTO usuario, string tipoExportacion)
@@ -128,10 +128,10 @@ public class ControllerGestorProyectos
         return _gestorProyectos.ExportarProyectosLideradosPor(usuario, tipoExportacion);
     }
 
-    public void ModificarLiderDeProyecto(ProyectoDTO proyectoDTO, UsuarioDTO? nuevoLiderDTO,
-        UsuarioVerificarPermisosDTO UsuarioQueRealizaAccion)
+    public void ModificarLiderDeProyecto(ProyectoDTO proyectoDto, UsuarioDTO? nuevoLiderDto,
+        UsuarioVerificarPermisosDTO usuarioQueRealizaAccion)
     {
-        _gestorProyectos.ModificarLiderDeProyecto(proyectoDTO, nuevoLiderDTO, UsuarioQueRealizaAccion);
+        _gestorProyectos.ModificarLiderDeProyecto(proyectoDto, nuevoLiderDto, usuarioQueRealizaAccion);
     }
     
     public void EliminarLiderDeProyecto(ProyectoDTO proyecto, UsuarioVerificarPermisosDTO usuarioQueIntentaAsignar)
