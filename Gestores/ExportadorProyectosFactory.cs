@@ -1,5 +1,4 @@
-﻿using Dominio.InterfacesExportadores;
-using Gestores.Exportadores;
+﻿using Gestores.Exportadores;
 
 namespace Gestores
 {

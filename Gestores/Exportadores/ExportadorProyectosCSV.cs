@@ -1,6 +1,5 @@
 ﻿using System.Text;
 using Dominio;
-using Dominio.InterfacesExportadores;
 
 
 namespace Gestores.Exportadores;

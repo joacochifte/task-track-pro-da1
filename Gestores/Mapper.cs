@@ -100,7 +100,7 @@ public class Mapper :  Profile
             Proyecto proyecto = _repositorioProyectos.ObtenerPorId(dto.Id);
             return proyecto;
         }
-        catch (Exception e)
+        catch (Exception)
         {
             var administrador = _repositorioUsuarios.ObtenerPorId(dto.Administrador.Id);
             var proyecto = new Proyecto(
@@ -139,7 +139,7 @@ public class Mapper :  Profile
             Proyecto proyecto = _repositorioProyectos.ObtenerPorId(dto.Id);
             return proyecto;
         }
-        catch (Exception e)
+        catch (Exception)
         {
             return _autoMapper.Map<Proyecto>(dto);
         }
@@ -152,7 +152,7 @@ public class Mapper :  Profile
             Proyecto proyecto = _repositorioProyectos.ObtenerPorId(dto.Id);
             return proyecto;
         }
-        catch (Exception e)
+        catch (Exception)
         {
             return _autoMapper.Map<Proyecto>(dto);
         }
@@ -165,7 +165,7 @@ public class Mapper :  Profile
             Usuario usuario = _repositorioUsuarios.ObtenerPorId(dto.Id);
             return usuario;
         }
-        catch (Exception e)
+        catch (Exception)
         {
             return _autoMapper.Map<Usuario>(dto);
         }
@@ -178,7 +178,7 @@ public class Mapper :  Profile
             Usuario usuario = _repositorioUsuarios.ObtenerPorId(dto.Id);
             return usuario;
         }
-        catch (Exception e)
+        catch (Exception)
         {
             return _autoMapper.Map<Usuario>(dto);
         }
@@ -191,7 +191,7 @@ public class Mapper :  Profile
             Usuario usuario = _repositorioUsuarios.ObtenerPorId(dto.Id);
             return usuario;
         }
-        catch (Exception e)
+        catch (Exception)
         {
             var usuario = new Usuario();
             usuario.EsAdminSistema = dto.EsAdminSistema;
@@ -216,7 +216,7 @@ public class Mapper :  Profile
             Recurso recurso = _repositorioRecursos.ObtenerPorId(dto.Id);
             return recurso;
         }
-        catch (Exception e)
+        catch (Exception)
         {
             var recurso = new Recurso();
             recurso.Nombre = dto.Nombre;
@@ -235,7 +235,7 @@ public class Mapper :  Profile
             Recurso recurso = _repositorioRecursos.ObtenerPorId(dto.Id);
             return recurso;
         }
-        catch (Exception e)
+        catch (Exception)
         {
             return _autoMapper.Map<Recurso>(dto);
         }
@@ -248,7 +248,7 @@ public class Mapper :  Profile
             Tarea tarea = _repositorioTareas.ObtenerPorId(dto.Id);
             return tarea;
         }
-        catch (Exception e)
+        catch (Exception)
         {
             var tarea = new Tarea(dto.Titulo, dto.Descripcion, dto.FechaInicio, dto.Duracion); 
             tarea.Holgura = dto.Holgura;
@@ -294,7 +294,7 @@ public class Mapper :  Profile
             Tarea tarea = _repositorioTareas.ObtenerPorId(dto.Id);
             return tarea;
         }
-        catch (Exception e)
+        catch (Exception)
         {
             var tarea = new Tarea();
             
