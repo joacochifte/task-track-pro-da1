@@ -353,7 +353,7 @@ public class GestorProyectos : IGestorProyectos
 
     public List<TareaDTO> TareasNoCompletadas(ProyectoDTO proyectoDto)
     {
-        Proyecto proyecto = _repositorio.ObtenerPorId(proyectoDto.Id);
+        Proyecto proyecto = _mapper.MapProyecto(proyectoDto);
         List<Tarea> tareas = TareasNoCompletadas(proyecto);
         return _mapper.Map<List<TareaDTO>>(tareas);
     }
@@ -510,7 +510,7 @@ public class GestorProyectos : IGestorProyectos
     
     public void ModificarLiderDeProyecto(ProyectoDTO proyectoDto, UsuarioDTO? nuevoLiderDto, UsuarioVerificarPermisosDTO usuarioQueIntentaModificar)
     {
-        var proyecto = ObtenerProyectoPorId(proyectoDto.Id);
+        var proyecto = _mapper.MapProyecto(proyectoDto);
         Usuario? nuevoLider = nuevoLiderDto is null ? null : _mapper.MapUsuario(nuevoLiderDto);
         Usuario usuario = _mapper.MapUsuarioVerificarPermisos(usuarioQueIntentaModificar);
         ModificarLiderDeProyecto(proyecto, nuevoLider, usuario);
@@ -536,7 +536,7 @@ public class GestorProyectos : IGestorProyectos
 
     public void EliminarLiderDeProyecto(ProyectoDTO proyectoDto, UsuarioVerificarPermisosDTO usuarioQueIntentaEliminar)
     {
-        var proyecto = ObtenerProyectoPorId(proyectoDto.Id);
+        var proyecto = _mapper.MapProyecto(proyectoDto);
         Usuario usuario = _mapper.MapUsuarioVerificarPermisos(usuarioQueIntentaEliminar);
         EliminarLiderDeProyecto(proyecto, usuario);
     }
