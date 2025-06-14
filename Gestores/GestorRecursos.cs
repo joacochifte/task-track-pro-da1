@@ -38,10 +38,10 @@ public class GestorRecursos : IGestorRecursos
         return _mapper.Map<List<RecursoDTO>>((Recursos));
     }
 
-    public void AgregarRecurso(UsuarioVerificarPermisosDTO usuarioDTO, RecursoDTO recursoDTO)
+    public void AgregarRecurso(UsuarioVerificarPermisosDTO usuarioDto, RecursoDTO recursoDto)
     {
-        Usuario _usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioDTO);
-        Recurso _recurso = _mapper.MapRecurso(recursoDTO);
+        Usuario _usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioDto);
+        Recurso _recurso = _mapper.MapRecurso(recursoDto);
         AgregarRecurso(_usuarioQueIntenta, _recurso);
     }
 
@@ -55,15 +55,15 @@ public class GestorRecursos : IGestorRecursos
         _repositorio.Insertar(recurso);
     }
 
-    public void AgregarRecurso(UsuarioVerificarPermisosDTO usuarioDTO, string nombre, string tipo, int cantidad = 1,
+    public void AgregarRecurso(UsuarioVerificarPermisosDTO usuarioDto, string nombre, string tipo, int cantidad = 1,
         string? descripcion = null,
-        ProyectoParticipantesDTO? proyectoDTO = null)
+        ProyectoParticipantesDTO? proyectoDto = null)
     {
-        Usuario _usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioDTO);
+        Usuario _usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioDto);
         Proyecto _proyecto = null;
-        if (proyectoDTO != null)
+        if (proyectoDto != null)
         {
-            _proyecto = _mapper.MapProyectoParticipantes(proyectoDTO);
+            _proyecto = _mapper.MapProyectoParticipantes(proyectoDto);
         }
         AgregarRecurso(_usuarioQueIntenta, nombre, tipo, cantidad, descripcion, _proyecto);
     }
@@ -86,9 +86,9 @@ public class GestorRecursos : IGestorRecursos
         _repositorio.Insertar(recurso);
     }
 
-    public void EliminarRecurso(UsuarioVerificarPermisosDTO usuarioDTO, string nombre)
+    public void EliminarRecurso(UsuarioVerificarPermisosDTO usuarioDto, string nombre)
     {
-        Usuario _usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioDTO);
+        Usuario _usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioDto);
         EliminarRecurso(_usuarioQueIntenta, nombre);
     }
 
@@ -116,9 +116,9 @@ public class GestorRecursos : IGestorRecursos
         return false;
     }
 
-    public void ModificarNombre(UsuarioVerificarPermisosDTO usuarioDTO, string antiguoNombre, string nuevoNombre)
+    public void ModificarNombre(UsuarioVerificarPermisosDTO usuarioDto, string antiguoNombre, string nuevoNombre)
     {
-        Usuario _usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioDTO);
+        Usuario _usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioDto);
         ModificarNombre(_usuarioQueIntenta, antiguoNombre, nuevoNombre);
     }
 
@@ -135,9 +135,9 @@ public class GestorRecursos : IGestorRecursos
         recurso.Nombre = nuevoNombre;
     }
 
-    public void ModificarTipo(UsuarioVerificarPermisosDTO usuarioDTO, string nombre, string nuevoTipo)
+    public void ModificarTipo(UsuarioVerificarPermisosDTO usuarioDto, string nombre, string nuevoTipo)
     {
-        Usuario _usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioDTO);
+        Usuario _usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioDto);
         ModificarTipo(_usuarioQueIntenta, nombre, nuevoTipo);
     }
 
@@ -149,9 +149,9 @@ public class GestorRecursos : IGestorRecursos
         recurso.Tipo = nuevoTipo;
     }
 
-    public void ModificarDescripcion(UsuarioVerificarPermisosDTO usuarioDTO, string nombre, string nuevaDescripcion)
+    public void ModificarDescripcion(UsuarioVerificarPermisosDTO usuarioDto, string nombre, string nuevaDescripcion)
     {
-        Usuario _usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioDTO);
+        Usuario _usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioDto);
         ModificarDescripcion(_usuarioQueIntenta, nombre, nuevaDescripcion);
     }
 
@@ -164,9 +164,9 @@ public class GestorRecursos : IGestorRecursos
         recurso.Descripcion = nuevaDescripcion;
     }
 
-    public void ModificarCantidad(UsuarioVerificarPermisosDTO usuarioDTO, string nombre, int nuevaCantidad)
+    public void ModificarCantidad(UsuarioVerificarPermisosDTO usuarioDto, string nombre, int nuevaCantidad)
     {
-        Usuario _usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioDTO);
+        Usuario _usuarioQueIntenta = _mapper.MapUsuarioVerificarPermisos(usuarioDto);
         ModificarCantidad(_usuarioQueIntenta,  nombre, nuevaCantidad);
     }
 
@@ -190,12 +190,12 @@ public class GestorRecursos : IGestorRecursos
         return _repositorio.ObtenerPorId(id);
     }
 
-    public List<RecursoResumenDTO> RecursosNoAsignadosATarea(TareaAsignadosDTO tareaDTO)
+    public List<RecursoResumenDTO> RecursosNoAsignadosATarea(TareaAsignadosDTO tareaDto)
     {
-        Tarea _tarea = _mapper.MapTareaAsignados(tareaDTO);
+        Tarea _tarea = _mapper.MapTareaAsignados(tareaDto);
         List<Recurso> _recursos = RecursosNoAsignadosATarea(_tarea);
-        List<RecursoResumenDTO> _recursosDTO = _mapper.Map<List<RecursoResumenDTO>>(_recursos);
-        return  _recursosDTO;
+        List<RecursoResumenDTO> _recursosDto = _mapper.Map<List<RecursoResumenDTO>>(_recursos);
+        return  _recursosDto;
     }
 
     public List<Recurso> RecursosNoAsignadosATarea(Tarea tarea)
