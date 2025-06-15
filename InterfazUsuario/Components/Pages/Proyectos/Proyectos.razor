@@ -9,6 +9,15 @@
 
 <PageTitle>Proyectos</PageTitle>
 
+<script>
+  function descargarArchivo(base64, nombreArchivo, tipoMime) {
+    const enlace = document.createElement('a');
+    enlace.href = `data:${tipoMime};base64,${base64}`;
+    enlace.download = nombreArchivo;
+    enlace.click();
+  }
+</script>
+
 <h3>Proyectos</h3>
 <p class="text-danger mt-2">@_mensajeError</p>
 <div class="container mt-4">
@@ -34,6 +43,7 @@
             <div class="mt-3">
                 <h6>Contenido exportado (@_tipoExportacion):</h6>
                 <textarea class="form-control" style="height: 300px;" readonly>@_textoExportado</textarea>
+                <button class="btn btn-success mt-2" @onclick="DescargarArchivo">Descargar</button>
             </div>
         }
     }
@@ -53,7 +63,7 @@
             <tr>
                 <td>@proyecto.Nombre</td>
                 <td>@proyecto.Descripcion</td>
-                <td>@proyecto.FechaInicio.ToShortDateString()</td>
+                <td>@proyecto.FechaInicio.ToString("dd/MM/yyyy")</td>
                 <td>@proyecto.Id</td>
                 <td>
                     <button class="btn btn-primary btn-sm"@onclick="() => VerProyecto(proyecto)">Ver</button>
@@ -146,4 +156,18 @@
         }
     }
     
+    [Inject] IJSRuntime JS { get; set; }
+
+    private async Task DescargarArchivo()
+    {
+        if (string.IsNullOrWhiteSpace(_textoExportado)) return;
+
+        var nombreArchivo = _tipoExportacion.ToLower() == "csv" ? "exportacion.csv" : "exportacion.json";
+        var tipoMime = _tipoExportacion.ToLower() == "csv" ? "text/csv" : "application/json";
+
+        var bytes = System.Text.Encoding.UTF8.GetBytes(_textoExportado);
+        var base64 = Convert.ToBase64String(bytes);
+
+        await JS.InvokeVoidAsync("descargarArchivo", base64, nombreArchivo, tipoMime);
+    }
 }
