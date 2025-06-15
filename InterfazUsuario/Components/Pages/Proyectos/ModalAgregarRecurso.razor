@@ -1,5 +1,4 @@
 ﻿@using Controllers
-@using Dominio.Excepciones
 @using DTO
 
 @inject ControllerGestorProyectos Gp
@@ -82,7 +81,7 @@
             var fecha = Gp.EncontrarFechaDisponible(_recurso, _cantidadNecesaria, _duracionTarea);
             return $"Elegir una fecha diferente para la tarea. La fecha disponible más temprana es: {fecha:dd/MM/yyyy}, pero puedes elegir otra diferente, siempre que esté disponible.";
         }
-        catch (RecursoIndisponibleException)
+        catch (Exception e) when (e.Message.StartsWith("No hay una cantidad suficiente del recurso"))
         {
             return "Cambiar la cantidad de recurso que se intentó asignar, puesto que no hay suficiente en el sistema para hayar una fecha disponible.";
         }
