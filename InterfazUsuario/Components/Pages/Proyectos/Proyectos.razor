@@ -63,7 +63,7 @@
             <tr>
                 <td>@proyecto.Nombre</td>
                 <td>@proyecto.Descripcion</td>
-                <td>@proyecto.FechaInicio.ToShortDateString()</td>
+                <td>@proyecto.FechaInicio.ToString("dd/MM/yyyy")</td>
                 <td>@proyecto.Id</td>
                 <td>
                     <button class="btn btn-primary btn-sm"@onclick="() => VerProyecto(proyecto)">Ver</button>
