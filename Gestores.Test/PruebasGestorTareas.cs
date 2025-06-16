@@ -393,7 +393,8 @@ public class PruebasGestorTareas
         _gp.AgregarTareaAProyecto(proyecto, tarea, admin);
         
         var tareaDTO = new TareaDTO { Id = tarea.Id };
-        DateTime fechaNueva = new DateTime(10 / 07 / 2026);
+        DateTime fechaNueva = new DateTime(2026, 7, 10);
+
         _gt.ModificarFechaInicio(tareaDTO, fechaNueva);
         
         Assert.IsTrue(tarea.FechaInicio.Equals(fechaNueva));
