@@ -1,4 +1,5 @@
-﻿using Dominio.Excepciones;
+﻿using Dominio.Enums;
+using Dominio.Excepciones;
 using Dominio.Helpers;
 
 namespace Dominio;

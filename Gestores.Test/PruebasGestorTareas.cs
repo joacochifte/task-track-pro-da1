@@ -2,6 +2,7 @@
 using DataAccess;
 using DataAccess.Repositorios.RepositoriosBaseDeDatos;
 using Dominio;
+using Dominio.Enums;
 using DTO;
 
 namespace Gestores.Test;

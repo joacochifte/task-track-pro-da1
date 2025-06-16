@@ -39,7 +39,7 @@
 }
 else
 {
-    <span><strong>Duracion</strong> @_tarea.Duracion</span>
+    <span><strong>Duracion</strong> @_tarea.DuracionEnHoras</span>
     <button @onclick="() => _modificarDuracion = true" class="btn btn-primary btn-sm">Modificar</button>
 }
 <p><strong>Holgura:</strong> @_tarea.Holgura</p>
@@ -191,7 +191,7 @@ else
         <tr>
             <td>@tarea.Titulo</td>
             <td>@tarea.Estado</td>
-            <td>@tarea.Duracion</td>
+            <td>@tarea.DuracionEnHoras</td>
             <td>@tarea.Holgura</td>
             <td>@tarea.ComienzoMasTardio</td>
             <td>@tarea.ComienzoMasTemprano</td>
@@ -243,7 +243,7 @@ else
         <tr>
             <td>@tarea.Titulo</td>
             <td>@tarea.Estado</td>
-            <td>@tarea.Duracion</td>
+            <td>@tarea.DuracionEnHoras</td>
             <td>@tarea.Holgura</td>
             <td>@tarea.ComienzoMasTardio</td>
             <td>@tarea.ComienzoMasTemprano</td>
@@ -303,7 +303,7 @@ else
         _miembrosDisponiblesParaAsignar = new List<UsuarioResumenDTO>();
         _recursosDisponiblesParaAsignar = new List<RecursoResumenDTO>();
 
-        _nuevaDuracion = _tarea.Duracion;
+        _nuevaDuracion = _tarea.DuracionEnHoras;
         
         RefrescarVista();
     }
@@ -395,7 +395,7 @@ else
                     },
                     Recurso = (RecursoCantidadDisponibleDTO) recursoAAsignar,
                     CantidadNecesaria = _cantidadRecursos,
-                    DuracionTarea = _tarea.Duracion,
+                    DuracionTarea = _tarea.DuracionEnHoras,
                     FechaInicio = _tarea.FechaInicio,
                 };
                 _modalAgregarRecurso?.Mostrar(datos);

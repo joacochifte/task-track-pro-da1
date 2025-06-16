@@ -331,7 +331,7 @@ public class GestorProyectos : IGestorProyectos
 
     public void AgregarTareaAProyecto(ProyectoDTO proyectoDto, TareaDTO tareaDto, UsuarioVerificarPermisosDTO usuarioVerificarPermisosDto)
     {
-        var tarea = new Tarea(tareaDto.Titulo, tareaDto.Descripcion, tareaDto.FechaInicio, tareaDto.Duracion);
+        var tarea = new Tarea(tareaDto.Titulo, tareaDto.Descripcion, tareaDto.FechaInicio, tareaDto.DuracionEnHoras);
         var usuario = _mapper.MapUsuarioVerificarPermisos(usuarioVerificarPermisosDto);
 
         var proyecto = _mapper.MapProyecto(proyectoDto);
