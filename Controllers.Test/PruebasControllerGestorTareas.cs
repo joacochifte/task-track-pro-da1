@@ -175,4 +175,20 @@ public class PruebasControllerGestorTareas
         
         mockGestor.Verify(g => g.EliminarTarea(tareaDto.Id, proyecto, usuarioQueIntentaAsignar), Times.Once);
     }
+    
+        
+    [TestMethod]
+    public void ModificarFechaInicioDeTareaDelegaCorrectamenteEnGestor()
+    {
+        var mockGestor = new Mock<IGestorTareas>();
+        var controllerGp = new ControllerGestorTareas(mockGestor.Object);
+
+        var tareaDto = new TareaDTO();
+        var nuevaFecha = DateTime.Today;
+        
+        controllerGp.ModificarFechaInicioDeTarea(tareaDto, nuevaFecha);
+
+        mockGestor.Verify(g => g.ModificarFechaInicio(tareaDto, nuevaFecha), Times.Once);
+    }
+
 }
