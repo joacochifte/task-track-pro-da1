@@ -5,41 +5,86 @@ namespace Dominio.Test;
 [TestClass]
 public class PruebasSucesor
 {
-    [TestMethod]
-    public void CrearDependencia()
+    private Sucesor _sucesor;
+    
+    [TestInitialize]
+    public void Setup()
     {
-        var dep = new Sucesor();
-        Assert.IsInstanceOfType<Sucesor>(dep);
+        _sucesor = new Sucesor();
+    }
+    
+    [TestMethod]
+    public void CrearSucesor()
+    {
+        Assert.IsInstanceOfType<Sucesor>(_sucesor);
     }
 
     [TestMethod]
     public void ObtenerTarea()
     {
-        var dep = new Sucesor();
-        Assert.IsNull(dep.Tarea);
+        Assert.IsNull(_sucesor.Tarea);
     }
 
     [TestMethod]
     public void EstablecerTarea()
     {
-        var dep = new Sucesor();
         var t = new Tarea();
-        dep.Tarea = t;
-        Assert.AreEqual(dep.Tarea, t);
+        _sucesor.Tarea = t;
+        Assert.AreEqual(_sucesor.Tarea, t);
     }
 
     [TestMethod]
     public void ObtenerTipoDependencia()
     {
-        var dep = new Sucesor();
-        Assert.AreEqual(TipoDependencia.FinalAInicio, dep.Tipo);
+        Assert.AreEqual(TipoDependencia.FinalAInicio, _sucesor.Tipo);
     }
 
     [TestMethod]
     public void EstablecerTipoDependencia()
     {
-        var dep = new Sucesor();
-        dep.Tipo = TipoDependencia.InicioAInicio;
-        Assert.AreEqual(TipoDependencia.InicioAInicio, dep.Tipo);
+        _sucesor.Tipo = TipoDependencia.InicioAInicio;
+        Assert.AreEqual(TipoDependencia.InicioAInicio, _sucesor.Tipo);
+    }
+
+    [TestMethod]
+    public void ObtenerIdPorDefecto()
+    {
+        Assert.AreEqual(0, _sucesor.Id);
+    }
+
+    [TestMethod]
+    public void EstablecerId()
+    {
+        const int idAsignado = 1;
+        _sucesor.Id = idAsignado;
+        Assert.AreEqual(idAsignado, _sucesor.Id);
+    }
+
+    [TestMethod]
+    public void ObtenerTareaIdPorDefecto()
+    {
+        Assert.AreEqual(0, _sucesor.TareaId);
+    }
+
+    [TestMethod]
+    public void EstablecerTareaId()
+    {
+        const int idAsignado = 1;
+        _sucesor.TareaId = idAsignado;
+        Assert.AreEqual(idAsignado, _sucesor.TareaId);
+    }
+
+    [TestMethod]
+    public void ObtenerTareaPredecesoraIdPorDefecto()
+    {
+        Assert.AreEqual(0, _sucesor.Id);
+    }
+
+    [TestMethod]
+    public void EstablecerTareaPredecesoraId()
+    {
+        const int idAsignado = 1;
+        _sucesor.TareaPredecesoraId = idAsignado;
+        Assert.AreEqual(idAsignado, _sucesor.TareaPredecesoraId);
     }
 }
