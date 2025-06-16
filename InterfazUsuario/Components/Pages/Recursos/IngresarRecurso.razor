@@ -2,11 +2,8 @@
 @page "/IngresarRecurso/{ProyectoId:int}"
 @using Controllers
 @using DTO
-@using Dominio.Excepciones
-@using InterfazUsuario.Data
 @inject ControllerGestorRecursos Gr
 @inject ControllerGestorProyectos Gp
-@inject LogicaSesion LogicaSesion
 @inject NavigationManager Navigation
 @rendermode InteractiveServer
 
@@ -88,19 +85,11 @@
                 proyectoParticipantes = (ProyectoParticipantesDTO)_proyecto;
             }
 
-            Gr.AgregarRecurso((UsuarioVerificarPermisosDTO) UsuarioLogueado, _nombre, _tipo, _cantidad, _descripcion, proyectoParticipantes);
+            Gr.AgregarRecurso((UsuarioVerificarPermisosDTO)UsuarioLogueado, _nombre, _tipo, _cantidad, _descripcion, proyectoParticipantes);
             _mensajeError = null;
             Navigation.NavigateTo(Origen ?? "/");
         }
-        catch (RecursoYaExisteException e)
-        {
-            _mensajeError = e.Message;
-        }
-        catch (NoAutorizadoException e)
-        {
-            _mensajeError = e.Message;
-        }
-        catch (ArgumentException e)
+        catch (Exception e)
         {
             _mensajeError = e.Message;
         }

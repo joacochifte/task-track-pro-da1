@@ -1,7 +1,6 @@
 @page "/usuarios/login"
 @rendermode InteractiveServer
 
-@using Dominio.Excepciones
 @using InterfazUsuario.Data
 @inject LogicaSesion LogicaSesion
 @inject NavigationManager Navigation
@@ -41,7 +40,7 @@
             _mensajeError = null;
             Navigation.NavigateTo("/", forceLoad: true);
         }
-        catch (CredencialesInvalidasException e)
+        catch (Exception e) when (e.Message == "Email o contraseña inválidos")
         {
             _mensajeError = e.Message;
         }
