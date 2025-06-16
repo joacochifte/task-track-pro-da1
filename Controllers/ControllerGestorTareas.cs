@@ -72,4 +72,10 @@ public class ControllerGestorTareas
     {
         _gestorTareas.EliminarTarea(idTarea, proyectoDto, usuarioQueIntentaEliminar);
     }
+    public void ModificarFechaInicioDeTarea(TareaDTO tareaDto, DateTime nuevaFecha)
+    {
+        _gestorTareas.ModificarFechaInicio(tareaDto, nuevaFecha);
+    }
+
+    
 }

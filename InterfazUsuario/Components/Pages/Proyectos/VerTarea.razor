@@ -507,7 +507,8 @@ else
     {
         try
         {
-            _tarea.FechaInicio = _nuevaFechaInicio;
+            Gt.ModificarFechaInicioDeTarea(_tarea, _nuevaFechaInicio);
+            RefrescarVista();
             _modificarFechaInicio = false;
         }
         catch (Exception e)

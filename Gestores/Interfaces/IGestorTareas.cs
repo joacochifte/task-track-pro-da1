@@ -22,4 +22,6 @@ public interface IGestorTareas
     public List<RecursoDTO> RecursosUsadosPorTarea(TareaDTO tareaDto);
     public void EliminarTarea(int idTarea, ProyectoDTO proyectoDto,
         UsuarioVerificarPermisosDTO usuarioQueIntentaEliminar);
+
+    public void ModificarFechaInicio(TareaDTO tarea, DateTime nuevaFecha);
 }

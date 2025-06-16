@@ -380,4 +380,24 @@ public class PruebasGestorTareas
         
         Assert.IsTrue(res.Count == 1);
     }
+
+    [TestMethod]
+    public void ModificarFechaInicioDeTarea()
+    {
+        var proyecto = new Proyecto("1", "desc", DateTime.Today, new Usuario());
+        var tarea = new Tarea("Limpiar", "Cocina", DateTime.Today, 2);
+        _gu.AgregarAdministrador("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Pass_Juan1", (Usuario?) null);
+        var admin = _gu.Usuarios.First();
+        
+        _gp.AgregarProyecto(proyecto, admin);
+        _gp.AgregarTareaAProyecto(proyecto, tarea, admin);
+        
+        var tareaDTO = new TareaDTO { Id = tarea.Id };
+        DateTime fechaNueva = new DateTime(2026, 7, 10);
+
+        _gt.ModificarFechaInicio(tareaDTO, fechaNueva);
+        
+        Assert.IsTrue(tarea.FechaInicio.Equals(fechaNueva));
+    }
+        
 }

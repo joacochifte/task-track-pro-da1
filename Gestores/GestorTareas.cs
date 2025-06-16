@@ -139,4 +139,12 @@ public class GestorTareas : IGestorTareas
         
         _repositorio.Borrar(idTarea);
     }
+
+    public void ModificarFechaInicio(TareaDTO tareaDto, DateTime nuevaFecha)
+    {
+        var tarea = _mapper.MapTarea(tareaDto);
+        tarea.FechaInicio = nuevaFecha;
+
+        _repositorio.Guardar(); 
+    }
 }
