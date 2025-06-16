@@ -50,4 +50,38 @@ public class PruebasRecursoTarea
         Assert.AreEqual(tarea, _recursoTarea.Tarea);
     }
 
+    [TestMethod]
+    public void ObtenerIdPorDefecto()
+    {
+        Assert.AreEqual(0, _recursoTarea.Id);
+    }
+
+    [TestMethod]
+    public void EstablecerId()
+    {
+        const int idAsignado = 1;
+        _recursoTarea.Id = idAsignado;
+        Assert.AreEqual(idAsignado, _recursoTarea.Id);
+    }
+
+    [TestMethod]
+    public void EqualsEsFalsoCuandoSeComparaConNull()
+    {
+        Assert.IsFalse(_recursoTarea.Equals(null));
+    }
+
+    [TestMethod]
+    public void GetHashCodeEsIgualAlDeSuRecurso()
+    {
+        var recurso = new Recurso
+        {
+            Nombre = "A"
+        };
+        var rt = new RecursoTarea
+        {
+            Recurso = recurso
+        };
+        
+        Assert.AreEqual(recurso.GetHashCode(), rt.GetHashCode());
+    }
 }

@@ -91,4 +91,24 @@ public class PruebasAlerta
     {
         Assert.IsInstanceOfType<int>(_a.GetHashCode());
     }
+
+    [TestMethod]
+    public void ObtenerIdPorDefecto()
+    {
+        Assert.AreEqual(0, _a.Id);
+    }
+
+    [TestMethod]
+    public void EstablecerId()
+    {
+        const int idAsignado = 1;
+        _a.Id = idAsignado;
+        Assert.AreEqual(idAsignado, _a.Id);
+    }
+
+    [TestMethod]
+    public void EqualsEsFalsoCuandoSeComparaConNull()
+    {
+        Assert.IsFalse(_a.Equals(null));
+    }
 }
