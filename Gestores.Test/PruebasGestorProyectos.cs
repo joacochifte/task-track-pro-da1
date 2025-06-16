@@ -1224,7 +1224,7 @@ public class PruebasGestorProyectos
     }
     
     [TestMethod]
-    public void ExportarProyectosLideradosPorDelegaCorrectamente()
+    public void ExportarProyectosJsonLideradosPorDelegaCorrectamente()
     {
         var hoy = DateTime.Today;
         _gu.AgregarAdministrador("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Pass_Juan1", (Usuario?) null);
@@ -1241,6 +1241,39 @@ public class PruebasGestorProyectos
         var resultado = _gp.ExportarProyectosLideradosPor(usuarioLiderDTO, "JSON");
 
         Assert.IsTrue(resultado.Contains("P1") && resultado.Contains("Nombre"));
+    }
+    
+    [TestMethod]
+    public void ExportarProyectosCsvLideradosPorDelegaCorrectamente()
+    {
+        var hoy = DateTime.Today;
+        _gu.AgregarAdministrador("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Pass_Juan1", (Usuario?) null);
+        var admin = _gu.Usuarios.First();
+        _gu.AgregarUsuario("Ana", "López", "ana@mail.com", new DateTime(2000, 1, 1), "Abcd1234*", admin);
+        var usuarioLider = _gu.Usuarios.First(u => u.Email == "ana@mail.com");
+        _gu.AgregarUsuario("Otro", "López", "otro@example.com", new DateTime(2000, 1, 1), "Abcd1234*", admin);
+        var proyecto = new Proyecto("P1", "desc", hoy, new Usuario()) { Lider = usuarioLider };
+        
+        _gp.AgregarProyecto(proyecto, admin);
+        var tarea = new Tarea("TareaA", "", 3);
+        _gp.AgregarTareaAProyecto(proyecto, tarea, admin);
+                
+        var usuarioLiderDTO = new UsuarioDTO() { Id = usuarioLider.Id };
+
+        var resultado = _gp.ExportarProyectosLideradosPor(usuarioLiderDTO, "CSV");
+
+        Assert.IsTrue(resultado.Contains("P1") && resultado.Contains("TareaA"));
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void ExportarProyectosConMetodoNoImplementadoTiraExcepcion()
+    {
+        _gu.AgregarAdministrador("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Pass_Juan1", (Usuario?) null);
+        var admin = _gu.Usuarios.First();
+
+        var adminDto = _gu.ObtenerUsuarioDTOPorId(admin.Id);
+        _gp.ExportarProyectosLideradosPor(adminDto, "FormatoInvalido");
     }
 
     [TestMethod]
