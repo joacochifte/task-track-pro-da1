@@ -1,7 +1,6 @@
 ﻿using AutoMapper;
 using Dominio;
 using DTO;
-using DataAccess.Repositorios.RepositoriosBaseDeDatos;
 using DataAccess.InterfacesRepositorios;
 
 namespace Gestores;
@@ -159,19 +158,6 @@ public class Mapper :  Profile
     }
     
     public Usuario MapUsuario(UsuarioDTO dto)
-    {
-        try
-        {
-            Usuario usuario = _repositorioUsuarios.ObtenerPorId(dto.Id);
-            return usuario;
-        }
-        catch (Exception)
-        {
-            return _autoMapper.Map<Usuario>(dto);
-        }
-    }
-    
-    public Usuario MapUsuarioResumen(UsuarioResumenDTO dto)
     {
         try
         {
