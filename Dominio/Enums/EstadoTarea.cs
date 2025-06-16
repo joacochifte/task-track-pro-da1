@@ -1,4 +1,4 @@
-namespace Dominio;
+namespace Dominio.Enums;
 
 public enum EstadoTarea
 {

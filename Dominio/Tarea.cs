@@ -1,4 +1,5 @@
-﻿using Dominio.Helpers;
+﻿using Dominio.Enums;
+using Dominio.Helpers;
 
 namespace Dominio;
 

@@ -1,4 +1,4 @@
-﻿using Dominio;
+﻿using Dominio.Enums;
 
 namespace DTO;
 
