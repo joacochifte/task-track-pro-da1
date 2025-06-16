@@ -1265,26 +1265,6 @@ public class PruebasGestorProyectos
     }
     
     [TestMethod]
-    public void ProyectosLideradosPorDelegaCorrectamente()
-    {
-        var hoy = DateTime.Today;
-        _gu.AgregarAdministrador("Juan", "Pérez", "juan@mail.com", new DateTime(2000, 1, 1), "Pass_Juan1", (Usuario?) null);
-        var admin = _gu.Usuarios.First();
-        _gu.AgregarUsuario("Ana", "López", "ana@mail.com", new DateTime(2000, 1, 1), "Abcd1234*", admin);
-        var usuarioLider = _gu.Usuarios.First(u => u.Email == "ana@mail.com");
-        
-        var proyecto = new Proyecto("P1", "desc", hoy, new Usuario()) { Lider = usuarioLider };
-        
-        _gp.AgregarProyecto(proyecto, admin);
-        
-        var usuarioLiderDTO = new UsuarioDTO() { Id = usuarioLider.Id };
-
-        var resultado = _gp.ProyectosLideradosPor(usuarioLiderDTO);
-
-        Assert.AreEqual(1, resultado.Count);
-    }
-    
-    [TestMethod]
     public void ModificarLiderDeProyectoConUsuarioAdmin()
     {
         var hoy = DateTime.Today;

@@ -1,4 +1,3 @@
-using AutoMapper;
 using DTO;
 using DataAccess;
 using DataAccess.InterfacesRepositorios;
@@ -455,19 +454,6 @@ public class GestorProyectos : IGestorProyectos
     {
         ValidarProyectoPerteneceAListaDeProyectos(proyecto);
         proyecto.DesasignarRecursoDeTarea(usuario, tarea, recurso);
-    }
-
-    public List<ProyectoDTO> ProyectosLideradosPor(UsuarioDTO usuarioDto)
-    {
-        var usuario = _mapper.MapUsuario(usuarioDto);
-        var proyectosQueLidera = _repositorio
-            .ObtenerTodos()
-            .Where(p => p.Lider.Equals(usuario))
-            .ToList();
-
-        var proyectosDtoQueLidera = _mapper.Map<List<ProyectoDTO>>(proyectosQueLidera);
-        
-        return proyectosDtoQueLidera;
     }
 
     public string ExportarProyectosLideradosPor(UsuarioDTO usuarioDto, string tipoExportador)

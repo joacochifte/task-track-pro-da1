@@ -1,5 +1,4 @@
-﻿using AutoMapper;
-using DataAccess.InterfacesRepositorios;
+﻿using DataAccess.InterfacesRepositorios;
 using Dominio;
 using Dominio.Excepciones;
 using DTO;
@@ -39,11 +38,6 @@ public class GestorTareas : IGestorTareas
         _repositorio.Guardar();
     }
     
-    public void BloquearTarea(Tarea tarea)
-    {
-        tarea.BloquearTarea();
-    }
-    
     public void EstablecerTareaPendiente(TareaDTO tareaDto)
     {
         var tarea = _mapper.MapTarea(tareaDto);
@@ -51,11 +45,6 @@ public class GestorTareas : IGestorTareas
         tarea.EstablecerTareaPendiente();
 
         _repositorio.Guardar();
-    }
-        
-    public void EstablecerTareaPendiente(Tarea tarea)
-    {
-        tarea.EstablecerTareaPendiente();
     }
     
     public void CompletarTarea(TareaDTO tareaDto)
@@ -65,11 +54,6 @@ public class GestorTareas : IGestorTareas
         tarea.CompletarTarea();
 
         _repositorio.Guardar();
-    }
-    
-    public void CompletarTarea(Tarea tarea)
-    {
-        tarea.CompletarTarea();
     }
 
     public void AgregarDependencia(TareaDTO tareaDto, DependenciaDTO dependenciaDto)
