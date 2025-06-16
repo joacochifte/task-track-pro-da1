@@ -7,7 +7,7 @@ public class TareaDTO
     public int Id { get; set; }
     public string Titulo { get; set; }
     public string Descripcion { get; set; }
-    public int Duracion { get; set; }
+    public int DuracionEnHoras { get; set; }
     public int Holgura { get; set; }
     public int ComienzoMasTemprano { get; set; }
     public int ComienzoMasTardio { get; set; }
@@ -30,12 +30,12 @@ public class TareaDTO
         
     }
     
-    public TareaDTO(string titulo, string descripcion, DateTime fechaInicio, int duracion)
+    public TareaDTO(string titulo, string descripcion, DateTime fechaInicio, int duracionEnHoras)
     {
         Titulo = titulo;
         Descripcion = descripcion;
         FechaInicio = fechaInicio;
-        Duracion = duracion;
+        DuracionEnHoras = duracionEnHoras;
     }
     
     public static explicit operator TareaAsignadosDTO(TareaDTO tareaDto)

@@ -32,8 +32,8 @@ public class PruebasTareaResumenDTO
     public void AsignarDuracion()
     {
         TareaResumenDTO tareaResumen = new TareaResumenDTO();
-        tareaResumen.Duracion = 2;
-        Assert.AreEqual(tareaResumen.Duracion, 2);
+        tareaResumen.DuracionEnHoras = 2;
+        Assert.AreEqual(tareaResumen.DuracionEnHoras, 2);
     }
     
     [TestMethod]

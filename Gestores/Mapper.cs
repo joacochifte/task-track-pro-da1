@@ -52,7 +52,7 @@ public class Mapper :  Profile
             .ForMember(dest => dest.FinMasTemprano, opt => opt.Ignore())
             .AfterMap((dto, tarea) =>
             {
-                tarea.DuracionEnHoras = dto.Duracion;
+                tarea.DuracionEnHoras = dto.DuracionEnHoras;
                 tarea.FechaInicio = dto.FechaInicio;
 
                 if (dto.ComienzoMasTemprano >= 0)
@@ -60,7 +60,7 @@ public class Mapper :  Profile
 
                 if (dto.FinMasTardio >= 0)
                 {
-                    int comienzoTardio = dto.FinMasTardio - dto.Duracion;
+                    int comienzoTardio = dto.FinMasTardio - dto.DuracionEnHoras;
                     int holgura = (dto.ComienzoMasTemprano >= 0)
                         ? comienzoTardio - dto.ComienzoMasTemprano
                         : 0;
@@ -250,7 +250,7 @@ public class Mapper :  Profile
         }
         catch (Exception)
         {
-            var tarea = new Tarea(dto.Titulo, dto.Descripcion, dto.FechaInicio, dto.Duracion); 
+            var tarea = new Tarea(dto.Titulo, dto.Descripcion, dto.FechaInicio, dto.DuracionEnHoras); 
             tarea.Holgura = dto.Holgura;
             
             foreach (var recursoTareaDTO in dto.Recursos)
