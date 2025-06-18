@@ -11,6 +11,16 @@ public class UsuarioDTO
     public List<ProyectoDTO> ProyectosEnLosQueEsMiembro { get; set; } = [];
     public List<TareaDTO> TareasAsignadas { get; set; } = [];
     public List<AlertaDTO> Alertas { get; } = [];
+    
+    public override bool Equals(object? obj)
+    {
+        if (obj is UsuarioDTO usuarioDto)
+        {
+            return usuarioDto.Email == Email;
+        }
+
+        return false;
+    }
 
     public static explicit operator UsuarioVerificarPermisosDTO(UsuarioDTO usuarioDto)
     {
