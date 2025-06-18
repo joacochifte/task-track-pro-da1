@@ -1,7 +1,7 @@
 ﻿@page "/VerRecurso/{RecursoId:int}/{CantidadRecurso:int}"
-@using Dominio
-@using Gestores.Interfaces
-@inject IGestorRecursos GestorRecursos
+@using Controllers
+@using DTO
+@inject ControllerGestorRecursos Gr
 @inject NavigationManager Navigation
 @rendermode InteractiveServer
 
@@ -10,12 +10,20 @@
 <h1>Detalle del recurso: </h1>
 
 <p><strong>Titulo:</strong> @_recurso.Nombre</p>
-<p><strong>Descripcion:</strong> @_recurso.Tipo</p>
+<p><strong>Tipo:</strong> @_recurso.Tipo</p>
 <p><strong>Descripcion:</strong> @_recurso.Descripcion</p>
-@if (CantidadRecurso > 0)
-{
-    <p><strong>Cantidad:</strong> @CantidadRecurso</p>
-}
+<p>
+    <strong>Cantidad:</strong> @_recurso.CantidadDisponible
+    <span 
+        class="ms-1" 
+        data-bs-toggle="tooltip" 
+        data-bs-placement="top" 
+        title="Esta cantidad refiere a la cantidad del recurso en el sistema.
+NO se refiere a la asignada a una tarea.
+Disminuir esta cantidad podría generar sobreasignación de recursos.">
+        🛈
+    </span>
+</p>
 
 <button class="btn btn-success" @onclick="IrAModificar(RecursoId, CantidadRecurso)">Modificar</button>
 <button class="btn btn-success" @onclick="Volver">Volver</button>
@@ -25,11 +33,11 @@
     [Parameter] public int CantidadRecurso { get; set; }
     [Parameter, SupplyParameterFromQuery] public string? Origen { get; set; }
 
-    Recurso _recurso;
+    RecursoDTO _recurso;
 
     protected override void OnInitialized()
     {
-        _recurso = GestorRecursos.ObtenerRecursoPorId(RecursoId);
+        _recurso = Gr.ObtenerRecursoDtoPorId(RecursoId);
     }
     
     private Action IrAModificar(int idRecurso, int cantidadRecurso)

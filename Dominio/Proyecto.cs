@@ -1,5 +1,6 @@
 ﻿using Dominio.Enums;
 using Dominio.Excepciones;
+using Dominio.Helpers;
 
 namespace Dominio;
 
@@ -18,16 +19,12 @@ public class Proyecto : EntidadBase
             _nombre = value;
         }
     }
-    private static int _contadorIds = 1;
     private string _descripcion = "";
     public string Descripcion {
         get => _descripcion;
         set
         {
-            if (!descripcionMenorIgual400(value))
-            {
-                throw new ArgumentException("La descripción del proyecto no puede exceder 400 caracteres");
-            }
+            Validaciones.ValidarQueLargoEsMenorOIgualA400Caracteres(value);
             _descripcion = value;
         }
     }
@@ -38,22 +35,21 @@ public class Proyecto : EntidadBase
         get => _fechaInicio;
         set
         {
-            if (!fechaInicioActualOFutura(value))
-            {
-                throw new ArgumentException("La fecha de inicio del proyecto no puede ser anterior a la fecha de hoy");
-            }
+            Validaciones.ValidarQueFechaEsActualOFutura(value);
             _fechaInicio = value;
         }
     }
-    
+
+    public DateTime FechaFinalizacion => FechaInicio.AddHours(DuracionEnHoras);
     public List<Usuario> MiembrosDelProyecto { get; set; } = [];
-    
     public List<Tarea> Tareas { get; } = [];
-    public Usuario Administrador { get; set; }
-    public int DuracionEnHoras { get; private set; } = 0;
+    public Usuario? Administrador { get; set; }
+    public Usuario? Lider { get; set; }
+    public int DuracionEnHoras { get; private set; }
+    private CalculadorDisponibilidadDeRecursos _calculadorRecursos;
     public Proyecto()
     {
-        Id = _contadorIds++;
+        _calculadorRecursos = new CalculadorDisponibilidadDeRecursos(Tareas);
     }
 
     public Proyecto(string nombre, string descripcion, DateTime fechaInicio) : this()
@@ -68,21 +64,17 @@ public class Proyecto : EntidadBase
         Administrador = administrador;
     }
     
-    private bool descripcionMenorIgual400(string descripcion)
+    public Proyecto(string nombre, string descripcion, DateTime fechaInicio, Usuario administrador, Usuario lider):this(nombre, descripcion, fechaInicio, administrador)
     {
-        return descripcion.Length <= 400;
-    }
-    
-    private bool fechaInicioActualOFutura(DateTime fechaInicio)
-    {
-        return fechaInicio >= DateTime.Today;
+        Lider = lider;
     }
 
     public void AgregarMiembro(Usuario usuario)
     {
         if (!MiembrosDelProyecto.Contains(usuario))
         {
-            MiembrosDelProyecto.Add(usuario); 
+            MiembrosDelProyecto.Add(usuario);
+            usuario.AsignarAProyecto(this);
         }
     }
 
@@ -95,9 +87,13 @@ public class Proyecto : EntidadBase
         MiembrosDelProyecto.Remove(usuario);
     }
      
-    public void AgregarTarea(Tarea tarea, Usuario administrador)
+    public void AgregarTarea(Tarea tarea, Usuario usuarioQueIntentaAgregar)
     {
-        ValidarPermisosDeAdministradores(administrador);
+        ValidarPermisosDeLider(usuarioQueIntentaAgregar);
+        if (Tareas.Any(t => t.Titulo == tarea.Titulo))
+        {
+            throw new InvalidOperationException("Ya existe una tarea con ese título.");
+        }
         if (!Tareas.Contains(tarea))
         {
             Tareas.Add(tarea);
@@ -106,31 +102,19 @@ public class Proyecto : EntidadBase
         }
     }
 
-    public void EliminarTarea(Tarea tarea, Usuario administrador)
+    public void AsignarMiembroATarea(Usuario miembroDeProyecto, Tarea tarea, Usuario usuarioQueIntentaAsignar)
     {
-        ValidarPermisosDeAdministradores(administrador);
-        
-        foreach (var miembro in MiembrosDelProyecto)
-        {
-            miembro.TareasAsignadas.Remove(tarea);
-        }
-        
-        Tareas.Remove(tarea);
-    }
-
-    public void AsignarMiembroATarea(Usuario miembroDeProyecto, Tarea tarea, Usuario administrador)
-    {
-        ValidarPermisosDeAdministradorProyecto(administrador);
-        ValidarTareaSeAsignaAMiembroDeProyecto(miembroDeProyecto);
+        ValidarPermisosDeLider(usuarioQueIntentaAsignar);
+        ValidarMiembroPerteneceAProyecto(miembroDeProyecto);
         ValidarTareaPerteneceAlProyecto(tarea);
         
         tarea.UsuariosAsignados.Add(miembroDeProyecto);
         miembroDeProyecto.TareasAsignadas.Add(tarea);
     }
     
-    public void EliminarAsignacionDeTarea(Usuario miembroDeProyecto, Tarea tarea, Usuario administrador)
+    public void EliminarAsignacionDeTarea(Usuario miembroDeProyecto, Tarea tarea, Usuario usuarioQueIntentaDesasignar)
     {
-        ValidarPermisosDeAdministradorProyecto(administrador);
+        ValidarPermisosDeLider(usuarioQueIntentaDesasignar);
         ValidarQueExisteLaAsignacionTareaUsuario(tarea, miembroDeProyecto);
         
         tarea.UsuariosAsignados.Remove(miembroDeProyecto);
@@ -143,14 +127,6 @@ public class Proyecto : EntidadBase
         tarea.CompletarTarea();
     }
     
-    private void ValidarPermisosDeAdministradorProyecto(Usuario usuario)
-    {
-        if (!usuario.Equals(Administrador))
-        {
-            throw new NoAutorizadoException("Solo los administradores de proyecto pueden realizar esta acción.");
-        }
-    }
-    
     private void ValidarPermisosDeAdministradores(Usuario usuario)
     {
         if (!usuario.Equals(Administrador) && !usuario.EsAdminSistema)
@@ -158,8 +134,21 @@ public class Proyecto : EntidadBase
             throw new NoAutorizadoException("Solo los administradores pueden realizar esta acción.");
         }
     }
+        
+    private void ValidarPermisosDeLider(Usuario usuario)
+    {
+        if (!UsuarioTienePermisosDeLider(usuario))
+        {
+            throw new NoAutorizadoException("Solo los líderes o administradores pueden realizar esta acción.");
+        }
+    }
+
+    public bool UsuarioTienePermisosDeLider(Usuario usuario)
+    {
+        return usuario.Equals(Lider) || usuario.Equals(Administrador) || usuario.EsAdminSistema;
+    }
     
-    private void ValidarTareaSeAsignaAMiembroDeProyecto(Usuario usuario)
+    private void ValidarMiembroPerteneceAProyecto(Usuario usuario)
     {
         if (!MiembrosDelProyecto.Contains(usuario))
         {
@@ -192,182 +181,6 @@ public class Proyecto : EntidadBase
         return false;
     }
 
-    public List<Tarea> CaminoCritico()
-    {
-        ResetearTareas();
-        var tareasPendientes = Tareas.Where(t=> t.Estado != EstadoTarea.Completado).ToList();
-        var sucesoresPendientes = SucesoresPendientes(tareasPendientes);
-        
-        if (tareasPendientes.Count == 0)
-        {
-            DuracionEnHoras = 0;
-            return [];
-        }
-
-        var gradosEntrada = GradosDeEntrada(tareasPendientes);
-        
-        // Recorrida topológica - Se calcula comienzo y fin más tempranos
-        var cola = new Queue<Tarea>();
-        foreach (var t in tareasPendientes)
-        {
-            if (gradosEntrada[t] == 0)
-            {
-                cola.Enqueue(t);
-                t.ComienzoMasTemprano = 0;
-            };
-        }
-        
-        var pila = new Stack<Tarea>(); // En principio esto es para la recorrida reversa
-        var tareasProcesadas = 0;
-        while (cola.Count > 0)
-        {
-            // Si llegué a esta tarea es porque ya pasé por todos sus predecesores
-            var tareaActual = cola.Dequeue();
-            tareasProcesadas++;
-            pila.Push(tareaActual); // Para la recorrida reversa
-            
-            // El comienzo más temprano de un sucesor es el máximo del fin más temprano de sus predecesores.
-            foreach (var dep in sucesoresPendientes[tareaActual])
-            {
-                var suc = dep.Tarea;
-                if (dep.Tipo == TipoDependencia.FinalAInicio)
-                {
-                    suc.ComienzoMasTemprano = int.Max(suc.ComienzoMasTemprano, tareaActual.FinMasTemprano);
-                }
-                else
-                {
-                    suc.ComienzoMasTemprano = int.Max(suc.ComienzoMasTemprano, tareaActual.ComienzoMasTemprano);
-                }
-                gradosEntrada[suc]--;
-                if (gradosEntrada[suc] == 0) cola.Enqueue(suc);
-            }
-        }
-
-        if (tareasProcesadas != tareasPendientes.Count)
-        {
-            throw new InvalidOperationException("No se puede calcular camino crítico con presencia de ciclos");
-        }
-        
-        // Calculamos final más temprano máximo de la recorrida anterior (esta es la duración del proyecto)
-        var finalTempranoMaximo = tareasPendientes.Select(t => t.FinMasTemprano).Max();
-        DuracionEnHoras = finalTempranoMaximo;
-
-        // Todas las tareas sin sucesores tienen el fin más tardío como el final temprano máximo
-        // de la recorrida anterior (o la duracion total del proyecto, que es lo mismo).
-        foreach (var t in tareasPendientes)
-        {
-            if (sucesoresPendientes[t].Count == 0)
-            {
-                t.FinMasTardio = finalTempranoMaximo;
-            }
-        }
-        
-        // Recorrida reversa - Se calcula comienzo y fin más tardíos
-        while (pila.Count > 0)
-        {
-            var tareaActual = pila.Pop();
-            if (sucesoresPendientes[tareaActual].Count > 0)
-            {
-                int finMasTardioCalculadorParaTareaActual = finalTempranoMaximo;
-
-                foreach (var suc in sucesoresPendientes[tareaActual])
-                {
-                    var tareaSucesora = suc.Tarea;
-
-                    int valorLimite;
-
-                    // El límite es el final más tardío del sucesor
-                    if (suc.Tipo == TipoDependencia.FinalAInicio)
-                    {
-                        valorLimite = tareaSucesora.ComienzoMasTardio;
-                    }
-                    else
-                    {
-                        valorLimite = tareaSucesora.ComienzoMasTardio + tareaActual.Duracion;
-                    }
-
-                    if (valorLimite < finMasTardioCalculadorParaTareaActual)
-                    {
-                        finMasTardioCalculadorParaTareaActual = valorLimite;
-                    }
-                }
-                tareaActual.FinMasTardio = finMasTardioCalculadorParaTareaActual;
-            }
-        }
-        
-        // Todas las tareas con holgura 0.
-        var tareasCriticas = tareasPendientes
-            .Where(t => t.Holgura == 0)
-            .OrderBy(t => t.ComienzoMasTemprano)
-            .ToList();
-
-        
-        // Ahora elijo un solo camino (por si hay varios)
-        var caminoCritico = ElegirCamino(tareasCriticas, sucesoresPendientes);
-        
-        return caminoCritico;
-    }
-
-    private static List<Tarea> ElegirCamino(List<Tarea> tareasCriticas, Dictionary<Tarea, List<Sucesor>> sucesoresPendientes)
-    {
-        var tareaCriticaActual = tareasCriticas.First();
-        
-        var caminoCritico = new List<Tarea>();
-        while (tareaCriticaActual != null)
-        {
-            caminoCritico.Add(tareaCriticaActual);
-            
-            Tarea siguienteTarea = null;
-            
-            var sucesoresPotenciales = sucesoresPendientes[tareaCriticaActual]
-                .Select(dep => dep.Tarea);
-            
-            foreach (var sucesor in sucesoresPotenciales)
-            {
-                if (tareasCriticas.Contains(sucesor))
-                {
-                    siguienteTarea = sucesor;
-                    break; // Dejo de buscar
-                }
-            }
-
-            tareaCriticaActual = siguienteTarea;
-        }
-        
-        return caminoCritico;
-    }
-
-    private Dictionary<Tarea, int> GradosDeEntrada(List<Tarea> tareasPendientes)
-    {
-        var sp = SucesoresPendientes(tareasPendientes);
-        // Inicialización diccionari de grados de entrada
-        var gradosEntrada = new Dictionary<Tarea, int>();
-        Tareas.ForEach(t => gradosEntrada[t] = 0);
-
-        foreach (var t in tareasPendientes)
-        {
-            foreach (var adj in sp[t])
-            {
-                gradosEntrada[adj.Tarea]++;
-            }
-        }
-        
-        return gradosEntrada;
-    }
-
-    private static Dictionary<Tarea, List<Sucesor>> SucesoresPendientes(List<Tarea> tareasPendientes)
-    {
-        var sucesoresPendientes = new Dictionary<Tarea, List<Sucesor>>();
-
-        foreach (var t in tareasPendientes)
-        {
-            sucesoresPendientes[t] = t.Sucesores.Where(d => d.Tarea.Estado != EstadoTarea.Completado).ToList();
-            
-        }
-        
-        return sucesoresPendientes;
-    }
-
     public void AsignarRecursoATarea(Usuario usuario, Tarea tarea, Recurso recurso, int cantidad)
     {
         ValidarPermisosDeAdministradores(usuario);
@@ -377,7 +190,7 @@ public class Proyecto : EntidadBase
             throw new InvalidOperationException("No se puede asignar recursos a una tarea completada.");
         }
 
-        if (!ObtenerRecursosDeTareas().Contains(recurso))
+        if (!_calculadorRecursos.RecursosUsados().Contains(recurso))
         {
             recurso.IncrementarProyectos(this);
         }
@@ -396,47 +209,17 @@ public class Proyecto : EntidadBase
         ValidarPermisosDeAdministradores(usuario);
         ValidarTareaPerteneceAlProyecto(tarea);
         ValidarRecursoPerteneceATarea(recurso, tarea);
-        tarea.Recursos[recurso] = nuevaCantidad;
+        tarea.ModificarCantidadRecurso(recurso, nuevaCantidad);
     }
 
     private void ValidarRecursoPerteneceATarea(Recurso recurso, Tarea tarea)
     {
-        if (!tarea.Recursos.ContainsKey(recurso))
+        if (!tarea.RecursoPerteneceATarea(recurso))
         {
             throw new InvalidOperationException("El recurso no se encuentra en la lista de recursos asignados");
         }
     }
     
-    /// <summary>
-    /// Devuelve la lista de todos los recursos usados por las tareas del proyecto
-    /// </summary>
-    /// <returns>Los recursos usados por el proyecto</returns>
-    private List<Recurso> ObtenerRecursosDeTareas()
-    {
-        var recursos = new List<Recurso>();
-        foreach (var tarea in Tareas)
-        {
-            foreach (var recurso in tarea.Recursos.Keys)
-            {
-                if (tarea.Recursos[recurso] > 0) recursos.Add(recurso);
-            }
-        }
-        
-        return recursos;
-    }
-
-    /// <summary>
-    /// Devuelve los valores de FinMasTardio y ComienzoMasTemprano de todas las tareas del proyecto a su valor original
-    /// </summary>
-    private void ResetearTareas()
-    {
-        foreach (var tarea in Tareas.Where(tarea => tarea.Estado != EstadoTarea.Completado))
-        {
-            tarea.FinMasTardio = int.MaxValue/2;
-            tarea.ComienzoMasTemprano = -1;
-        }
-    }
-
     public Tarea ObtenerTareaPorId(int id)
     {
         var tarea = Tareas.SingleOrDefault(t => t.Id == id);
@@ -458,5 +241,27 @@ public class Proyecto : EntidadBase
     public List<Tarea> TareasNoCompletadas()
     {
         return Tareas.Where(tarea => !(tarea.Estado == EstadoTarea.Completado)).ToList();
+    }
+
+    public int UsoTotalDeRecurso(Recurso recurso, DateTime fechaInicio, DateTime fechaFin)
+    {
+        return _calculadorRecursos.UsoTotalDeRecurso(recurso, fechaInicio, fechaFin);
+    }
+    
+    public HashSet<Recurso> RecursosUsadosPorProyecto()
+    {
+        return _calculadorRecursos.RecursosUsados();
+    }
+
+    public List<Tarea> CaminoCritico()
+    {
+        var calculadorRutaCritica = new CalculadorRutaCritica(Tareas);
+        var camino = calculadorRutaCritica.CaminoCritico();
+        DuracionEnHoras = calculadorRutaCritica.DuracionEnHoras;
+        return camino;
+    }
+    public List<Usuario> MiembrosDisponiblesParaTarea(Tarea tarea)
+    {
+        return MiembrosDelProyecto.Where(u => !tarea.UsuariosAsignados.Contains(u)).ToList();
     }
 }

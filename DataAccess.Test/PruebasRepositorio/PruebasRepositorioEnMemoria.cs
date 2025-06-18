@@ -1,7 +1,7 @@
-﻿using Dominio;
-using Gestores.Repositorios;
+﻿using DataAccess.Repositorios;
+using Dominio;
 
-namespace Gestores.Test.PruebasRepositorio;
+namespace DataAccess.Test.PruebasRepositorio;
 
 // Se usa la clase concreta Usuario para testear el repositorio genérico.
 [TestClass]
@@ -30,18 +30,6 @@ public class PruebasRepositorioEnMemoria
         CollectionAssert.Contains(repo.ObtenerTodos().ToList(), usuario);
     }
 
-    [TestMethod]
-    [ExpectedException(typeof(InvalidOperationException))]
-    public void InsertarElementoConIdYaExistenteTiraExcepcion()
-    {
-        var repo = new RepositorioEnMemoria<Usuario>();
-        var usuario1 = new Usuario();
-        var usuario2 = new Usuario();
-        usuario2.Id = usuario1.Id;
-        repo.Insertar(usuario1);
-        repo.Insertar(usuario2);
-    }
-    
     [TestMethod]
     public void BuscarPorId()
     {
@@ -95,5 +83,18 @@ public class PruebasRepositorioEnMemoria
     {
         var repo = new RepositorioEnMemoria<Usuario>();
         repo.Guardar();
+    }
+
+    [TestMethod]
+    public void IdsDeEntidadesInsertadasConsecutivasSeDiferencianEn1()
+    {
+        var repo = new RepositorioEnMemoria<Usuario>();
+        var usuario1 = new Usuario();
+        var usuario2 = new Usuario();
+
+        repo.Insertar(usuario1);
+        repo.Insertar(usuario2);
+        
+        Assert.AreEqual(usuario1.Id + 1, usuario2.Id);
     }
 }

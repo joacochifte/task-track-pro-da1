@@ -1,39 +1,52 @@
 @page "/alertas"
 @rendermode InteractiveServer
-@using Dominio
-@using InterfazUsuario.Data
-@inject LogicaSesion LogicaSesion
+@using DTO
+@using Controllers
+@inject ControllerGestorUsuarios Gu
 
 <PageTitle>Alertas</PageTitle>
 
 <h3>Alertas</h3>
  
-@if (_usuario == null)
+@if (UsuarioLogueado == null)
 {
     <p class="text-danger">Debes iniciar sesión para ver tus alertas</p>
 }
 else
 {
-    @foreach (var alerta in _usuario.Alertas.Where(a => !a.Vista))
+    @foreach (var alerta in _alertas.Where(a => !a.Vista))
     {
         <div class="alert alert-primary" role="alert">
             <h4 class="alert-heading">@alerta.Titulo</h4>
             <p>@alerta.Mensaje</p>
-            <button class="btn btn-primary" @onclick="() => { alerta.Vista = true; }">Marcar como vista</button>
+            <button class="btn btn-primary" @onclick="() => MarcarAlertaComoVista(alerta.Titulo)">Marcar como vista</button>
         </div>
     }
-    @if (_usuario.Alertas.All(a => a.Vista))
+    @if (_alertas.All(a => a.Vista))
     {
         <p>No tienes alertas nuevas.</p>
     }
 }
 
 @code {
-    Usuario? _usuario;
+    [CascadingParameter]
+    public UsuarioDTO? UsuarioLogueado { get; set; }
+    
+    List<AlertaDTO> _alertas;
 
     protected override void OnInitialized()
     {
-        _usuario = LogicaSesion.ObtenerUsuarioLogeado();
+        ObtenerAlertas();
+    }
+    
+    private void ObtenerAlertas()
+    {
+        _alertas = Gu.ObtenerAlertasDeUsuario(UsuarioLogueado.Id);
     }
 
+    private void MarcarAlertaComoVista(string tituloAlerta)
+    {
+        Gu.MarcarAlertaComoVista(UsuarioLogueado.Id, tituloAlerta);
+        ObtenerAlertas();
+    }
 }

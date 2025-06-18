@@ -1,33 +1,40 @@
-﻿using Dominio;
+using Controllers;
+using DTO;
+using Blazored.LocalStorage;
 using Gestores.Interfaces;
 
 namespace InterfazUsuario.Data;
 
 public class LogicaSesion
 {
+    private ControllerGestorUsuarios _controller;
+    
+    public LogicaSesion(ControllerGestorUsuarios controller, ILocalStorageService localStorage)
+    {
+        _controller = controller;
+        _localStorage = localStorage;
+    }
+
+    private const string ClaveUsuario = "usuarioId";
+    
+    private readonly ILocalStorageService _localStorage;
     private IGestorUsuarios _gu;
 
-    private Usuario? _usuarioLogeado;
-
-    public LogicaSesion(IGestorUsuarios gu)
+    public async Task IniciarSesion(string email, string contrasena)
     {
-        _gu = gu;
+        var usuario = _controller.IniciarSesion(email, contrasena);
+
+        await _localStorage.SetItemAsync(ClaveUsuario, usuario.Id);
     }
 
-    public void IniciarSesion(string email, string contrasena)
+    public async Task CerrarSesion()
     {
-        var usuario = _gu.IniciarSesion(email, contrasena);
-
-        _usuarioLogeado = usuario;
+        await _localStorage.RemoveItemAsync(ClaveUsuario);
     }
 
-    public void CerrarSesion()
+    public async Task<int> ObtenerUsuarioLogeado()
     {
-        _usuarioLogeado = null;
-    }
-
-    public Usuario? ObtenerUsuarioLogeado()
-    {
-        return _usuarioLogeado;
+        var usuario = await _localStorage.GetItemAsync<int>(ClaveUsuario);
+        return usuario;
     }
 }

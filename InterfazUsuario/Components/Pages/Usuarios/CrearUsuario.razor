@@ -1,12 +1,10 @@
 @page "/usuarios/crear"
-@using Gestores.Interfaces
-@using Dominio
-@using InterfazUsuario.Data
+@using Controllers
+@using DTO
 @rendermode InteractiveServer
 
-@inject IGestorUsuarios Gu
+@inject ControllerGestorUsuarios Gu
 @inject NavigationManager Navigation
-@inject LogicaSesion LogicaSesion
 
 <PageTitle>Crear Usuario</PageTitle>
 
@@ -47,6 +45,9 @@
 }
 
 @code {
+    [CascadingParameter]
+    public UsuarioDTO? UsuarioLogueado { get; set; }
+    
     private string _nombre = "";
     private string _apellido = "";
     private string _email = "";
@@ -56,24 +57,17 @@
 
     private string? _codigoError;
 
-    private Usuario? _usuarioLogeado;
-
-    protected override void OnInitialized()
-    {
-        _usuarioLogeado = LogicaSesion.ObtenerUsuarioLogeado();
-    }
-
     private void EnviarFormulario()
     {
         try
         {
             if (_esAdministrador)
             {
-                Gu.AgregarAdministrador(_nombre, _apellido, _email, _fechaNacimiento, _contrasena, _usuarioLogeado);    
+                Gu.AgregarAdministrador(_nombre, _apellido, _email, _fechaNacimiento, _contrasena,(UsuarioVerificarPermisosDTO) UsuarioLogueado);    
             }
             else
             {
-                Gu.AgregarUsuario(_nombre, _apellido, _email, _fechaNacimiento, _contrasena, _usuarioLogeado);
+                Gu.AgregarUsuario(_nombre, _apellido, _email, _fechaNacimiento, _contrasena,(UsuarioVerificarPermisosDTO) UsuarioLogueado);
             }
             Navigation.NavigateTo("/usuarios");
             _codigoError = null;

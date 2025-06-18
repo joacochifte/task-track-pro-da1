@@ -1,36 +1,42 @@
-﻿using Dominio;
+﻿using DTO;
 
 namespace Gestores.Interfaces;
 
 public interface IGestorUsuarios
 {
-    public List<Usuario> Usuarios { get; }
+    public List<UsuarioDTO> UsuariosDTO { get; }
     
     public void AgregarUsuario(string nombre, string apellido, string email, DateTime fechaNacimiento,
-        string contrasena, Usuario usuarioQueRealizaOperacion);
+        string contrasena, UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDTO);
 
     public void AgregarAdministrador(string nombre, string apellido, string email, DateTime fechaNacimiento,
-        string contrasena, Usuario? usuarioQueRealizaOperacion);
+        string contrasena, UsuarioVerificarPermisosDTO? usuarioQueRealizaOperacionDTO);
 
-    public Usuario IniciarSesion(string email, string contrasena);
+    public UsuarioDTO IniciarSesionDTO(string email, string contrasena);
 
-    public string ResetearContrasena(string email, Usuario usuarioQueRealizaOperacion);
+    public string ResetearContrasena(string email, UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDTO);
 
-    public void RestablecerContrasenaPorDefecto(string email, Usuario usuarioQueRealizaOperacion);
+    public void RestablecerContrasenaPorDefecto(string email, UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDTO);
     
-    public void EliminarUsuario(string email, Usuario usuarioQueRealizaOperacion);
+    public void EliminarUsuario(string email, UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDTO);
 
-    public Usuario ObtenerUsuarioPorId(int id);
+    public UsuarioDTO ObtenerUsuarioDTOPorId(int id);
 
-    public void ModificarNombre(string email, string nuevoNombre, Usuario usuarioQueRealizaOperacion);
+    public void ModificarNombre(string email, string nuevoNombre, UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDTO);
 
-    public void ModificarApellido(string email, string nuevoApellido, Usuario usuarioQueRealizaOperacion);
+    public void ModificarApellido(string email, string nuevoApellido, UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDTO);
 
-    public void ModificarEmail(string antiguoEmail, string nuevoEmail, Usuario usuarioQueRealizaOperacion);
+    public void ModificarEmail(string antiguoEmail, string nuevoEmail, UsuarioVerificarPermisosDTO usuarioQueRealizaOperacionDTO);
+
+    public void ModificarContrasena(int usuarioId, string antiguaContrasena, string nuevaContrasena);
 
     public bool HayUsuarios();
 
-    public List<Usuario> MiembrosDisponiblesParaAgregarAProyecto(Proyecto proyecto);
+    public List<UsuarioResumenDTO> MiembrosDisponiblesParaAgregarAProyecto(ProyectoParticipantesDTO proyectoDTO);
 
-    public List<Usuario> MiembrosDelProyectoNoAsignadosATarea(Proyecto proyecto, Tarea tarea);
+    public List<UsuarioResumenDTO> MiembrosDelProyectoNoAsignadosATarea(ProyectoParticipantesDTO proyectoDTO, TareaAsignadosDTO tareaDTO);
+    
+    public List<AlertaDTO> ObtenerAlertasDeUsuario(int idUsuario);
+
+    public void MarcarAlertaComoVista(int idUsuario, string tituloAlerta);
 }

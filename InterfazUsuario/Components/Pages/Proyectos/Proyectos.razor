@@ -1,17 +1,52 @@
 ﻿@page "/proyectos"
-@using Gestores.Interfaces
-@using Dominio
-@using InterfazUsuario.Data
-@rendermode InteractiveServer
+@using Controllers
+@using DTO
 
-@inject IGestorProyectos GestorProyectos
-@inject LogicaSesion LogicaSesion
 @inject NavigationManager NavigationManager
+@inject ControllerGestorProyectos Gp
+
+@rendermode InteractiveServer
 
 <PageTitle>Proyectos</PageTitle>
 
+<script>
+  function descargarArchivo(base64, nombreArchivo, tipoMime) {
+    const enlace = document.createElement('a');
+    enlace.href = `data:${tipoMime};base64,${base64}`;
+    enlace.download = nombreArchivo;
+    enlace.click();
+  }
+</script>
+
 <h3>Proyectos</h3>
+<p class="text-danger mt-2">@_mensajeError</p>
 <div class="container mt-4">
+    @if (!mostrarOpcionesExportar)
+    {
+        <div class="d-flex justify-content-start mt-2">
+            <button class="btn btn-success btn-sm" @onclick="OpcionesExportar">Exportar proyectos (liderados)</button>
+        </div>
+    }
+    else
+    {
+        <div class="d-flex justify-content-start mt-4 gap-2">
+            <button class="btn btn-warning btn-sm" @onclick="ExportarJSON">Exportar JSON</button>
+            <button class="btn btn-info btn-sm" @onclick="ExportarCSV">Exportar CSV</button>
+            <button class="btn btn-secondary btn-sm" @onclick="CerrarCuadroExportacion">Volver</button>
+        </div>
+    }
+
+    @if (mostrarCuadroTexto)
+    {
+        @if (!string.IsNullOrEmpty(_textoExportado) && !_textoExportado.Equals("[]"))
+        {
+            <div class="mt-3">
+                <h6>Contenido exportado (@_tipoExportacion):</h6>
+                <textarea class="form-control" style="height: 300px;" readonly>@_textoExportado</textarea>
+                <button class="btn btn-success mt-2" @onclick="DescargarArchivo">Descargar</button>
+            </div>
+        }
+    }
     <table class="table">
         <thead>
         <tr>
@@ -28,7 +63,7 @@
             <tr>
                 <td>@proyecto.Nombre</td>
                 <td>@proyecto.Descripcion</td>
-                <td>@proyecto.FechaInicio.ToShortDateString()</td>
+                <td>@proyecto.FechaInicio.ToString("dd/MM/yyyy")</td>
                 <td>@proyecto.Id</td>
                 <td>
                     <button class="btn btn-primary btn-sm"@onclick="() => VerProyecto(proyecto)">Ver</button>
@@ -37,26 +72,35 @@
         }
         </tbody>
     </table>
-    @if (LogicaSesion.ObtenerUsuarioLogeado().EsAdminSistema)
-    { 
+
+    @if (UsuarioLogueado.EsAdminSistema)
+    {
         <div class="d-flex justify-content-end mt-4">
-            <button class="btn btn-primary btn-sm"@onclick="()=>AgregarProyecto()">Agregar Proyecto</button>
+            <button class="btn btn-primary btn-sm"@onclick="() => AgregarProyecto()">Agregar Proyecto</button>
         </div>
     }
 </div>
 
 @code {
+    [CascadingParameter]
+    public UsuarioDTO? UsuarioLogueado { get; set; }
 
-    private Usuario _usuarioLogueado;
-    private List<Proyecto> _proyectos = new();
+    private List<ProyectoResumenDTO> _proyectos = new();
     
+    private bool mostrarOpcionesExportar;
+    private bool mostrarCuadroTexto;
+    private string _textoExportado = "";
+    private string _tipoExportacion = "";
+    private string? _mensajeError;
+
     protected override void OnInitialized()
     {
-        _usuarioLogueado = LogicaSesion.ObtenerUsuarioLogeado();
-        _proyectos = GestorProyectos.ObtenerProyectosVisibles(_usuarioLogueado);
+        _proyectos = Gp.ObtenerProyectosVisibles((UsuarioVerificarPermisosDTO) UsuarioLogueado);
+        mostrarOpcionesExportar = false;
+        mostrarCuadroTexto = false;
     }
 
-    public void VerProyecto(Proyecto proyecto)
+    public void VerProyecto(ProyectoResumenDTO proyecto)
     {
         NavigationManager.NavigateTo($"/proyectos/{proyecto.Id}");
     }
@@ -64,5 +108,66 @@
     public void AgregarProyecto()
     {
         NavigationManager.NavigateTo($"/proyectos/agregar-proyecto");
+    }
+    
+    private void OpcionesExportar()
+    {
+        mostrarOpcionesExportar = !mostrarOpcionesExportar;
+        _mensajeError = "";
+    }
+
+    private void CerrarCuadroExportacion()
+    {
+        mostrarCuadroTexto = false;
+        mostrarOpcionesExportar = false;
+        _textoExportado = "";
+        _tipoExportacion = "";
+        _mensajeError = "";
+    }
+
+
+    private void ExportarJSON()
+    {
+        _textoExportado = Gp.ExportarProyectosLideradosPor(UsuarioLogueado, "JSON");
+        _tipoExportacion = "JSON";
+        if (string.IsNullOrWhiteSpace(_textoExportado) || _textoExportado == "[]")
+        {
+            _mensajeError = "No existen proyectos en los cuales eres líder.";
+        }
+        else
+        {
+            _mensajeError = "";
+            mostrarCuadroTexto = true;
+        }
+    }
+
+    private void ExportarCSV()
+    {
+        _textoExportado = Gp.ExportarProyectosLideradosPor(UsuarioLogueado, "CSV");
+        _tipoExportacion = "CSV";
+        if (string.IsNullOrWhiteSpace(_textoExportado) || _textoExportado == "[]")
+        {
+            _mensajeError = "No existen proyectos en los cuales eres líder.";
+        }
+        else
+        {
+            _mensajeError = "";
+            mostrarCuadroTexto = true;
+        }
+    }
+    
+    [Inject] IJSRuntime JS { get; set; }
+
+    private async Task DescargarArchivo()
+    {
+        if (string.IsNullOrWhiteSpace(_textoExportado)) return;
+
+        var nombreArchivo = _tipoExportacion.ToLower() == "csv" ? "exportacion.csv" : "exportacion.json";
+        var tipoMime = _tipoExportacion.ToLower() == "csv" ? "text/csv" : "application/json";
+
+        var bytes = System.Text.Encoding.UTF8.GetBytes(_textoExportado);
+        var base64 = Convert.ToBase64String(bytes);
+
+        await JS.InvokeVoidAsync("descargarArchivo", base64, nombreArchivo, tipoMime);
     }
 }

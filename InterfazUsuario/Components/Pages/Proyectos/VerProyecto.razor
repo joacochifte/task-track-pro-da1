@@ -1,14 +1,12 @@
 ﻿@page "/proyectos/{Id:int}"
-@using Gestores.Interfaces
-@using Dominio
-@using InterfazUsuario.Data
+@using Controllers
+@using DTO
 
 @rendermode InteractiveServer
 
 @inject NavigationManager NavigationManager
-@inject IGestorProyectos GestorProyectos
-@inject IGestorUsuarios Gu
-@inject LogicaSesion LogicaSesion
+@inject ControllerGestorProyectos Gp
+@inject ControllerGestorUsuarios Gu
 
 
 <PageTitle>Proyecto: @_proyecto.Nombre (@Id)</PageTitle>
@@ -31,14 +29,16 @@
         {
             <p><strong>Nombre:</strong> @_proyecto.Nombre</p>
             <p><strong>Descripción:</strong> @_proyecto.Descripcion</p>
-            <p><strong>Fecha de Inicio:</strong> @_proyecto.FechaInicio.ToShortDateString()</p>
+            <p><strong>Fecha de Inicio:</strong> @_proyecto.FechaInicio.ToString("dd/MM/yyyy")</p>
+            <p><strong>Fecha de Finalización:</strong> @_proyecto.FechaFinalizacion.ToString("dd/MM/yyyy")</p>
             <p><strong>Administrador:</strong> @(_proyecto.Administrador?.Nombre)</p>
+            <p><strong>Líder:</strong> @(_proyecto.Lider?.Nombre ?? "Sin líder asignado")</p>
             <p><strong>Id:</strong> @(_proyecto.Id)</p>
 
-            @if (_proyecto.Administrador.Equals(LogicaSesion.ObtenerUsuarioLogeado()) || LogicaSesion.ObtenerUsuarioLogeado().EsAdminSistema)
+            @if (_proyecto.Administrador.Equals(UsuarioLogueado) || UsuarioLogueado.EsAdminSistema)
             {
                 <div class="d-flex justify-content-between mt-2">
-                    <button class="btn-primary btn me-2"@onclick="() => EditarProyecto()">Editar</button>
+                    <button class="btn-primary btn me-2" @onclick="() => EditarProyecto()">Editar</button>
                 </div>
             }
         }
@@ -68,6 +68,20 @@
                     </select>
                 </div>
             </div>
+            
+            <div class="mb-3">
+                <p><strong>Líder:</strong> @(_proyecto.Lider?.Nombre ?? "Sin líder asignado")</p>
+                <div class="d-flex gap-2 mb-3">
+                    <select class="form-select w-50" @bind="_idNuevoLider">
+                        <option value="">-- Sin líder asignado --</option>
+                        @foreach (var usuario in Gu.Usuarios)
+                        {
+                            <option value="@usuario.Id">@usuario.Nombre (@usuario.Email)</option>
+                        }
+                    </select>
+                </div>
+            </div>
+
 
             <p><strong>Id:</strong> @_proyecto.Id</p>
 
@@ -81,7 +95,7 @@
 
         @if (_tareas.Count > 0)
         {
-            <DiagramaGantt Tareas="_proyecto.TareasNoCompletadas()"/>
+            <DiagramaGantt Tareas="Gp.TareasNoCompletadas(_proyecto)"/>
         }
         else
         {
@@ -103,9 +117,9 @@
                 {
                     <li>
                         @miembro.Nombre (@miembro.Email) (@miembro.Id)
-                        @if (_proyecto.Administrador.Equals(LogicaSesion.ObtenerUsuarioLogeado()) || LogicaSesion.ObtenerUsuarioLogeado().EsAdminSistema)
+                        @if (_proyecto.Administrador.Equals(UsuarioLogueado) || UsuarioLogueado.EsAdminSistema)
                         {
-                            <button class="btn btn-secondary btn-sm ms-2" @onclick="() => EliminarMiembro(miembro.Id, _proyecto, _usuarioLogueado)">Eliminar</button>
+                            <button class="btn btn-secondary btn-sm ms-2" @onclick="() => EliminarMiembro(miembro.Id, _proyecto, UsuarioLogueado)">Eliminar</button>
                         }
                     </li>
 
@@ -114,7 +128,7 @@
             </ul>
         }
         
-        @if (_proyecto.Administrador.Equals(LogicaSesion.ObtenerUsuarioLogeado()) || LogicaSesion.ObtenerUsuarioLogeado().EsAdminSistema)
+        @if (_proyecto.Administrador.Equals(UsuarioLogueado) || UsuarioLogueado.EsAdminSistema)
         {
             <h5>Agregar miembro</h5>
             @if (!_usuariosDisponiblesParaAgregar.Any())
@@ -165,10 +179,10 @@
                     <tr>
                         <td>@tarea.Titulo</td>
                         <td>@tarea.Estado</td>
-                        <td>@tarea.Duracion</td>
+                        <td>@tarea.DuracionEnHoras</td>
                         <td>@tarea.Holgura</td>
-                        <td>@tarea.ComienzoMasTardio</td>
                         <td>@tarea.ComienzoMasTemprano</td>
+                        <td>@tarea.FinMasTardio</td>
                         <td>@textoAtrasada</td>
                         <td>
                             <button class="btn btn-primary" @onclick="() => VerTarea(tarea.Id)">Ver</button>
@@ -179,7 +193,7 @@
             </table>
         }
         
-        @if (_proyecto.Administrador.Equals(LogicaSesion.ObtenerUsuarioLogeado()) || LogicaSesion.ObtenerUsuarioLogeado().EsAdminSistema)
+        @if (_proyecto.Administrador.Equals(UsuarioLogueado) || UsuarioLogueado.EsAdminSistema)
         {
             <div class="d-flex justify-content-between mt-4">
                 <button class="btn btn-primary" @onclick="() => AgregarTarea()">Agregar Tarea</button>
@@ -187,10 +201,35 @@
         }
         <hr/>
 
-
+        <div class="d-flex flex-column justify-content-start ms-0 ps-0 mt-4 container">
+            <h5>Buscar disponibilidad de recursos de este proyecto en el tiempo</h5>
+            <form class="row g-3" @onsubmit="BuscarGraficoRecursos" @onsubmit:preventDefault>
+                <div class="col-md-4">
+                    <label for="startDate" class="form-label">Fecha Inicio</label>
+                    <input type="date" class="form-control" id="startDate" name="startDate" @bind="_fechaInicioBusquedaRecurso" required>
+                </div>
+                <div class="col-md-4">
+                    <label for="finishDate" class="form-label">Fecha Fin</label>
+                    <input type="date" class="form-control" id="finishDate" name="finishDate" @bind="_fechaFinBusquedaRecurso" required>
+                </div>
+                <div class="col-md-4 d-flex align-items-end">
+                    <button type="submit" class="btn btn-primary w-100">Buscar</button>
+                </div>
+            </form>
+            @if (_seBusco)
+            {
+                <GraficoUsoRecurso
+                    Proyecto="_proyecto"
+                    FechaInicio="_fechaInicioBusquedaRecurso"
+                    FechaFin="_fechaFinBusquedaRecurso"
+                    @ref="_graficoUsoRecurso"/>
+            }
+        </div>
+        <hr/>
+        
         <div class="d-flex justify-content-between mt-4">
             <button class="btn btn-primary" @onclick="() => Volver()">Volver</button>
-            @if (_proyecto.Administrador.Equals(LogicaSesion.ObtenerUsuarioLogeado()) || LogicaSesion.ObtenerUsuarioLogeado().EsAdminSistema)
+            @if (_proyecto.Administrador.Equals(UsuarioLogueado) || UsuarioLogueado.EsAdminSistema)
             {
                 <div>
                     <button class="btn btn-danger  btn"@onclick="() => MostrarConfirmacion()">Eliminar Proyecto</button>
@@ -201,38 +240,41 @@
 </div>
 
 @code {
+    [CascadingParameter]
+    public UsuarioDTO? UsuarioLogueado { get; set; }
+    
     [Parameter]
     public int Id { get; set; }
 
-    Usuario? _usuarioLogueado;
-
-    private Proyecto? _proyecto;
-    private List<Usuario> _usuarios = new();
-    private List<Tarea> _tareas = new();
-    private List<Usuario> _usuariosDisponiblesParaAgregar = new();
+    private ProyectoDTO? _proyecto;
+    private List<UsuarioDTO> _usuarios = new();
+    private List<TareaDTO> _tareas = new();
+    private List<UsuarioResumenDTO> _usuariosDisponiblesParaAgregar = new();
     
     private string _nuevaDescripcion;
     private string? _mensajeError;
 
     private int _idUsuarioAAgregar;
     private int _idNuevoAdmin;
+    private int? _idNuevoLider = null;
     
     private bool _editar;
     private bool _mostrarConfirmacionEliminarProyecto;
+
+    private bool _seBusco;
+    private DateTime _fechaInicioBusquedaRecurso = DateTime.Today.AddDays(-1);
+    private DateTime _fechaFinBusquedaRecurso = DateTime.Today.AddDays(7);
+    private GraficoUsoRecurso? _graficoUsoRecurso;
     
     protected override void OnInitialized()
     {
-        _usuarioLogueado = LogicaSesion.ObtenerUsuarioLogeado();
-        _proyecto = GestorProyectos.ObtenerProyectoPorId(Id);
-        _editar = false;
         _mostrarConfirmacionEliminarProyecto = false;
-        ActualizarTareas();
-        ActualizarMiembros();
-        ActualizarUsuariosDisponibles();
+        RefrescarVista();
     }
     
     private void RefrescarVista()
     {
+        _proyecto = Gp.ObtenerProyectoPorId(Id);
         ActualizarTareas();
         ActualizarMiembros();
         ActualizarUsuariosDisponibles();
@@ -258,7 +300,7 @@
     {
         try
         {
-            GestorProyectos.EliminarProyecto(_proyecto, _usuarioLogueado);
+            Gp.EliminarProyecto(_proyecto.Id,(UsuarioVerificarPermisosDTO) UsuarioLogueado);
             Volver();
             _mensajeError = null;
         }
@@ -274,6 +316,7 @@
         {
             _nuevaDescripcion = _proyecto.Descripcion;
             _idNuevoAdmin = _proyecto.Administrador.Id;
+            _idNuevoLider = _proyecto.Lider?.Id;
             _editar = true;
             _mensajeError = null;
         }
@@ -290,13 +333,26 @@
         {
             if (_nuevaDescripcion != _proyecto.Descripcion)
             {
-                GestorProyectos.ModificarDescripcion(_proyecto, _nuevaDescripcion, _usuarioLogueado);
+                Gp.ModificarDescripcion(_proyecto.Id, _nuevaDescripcion,(UsuarioVerificarPermisosDTO) UsuarioLogueado);
+            }
+            
+            if (_idNuevoLider.HasValue)
+            {
+                var nuevoLider = Gu.ObtenerUsuarioPorId(_idNuevoLider.Value);
+                if (_proyecto.Lider == null || _proyecto.Lider.Id != _idNuevoLider.Value)
+                {
+                    Gp.ModificarLiderDeProyecto(_proyecto, nuevoLider, (UsuarioVerificarPermisosDTO) UsuarioLogueado);
+                }
+            }
+            else if(_proyecto.Lider is not null)
+            {
+                Gp.ModificarLiderDeProyecto(_proyecto, null, (UsuarioVerificarPermisosDTO) UsuarioLogueado); 
             }
 
             if (_idNuevoAdmin != _proyecto.Administrador.Id)
             {
-                Usuario nuevoAdmin = Gu.ObtenerUsuarioPorId(_idNuevoAdmin);
-                GestorProyectos.ModificarAdministradorDeProyecto(_proyecto, nuevoAdmin, _usuarioLogueado);
+                UsuarioDTO nuevoAdmin = Gu.ObtenerUsuarioPorId(_idNuevoAdmin);
+                Gp.ModificarAdministradorDeProyecto(_proyecto.Id, nuevoAdmin,(UsuarioVerificarPermisosDTO) UsuarioLogueado);
             }
             _mensajeError = null;
             RefrescarVista();
@@ -319,6 +375,7 @@
     private void MostrarConfirmacion()
     {
         _mostrarConfirmacionEliminarProyecto = true;
+        _mostrarConfirmacionEliminarProyecto = true;
     }
 
     private void VerUsuario(int id)
@@ -326,12 +383,12 @@
         NavigationManager.NavigateTo($"/usuarios/{id}");
     }
 
-    private void EliminarMiembro(int idUsuarioAEliminar, Proyecto proyecto, Usuario usuarioQueIntentaEliminar)
+    private void EliminarMiembro(int idUsuarioAEliminar, ProyectoDTO proyecto, UsuarioDTO usuarioQueIntentaEliminar)
     {
         try
         {
-            Usuario usuarioAEliminar = Gu.ObtenerUsuarioPorId(idUsuarioAEliminar);
-            GestorProyectos.EliminarUsuarioDeProyecto(usuarioAEliminar, proyecto, usuarioQueIntentaEliminar);
+            UsuarioDTO usuarioAEliminar = Gu.ObtenerUsuarioPorId(idUsuarioAEliminar);
+            Gp.EliminarUsuarioDeProyecto(usuarioAEliminar, proyecto.Id,(UsuarioVerificarPermisosDTO) usuarioQueIntentaEliminar);
             _mensajeError = null;
             RefrescarVista();
         }
@@ -342,7 +399,7 @@
     }
     private void ActualizarUsuariosDisponibles()
     {
-        _usuariosDisponiblesParaAgregar = Gu.MiembrosDisponiblesParaAgregarAProyecto(_proyecto);
+        _usuariosDisponiblesParaAgregar = Gu.MiembrosDisponiblesParaAgregarAProyecto((ProyectoParticipantesDTO) _proyecto);
 
         if (_usuariosDisponiblesParaAgregar.Any())
         {
@@ -354,8 +411,8 @@
     {
         try
         {
-            Usuario usuario = Gu.ObtenerUsuarioPorId(_idUsuarioAAgregar);
-            GestorProyectos.AsignarUsuarioAProyecto(usuario, _proyecto, _usuarioLogueado);
+            UsuarioDTO usuario = Gu.ObtenerUsuarioPorId(_idUsuarioAAgregar);
+            Gp.AsignarUsuarioAProyecto(usuario, _proyecto.Id,(UsuarioVerificarPermisosDTO) UsuarioLogueado);
             _mensajeError = null;
             RefrescarVista();
         }
@@ -373,5 +430,14 @@
     private void AgregarTarea()
     {
         NavigationManager.NavigateTo($"/tareas/agregar-tarea/{Id}");
+    }
+
+    private async Task BuscarGraficoRecursos()
+    {
+        if (_graficoUsoRecurso is not null)
+        {
+            await _graficoUsoRecurso.RecargarGrafico();
+        }
+        _seBusco = true;
     }
 }

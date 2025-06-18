@@ -1,13 +1,12 @@
 ﻿@page "/tareas/agregar-tarea/{IdProyecto:int}"
-@using Gestores.Interfaces
-@using Dominio
-@using InterfazUsuario.Data
-@rendermode InteractiveServer
+@using Controllers
+@using DTO
 
-@inject IGestorProyectos GestorProyectos
-@inject IGestorUsuarios Gu
-@inject LogicaSesion LogicaSesion
 @inject NavigationManager NavigationManager
+@inject ControllerGestorProyectos Gp
+@inject ControllerGestorUsuarios Gu
+
+@rendermode InteractiveServer
 
 <PageTitle>Agregar Tarea</PageTitle>
 
@@ -52,6 +51,9 @@
     </div>
 </div>
 @code {
+    [CascadingParameter]
+    public UsuarioDTO? UsuarioLogueado { get; set; }
+    
     [Parameter] public int IdProyecto { get; set; }
     private string _nuevoTitulo;
     private string _nuevaDescripcion;
@@ -62,14 +64,13 @@
 
     private List<int> _idsUsuariosSeleccionados;
 
-    private Proyecto _proyecto;
-    private Usuario? _usuarioLogueado;
+    private ProyectoDTO _proyecto;
 
     protected override void OnInitialized()
     {
-        _proyecto = GestorProyectos.ObtenerProyectoPorId(IdProyecto);
-        _usuarioLogueado = LogicaSesion.ObtenerUsuarioLogeado();
+        _proyecto = Gp.ObtenerProyectoPorId(IdProyecto);
     }
+    
     private void OnMiembrosSeleccionadosChanged(ChangeEventArgs e)
     {
         var selectedOptions = ((IEnumerable<string>)e.Value).Select(int.Parse).ToList();
@@ -85,8 +86,8 @@
     {
         try
         {
-            Tarea tarea = new Tarea(_nuevoTitulo, _nuevaDescripcion, _nuevaFechaInicio, _nuevaDuracion);
-            _proyecto.AgregarTarea(tarea, _usuarioLogueado);
+            var tarea = new TareaDTO(_nuevoTitulo, _nuevaDescripcion, _nuevaFechaInicio, _nuevaDuracion);
+            Gp.AgregarTareaAProyecto(_proyecto, tarea, (UsuarioVerificarPermisosDTO) UsuarioLogueado);
             AgregarUsuariosATarea(tarea);
             Volver();
         }
@@ -96,13 +97,13 @@
         }
     }
 
-    private void AgregarUsuariosATarea(Tarea tarea)
+    private void AgregarUsuariosATarea(TareaDTO tarea)
     {
         if (_idsUsuariosSeleccionados == null || !_idsUsuariosSeleccionados.Any()) return;
         foreach (int idUsuario in _idsUsuariosSeleccionados)
         {
-            Usuario usuario = Gu.ObtenerUsuarioPorId(idUsuario);
-            _proyecto.AsignarMiembroATarea(usuario, tarea, _usuarioLogueado);
+            var usuario = Gu.ObtenerUsuarioPorId(idUsuario);
+            Gp.AsignarMiembroATarea(usuario, tarea.Id, (UsuarioVerificarPermisosDTO) UsuarioLogueado, _proyecto);
         }
     }
 }

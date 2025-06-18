@@ -249,27 +249,53 @@ public class PruebasUsuario
     [TestMethod]
     public void AgregarAlerta()
     {
-        _usuario.AgregarAlerta("Título", "Mensaje");
-        CollectionAssert.Contains(_usuario.Alertas, new Alerta() {Titulo = "Título"});
+        var alerta = new Alerta
+        {
+            Titulo = "Título",
+            Mensaje = "Mensaje"
+        };
+        _usuario.AgregarAlerta(alerta);
+        CollectionAssert.Contains(_usuario.Alertas, alerta);
+    }
+    
+    [TestMethod]
+    public void MarcarAlertaComoVista()
+    {
+        var alerta = new Alerta()  {Titulo = "Título", Mensaje = "Mensaje"};
+        _usuario.AgregarAlerta(alerta);
+        
+        _usuario.MarcarAlertaComoVista("Título");
+        var alertaObtenida = _usuario.Alertas.FirstOrDefault(a => a.Titulo == "Título");
+        
+        Assert.IsNotNull(alerta);
+        Assert.IsTrue(alerta.Vista);
     }
 
     [TestMethod]
     public void NoAgregarAlertaRepetida()
     {
-        _usuario.AgregarAlerta("Título", "Mensaje");
-        _usuario.AgregarAlerta("Título", "Mensaje");
+        var alerta1 = new Alerta
+        {
+            Titulo = "Título",
+            Mensaje = "Mensaje"
+        };
+        var alerta2 = new Alerta
+        {
+            Titulo = "Título",
+            Mensaje = "Mensaje"
+        };
+        _usuario.AgregarAlerta(alerta1);
+        _usuario.AgregarAlerta(alerta2);
         Assert.AreEqual(1, _usuario.Alertas.Count(alerta => alerta.Titulo == "Título"));
     }
     
     [TestMethod]
-    public void UsuariosConIdDiferenciadosPorUnaUnidad()
+    [ExpectedException(typeof(ArgumentException))]
+    public void MarcarAlertaQueNoExisteComoVista()
     {
-        var u1 = new Usuario();
-        var u2 = new Usuario();
-    
-        Assert.AreEqual(u1.Id + 1, u2.Id);
+        _usuario.MarcarAlertaComoVista("Esta alerta no existe");
     }
-
+    
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
     public void NombreUsuarioNoPuedeSerVacio()
@@ -282,5 +308,14 @@ public class PruebasUsuario
     public void ApellidoUsuarioNoPuedeSerVacio()
     {
         _usuario.Apellido = "   ";
+    }
+
+    [TestMethod]
+    public void UsuariosConMismoCorreoTienenHashCodeDiferente()
+    {
+        var usuario1 = new Usuario { Id = 1 };
+        var usuario2 = new Usuario { Id = 2 };
+        
+        Assert.AreNotEqual(usuario1.GetHashCode(), usuario2.GetHashCode());
     }
 }

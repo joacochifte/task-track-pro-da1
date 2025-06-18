@@ -1,6 +1,4 @@
-using System.Security.Cryptography;
-using System.Text;
-using System.Text.RegularExpressions;
+using Dominio.Helpers;
 
 namespace Dominio;
 
@@ -12,21 +10,12 @@ public class Usuario : EntidadBase
     private byte[] _sal = [];
     private byte[] _hashContrasena = [];
     private DateTime _fechaNacimiento;
-    private static int _contadorIds = 1;
 
-    public Usuario(): this("Usuario123!")
-    {
-        
-    }
-
+    public Usuario(): this("Usuario123!") { }
+    
     public Usuario(string contrasena)
     {
-        if (!EsContrasenaValida(contrasena))
-        {
-            throw new ArgumentException("Contrasena invalida");
-        }
         SetearContrasena(contrasena);
-        Id = _contadorIds++;
     }
 
     public Usuario(string nombre, string apellido, string email, DateTime fechaNac, string contrasena) :
@@ -42,12 +31,16 @@ public class Usuario : EntidadBase
     {
         if (obj is Usuario usuario)
         {
-            return usuario.Email == this.Email;
+            return usuario.Email == Email;
         }
 
         return false;
     }
 
+    public override int GetHashCode()
+    {
+        return Id.GetHashCode();
+    } 
     public string Nombre
     {
         get => _nombre;
@@ -79,14 +72,11 @@ public class Usuario : EntidadBase
         get => _fechaNacimiento;
         set
         {
-            if (!EsMayorDeEdad(value))
-            {
-                throw new ArgumentException("El usuario debe ser mayor de edad");
-            }
+            Validaciones.ValidarEsMayorDeEdad(value);
             _fechaNacimiento = value;
         }
     }
-    public bool EsAdminSistema { get; set; } = false;
+    public bool EsAdminSistema { get; set; }
     public List<Proyecto> ProyectosEnLosQueEsMiembro { get; set; } = [];
     public List<Tarea> TareasAsignadas { get; set; } = [];
     public List<Alerta> Alertas { get; } = [];
@@ -94,21 +84,14 @@ public class Usuario : EntidadBase
         get => _email;
         set
         {
-            if (!EsMailValido(value))
-            {
-                throw new ArgumentException("Formato de mail inválido");
-            }
+            Validaciones.ValidarEsMailValido(value);
             _email = value;
         } 
     }
 
     public void ModificarContrasena(string antiguaContrasena, string nuevaContrasena)
     {
-        if (!EsContrasenaValida(nuevaContrasena))
-        {
-            throw new ArgumentException("Contrasena invalida");
-        }
-        if (!ComprobarContrasena(antiguaContrasena))
+        if (!HelperContrasena.Comparar(antiguaContrasena, _sal, _hashContrasena))
         {
             throw new ArgumentException("Contrasena incorrecta");
         }
@@ -117,9 +100,8 @@ public class Usuario : EntidadBase
 
     public string ResetearContrasena()
     {
-        string nuevaContrasena = GenerarContrasena();
+        string nuevaContrasena = HelperContrasena.GenerarContrasena();
         SetearContrasena(nuevaContrasena);
-
         return nuevaContrasena;
     }
 
@@ -128,63 +110,9 @@ public class Usuario : EntidadBase
         SetearContrasena("Usuario123!");
     }
     
-    private static bool EsMailValido(string email)
-    {
-        return Regex.IsMatch(email, @"^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$");
-    }
-
-    private static bool EsContrasenaValida(string contrasena)
-    {
-        var largoCorrecto = contrasena.Length >= 8;
-        var tieneMayusculas = contrasena.Any(char.IsUpper);
-        var tieneMinusculas = contrasena.Any(char.IsLower);
-        var tieneNumero = contrasena.Any(char.IsDigit);
-        var tieneCaracterEspecial = contrasena.Any(c => !char.IsLetterOrDigit(c) && !char.IsWhiteSpace(c));
-        return largoCorrecto && tieneMayusculas && tieneMinusculas && tieneNumero && tieneCaracterEspecial;
-    }
-
     public bool ComprobarContrasena(string contrasena)
     {
-        var hasher = new Rfc2898DeriveBytes(contrasena, _sal, 100000, HashAlgorithmName.SHA256);
-        var hash = hasher.GetBytes(32);
-        
-        return hash.SequenceEqual(_hashContrasena);
-    }
-
-    private static (byte[] hash, byte[] sal) HashearContrasena(string contrasena)
-    {
-        var sal = RandomNumberGenerator.GetBytes(16);
-        var hasher = new Rfc2898DeriveBytes(contrasena, sal, 100000, HashAlgorithmName.SHA256);
-
-        var hash = hasher.GetBytes(32);
-        return (hash, sal);
-    }
-    
-    // Método realizado con ayuda de IA
-    private static string GenerarContrasena()
-    {
-        const string mayusculas = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ";
-        const string minusculas = "abcdefghijklmnñopqrstuvwxyz";
-        const string digitos = "0123456789";
-        const string especiales = "!@#$%^&*()-_=+[]{}|;:,.<>?";
-
-        const int largo = 10;
-        
-        var random = new Random();
-        var contrasena = new StringBuilder();
-        
-        contrasena.Append(mayusculas[random.Next(mayusculas.Length)]);
-        contrasena.Append(minusculas[random.Next(minusculas.Length)]);
-        contrasena.Append(digitos[random.Next(digitos.Length)]);
-        contrasena.Append(especiales[random.Next(especiales.Length)]);
-
-        const string todos = mayusculas + minusculas + digitos + especiales;
-        for (int i = contrasena.Length; i < largo; i++)
-        {
-            contrasena.Append(todos[random.Next(todos.Length)]);
-        }
-        
-        return new string(contrasena.ToString().OrderBy(_ => random.Next()).ToArray());
+        return HelperContrasena.Comparar(contrasena, _sal, _hashContrasena);
     }
     
     public void AsignarAProyecto(Proyecto proyecto)
@@ -197,25 +125,23 @@ public class Usuario : EntidadBase
 
     private void SetearContrasena(string nuevaContrasena)
     {
-        var (hash, sal) = HashearContrasena(nuevaContrasena);
-        _hashContrasena = hash;
-        _sal = sal;
+        HelperContrasena.ValidarFormato(nuevaContrasena);
+        (_hashContrasena, _sal) = HelperContrasena.Hashear(nuevaContrasena);
     }
     
-    private bool EsMayorDeEdad(DateTime fechaNacimiento)
+    public void AgregarAlerta(Alerta alerta)
     {
-        var hoy = DateTime.Today;
-        var edad = hoy.Year - fechaNacimiento.Year;
-        if (fechaNacimiento.Date > hoy.AddYears(-edad)) // Caso borde: Aún no cumplió 18 pero lo hace este año.
-        {
-            edad--;
-        }
-        return edad >= 18;
+        if (!Alertas.Contains(alerta)) Alertas.Add(alerta);
     }
 
-    public void AgregarAlerta(string titulo, string mensaje)
+    public void MarcarAlertaComoVista(string tituloAlerta)
     {
-        var a = new Alerta() { Titulo = titulo, Mensaje = mensaje };
-        if (!Alertas.Contains(a)) Alertas.Add(a);
+        if (Alertas.All(a => a.Titulo != tituloAlerta))
+        {
+            throw new ArgumentException("No existe una alerta con ese titulo.");
+        }
+        Alertas.First(a => a.Titulo == tituloAlerta).Vista = true;
     }
+    
+    
 }

@@ -1,13 +1,9 @@
 ﻿@page "/IngresarRecurso"
 @page "/IngresarRecurso/{ProyectoId:int}"
-@using Dominio
-@using Gestores.Interfaces
-@using Dominio.Excepciones
-@using Gestores
-@using InterfazUsuario.Data
-@inject IGestorRecursos GestorRecursos
-@inject IGestorProyectos GestorProyectos
-@inject LogicaSesion LogicaSesion
+@using Controllers
+@using DTO
+@inject ControllerGestorRecursos Gr
+@inject ControllerGestorProyectos Gp
 @inject NavigationManager Navigation
 @rendermode InteractiveServer
 
@@ -19,17 +15,22 @@
     <form>
         <div class="form group">
             <label for="nombre" class="form-label">Nombre</label>
-            <input id="nombre" class="form-control" @bind="nombre"/>
+            <input id="nombre" class="form-control" @bind="_nombre"/>
         </div>
 
         <div class="form group">
             <label for="tipo" class="form-label">Tipo</label>
-            <input id="tipo" class="form-control" @bind="tipo"/>
+            <input id="tipo" class="form-control" @bind="_tipo"/>
         </div>
 
         <div class="form group">
             <label for="descripcion" class="form-label">Descripción</label>
-            <input id="descripcion" class="form-control" @bind="descripcion"/>
+            <input id="descripcion" class="form-control" @bind="_descripcion"/>
+        </div>
+        
+        <div class="form group">
+            <label for="cantidad" class="form-label">Cantidad</label>
+            <input id="cantidad" class="form-control" type="number" min="0" @bind="_cantidad" />
         </div>
 
         <button type="button" class="btn btn-primary" @onclick="Guardar">Guardar</button>
@@ -49,39 +50,46 @@
     [SupplyParameterFromQuery(Name = "origen")]
     public string? Origen { get; set; }
     
+    [CascadingParameter]
+    public UsuarioDTO? UsuarioLogueado { get; set; }
+    
     private string? _mensajeError;
 
-    Proyecto? _proyecto;
-    private string nombre;
-    private string tipo;
-    private string descripcion;
+    ProyectoDTO? _proyecto;
+    private string _nombre = "";
+    private string _tipo = "";
+    private string _descripcion = "";
+    private int _cantidad;
     
     protected override void OnInitialized()
     {
         if (ProyectoId.HasValue)
         {
-            _proyecto = GestorProyectos.ObtenerProyectoPorId(ProyectoId.Value);
+            _proyecto = Gp.ObtenerProyectoPorId(ProyectoId.Value);
         }
     }
     
     private void Guardar()
     {
-        if (string.IsNullOrWhiteSpace(nombre) || string.IsNullOrWhiteSpace(tipo) || string.IsNullOrWhiteSpace(descripcion))
+        if (string.IsNullOrWhiteSpace(_nombre) || string.IsNullOrWhiteSpace(_tipo) || string.IsNullOrWhiteSpace(_descripcion))
         {
             _mensajeError = "Todos los campos son obligatorios.";
             return;
         }
+
         try
         {
-            GestorRecursos.AgregarRecurso(LogicaSesion.ObtenerUsuarioLogeado(), nombre, tipo, descripcion, _proyecto);
+            ProyectoParticipantesDTO proyectoParticipantes = null;
+            if (_proyecto != null)
+            {
+                proyectoParticipantes = (ProyectoParticipantesDTO)_proyecto;
+            }
+
+            Gr.AgregarRecurso((UsuarioVerificarPermisosDTO)UsuarioLogueado, _nombre, _tipo, _cantidad, _descripcion, proyectoParticipantes);
             _mensajeError = null;
             Navigation.NavigateTo(Origen ?? "/");
         }
-        catch (RecursoYaExisteException e)
-        {
-            _mensajeError = e.Message;
-        }
-        catch (NoAutorizadoException e)
+        catch (Exception e)
         {
             _mensajeError = e.Message;
         }

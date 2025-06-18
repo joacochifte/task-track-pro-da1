@@ -1,28 +1,65 @@
-﻿using Dominio;
+using DTO;
 
 namespace Gestores.Interfaces;
 
 public interface IGestorProyectos
 {
-    public void AgregarProyecto(Proyecto p, Usuario usuarioQueIntentaAgregar);
+    public void AgregarProyecto(string nombre, string descripcion, DateTime fechaInicio, UsuarioDTO adminDTO,
+        UsuarioVerificarPermisosDTO usuarioQueIntentaAgregarDTO);
+    public void AgregarProyecto(ProyectoDTO proyectoDto, UsuarioVerificarPermisosDTO usuarioQueIntentaAgregarDTO);
     
-    public void EliminarProyecto(Proyecto p, Usuario usuarioQueIntentaAgregar);
+    public void EliminarProyecto(int proyectoId, UsuarioVerificarPermisosDTO usuarioQueIntentaEliminarDTO);
 
-    public void ModificarFechaInicio(Proyecto p, DateTime nuevaFecha, Usuario usuarioQueIntentaModificar);
+    public void ModificarFechaInicio(int proyectoId, DateTime nuevaFecha, UsuarioVerificarPermisosDTO usuarioQueIntentaModificarDTO);
 
-    public void ModificarDescripcion(Proyecto p, string nuevaDescripcion, Usuario usuarioQueIntentaModificar);
+    public void ModificarDescripcion(int proyectoId, string nuevaDescripcion, UsuarioVerificarPermisosDTO usuarioQueIntentaModificarDTO);
 
-    public void AsignarUsuarioAProyecto(Usuario usuario, Proyecto proyecto, Usuario usuarioQueIntentaModificar);
+    public void AsignarUsuarioAProyecto(UsuarioDTO usuario, int proyectoId, UsuarioVerificarPermisosDTO usuarioQueIntentaAsignarDTO);
 
-    public void EliminarUsuarioDeProyecto(Usuario usuarioAEliminar, Proyecto proyecto,
-        Usuario usuarioQueIntentaEliminar);
+    public void EliminarUsuarioDeProyecto(UsuarioDTO usuarioAEliminarDTO, int proyectoId,
+        UsuarioVerificarPermisosDTO usuarioQueIntentaEliminarDTO);
 
-    public void ModificarAdministradorDeProyecto(Proyecto proyecto, Usuario nuevoAdministradorDeProyecto,
-        Usuario administradorDeSistema);
+    public void ModificarAdministradorDeProyecto(int proyectoId, UsuarioDTO nuevoAdministradorDeProyectoDTO,
+        UsuarioVerificarPermisosDTO administradorDeSistemaDTO);
 
-    public bool EsAdminDeAlgunProyecto(Usuario usuario);
+    public bool EsAdminDeAlgunProyecto(UsuarioVerificarPermisosDTO usuarioDTO);
 
-    public Proyecto ObtenerProyectoPorId(int id);
+    public ProyectoDTO ObtenerProyectoDTOPorId(int id);
 
-    public List<Proyecto> ObtenerProyectosVisibles(Usuario usuario);
+    public List<ProyectoResumenDTO> ObtenerProyectosVisibles(UsuarioVerificarPermisosDTO usuarioDTO);
+
+    public bool ObtenerDisponibilidadRecurso(RecursoCantidadDisponibleDTO recursoDTO, DateTime fechaInicio, DateTime fechaFin, int cantidad);
+
+    public DateTime EncontrarFechaDisponible(RecursoCantidadDisponibleDTO recursoDTO, int cantidadNecesaria, int duracionEnHoras);
+
+    public void AgregarTareaAProyecto(ProyectoDTO proyectoDto, TareaDTO tareaDto,
+        UsuarioVerificarPermisosDTO usuarioVerificarPermisosDto);
+
+    public List<TareaDTO> TareasNoCompletadas(ProyectoDTO proyectoDto);
+
+    public TareaDTO ObtenerTareaPorId(int tareaId, ProyectoDTO proyectoDTO);
+
+    public List<TareaIdTituloDTO> TareasDisponiblesParaAsignar(TareaDTO tareaDTO, ProyectoDTO proyectoDTO);
+
+    public void AsignarMiembroATarea(UsuarioDTO usuarioDTO, int tareaId,
+        UsuarioVerificarPermisosDTO usuarioQueIntentaAsignarDTO, ProyectoDTO proyectoDTO);
+
+    public void AsignarRecursoATarea(UsuarioVerificarPermisosDTO usuarioQueIntentaDTO, int tareaId,
+        RecursoDTO recursoDTO, int cantidad, ProyectoDTO proyectoDTO);
+
+    public void EliminarAsignacionDeTarea(UsuarioDTO miembroDeProyectoDTO, int tareaId,
+        UsuarioVerificarPermisosDTO usuarioQueIntentaDesasignarDTO,
+        ProyectoDTO proyectoDTO);
+
+    public void DesasignarRecursoDeTarea(UsuarioVerificarPermisosDTO usuarioQueIntentaDesasignarDTO, int tareaId,
+        RecursoDTO recursoDTO, ProyectoDTO proyectoDTO);
+
+    public void ModificarLiderDeProyecto(ProyectoDTO proyectoDTO, UsuarioDTO? nuevoLiderDTO,
+        UsuarioVerificarPermisosDTO usuarioQueIntentaModificar);
+    public string ExportarProyectosLideradosPor(UsuarioDTO usuarioDTO, string exportador);
+    public Dictionary<DateTime, int> DisponibilidadRecursoPorFechas(RecursoCantidadDisponibleDTO recursoDto, DateTime fechaInicio,
+        DateTime fechaFin);
+
+    public HashSet<RecursoCantidadDisponibleDTO> RecursosUsadosPorProyecto(ProyectoDTO proyectoDto);
+    void EliminarLiderDeProyecto(ProyectoDTO proyecto, UsuarioVerificarPermisosDTO usuarioQueIntentaAsignar);
 }

@@ -1,5 +1,5 @@
 ﻿@using ApexCharts
-@using Dominio
+@using DTO
 @rendermode InteractiveServer
 
 @if (_options is null || Tareas is null || Datos is null)
@@ -23,7 +23,7 @@ else
 
 @code {
     [Parameter]
-    public List<Tarea>? Tareas { get; set; }
+    public List<TareaDTO>? Tareas { get; set; }
     
     private List<DatoTarea>? Datos { get; set; }
     
@@ -52,6 +52,14 @@ else
                 {
                     Horizontal = true
                 }
+            },
+            Chart = new Chart
+            {
+                Zoom = new Zoom
+                {
+                    AllowMouseWheelZoom = false,
+                    Enabled = false
+                }
             }
         };
         
@@ -65,7 +73,7 @@ else
         public string Color { get; set; }
     }
 
-    private static string ObtenerColorDeTarea(Tarea tarea)
+    private static string ObtenerColorDeTarea(TareaDTO tarea)
     {
         if (tarea.Holgura == 0)
         {

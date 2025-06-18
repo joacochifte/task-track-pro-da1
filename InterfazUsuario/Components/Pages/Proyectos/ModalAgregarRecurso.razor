@@ -1,0 +1,89 @@
+﻿@using Controllers
+@using DTO
+
+@inject ControllerGestorProyectos Gp
+
+
+@if (Visible)
+{
+    <div class="modal show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
+        <div class="modal-dialog">
+            <div class="modal-content border-danger">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title">Conflicto de recursos</h5>
+                    <button type="button" class="btn-close" aria-label="Cerrar" @onclick="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <p>El recurso que intentas agregar no se encuentra disponible en las fechas elegidas. Las opciones posibles son:</p>
+                    <ul>
+                        <li>@ObtenerMensajeModificarFecha()</li>
+                        <li>Redistribuir los recursos, o bien en esta tarea on otra tarea que use el mismo recurso.</li>
+                        <li>Forzar asignación.</li>
+                    </ul>
+                    Si desea elegir una fecha diferente, redistribuir los recursos o cancelar la operación, presione "Cancelar". <br/>
+                    De lo contrario presione "Forzar"
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" @onclick="Cerrar">Cancelar</button>
+                    <button type="button" class="btn btn-danger" @onclick="Forzar">Forzar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    public Action AccionAlForzar { get; set; }
+    
+    private bool Visible { get; set; }
+    private RecursoCantidadDisponibleDTO _recurso;
+    private DateTime _fechaInicio;
+    private int _duracionTarea;
+    private int _cantidadNecesaria;
+    private VerTarea _componentePadre;
+
+    public void Mostrar(DatosModalAgregarRecurso datos)
+    {
+        AccionAlForzar = datos.AccionAlForzar;
+        _recurso = datos.Recurso;
+        _fechaInicio = datos.FechaInicio;
+        _duracionTarea = datos.DuracionTarea;
+        _cantidadNecesaria = datos.CantidadNecesaria;
+        Visible = true;
+        StateHasChanged();
+    }
+
+    private void Cerrar()
+    {
+        Visible = false;
+        StateHasChanged();
+    }
+
+    private void Forzar()
+    {
+        AccionAlForzar();
+        Cerrar();
+    }
+
+    public class DatosModalAgregarRecurso
+    {
+        public Action AccionAlForzar { get; set; }
+        public RecursoCantidadDisponibleDTO Recurso { get; set; }
+        public DateTime FechaInicio { get; set; }
+        public int DuracionTarea { get; set; }
+        public int CantidadNecesaria { get; set; }
+    }
+
+    private string ObtenerMensajeModificarFecha()
+    {
+        try
+        {
+            var fecha = Gp.EncontrarFechaDisponible(_recurso, _cantidadNecesaria, _duracionTarea);
+            return $"Elegir una fecha diferente para la tarea. La fecha disponible más temprana es: {fecha:dd/MM/yyyy}, pero puedes elegir otra diferente, siempre que esté disponible.";
+        }
+        catch (Exception e) when (e.Message.StartsWith("No hay una cantidad suficiente del recurso"))
+        {
+            return "Cambiar la cantidad de recurso que se intentó asignar, puesto que no hay suficiente en el sistema para hayar una fecha disponible.";
+        }
+    }
+}

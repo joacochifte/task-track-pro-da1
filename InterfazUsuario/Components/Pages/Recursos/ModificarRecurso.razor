@@ -1,10 +1,7 @@
 ﻿@page "/ModificarRecurso/{RecursoId:int}/{CantidadRecurso:int}"
-@using Dominio
-@using Gestores.Interfaces
-@using Dominio.Excepciones
-@using InterfazUsuario.Data
-@inject IGestorRecursos GestorRecursos
-@inject LogicaSesion LogicaSesion
+@using Controllers
+@using DTO
+@inject ControllerGestorRecursos Gr
 @inject NavigationManager Navigation
 @rendermode InteractiveServer
 
@@ -28,12 +25,19 @@
             <input id="descripcion" class="form-control" @bind="_nuevaDescripcion"/>
         </div>
         
-        @if (CantidadRecurso > 0)
-        {
-            <div class="form group">
-                <p><strong>Cantidad: </strong>@CantidadRecurso</p>
-            </div>
-        }
+        <div class="form group">
+            <label for="descripcion" class="form-label">
+                <strong>Cantidad: </strong>
+                <span 
+                    class="ms-1" 
+                    data-bs-toggle="tooltip" 
+                    data-bs-placement="top" 
+                    title="Esta cantidad refiere a la cantidad del recurso en el sistema. NO se refiere a la asignada a una tarea.">
+                    🛈
+                </span>
+            </label>
+            <input id="cantidad" class="form-control" type="number" min="1" @bind="_nuevaCantidad"/>
+        </div>
 
         <button type="button" class="btn btn-primary" @onclick="() => Modificar(RecursoId, CantidadRecurso)">Modificar</button>
         <button type="button" class="btn btn-primary" @onclick="Cancelar(RecursoId, CantidadRecurso)">Cancelar</button>
@@ -53,33 +57,35 @@
     [Parameter]
     public int CantidadRecurso { get; set; }
     [Parameter, SupplyParameterFromQuery] public string? Origen { get; set; }
+    
+    [CascadingParameter]
+    public UsuarioDTO? UsuarioLogueado { get; set; }
 
-    Recurso _recurso;
+    RecursoDTO _recurso;
     
     private string _nuevoTipo;
     private string _nuevaDescripcion;
+    private int _nuevaCantidad;
     
     protected override void OnInitialized()
     {
-        _recurso = GestorRecursos.ObtenerRecursoPorId(RecursoId);
+        _recurso = Gr.ObtenerRecursoDtoPorId(RecursoId);
         _nuevoTipo = _recurso.Tipo;
         _nuevaDescripcion = _recurso.Descripcion;
+        _nuevaCantidad = _recurso.CantidadDisponible;
     }
 
     private void Modificar(int idRecurso, int cantidadRecurso)
     {
         try
         {
-            GestorRecursos.ModificarTipo(LogicaSesion.ObtenerUsuarioLogeado(),  _recurso.Nombre, _nuevoTipo);
-            GestorRecursos.ModificarDescripcion(LogicaSesion.ObtenerUsuarioLogeado(), _recurso.Nombre, _nuevaDescripcion);
+            Gr.ModificarTipo((UsuarioVerificarPermisosDTO) UsuarioLogueado,  _recurso.Nombre, _nuevoTipo);
+            Gr.ModificarDescripcion((UsuarioVerificarPermisosDTO) UsuarioLogueado, _recurso.Nombre, _nuevaDescripcion);
+            Gr.ModificarCantidad((UsuarioVerificarPermisosDTO) UsuarioLogueado, _recurso.Nombre, _nuevaCantidad);
             _mensajeError = null;
             Navigation.NavigateTo($"/VerRecurso/{idRecurso}/{cantidadRecurso}?origen={Origen}");
         }
-        catch (ArgumentException e)
-        {
-            _mensajeError = e.Message;
-        }
-        catch (NoAutorizadoException e)
+        catch (Exception e)
         {
             _mensajeError = e.Message;
         }

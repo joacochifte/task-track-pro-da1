@@ -1,7 +1,6 @@
 @page "/usuarios/login"
 @rendermode InteractiveServer
 
-@using Dominio.Excepciones
 @using InterfazUsuario.Data
 @inject LogicaSesion LogicaSesion
 @inject NavigationManager Navigation
@@ -33,15 +32,15 @@
     private string _email = "";
     private string _contrasena = "";
     
-    private void ManejarLogin()
+    private async Task ManejarLogin()
     {
         try
         {
-            LogicaSesion.IniciarSesion(_email, _contrasena);
+            await LogicaSesion.IniciarSesion(_email, _contrasena);
             _mensajeError = null;
-            Navigation.NavigateTo("/");
+            Navigation.NavigateTo("/", forceLoad: true);
         }
-        catch (CredencialesInvalidasException e)
+        catch (Exception e) when (e.Message == "Email o contraseña inválidos")
         {
             _mensajeError = e.Message;
         }

@@ -1,87 +1,86 @@
-﻿namespace Dominio;
+﻿using Dominio.Enums;
+using Dominio.Helpers;
+
+namespace Dominio;
 
 public class Tarea
 {
+    public const int CantidadRecursosInvalida = 0;
+    public const int ValorComienzoPorDefecto = -1;
+    public const int ValorFinPorDefecto = -1;
+    public const int HolguraCritica = 0;
+    
     private string _titulo = "Sin título";
-    private string _descripcion = "Sin descripcion";
     private int _duracion;
-    private float _holgura;
-    private int _comienzoMasTemprano = -1;
+    private int _holgura;
+    private int _comienzoMasTemprano = ValorComienzoPorDefecto;
     private int _finMasTardio = int.MaxValue;
     private DateTime _fechaInicio =  DateTime.Today;
     private bool _atrasada;
-    private static int _contadorIds = 1;
-    public int Id { get; private set; }
+    public int Id { get; set; }
     public string Titulo
     {
         get => _titulo;
         set
         {
-            if (!EsTituloValido(value))
-            {
-                throw new ArgumentException("El título no puede ser vacio.");
-            }
+            ValidarTitulo(value);
             _titulo = value;
         }
     }
-
-    public string Descripcion {
-        get => _descripcion;
-        set
+    
+    private void ValidarTitulo(string titulo)
+    {
+        if (string.IsNullOrWhiteSpace(titulo))
         {
-            if (value == null)
-            {
-                throw new ArgumentException("La descripción debe de ser una cadena de caracteres.");
-            }
-            _descripcion = value;
-        } 
+            throw new ArgumentException("El título no puede ser vacio.");
+        }
     }
+    
+    public string Descripcion { get; set; } = "Sin descripcion";
+
     public DateTime FechaInicio
     {
         get => _fechaInicio;
         set
         {
-            if (value.CompareTo(DateTime.Today) < 0)
-            {
-                throw new ArgumentException("La fecha de inicio no puede ser anterior a hoy.");
-            }
+            Validaciones.ValidarQueFechaEsActualOFutura(value);
             _fechaInicio = value;
+            RecalcularCaminoCriticoDeProyecto();
         }
     }
 
+    public DateTime FechaFin => FechaInicio.AddHours(DuracionEnHoras);
 
-    public int Duracion // Duración en horas
+    public int DuracionEnHoras
     {
         get => _duracion;
         set
         {
-            if (!EsMayorOIgualACero(value))
-                throw new ArgumentException("La duración no puede ser negativa.");
+            Validaciones.ValidarEsPositivo(value, "La duración no puede ser negativa");
             _duracion = value;
-            if (Holgura == 0)
+            if (Holgura == HolguraCritica)
             {
                 foreach (var u in UsuariosAsignados)
                 {
-                    u.AgregarAlerta($"Cambio duración tarea {Titulo}", $"La nueva duración de la tarea {Titulo} es {value}");
+                    u.AgregarAlerta(CreadorAlertas.CrearAlertaModificacionDuracion(Titulo, value));
                 }
             }
 
-            Proyecto?.CaminoCritico();
+            RecalcularCaminoCriticoDeProyecto();
         }
     }
 
-    public float Holgura
+    public int Holgura
     {
         get => _holgura;
         set
         {
-            int valor = (int)value;
-            if (!EsMayorOIgualACero(valor))
-                throw new ArgumentException("La holgura no puede ser negativa.");
+            Validaciones.ValidarEsPositivo(value, "La holgura no puede ser negativa.");
             _holgura = value;
         }
     }
-    public Dictionary<Recurso, int> Recursos { get; set; } = new();
+    
+    public ICollection<RecursoTarea> Recursos { get; } = [];
     public List<Sucesor> Sucesores { get; set; } = new List<Sucesor>();
     public List<Dependencia> Dependencias { get; } = [];
     public EstadoTarea Estado { get; private set; } = EstadoTarea.Pendiente;
@@ -94,15 +93,15 @@ public class Tarea
         set
         {
             _comienzoMasTemprano = value;
-            FinMasTemprano = ComienzoMasTemprano + Duracion;
-            if (ComienzoMasTardio != -1)
+            FinMasTemprano = ComienzoMasTemprano + DuracionEnHoras;
+            if (ComienzoMasTardio != ValorComienzoPorDefecto)
             {
                 Holgura = ComienzoMasTardio - ComienzoMasTemprano;
             }
         }
     }
 
-    public int FinMasTemprano { get; private set; } = -1;
+    public int FinMasTemprano { get; private set; } = ValorFinPorDefecto;
 
     public int FinMasTardio
     {
@@ -110,15 +109,15 @@ public class Tarea
         set
         {
             _finMasTardio = value;
-            ComienzoMasTardio = FinMasTardio - Duracion;
-            if (ComienzoMasTemprano != -1)
+            ComienzoMasTardio = FinMasTardio - DuracionEnHoras;
+            if (ComienzoMasTemprano != ValorComienzoPorDefecto)
             {
                 Holgura = ComienzoMasTardio - ComienzoMasTemprano;
             }
         }
     }
 
-    public int ComienzoMasTardio { get; private set; } = -1;
+    public int ComienzoMasTardio { get; private set; } = ValorComienzoPorDefecto;
 
     public bool Atrasada
     {
@@ -126,21 +125,26 @@ public class Tarea
         set
         {
             _atrasada = value;
-            if (value && Holgura == 0)
+            if (value && Holgura == HolguraCritica)
             {
                 foreach (var u in UsuariosAsignados)
                 {
-                    u.AgregarAlerta($"Atraso tarea {Titulo}", $"La tarea crítica {Titulo} a sufrido un atraso.");
+                    u.AgregarAlerta(CreadorAlertas.CrearAlertaAtraso(Titulo));
                 }
             }
         }
     }
     
     public Proyecto? Proyecto { get; set; }
+    
+    private TareaGestorRecursos _tareaGestorRecursos;
+    
+    private TareaGestorDependencias _tareaGestorDependencias;
 
     public Tarea()
     {
-        Id = _contadorIds++;
+        _tareaGestorRecursos = new TareaGestorRecursos(Recursos);
+        _tareaGestorDependencias = new TareaGestorDependencias(Sucesores, Dependencias);
     }
 
     public Tarea(string unTitulo, string unaDescripcion, DateTime unaFechaInicio, int unaDuracion) : this()
@@ -148,7 +152,7 @@ public class Tarea
         Titulo = unTitulo;
         Descripcion = unaDescripcion;
         FechaInicio = unaFechaInicio;
-        Duracion = unaDuracion;
+        DuracionEnHoras = unaDuracion;
     }
     
     public Tarea(string unTitulo, string unaDescripcion, int unaDuracion) : this(unTitulo, unaDescripcion, DateTime.Today, unaDuracion)
@@ -158,65 +162,27 @@ public class Tarea
     
     public void AgregarRecurso(Recurso recurso, int cantidad)
     {
-        if (recurso == null)
-        {
-            throw new ArgumentNullException();
-        }
-        if (!EsCantidadDeRecursosValida(cantidad))
-            throw new ArgumentException("La cantidad debe ser mayor a cero.");
+        _tareaGestorRecursos.AgregarRecurso(recurso, cantidad, this);
+    }
 
-        if (!ExisteRecurso(recurso))
-        {
-            Recursos.Add(recurso, cantidad);
-            recurso.IncrementarTareas();
-        }
-        else
-        {
-            Recursos[recurso] += cantidad;
-        }
-
+    public void ModificarCantidadRecurso(Recurso recurso, int nuevaCantidad)
+    {
+        _tareaGestorRecursos.ModificarCantidadRecurso(recurso, nuevaCantidad);
     }
     
     public void DesasignarRecurso(Recurso recurso)
     {
-        ValidarRecursoPerteneceAListaDeRecursos(recurso);
-        Recursos.Remove(recurso);
-    }
-
-    private void ValidarRecursoPerteneceAListaDeRecursos(Recurso recurso)
-    {
-        if (!Recursos.ContainsKey(recurso))
-        {
-            throw new InvalidOperationException("El recurso no se encuentra en la lista de recursos asignados");
-        }
+        _tareaGestorRecursos.DesasignarRecurso(recurso);
     }
 
     public void AgregarSucesor(Sucesor d)
     {
-        if (d == null)
-        {
-            throw new ArgumentNullException();
-        }
-
-        if (!ExisteSucesorConMismaTarea(d.Tarea))
-        {
-            Sucesores.Add(d);
-            var dependencia = new Dependencia();
-            dependencia.Tarea = this;
-            dependencia.Tipo = d.Tipo;
-            d.Tarea?.AgregarDependencia(dependencia);
-        }
+        _tareaGestorDependencias.AgregarSucesor(d, this);
     }
 
     public void AgregarDependencia(Dependencia d)
     {
-        if (ExisteDependenciaConMismaTarea(d.Tarea)) return;
-        Dependencias.Add(d);
-        var sucesor = new Sucesor();
-        sucesor.Tarea = this;
-        sucesor.Tipo = d.Tipo;
-        d.Tarea.AgregarSucesor(sucesor);
-        Proyecto?.CaminoCritico();
+        _tareaGestorDependencias.AgregarDependencia(d, this);
     }
 
     public void BloquearTarea()
@@ -227,24 +193,14 @@ public class Tarea
         }
         Estado = EstadoTarea.Bloqueado;
     }
-
-    private bool EsMayorOIgualACero(int n)
-    {
-        return n >= 0;
-    }
-
-    private static bool EsTituloValido(string input)
-    {
-        return !string.IsNullOrEmpty(input) && !string.IsNullOrWhiteSpace(input);
-    }
-
+    
     public void CompletarTarea()
     {
         ValidarSePuedeCompletarTarea();
         Estado = EstadoTarea.Completado;
         FechaCompletada = DateTime.Today;
-        Proyecto?.CaminoCritico();
-        foreach (var recurso in Recursos.Keys.Where(recurso => Recursos[recurso] > 0))
+        RecalcularCaminoCriticoDeProyecto();
+        foreach (var recurso in RecursosUsadosPorTarea())
         {
             recurso.DecrementarTareas();
         }
@@ -254,23 +210,6 @@ public class Tarea
     {
         Estado = EstadoTarea.Pendiente;
     }
-
-    private bool ExisteSucesorConMismaTarea(Tarea t)
-    {
-        foreach (var d in Sucesores)
-        {
-            if (d.Tarea == t)
-            {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    private bool ExisteDependenciaConMismaTarea(Tarea t)
-    {
-        return Dependencias.Any(d => d.Tarea == t);
-    }
     
     private void ValidarSePuedeCompletarTarea()
     {
@@ -278,37 +217,44 @@ public class Tarea
         {
             throw new InvalidOperationException("No se puede completar una tarea bloqueada");
         }
-    }
 
-    private static bool EsCantidadDeRecursosValida(int cantidad)
-    {
-        return cantidad > 0;
-    }
-
-    private bool ExisteRecurso(Recurso recurso)
-    {
-        return Recursos.ContainsKey(recurso);
+        foreach (var tarea in Dependencias.Select(d => d.Tarea))
+        {
+            if (tarea.Estado != EstadoTarea.Completado)
+            {
+                throw new InvalidOperationException(
+                    "No se puede completar una tarea cuyas dependencias no están completadas.");
+            }
+        }
     }
 
     public List<Recurso> RecursosSinCantidades()
     {
-        return Recursos.Select(par => par.Key).ToList();
+        return _tareaGestorRecursos.RecursosSinCantidades();
     }
-
-    public void EliminarDependencia(int idTarea)
-    {
-        foreach (var tarea in Dependencias.Where(d => d.Tarea.Id == idTarea).Select(d => d.Tarea))
-        {
-            tarea.Sucesores.RemoveAll(s => s.Tarea.Equals(this));
-        }
-        
-        Dependencias.RemoveAll(d => d.Tarea.Id == idTarea);
-                        
-        Proyecto?.CaminoCritico();
-    }
-
+    
     public void DesasignarUsuario(Usuario usuario)
     {
         UsuariosAsignados.RemoveAll(u => u.Id == usuario.Id);
+    }
+    
+    public int UsoTotalDeRecurso(Recurso recurso)
+    {
+        return _tareaGestorRecursos.UsoTotalDeRecurso(recurso);
+    }
+
+    public List<Recurso> RecursosUsadosPorTarea()
+    {
+        return _tareaGestorRecursos.RecursosUsadosPorTarea();
+    }
+
+    public bool RecursoPerteneceATarea(Recurso recurso)
+    {
+        return _tareaGestorRecursos.RecursoPerteneceATarea(recurso);
+    }
+
+    public void RecalcularCaminoCriticoDeProyecto()
+    {
+        Proyecto?.CaminoCritico();
     }
 }

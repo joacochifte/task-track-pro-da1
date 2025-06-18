@@ -1,12 +1,10 @@
 @page "/usuarios/{IdUsuario:int}"
 @rendermode InteractiveServer
 
-@using Dominio
-@using Gestores.Interfaces
-@using InterfazUsuario.Data
-@inject IGestorUsuarios Gu
+@using Controllers
+@using DTO
+@inject ControllerGestorUsuarios Gu
 @inject NavigationManager Navigation
-@inject LogicaSesion LogicaSesion
 
 <PageTitle>Usuario: @_usuario.Nombre @_usuario.Apellido (@_usuario.Id)</PageTitle>
 
@@ -86,10 +84,13 @@
 
 
 @code {
+    [CascadingParameter]
+    public UsuarioDTO? UsuarioLogueado { get; set; }
+    
     [Parameter]
     public int IdUsuario { get; set; }
     
-    Usuario _usuario;
+    UsuarioDTO _usuario;
 
     private bool _modificarNombre;
     private bool _modificarApellido;
@@ -102,28 +103,34 @@
     private string? _mensajeError;
     private string? _mensajeContrasena;
 
-    private Usuario? _usuarioLogeado;
-
     protected override void OnInitialized()
     {
-        _usuarioLogeado = LogicaSesion.ObtenerUsuarioLogeado();
         _usuario = Gu.ObtenerUsuarioPorId(IdUsuario);
         _nuevoNombre = _usuario.Nombre;
         _nuevoApellido = _usuario.Apellido;
         _nuevoEmail = _usuario.Email;
     }
 
+    private void RefrescarVista()
+    {
+        _usuario = Gu.ObtenerUsuarioPorId(IdUsuario);
+    }
+
     private void Volver()
     {
-        Navigation.NavigateTo("/usuarios");
+        Navigation.NavigateTo("/usuarios", forceLoad: true);
     }
 
     private void EliminarUsuario()
     {
         try
         {
-            Gu.EliminarUsuario(_usuario.Email, _usuarioLogeado);
+            Gu.EliminarUsuario(_usuario.Email, (UsuarioVerificarPermisosDTO)UsuarioLogueado);
             Volver();
+        }
+        catch (InvalidOperationException e) when (e.Message.Contains("severed"))
+        {
+            _mensajeError = "No se puede eliminar el usuario ya que es administrador de algún proyecto.";
         }
         catch (Exception e)
         {
@@ -135,8 +142,9 @@
     {
         try
         {
-            Gu.ModificarNombre(_usuario.Email, _nuevoNombre, _usuarioLogeado);
+            Gu.ModificarNombre(_usuario.Email, _nuevoNombre,(UsuarioVerificarPermisosDTO) UsuarioLogueado);
             _mensajeError = null;
+            RefrescarVista();
         }
         catch (Exception e)
         {
@@ -150,8 +158,9 @@
     {
         try
         {
-            Gu.ModificarApellido(_usuario.Email, _nuevoApellido, _usuarioLogeado);
+            Gu.ModificarApellido(_usuario.Email, _nuevoApellido,(UsuarioVerificarPermisosDTO) UsuarioLogueado);
             _mensajeError = null;
+            RefrescarVista();
         }
         catch (Exception e)
         {
@@ -165,7 +174,9 @@
     {
         try
         {
-            Gu.ModificarEmail(_usuario.Email, _nuevoEmail, _usuarioLogeado);
+            Gu.ModificarEmail(_usuario.Email, _nuevoEmail,(UsuarioVerificarPermisosDTO) UsuarioLogueado);
+            _mensajeError = null;
+            RefrescarVista();
         }
         catch (Exception e)
         {
@@ -179,7 +190,7 @@
     {
         try
         {
-            var contrasenaGenerada = Gu.ResetearContrasena(_usuario.Email, _usuarioLogeado);
+            var contrasenaGenerada = Gu.ResetearContrasena(_usuario.Email,(UsuarioVerificarPermisosDTO) UsuarioLogueado);
             _mensajeContrasena = $"La contraseña autogenerada para este usuario es {contrasenaGenerada}";
             _mensajeError = null;
         }
@@ -193,7 +204,7 @@
     {
         try
         {
-            Gu.RestablecerContrasenaPorDefecto(_usuario.Email, _usuarioLogeado);
+            Gu.RestablecerContrasenaPorDefecto(_usuario.Email,(UsuarioVerificarPermisosDTO) UsuarioLogueado);
             _mensajeContrasena = $"Se reestableció la contraseña del usuario a la contraseña por defecto: Usuario123!";
             _mensajeError = null;
         }

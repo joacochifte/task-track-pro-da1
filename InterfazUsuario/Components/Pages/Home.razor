@@ -1,12 +1,5 @@
 ﻿@page "/"
 
-@using InterfazUsuario.Data
-@inject LogicaSesion LogicaSesion
-
 <PageTitle>Inicio</PageTitle>
 
-<h1>¡Bienvenido @LogicaSesion.ObtenerUsuarioLogeado().Nombre!</h1>
-
-Tu rol es de <strong>@(LogicaSesion.ObtenerUsuarioLogeado().EsAdminSistema ? "Administrador de sistema" : "Usuario")</strong>.
-<br/>
-Bienvenido a TaskTrackPro.
+<h1>Bienvenido a TaskTrackPro.</h1>
