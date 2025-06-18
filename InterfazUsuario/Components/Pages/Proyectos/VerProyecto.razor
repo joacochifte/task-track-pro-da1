@@ -335,12 +335,7 @@
             {
                 Gp.ModificarDescripcion(_proyecto.Id, _nuevaDescripcion,(UsuarioVerificarPermisosDTO) UsuarioLogueado);
             }
-
-            if (_idNuevoAdmin != _proyecto.Administrador.Id)
-            {
-                UsuarioDTO nuevoAdmin = Gu.ObtenerUsuarioPorId(_idNuevoAdmin);
-                Gp.ModificarAdministradorDeProyecto(_proyecto.Id, nuevoAdmin,(UsuarioVerificarPermisosDTO) UsuarioLogueado);
-            }
+            
             if (_idNuevoLider.HasValue)
             {
                 var nuevoLider = Gu.ObtenerUsuarioPorId(_idNuevoLider.Value);
@@ -352,6 +347,12 @@
             else if(_proyecto.Lider is not null)
             {
                 Gp.ModificarLiderDeProyecto(_proyecto, null, (UsuarioVerificarPermisosDTO) UsuarioLogueado); 
+            }
+
+            if (_idNuevoAdmin != _proyecto.Administrador.Id)
+            {
+                UsuarioDTO nuevoAdmin = Gu.ObtenerUsuarioPorId(_idNuevoAdmin);
+                Gp.ModificarAdministradorDeProyecto(_proyecto.Id, nuevoAdmin,(UsuarioVerificarPermisosDTO) UsuarioLogueado);
             }
             _mensajeError = null;
             RefrescarVista();

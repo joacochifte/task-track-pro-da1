@@ -123,6 +123,7 @@ public class GestorProyectos : IGestorProyectos
         ValidarPermisosDeModificacionDeProyecto(usuarioQueIntentaModificar, p);
         ValidarProyectoPerteneceAListaDeProyectos(p);
         p.Descripcion = nuevaDescripcion;
+        _repositorio.Guardar();
     }
 
     public void AsignarUsuarioAProyecto(UsuarioDTO usuarioDto, int proyectoId, UsuarioVerificarPermisosDTO usuarioQueIntentaModificarDto)
@@ -181,6 +182,7 @@ public class GestorProyectos : IGestorProyectos
         ValidarProyectoPerteneceAListaDeProyectos(proyecto);
         ValidarPermisosModificacionDeAdministrador(administradorDeSistema);
         proyecto.Administrador = nuevoAdministradorDeProyecto;
+        _repositorio.Guardar();
     }
 
     public bool EsAdminDeAlgunProyecto(UsuarioVerificarPermisosDTO usuarioDto)
@@ -505,6 +507,7 @@ public class GestorProyectos : IGestorProyectos
         ValidarPermisosDeModificacionDeProyecto(usuarioQueIntentaModificar, proyecto);
         ValidarProyectoPerteneceAListaDeProyectos(proyecto);
         proyecto.Lider = nuevoLider;
+        _repositorio.Guardar();
     }
 
     public Dictionary<DateTime, int> DisponibilidadRecursoPorFechas(Recurso recurso, DateTime fechaInicio,
