@@ -349,7 +349,7 @@
                     Gp.ModificarLiderDeProyecto(_proyecto, nuevoLider, (UsuarioVerificarPermisosDTO) UsuarioLogueado);
                 }
             }
-            else
+            else if(_proyecto.Lider is not null)
             {
                 Gp.ModificarLiderDeProyecto(_proyecto, null, (UsuarioVerificarPermisosDTO) UsuarioLogueado); 
             }
